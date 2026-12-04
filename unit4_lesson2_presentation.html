@@ -1,0 +1,3629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية | م/ أحمد عبدالمجيد</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       NEO-BRUTALIST BRAND SYSTEM (70% QUIET TECH / 30% MENTOR)
+       ========================================== */
+    :root {
+      --bg-base: #F5F1E8;          /* Warm Off-White */
+      --bg-surface: #FFFFFF;       /* Pure white card surface */
+      --bg-subtle: #EFEAE0;        /* Secondary warm surface */
+      --ink: #111318;              /* Deep technical ink */
+      --ink-muted: #575D68;        /* Secondary text */
+      --gray-border: #DCD5C8;      /* Structural borders */
+      --lime: #C7F36B;             /* Signature Electric Lime */
+      --lime-dark: #8DB82C;       /* Contrast lime for borders */
+      --accent-warm: #FDE047;      /* Warm golden accent */
+      --accent-danger: #EF4444;    /* Danger alert accent */
+      --accent-blue: #38BDF8;      /* Interactive blue accent */
+      --shadow-solid: 4px 4px 0px var(--ink);
+      --shadow-hover: 6px 6px 0px var(--ink);
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* English / Languages Mode Rules */
+    body.is-lang-en {
+      direction: ltr;
+      text-align: left;
+    }
+
+    body.is-lang-en .slide {
+      text-align: left;
+    }
+
+    body.is-lang-en table.data-table {
+      text-align: left;
+    }
+
+    body.is-lang-en table.data-table th,
+    body.is-lang-en table.data-table td {
+      border-left: none;
+      border-right: 1px solid var(--gray-border);
+    }
+
+    body.is-lang-en table.data-table th:last-child,
+    body.is-lang-en table.data-table td:last-child {
+      border-right: none;
+    }
+
+    body.is-lang-en .reveal-answer {
+      border-right: none;
+      border-left: 5px solid var(--lime-dark);
+    }
+
+    body.is-lang-en .story-character-tag {
+      right: auto;
+      left: 2rem;
+    }
+
+    /* TOP BRAND NAVIGATION BAR */
+    header.brand-nav {
+      height: 64px;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #000;
+      object-fit: cover;
+    }
+
+    .brand-text h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      display: block;
+    }
+
+    /* THINKING PATH STEPPER */
+    .thinking-path {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      padding: 0.25rem 0.5rem;
+      border-radius: 12px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .tp-step {
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      color: var(--ink-muted);
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+    }
+
+    .tp-step.active {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .tp-sep {
+      color: var(--gray-border);
+      font-size: 0.8rem;
+    }
+
+    /* NAV CONTROLS & SWITCHERS */
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.35rem 0.75rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .lang-switcher:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .lang-switcher:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .btn-nav-action {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav-action:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    /* ==========================================
+       STAGE & SLIDE VIEWPORT ARCHITECTURE
+       ========================================== */
+    .deck-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-base);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 1rem 2rem 1.5rem;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 1rem 2rem 1.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 2.2rem 2.8rem;
+      overflow-y: auto;
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      opacity: 1;
+      transform: translateY(0);
+      z-index: 10;
+    }
+
+    /* SLIDE HEADER & TYPOGRAPHY */
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      background: var(--bg-subtle);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .slide-badge.station { background: var(--lime); }
+    .slide-badge.metaphor { background: var(--accent-warm); }
+    .slide-badge.code { background: #E0E7FF; }
+    .slide-badge.exam { background: #FEE2E2; }
+    .slide-badge.challenge { background: #FEF08A; }
+    .slide-badge.simulator { background: #CCFBF1; }
+
+    .slide-lesson-tag {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    .slide-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 0.65rem;
+    }
+
+    .slide-desc {
+      font-size: 1.18rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      margin-bottom: 1.4rem;
+    }
+
+    /* NEO-BRUTALIST CARDS & GRIDS */
+    .cards-grid {
+      display: grid;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cards-grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .cards-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .cards-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .concept-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      position: relative;
+    }
+
+    .concept-card.highlight {
+      background: #F9FFF0;
+      border-color: var(--lime-dark);
+    }
+
+    .card-header-tag {
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      display: inline-block;
+      width: fit-content;
+      background: var(--bg-subtle);
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-body {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    /* STORY CALLOUT BOX */
+    .story-callout {
+      background: #FFFBEB;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem 1.8rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      position: relative;
+      margin-bottom: 1.3rem;
+    }
+
+    .story-character-tag {
+      position: absolute;
+      top: -14px;
+      right: 2rem;
+      background: var(--accent-warm);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .story-dialogue {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    /* MEDIA & ILLUSTRATION CARDS */
+    .media-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--ink);
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .media-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .media-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      max-height: 480px;
+      object-fit: contain;
+      display: block;
+      border-bottom: 2px solid var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    .media-caption {
+      padding: 0.85rem 1.25rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-surface);
+    }
+
+    /* DATA TABLES */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      background: var(--bg-surface);
+      text-align: right;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid var(--gray-border);
+      border-left: 1px solid var(--gray-border);
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    table.data-table th:last-child,
+    table.data-table td:last-child {
+      border-left: none;
+    }
+
+    table.data-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 1.1rem;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table tr:hover td {
+      background: #FAF8F5;
+    }
+
+    /* ZERO-SPOILERS REVEAL CARDS */
+    .question-box {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 1.3rem;
+    }
+
+    .question-prompt {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.5;
+      margin-bottom: 0.85rem;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--gray-border);
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-size: 1.05rem;
+    }
+
+    .option-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-reveal {
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.6rem 1.25rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-reveal:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .btn-reveal:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .reveal-answer {
+      display: none;
+      background: #F9FFF0;
+      border: 2px solid var(--lime-dark);
+      border-right: 5px solid var(--lime-dark);
+      border-radius: 10px;
+      padding: 1.1rem 1.3rem;
+      margin-top: 1rem;
+      font-size: 1.08rem;
+      line-height: 1.65;
+    }
+
+    .reveal-answer.revealed {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* INTERACTIVE SIMULATOR CONTAINERS */
+    .sim-container {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 1.4rem;
+    }
+
+    .sim-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .sim-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sim-controls {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .sim-btn {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .sim-btn.active, .sim-btn:hover {
+      background: var(--lime);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    /* BILINGUAL VISIBILITY SWITCH RULES */
+    .lang-en-only { display: none !important; }
+    .lang-ar-only { display: block; }
+    span.lang-ar-only, strong.lang-ar-only, b.lang-ar-only, em.lang-ar-only { display: inline-block; }
+
+    body.is-lang-en .lang-ar-only { display: none !important; }
+    body.is-lang-en .lang-en-only { display: block !important; }
+    body.is-lang-en span.lang-en-only,
+    body.is-lang-en strong.lang-en-only,
+    body.is-lang-en b.lang-en-only,
+    body.is-lang-en em.lang-en-only,
+    body.is-lang-en .lang-en-inline {
+      display: inline-block !important;
+    }
+
+    /* OVERVIEW MODAL */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.85);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .overview-modal.open {
+      display: flex;
+    }
+
+    /* LIGHTBOX MODAL (FULLSCREEN EXPANSION + BOTTOM COMPACT CAPTION) */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 13, 18, 0.94);
+      z-index: 2000;
+      display: none;
+      flex-direction: column !important;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox-modal.open {
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    .lightbox-modal img {
+      max-width: 95vw;
+      max-height: 86vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 3px solid var(--lime);
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+      background: #111318;
+    }
+
+    .lightbox-caption {
+      color: #F5F1E8;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-top: 0.65rem;
+      text-align: center;
+      max-width: 90vw;
+      line-height: 1.4;
+      background: rgba(17, 19, 24, 0.75);
+      padding: 0.35rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      letter-spacing: 0.2px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      color: #FFF;
+      font-size: 2.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 2010;
+      line-height: 1;
+      background: rgba(0, 0, 0, 0.6);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: var(--lime);
+      color: var(--ink);
+      transform: scale(1.08);
+    }
+
+    .overview-content {
+      background: var(--bg-surface);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 8px 8px 0 var(--ink);
+      width: 90vw;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 1.5rem 2rem;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      overflow-y: auto;
+      padding: 1rem 0;
+    }
+
+    .overview-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.85rem;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .overview-card:hover {
+      background: var(--lime);
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    /* DECK FOOTER STYLES */
+    footer.deck-footer {
+      height: 60px;
+      background: var(--bg-base);
+      border-top: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .footer-left, .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.35rem 0.85rem;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-deck-nav {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.45rem 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-deck-nav:hover {
+      background: var(--lime);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .btn-deck-nav:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    kbd {
+      background: var(--bg-subtle);
+      border: 1px solid var(--ink);
+      border-radius: 4px;
+      padding: 0.1rem 0.35rem;
+      font-size: 0.75rem;
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       TOP BRAND NAVIGATION BAR
+       ========================================== -->
+  <header class="brand-nav">
+    <div class="brand-id">
+      <img src="assets/ahmed_avatar_new.png" alt="Eng. Ahmed Abdelmaged" class="brand-avatar">
+      <div class="brand-text">
+        <h1>
+          <span class="lang-ar-only">م/ أحمد عبدالمجيد</span>
+          <span class="lang-en-only">Eng. Ahmed Abdelmaged</span>
+        </h1>
+        <span>Less Noise. More Thinking. &bull; 01552136249</span>
+      </div>
+    </div>
+
+    <!-- 5-Step Thinking Path Stepper -->
+    <div class="thinking-path" id="thinkingPath">
+      <span class="tp-step active" id="tp-question">1. Question</span>
+      <span class="tp-sep">&bull;</span>
+      <span class="tp-step" id="tp-think">2. Think</span>
+      <span class="tp-sep">&bull;</span>
+      <span class="tp-step" id="tp-explore">3. Explore</span>
+      <span class="tp-sep">&bull;</span>
+      <span class="tp-step" id="tp-solve">4. Solve</span>
+      <span class="tp-sep">&bull;</span>
+      <span class="tp-step" id="tp-build">5. Build</span>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="nav-controls">
+      <button class="lang-switcher" onclick="toggleLanguage()" title="تبديل اللغة / Toggle Language (Press L)">
+        <span>🌐</span>
+        <span id="langLabel">English / لغات</span>
+      </button>
+      <button class="btn-nav-action" onclick="toggleOverview()" title="فهرس الشرائح / Slide Index (Press O)">
+        <span>📑</span>
+      </button>
+      <button class="btn-nav-action" onclick="toggleFullscreen()" title="ملء الشاشة / Fullscreen (Press F)">
+        <span>⛶</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       STAGE CONTAINER FOR SLIDES
+       ========================================== -->
+  <main class="deck-stage" id="deckStage">
+<!-- ==========================================
+         SLIDE 1: COVER & PEDAGOGICAL ROADMAP
+         ========================================== -->
+    <section class="slide active" data-step="question">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">🎯 المحطة الأولى: بوصلة الدرس</span>
+          <span class="lang-en-only">🎯 Station 1: Lesson Compass</span>
+        </span>
+        <span class="slide-lesson-tag">
+          <span class="lang-ar-only">الوحدة الرابعة &bull; الدرس 4-2</span>
+          <span class="lang-en-only">Unit 4 &bull; Lesson 4-2</span>
+        </span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية</span>
+        <span class="lang-en-only">Information Design and User Experience for Websites</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          قبل أن تكتب سطراً برمجياً واحداً، فكر كمهندس تجربة مستخدم ذكي! الموقع الذي يبدو منطقياً لمصممه قد يربك زواره. نتعلم اليوم كيف نخطط الموقع من المستخدم إلى الداخل عبر شخصية المستخدم (Persona)، المخطط الهيكلي (Wireframe)، مبادئ CRAP البصرية الأربعة، والتصميم المتمحور حول المستخدم (UCD).
+        </span>
+        <span class="lang-en-only">
+          Before writing a single line of code, think like a smart UX engineer! A website that makes sense to its designer can still confuse its visitors. Today, we discover how to plan from the user inward: Persona, Wireframe blueprints, the 4 CRAP visual principles, and User-Centered Design (UCD).
+        </span>
+      </p>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson2_hero_cover.jpg" alt="Information Design & UX Architecture">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 الأعمدة الأربعة لتصميم المواقع: شخصية المستخدم &bull; المخطط الهيكلي &bull; مبادئ CRAP &bull; التصميم المتمحور حول المستخدم</span>
+          <span class="lang-en-only">📸 The 4 Pillars of Web UX: Persona &bull; Wireframe &bull; CRAP Principles &bull; User-Centered Design (UCD)</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+
+      <div class="question-box" style="background:#F0FDF4; border-color:var(--lime-dark); margin-top:0.5rem;">
+        <div class="question-prompt" style="font-size:1.15rem;">
+          <span class="lang-ar-only">❓ السؤال الرئيسي للدرس: كيف يخطط المصممون لموقع إلكتروني حول مستخدميه، وما المبادئ التي تجعل الصفحة واضحة وسهلة الاستخدام؟</span>
+          <span class="lang-en-only">❓ Guiding Lesson Question: How do designers plan a website around its users, and what principles make a page clear and easy to use?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 2: THE HOOK - CREATOR-CENTRIC TRAP
+         ========================================== -->
+    <section class="slide" data-step="question">
+      <div class="slide-badge metaphor">
+        <span class="lang-ar-only">👨‍🍳 قصة الدرس الواقعية &bull; فخ المصمم</span>
+        <span class="lang-en-only">👨‍🍳 Real-World Hook &bull; The Creator Trap</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">الموقع المنطقي لمصممه.. يربك زواره!</span>
+        <span class="lang-en-only">Makes Sense to Designer.. Confuses Visitors!</span>
+      </h2>
+
+      <div class="story-callout" style="margin-top:1rem;">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">حوار العميل والمهندس</span>
+          <span class="lang-en-only">Client & Engineer Dialogue</span>
+        </div>
+        <div class="story-dialogue">
+          <p class="lang-ar-only">
+            <strong>صاحب المطعم (بحماس وفخر):</strong> <em>"يا باشمهندس! بعد ما اخترنا في الدرس اللي فات نعمل موقع إلكتروني، أنا رسمت التصميم بنفسي: حطيت صورتي الشخصية الكبيرة في أول الشاشة، وخلفية حمراء فاقعة بتلمع، وخط كوفي مزخرف، وقائمة الساندوتشات والأسعار حطيتها في آخر الصفحة تحت خمس فقرات ترحيب!"</em><br><br>
+            <strong>أنت (المهندس المحترف بابتسامة واثقة):</strong> <em>"مبروك حماسك يا حاج شريف! بس لو نزلنا الموقع ده فوراً هيحصل كارثة: الزبون الجعان اللي داخل من الموبايل مش داخل يتفرج على صورتك ولا يقرأ خطب، هو عاوز يشوف الأسعار ويدوس (طلب الآن) في أقل من 15 ثانية! القاعدة الذهبية في كتابنا بتقول: <strong>«التصميم الجيد يبدأ من المستخدم لا من صانع الموقع»</strong>."</em>
+          </p>
+          <p class="lang-en-only">
+            <strong>Restaurant Owner (proudly):</strong> <em>"Engineer! Following our media plan from last lesson, I designed the site myself: a huge personal photo of me at the top, glowing neon red background, elaborate calligraphy fonts, and the menu and prices tucked at the bottom under 5 welcome paragraphs!"</em><br><br>
+            <strong>You (Smart UX Engineer, smiling calmly):</strong> <em>"I admire your passion, Mr. Sharif! But launching this would be a disaster: a hungry customer on their phone doesn't visit to admire your portrait—they need to compare prices and hit 'Order Now' within 15 seconds! Our golden textbook rule states: <strong>'A website that makes sense to its designer can still confuse its visitors. Good design begins with the user, not the creator.'</strong>"</em>
+          </p>
+        </div>
+      </div>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson2_creator_vs_user_trap.jpg" alt="Creator Trap vs User-Centered Design">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 فخ المصمم الأناني (موقع مربك) مقابل التصميم الذكي المتمحور حول المستخدم (بسيط، سريع، واضح)</span>
+          <span class="lang-en-only">📸 Creator-Centric Trap (Confusing clutter) vs User-Centered Design (Clean, fast, structured)</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 3: LESSON MAP - THE 4 FOUNDATIONAL PILLARS
+         ========================================== -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge station">
+        <span class="lang-ar-only">🗺️ خارطة رحلة الدرس</span>
+        <span class="lang-en-only">🗺️ Lesson Master Journey</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">محطات التصميم الأربعة: من الفكرة إلى الواجهة</span>
+        <span class="lang-en-only">The 4 UX Stations: From Concept to Interface</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">كيف ننتقل من فوضى الأفكار إلى واجهة رقمية احترافية؟ إليك المسار المنهجي المعتمد في هندسة الويب:</span>
+        <span class="lang-en-only">How do we transition from chaos to a professional web interface? Here is the textbook roadmap:</span>
+      </p>
+
+      <div class="cards-grid cards-grid-4">
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">المحطة 1</span>
+            <span class="lang-en-only">Station 1</span>
+          </span>
+          <h3 class="card-title">
+            <span class="lang-ar-only">1. شخصية المستخدم</span>
+            <span class="lang-en-only">1. Persona</span>
+          </h3>
+          <p class="card-body">
+            <span class="lang-ar-only"><strong>(مَن المستخدم؟)</strong><br>تحديد صورة ملموسة للمستخدم المستهدف وأهدافه وتحدياته وسياق استخدامه.</span>
+            <span class="lang-en-only"><strong>(Who is the user?)</strong><br>Picturing a typical target user as a concrete person with goals and pain points.</span>
+          </p>
+        </div>
+
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">المحطة 2</span>
+            <span class="lang-en-only">Station 2</span>
+          </span>
+          <h3 class="card-title">
+            <span class="lang-ar-only">2. المخطط الهيكلي</span>
+            <span class="lang-en-only">2. Wireframe</span>
+          </h3>
+          <p class="card-body">
+            <span class="lang-ar-only"><strong>(أين توضع المعلومات؟)</strong><br>مخطط أولي أبيض وأسود لتحديد أماكن العناصر وأولوياتها قبل الألوان والزخرفة.</span>
+            <span class="lang-en-only"><strong>(Where does info go?)</strong><br>A layout blueprint establishing placement and priority before any styling.</span>
+          </p>
+        </div>
+
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">المحطة 3</span>
+            <span class="lang-en-only">Station 3</span>
+          </span>
+          <h3 class="card-title">
+            <span class="lang-ar-only">3. مبادئ CRAP</span>
+            <span class="lang-en-only">3. CRAP Principles</span>
+          </h3>
+          <p class="card-body">
+            <span class="lang-ar-only"><strong>(اجعل الصفحة واضحة)</strong><br>التباين (Contrast)، التكرار (Repetition)، المحاذاة (Alignment)، والتقارب (Proximity).</span>
+            <span class="lang-en-only"><strong>(Make it clear)</strong><br>Contrast, Repetition, Alignment, and Proximity for effortless visual order.</span>
+          </p>
+        </div>
+
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">المحطة 4</span>
+            <span class="lang-en-only">Station 4</span>
+          </span>
+          <h3 class="card-title">
+            <span class="lang-ar-only">4. التصميم المتمحور</span>
+            <span class="lang-en-only">4. UCD Mindset</span>
+          </h3>
+          <p class="card-body">
+            <span class="lang-ar-only"><strong>(القرار لصالح المستخدم)</strong><br>حلقة تكرارية مستمرة لتعزيز قابلية الاستخدام (Usability) وإمكانية الوصول (Accessibility).</span>
+            <span class="lang-en-only"><strong>(User-First Decisions)</strong><br>Iterative cycle to maximize Usability and digital Accessibility for all.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 4: STATION 1 - PERSONA ANATOMY
+         ========================================== -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge station">
+        <span class="lang-ar-only">👤 المحطة الأولى: شخصية المستخدم</span>
+        <span class="lang-en-only">👤 Station 1: The Persona</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">ما هي شخصية المستخدم (Persona)؟ وتشريح بطاقتها</span>
+        <span class="lang-en-only">What is a Persona? Anatomical Breakdown</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          <strong>التعريف الرسمي للكتاب:</strong> تمثيل لنمط من المستخدمين الذين سيستخدمون الموقع، يُبنى قدر الإمكان على بيانات وبحث، ويُحدد كشخصية ملموسة (Concrete Person) بتفاصيل حقيقية.
+        </span>
+        <span class="lang-en-only">
+          <strong>Official Textbook Definition:</strong> A typical user image of those who will use the website, set up as a concrete person based as much as possible on research data and observations.
+        </span>
+      </p>
+
+      <div class="cards-grid cards-grid-3">
+        <div class="concept-card">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">العناصر الأساسية</span>
+            <span class="lang-en-only">Core Fields</span>
+          </span>
+          <h4 class="card-title">
+            <span class="lang-ar-only">ما الذي يُسجل في الشخصية؟</span>
+            <span class="lang-en-only">What Goes Inside?</span>
+          </h4>
+          <ul style="padding-right:1.2rem; padding-left:1.2rem; line-height:1.7; font-size:1.05rem;">
+            <li><span class="lang-ar-only"><strong>العمر والمهنة:</strong> مثلاً موظف في الثلاثينيات.</span><span class="lang-en-only"><strong>Age & Occupation:</strong> e.g., 30s office worker.</span></li>
+            <li><span class="lang-ar-only"><strong>الغرض:</strong> مقارنة الوجبات واختيار العرض الأوفر.</span><span class="lang-en-only"><strong>Purpose:</strong> Compare meals and choose offers.</span></li>
+            <li><span class="lang-ar-only"><strong>التحديات:</strong> وقت قصير جداً أثناء المواصلات.</span><span class="lang-en-only"><strong>Challenges:</strong> Very limited commute time.</span></li>
+            <li><span class="lang-ar-only"><strong>سياق الاستخدام:</strong> شاشة هاتف بيد واحدة في المترو.</span><span class="lang-en-only"><strong>Context:</strong> One-handed phone in transit.</span></li>
+          </ul>
+        </div>
+
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">الهدف التقني</span>
+            <span class="lang-en-only">Purpose</span>
+          </span>
+          <h4 class="card-title">
+            <span class="lang-ar-only">لماذا ننشئها؟</span>
+            <span class="lang-en-only">Why Create It?</span>
+          </h4>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              عندما يتخيل الفريق شخصاً حقيقياً (مثل "عمر 32 سنة")، يستطيع التفكير بدقة فيما يحتاجه هذا المستخدم بالتحديد، ويصبح اتجاه التصميم <strong>أقل عرضة للانحراف والتشتت</strong>.
+            </span>
+            <span class="lang-en-only">
+              By establishing a persona, designers think specifically about "what this user needs," and the design direction becomes <strong>far less likely to drift</strong> into subjective tangents.
+            </span>
+          </p>
+        </div>
+
+        <div class="concept-card" style="border-color:var(--accent-danger);">
+          <span class="card-header-tag" style="background:#FEE2E2; color:#991B1B;">
+            <span class="lang-ar-only">⚠️ تنبيه امتحاني</span>
+            <span class="lang-en-only">⚠️ Exam Trap</span>
+          </span>
+          <h4 class="card-title">
+            <span class="lang-ar-only">ما لا يدخل في الشخصية!</span>
+            <span class="lang-en-only">What Does NOT Belong!</span>
+          </h4>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              <strong>أداء خادم الموقع (Server performance)</strong> وسرعة الشبكة التقنية لا علاقة لها ببطاقة شخصية المستخدم! الشخصية تصف الإنسان واحتياجاته وسياقه فقط.
+            </span>
+            <span class="lang-en-only">
+              <strong>Website Server Performance</strong> and backend metrics have NOTHING to do with a persona! A persona exclusively describes human traits, needs, and usage context.
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson2_persona_anatomy.jpg" alt="Persona Blueprint Card Anatomy">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 بطاقة شخصية المستخدم (عمر - 32 سنة - موظف): تحديد الهدف، التحديات، وظروف الاستخدام السريع عبر الهاتف</span>
+          <span class="lang-en-only">📸 Persona Card Anatomy (Omar - 32 - Office Worker): Clear goals, commute constraints, and smartphone context</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 5: PERSONA VALUE & TEXTBOOK NOTE
+         ========================================== -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge station">
+        <span class="lang-ar-only">💡 عمق المفهوم: شخصية المستخدم</span>
+        <span class="lang-en-only">💡 Conceptual Depth: Persona Value</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">التحول من الافتراضات الشخصية إلى بيانات المستخدم</span>
+        <span class="lang-en-only">From Personal Assumptions to User Evidence</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">كيف تحمي شخصية المستخدم فريق العمل من الوقوع في فخ الآراء الفردية؟</span>
+        <span class="lang-en-only">How does a persona safeguard design teams from subjective personal biases?</span>
+      </p>
+
+      <div class="cards-grid cards-grid-2">
+        <div class="concept-card">
+          <span class="card-header-tag" style="background:#FEE2E2;">
+            <span class="lang-ar-only">❌ بدون شخصية مستخدم</span>
+            <span class="lang-en-only">❌ Without Persona</span>
+          </span>
+          <h4 class="card-title">
+            <span class="lang-ar-only">صراع الأذواق والافتراضات الشخصية</span>
+            <span class="lang-en-only">The Battle of Subjective Opinions</span>
+          </h4>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              &bull; المدير: "أنا بحب اللون الأخضر والخطوط الكبيرة!"<br>
+              &bull; المصمم: "أنا شايف التصميم الغامق شكله شيك!"<br>
+              &bull; المبرمج: "أنا هحط القائمة دي في الجنب أسهل ليا في الكود!"<br>
+              <strong>النتيجة:</strong> موقع يرضي الفريق ويدمر تجربة الزائر الحقيقي!
+            </span>
+            <span class="lang-en-only">
+              &bull; Manager: "I love bright green and oversized fonts!"<br>
+              &bull; Designer: "I think dark minimalist themes look cooler!"<br>
+              &bull; Coder: "I'll put the menu in a hidden sidebar because it's easier to code!"<br>
+              <strong>Outcome:</strong> A site pleasing the team while alienating the real user!
+            </span>
+          </p>
+        </div>
+
+        <div class="concept-card highlight">
+          <span class="card-header-tag" style="background:#DCFCE7;">
+            <span class="lang-ar-only">✅ مع شخصية المستخدم</span>
+            <span class="lang-en-only">✅ With Persona</span>
+          </span>
+          <h4 class="card-title">
+            <span class="lang-ar-only">الاحتكام لاحتياجات المستخدم الحقيقي</span>
+            <span class="lang-en-only">Anchored on Real User Needs</span>
+          </h4>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              الجميع يتفق على سؤال واحد: <em>"هل هذا القرار يساعد (عمر) في طلب طعامه في 30 ثانية أثناء وقوفه في المترو؟"</em><br>
+              إذا كانت الإجابة لا ← يُلغى فوراً دون جدال شخصي!
+            </span>
+            <span class="lang-en-only">
+              Everyone aligns around a single metric: <em>"Does this choice help 'Omar' order his lunch in 30 seconds while riding the metro?"</em><br>
+              If the answer is no ← it is immediately dismissed without personal debate!
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="question-box" style="margin-top:1rem; border-left:5px solid var(--lime-dark);">
+        <div class="question-prompt">
+          <span class="lang-ar-only">📌 ملحوظة الكتاب المدرسي الرسمية:</span>
+          <span class="lang-en-only">📌 Official Textbook Note:</span>
+        </div>
+        <p class="card-body">
+          <span class="lang-ar-only">
+            «يمكن لشخصية المستخدم أن تساعد الفريق على مناقشة احتياجات نمط من المستخدمين بدل الاعتماد على الافتراضات الشخصية، <strong>لكنها ليست خطوة إلزامية في كل مشروع</strong>، بل أداة تُستخدم كلما دعت الحاجة لتركيز الرؤية».
+          </span>
+          <span class="lang-en-only">
+            "A persona helps the team discuss user needs rather than relying on personal assumptions, <strong>though it is not a mandatory step in every single project</strong>—it is a powerful tool to focus the vision whenever necessary."
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 6: TRY 2(1) CHALLENGE - PERSONA QUIZ
+         ========================================== -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge exam">
+        <span class="lang-ar-only">📝 تدرب 2 (1) &bull; سؤال امتحاني مباشر</span>
+        <span class="lang-en-only">📝 Try 2 (1) &bull; Official Exam Item</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">تحدي استبعاد العنصر الغريب عن شخصية المستخدم</span>
+        <span class="lang-en-only">Identifying the Outlier in Persona Definition</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">اختبر قوة تركيزك واسترجع نص الكتاب المدرسي:</span>
+        <span class="lang-en-only">Test your mastery of the official textbook specification:</span>
+      </p>
+
+      <div class="question-box">
+        <div class="question-prompt">
+          <span class="lang-ar-only">
+            من الخيارات التالية (أ – د)، اختر الخيار الذي <u>لا يُعد معلومة مناسبة</u> لإدراجها عند إعداد شخصية مستخدم (Persona) نموذجية:
+          </span>
+          <span class="lang-en-only">
+            From the following options (A–D), choose the one that is <u>NOT an appropriate</u> piece of information to include when setting up a typical persona:
+          </span>
+        </div>
+
+        <div class="options-grid">
+          <div class="option-item">
+            <span class="option-badge">
+              <span class="lang-ar-only">أ</span>
+              <span class="lang-en-only">A</span>
+            </span>
+            <span class="lang-ar-only">عمر المستخدم ومهنته</span>
+            <span class="lang-en-only">The user's age and occupation</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge">
+              <span class="lang-ar-only">ب</span>
+              <span class="lang-en-only">B</span>
+            </span>
+            <span class="lang-ar-only">غرض المستخدم من استخدام الموقع</span>
+            <span class="lang-en-only">The user's purpose for using the website</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge">
+              <span class="lang-ar-only">جـ</span>
+              <span class="lang-en-only">C</span>
+            </span>
+            <span class="lang-ar-only">أداء خادم الموقع الإلكتروني</span>
+            <span class="lang-en-only">The performance of the website's server</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge">
+              <span class="lang-ar-only">د</span>
+              <span class="lang-en-only">D</span>
+            </span>
+            <span class="lang-ar-only">التحديات التي يواجهها المستخدم</span>
+            <span class="lang-en-only">The challenges the user faces</span>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-try2-1')">
+          <span>👁️</span>
+          <span class="lang-ar-only">كشف الإجابة النموذجية والتفسير</span>
+          <span class="lang-en-only">Reveal Model Answer & Analysis</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-try2-1">
+          <p>
+            <strong>
+              <span class="lang-ar-only">الإجابة الصحيحة: (جـ) أداء خادم الموقع الإلكتروني</span>
+              <span class="lang-en-only">Correct Answer: (C) The performance of the website's server</span>
+            </strong>
+          </p>
+          <p style="margin-top:0.5rem;" class="lang-ar-only">
+            <strong>التفسير المنهجي:</strong> شخصية المستخدم تُعنى بحصر صفات وتحديات وأهداف <strong>الإنسان المستخدم</strong> وسياق استخدامه للموقع. أما أداء السيرفر (Server performance) فهو معيار تقني يتعلق بالبنية التحتية والاستضافة (Backend & Hosting)، ولا علاقة له بملف شخصية المستخدم.
+          </p>
+          <p style="margin-top:0.5rem;" class="lang-en-only">
+            <strong>Pedagogical Rationale:</strong> A persona captures the human traits, challenges, goals, and context of the <strong>end-user</strong>. Server performance is a backend engineering and infrastructure metric that has no place in a persona document.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 7: STATION 2 - WIREFRAME BLUEPRINT
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge station">
+        <span class="lang-ar-only">📐 المحطة الثانية: المخطط الهيكلي</span>
+        <span class="lang-en-only">📐 Station 2: The Wireframe</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">ما هو المخطط الهيكلي (Wireframe)؟ ولماذا يسبق الألوان؟</span>
+        <span class="lang-en-only">What is a Wireframe? Why Structure Precedes Styling</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          <strong>التعريف الرسمي للكتاب:</strong> مخطط أولي لتخطيط صفحة الويب (Rough blueprint of layout)، لا يتضمن أي ألوان أو زخارف تصميمية؛ يُنشأ لتحديد <strong>أماكن المعلومات وأولوياتها</strong>.
+        </span>
+        <span class="lang-en-only">
+          <strong>Official Textbook Definition:</strong> A rough blueprint of the layout of a web page without any colors or design decorations; created specifically to determine the <strong>placement and priority</strong> of information.
+        </span>
+      </p>
+
+      <div class="cards-grid cards-grid-2">
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">المخطط الهيكلي</span>
+            <span class="lang-en-only">Wireframe</span>
+          </span>
+          <h4 class="card-title">
+            <span class="lang-ar-only">التركيز على «أين» و «ما الأهم»</span>
+            <span class="lang-en-only">Focus on 'Where' & 'Priority'</span>
+          </h4>
+          <ul style="padding-right:1.2rem; padding-left:1.2rem; line-height:1.7;">
+            <li><span class="lang-ar-only">صناديق ومربعات رمادية تحدد مواضع القوائم والمحتوى.</span><span class="lang-en-only">Grayscale boxes defining placement of headers and content.</span></li>
+            <li><span class="lang-ar-only">تحديد التسلسل الهرمي للمعلومات (أهم عنصر في الأعلى).</span><span class="lang-en-only">Establishing hierarchy (most vital action at the top).</span></li>
+            <li><span class="lang-ar-only">عزل توزيع المعلومات عن المظهر البصري والزخارف.</span><span class="lang-en-only">Isolating information architecture from visual styling.</span></li>
+          </ul>
+        </div>
+
+        <div class="concept-card">
+          <span class="card-header-tag" style="background:#FEF08A;">
+            <span class="lang-ar-only">سر النجاح</span>
+            <span class="lang-en-only">Secret of Success</span>
+          </span>
+          <h4 class="card-title">
+            <span class="lang-ar-only">تسهيل الاتفاق مع أصحاب المصلحة (Stakeholders)</span>
+            <span class="lang-en-only">Reaching Agreement with Stakeholders</span>
+          </h4>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              إذا بدأ الفريق باختيار الألوان والخطوط، تنحرف النقاشات فوراً نحو <strong>التفضيلات والأذواق الشخصية</strong>. لكن تثبيت المخطط الهيكلي أولاً يجعل من السهل جداً على العميل والمطورين الاتفاق على بنية الصفحة وأولوياتها دون أي تشتت!
+            </span>
+            <span class="lang-en-only">
+              If decorations such as colors and fonts are decided first, discussions inevitably drift toward <strong>personal preferences</strong> in appearance. Finalizing the wireframe first makes it far easier for stakeholders to reach consensus on core structure!
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson2_wireframe_vs_final.jpg" alt="Wireframe Blueprint vs Polished UI">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 مقارنة معمارية: المخطط الهيكلي الأولي (أبيض وأسود لتحديد الأماكن) في مقابل الواجهة النهائية المتطورة</span>
+          <span class="lang-en-only">📸 Architectural Comparison: Initial grayscale Wireframe layout vs the fully evolved polished UI</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 8: INTERACTIVE MOTION LAB 1 - WIREFRAME MORPHING
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge simulator">
+        <span class="lang-ar-only">⚡ مختبر حركي تفاعلي 1: استوديو التحول الهيكلي</span>
+        <span class="lang-en-only">⚡ Interactive Lab 1: Wireframe-to-UI Morph Studio</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">جرب بنفسك: كيف يتحول المخطط الهيكلي إلى واجهة حية؟</span>
+        <span class="lang-en-only">Live Demo: Morphing Wireframe Blueprint into UI</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">اضغط على الأزرار أدناه على السبورة الذكية لترى كيف تتطابق بنية الهيكل الرمادي بدقة مع الواجهة المصممة النهائية:</span>
+        <span class="lang-en-only">Click the buttons below to witness how the structural wireframe boxes map 1:1 into the final interactive UI:</span>
+      </p>
+
+      <!-- Interactive Wireframe Simulator Container -->
+      <div class="sim-container">
+        <div class="sim-header">
+          <div class="sim-title">
+            <span>📐</span>
+            <span class="lang-ar-only">استوديو المقارنة الحركية (Wireframe vs Final UI)</span>
+            <span class="lang-en-only">Interactive Morphing Sandbox</span>
+          </div>
+          <div class="sim-controls">
+            <button class="sim-btn active" id="btnModeWireframe" onclick="setWireframeMode('wireframe')">
+              <span class="lang-ar-only">1. نمط المخطط الهيكلي (Wireframe)</span>
+              <span class="lang-en-only">1. Wireframe Mode</span>
+            </button>
+            <button class="sim-btn" id="btnModeFinal" onclick="setWireframeMode('final')">
+              <span class="lang-ar-only">2. نمط الواجهة النهائية (Final UI)</span>
+              <span class="lang-en-only">2. Polished UI Mode</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- The Morphing Mockup Canvas -->
+        <div id="mockupCanvas" class="mockup-view-wireframe" style="border:2px dashed var(--ink); border-radius:12px; padding:1.5rem; background:#FAFAFA; transition:all 0.3s ease;">
+          <!-- Mockup Header -->
+          <div id="mockNav" style="display:flex; justify-content:space-between; align-items:center; padding:0.75rem 1rem; border:2px solid var(--ink); border-radius:8px; background:#E5E7EB; margin-bottom:1rem; transition:all 0.3s ease;">
+            <div id="mockLogo" style="font-family:var(--font-mono); font-weight:700;">
+              <span class="lang-ar-only">[ الشعار / LOGO ]</span>
+              <span class="lang-en-only">[ LOGO ]</span>
+            </div>
+            <div id="mockLinks" style="display:flex; gap:1rem; font-family:var(--font-mono); font-size:0.9rem;">
+              <span><span class="lang-ar-only">[رابط 1]</span><span class="lang-en-only">[Link 1]</span></span>
+              <span><span class="lang-ar-only">[رابط 2]</span><span class="lang-en-only">[Link 2]</span></span>
+              <span><span class="lang-ar-only">[اتصل بنا]</span><span class="lang-en-only">[Contact]</span></span>
+            </div>
+          </div>
+
+          <!-- Mockup Hero Block -->
+          <div id="mockHero" style="border:2px solid var(--ink); border-radius:8px; padding:1.5rem; background:#F3F4F6; text-align:center; margin-bottom:1rem; transition:all 0.3s ease;">
+            <div id="mockHeading" style="font-size:1.4rem; font-weight:700; margin-bottom:0.5rem; font-family:var(--font-mono);">
+              <span class="lang-ar-only">[ عنوان رئيسي كبير يبرز الأولويات ]</span>
+              <span class="lang-en-only">[ Large Heading Highlighting Priorities ]</span>
+            </div>
+            <div id="mockHeroText" style="font-size:0.95rem; color:#4B5563; margin-bottom:1rem;">
+              <span class="lang-ar-only">[ مساحة مخصصة لنص قصير يصف القيمة الأساسية للموقع دون حشو ]</span>
+              <span class="lang-en-only">[ Concise text area describing core site value without clutter ]</span>
+            </div>
+            <button id="mockHeroBtn" style="padding:0.5rem 1.5rem; border:2px solid var(--ink); background:#D1D5DB; font-weight:700; border-radius:6px; font-family:var(--font-mono); cursor:pointer;">
+              <span class="lang-ar-only">[ زر الإجراء الرئيسي: حجز أو شراء ]</span>
+              <span class="lang-en-only">[ Primary CTA: Book or Purchase ]</span>
+            </button>
+          </div>
+
+          <!-- Mockup Content Grid -->
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem;">
+            <div class="mock-card" style="border:2px solid var(--ink); border-radius:8px; padding:1rem; background:#E5E7EB; text-align:center; transition:all 0.3s ease;">
+              <div style="height:70px; background:#D1D5DB; border:1px solid #9CA3AF; margin-bottom:0.5rem; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:0.85rem;">
+                <span class="lang-ar-only">[ صورة منتج ]</span>
+                <span class="lang-en-only">[ Product Image ]</span>
+              </div>
+              <div style="font-weight:700; font-size:0.95rem;">
+                <span class="lang-ar-only">[ وجبة رقم 1 ]</span>
+                <span class="lang-en-only">[ Item #1 ]</span>
+              </div>
+              <div style="font-size:0.85rem; color:#4B5563;">
+                <span class="lang-ar-only">[ 120 ج.م ]</span>
+                <span class="lang-en-only">[ 120 EGP ]</span>
+              </div>
+            </div>
+            <div class="mock-card" style="border:2px solid var(--ink); border-radius:8px; padding:1rem; background:#E5E7EB; text-align:center; transition:all 0.3s ease;">
+              <div style="height:70px; background:#D1D5DB; border:1px solid #9CA3AF; margin-bottom:0.5rem; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:0.85rem;">
+                <span class="lang-ar-only">[ صورة منتج ]</span>
+                <span class="lang-en-only">[ Product Image ]</span>
+              </div>
+              <div style="font-weight:700; font-size:0.95rem;">
+                <span class="lang-ar-only">[ وجبة رقم 2 ]</span>
+                <span class="lang-en-only">[ Item #2 ]</span>
+              </div>
+              <div style="font-size:0.85rem; color:#4B5563;">
+                <span class="lang-ar-only">[ 160 ج.م ]</span>
+                <span class="lang-en-only">[ 160 EGP ]</span>
+              </div>
+            </div>
+            <div class="mock-card" style="border:2px solid var(--ink); border-radius:8px; padding:1rem; background:#E5E7EB; text-align:center; transition:all 0.3s ease;">
+              <div style="height:70px; background:#D1D5DB; border:1px solid #9CA3AF; margin-bottom:0.5rem; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:0.85rem;">
+                <span class="lang-ar-only">[ صورة منتج ]</span>
+                <span class="lang-en-only">[ Product Image ]</span>
+              </div>
+              <div style="font-weight:700; font-size:0.95rem;">
+                <span class="lang-ar-only">[ وجبة رقم 3 ]</span>
+                <span class="lang-en-only">[ Item #3 ]</span>
+              </div>
+              <div style="font-size:0.85rem; color:#4B5563;">
+                <span class="lang-ar-only">[ 190 ج.م ]</span>
+                <span class="lang-en-only">[ 190 EGP ]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="simWireframeNote" style="margin-top:1rem; font-weight:600; font-size:1.05rem; color:var(--ink);">
+          <span class="lang-ar-only">💡 الملاحظة: في نمط المخطط الهيكلي (Wireframe)، ينصب النقاش بنسبة 100% على: هل مكان زر الحجز واضح؟ هل قائمة المنتجات ظاهرة للمستخدم؟ دون تشتت بالألوان.</span>
+          <span class="lang-en-only">💡 Observation: In Wireframe mode, 100% of discussions focus on: Is the CTA prominent? Are products discoverable? Zero distraction over colors.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 9: PAUSE & THINK 1 + 6-MARK ESSAY QUESTION
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge exam">
+        <span class="lang-ar-only">📝 سؤال نمط الامتحان [6 درجات] &bull; توقف وفكر</span>
+        <span class="lang-en-only">📝 Exam-Style Essay [6 Marks] &bull; Pause & Think</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">لماذا الهيكل والشخصية قبل الألوان؟ (سؤال مقالي عالي الدرجات)</span>
+        <span class="lang-en-only">Why Persona & Wireframe Before Colors? [6 Marks]</span>
+      </h2>
+
+      <div class="question-box">
+        <div class="question-prompt" style="font-size:1.25rem;">
+          <span class="lang-ar-only">
+            سؤال نمط الامتحان [6 درجات]: اشرح لماذا ينشئ المصمم شخصية نموذجية (Persona) ومخططاً هيكلياً (Wireframe) قبل اختيار الألوان والخطوط والزخارف التصميمية؟<br>
+            <span style="font-size:1rem; color:var(--ink-muted); font-weight:500;">(ارجع إلى: احتياجات المستخدم، والتوصل إلى اتفاق مع أصحاب المصلحة Stakeholders).</span>
+          </span>
+          <span class="lang-en-only">
+            Exam-Style Question [6 Marks]: Explain why a designer creates a persona and a wireframe before choosing colors and fonts.<br>
+            <span style="font-size:1rem; color:var(--ink-muted); font-weight:500;">(Refer to: user's needs, and reaching agreement with stakeholders).</span>
+          </span>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-essay-6marks')">
+          <span>👁️</span>
+          <span class="lang-ar-only">كشف نموذج الإجابة وتوزيع الـ 6 درجات</span>
+          <span class="lang-en-only">Reveal Model Answer & Rubric [6 Marks]</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-essay-6marks">
+          <p><strong><span class="lang-ar-only">نموذج الإجابة المعتمد (Official Rubric Breakdown):</span><span class="lang-en-only">Official Model Answer & Rubric:</span></strong></p>
+          <div style="margin-top:0.75rem; line-height:1.7;">
+            <p class="lang-ar-only">
+              <strong>1. دور شخصية المستخدم [3 درجات]:</strong> تنشأ لتحديد صورة ملموسة للمستخدم الحقيقي المستهدف، مما يساعد الفريق على فهم احتياجاته بدقة وسياق استخدامه، وتوجيه قرارات التصميم لمنع الانحراف والتشتت بدلاً من الاعتماد على الافتراضات الشخصية للمصمم.<br><br>
+              <strong>2. دور المخطط الهيكلي والاتفاق [3 درجات]:</strong> يُنشأ لتحديد أماكن المعلومات وأولوياتها بمعزل عن المظهر البصري. فإذا تم اختيار الألوان والخطوط أولاً، تميل المناقشات إلى الانجراف نحو التفضيلات والأذواق الشخصية؛ لذا فإن حسم توزيع المعلومات أولاً ييسر على أصحاب المصلحة (Stakeholders) التوصل إلى اتفاق موضوعي سريع.
+            </p>
+            <p class="lang-en-only">
+              <strong>1. Role of Persona [3 Marks]:</strong> A persona captures a concrete image of the target user based on research data, enabling the team to focus specifically on "what this user needs" and usage context, keeping the design direction consistently aligned and avoiding drifting into personal assumptions.<br><br>
+              <strong>2. Role of Wireframe & Stakeholder Agreement [3 Marks]:</strong> A wireframe fixes the placement and priority of information separately from visual design. Deciding colors and decorations first leads discussions to drift into subjective personal tastes; finalizing structural placement first makes it far easier for stakeholders to reach mutual consensus.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 10: STATION 3 - CRAP PRINCIPLES OVERVIEW
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge station">
+        <span class="lang-ar-only">🎨 المحطة الثالثة: مبادئ التصميم البصرية (CRAP)</span>
+        <span class="lang-en-only">🎨 Station 3: The 4 CRAP Principles</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">قواعد الوضوح البصري الأربعة (CRAP Principles)</span>
+        <span class="lang-en-only">The 4 Visual Clarity Laws: CRAP Principles</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          تساعد هذه المبادئ البصرية الأربعة على <strong>تنظيم الشكل وجعل الصفحة أسهل للفهم والقراءة من أول نظرة</strong>، وتُجمع في اختصار مشهور عالمياً بـ CRAP:
+        </span>
+        <span class="lang-en-only">
+          These four visual principles organize the screen, making the page easy to view, understand, and navigate at a single glance:
+        </span>
+      </p>
+
+      <div class="cards-grid cards-grid-4">
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">C &bull; المبدأ 1</span>
+            <span class="lang-en-only">C &bull; Principle 1</span>
+          </span>
+          <h3 class="card-title">
+            <span class="lang-ar-only">التباين</span>
+            <span class="lang-en-only">Contrast</span>
+          </h3>
+          <p class="card-body">
+            <span class="lang-ar-only"><strong>جعل أولوية المعلومات واضحة:</strong> إبراز أهم العناصر فوراً عبر أحجام خطوط غامقة وألوان متباينة للأزرار الحيوية.</span>
+            <span class="lang-en-only"><strong>Make priority clear:</strong> Instantly highlight critical items with bold headings and accent button colors.</span>
+          </p>
+        </div>
+
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">R &bull; المبدأ 2</span>
+            <span class="lang-en-only">R &bull; Principle 2</span>
+          </span>
+          <h3 class="card-title">
+            <span class="lang-ar-only">التكرار</span>
+            <span class="lang-en-only">Repetition</span>
+          </h3>
+          <p class="card-body">
+            <span class="lang-ar-only"><strong>تحقيق الاتساق والوحدة:</strong> تكرار نفس النمط والخطوط والأيقونات ليتحرك المستخدم في كل الصفحات دون أن يتشتت.</span>
+            <span class="lang-en-only"><strong>Unified consistency:</strong> Repeat patterns, fonts, and bullet styles so users navigate smoothly without getting lost.</span>
+          </p>
+        </div>
+
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">A &bull; المبدأ 3</span>
+            <span class="lang-en-only">A &bull; Principle 3</span>
+          </span>
+          <h3 class="card-title">
+            <span class="lang-ar-only">المحاذاة</span>
+            <span class="lang-en-only">Alignment</span>
+          </h3>
+          <p class="card-body">
+            <span class="lang-ar-only"><strong>منح الشاشة نظاماً محكماً:</strong> ربط العناصر بخط أساس مشترك، ومحاذاة الحواف وفق شبكة التصميم واتجاه اللغة.</span>
+            <span class="lang-en-only"><strong>Orderly structure:</strong> Align elements to a common baseline and grid according to language reading direction.</span>
+          </p>
+        </div>
+
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">P &bull; المبدأ 4</span>
+            <span class="lang-en-only">P &bull; Principle 4</span>
+          </span>
+          <h3 class="card-title">
+            <span class="lang-ar-only">التقارب</span>
+            <span class="lang-en-only">Proximity</span>
+          </h3>
+          <p class="card-body">
+            <span class="lang-ar-only"><strong>تجميع العناصر المرتبطة:</strong> وضع المعلومات المترابطة معاً (صورة + اسم + سعر) لتُدرك كمجموعة واحدة بلمحة واحدة.</span>
+            <span class="lang-en-only"><strong>Group related items:</strong> Place related items close together (image + title + price) perceived as one unit.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson2_crap_principles_matrix.jpg" alt="CRAP Principles 4-Quadrant Matrix">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 مصفوفة مبادئ CRAP الأربعة: التباين لإبراز الأهمية &bull; التكرار للاتساق &bull; المحاذاة للنظام &bull; والتقارب للتجميع المنطقي</span>
+          <span class="lang-en-only">📸 CRAP Principles Matrix: Contrast (Priority) &bull; Repetition (Consistency) &bull; Alignment (Order) &bull; Proximity (Grouping)</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 11: CRAP DEEP-DIVE - CONTRAST & REPETITION
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge station">
+        <span class="lang-ar-only">🔍 فحص تقني دقيق: التباين والتكرار</span>
+        <span class="lang-en-only">🔍 Technical Deep Dive: Contrast & Repetition</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">كيف نطبق التباين (Contrast) والتكرار (Repetition) عملياً؟</span>
+        <span class="lang-en-only">Practical Application of Contrast & Repetition</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">جدول المقارنة المنهجي وتقنيات التنفيذ كما وردت في كتاب المدرسة:</span>
+        <span class="lang-en-only">Textbook implementation techniques and engineering examples:</span>
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:20%;"><span class="lang-ar-only">المبدأ والغرض</span><span class="lang-en-only">Principle & Purpose</span></th>
+            <th style="width:40%;"><span class="lang-ar-only">الوصف والهدف الوظيفي</span><span class="lang-en-only">Functional Description</span></th>
+            <th style="width:40%;"><span class="lang-ar-only">تقنيات وأمثلة تطبيقية محددة</span><span class="lang-en-only">Specific Techniques & Examples</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong><span class="lang-ar-only">التباين (Contrast)</span><span class="lang-en-only">Contrast</span></strong>
+            </td>
+            <td>
+              <span class="lang-ar-only">جعل أولوية المعلومات واضحة وإبراز أهم العناصر فوراً لعين الزائر.</span>
+              <span class="lang-en-only">Make the priority of information clear and immediately highlight the most important elements.</span>
+            </td>
+            <td>
+              <span class="lang-ar-only">
+                &bull; اجعل العناوين كبيرة وغامقة مقارنة بنص المحتوى.<br>
+                &bull; استخدم تبايناً واضحاً وألواناً مميزة للأزرار المهمة (كأزرار الشراء أو الحجز).<br>
+                &bull; راعِ سهولة القراءة ولا تعتمد على اللون وحده للتمييز (دعماً للوصول الرقمي).
+              </span>
+              <span class="lang-en-only">
+                &bull; Make headings large and bold to differentiate from body text.<br>
+                &bull; Use distinct accent colors for vital action buttons (e.g., purchase/book).<br>
+                &bull; Ensure high readability and do not rely on color alone for critical distinction.
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong><span class="lang-ar-only">التكرار (Repetition)</span><span class="lang-en-only">Repetition</span></strong>
+            </td>
+            <td>
+              <span class="lang-ar-only">تكرار خصائص وتنسيقات معينة لتحقيق الاتساق في التصميم ككل، مما يتيح التنقل دون تشتت.</span>
+              <span class="lang-en-only">Repeat specific characteristics so that the whole design has consistency, allowing users to navigate smoothly.</span>
+            </td>
+            <td>
+              <span class="lang-ar-only">
+                &bull; وحّد اللون والحجم والخط المستخدم للعناوين في جميع صفحات الموقع.<br>
+                &bull; طابق تصميم ونمط أيقونات النقاط والقوائم.<br>
+                &bull; حافظ على شكل وتنسيق الأزرار الثابتة عبر كافة أقسام الموقع.
+              </span>
+              <span class="lang-en-only">
+                &bull; Standardize the color, size, and font of headings across each page.<br>
+                &bull; Match the design and styling of bullet point icons and badges.<br>
+                &bull; Maintain uniform button geometry throughout all modules.
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 12: CRAP DEEP-DIVE - ALIGNMENT & PROXIMITY
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge station">
+        <span class="lang-ar-only">🔍 فحص تقني دقيق: المحاذاة والتقارب</span>
+        <span class="lang-en-only">🔍 Technical Deep Dive: Alignment & Proximity</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">كيف نطبق المحاذاة (Alignment) والتقارب (Proximity)؟</span>
+        <span class="lang-en-only">Practical Application of Alignment & Proximity</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">كيف نصنع النظام المريح للعين ونجمع المعلومات المترابطة؟</span>
+        <span class="lang-en-only">Creating visual harmony and meaningful grouping on screen:</span>
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:20%;"><span class="lang-ar-only">المبدأ والغرض</span><span class="lang-en-only">Principle & Purpose</span></th>
+            <th style="width:40%;"><span class="lang-ar-only">الوصف والهدف الوظيفي</span><span class="lang-en-only">Functional Description</span></th>
+            <th style="width:40%;"><span class="lang-ar-only">تقنيات وأمثلة تطبيقية محددة</span><span class="lang-en-only">Specific Techniques & Examples</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong><span class="lang-ar-only">المحاذاة (Alignment)</span><span class="lang-en-only">Alignment</span></strong>
+            </td>
+            <td>
+              <span class="lang-ar-only">محاذاة موضع كل عنصر إلى خط أساس مشترك، مما يمنح الشاشة بأكملها نظاماً واتزاناً هندسياً.</span>
+              <span class="lang-en-only">Align the position of each element to a common baseline, giving order and structure to the entire screen.</span>
+            </td>
+            <td>
+              <span class="lang-ar-only">
+                &bull; حاذِ العناصر بدقة حسب اتجاه اللغة وشبكة التصميم.<br>
+                &bull; في اللغة العربية يكون اتجاه النص ومحاذاة الحواف من اليمين إلى اليسار (RTL).<br>
+                &bull; استخدم قواعد متسقة ولا تخلط عشوائياً بين المحاذاة للوسط والجانب.
+              </span>
+              <span class="lang-en-only">
+                &bull; Align the edges of text and images precisely along design grid lines.<br>
+                &bull; Follow reading direction (left-to-right in English, right-to-left in Arabic).<br>
+                &bull; Apply a consistent rule rather than mixing center and side alignments erratically.
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong><span class="lang-ar-only">التقارب (Proximity)</span><span class="lang-en-only">Proximity</span></strong>
+            </td>
+            <td>
+              <span class="lang-ar-only">وضع المعلومات المرتبطة قريبة من بعضها حتى تُدرك كمجموعة واحدة متماسكة من أول نظرة.</span>
+              <span class="lang-en-only">Place related information close together so that it can be perceived as a single group at a glance.</span>
+            </td>
+            <td>
+              <span class="lang-ar-only">
+                &bull; اجمع صورة المنتج واسمه وسعره وزر طلبه معاً في كتلة واحدة متقاربة.<br>
+                &bull; اترك مسافات وهوامش مناسبة (Margins/Spacing) بين المجموعات غير المرتبطة لمنع التداخل.
+              </span>
+              <span class="lang-en-only">
+                &bull; Group product images, names, and prices tightly into cohesive cards.<br>
+                &bull; Leave appropriate spacing (margins) between distinct unrelated items.
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+<!-- ==========================================
+         SLIDE 13: INTERACTIVE MOTION LAB 2 - CRAP PLAYGROUND
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge simulator">
+        <span class="lang-ar-only">⚡ مختبر حركي تفاعلي 2: استوديو إنقاذ التصميم الحي (CRAP Lab)</span>
+        <span class="lang-en-only">⚡ Interactive Lab 2: Live CRAP Design Rescue Studio</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">معمل إنقاذ التصميم: شاهد كيف تحول مبادئ CRAP الفوضى إلى احترافية!</span>
+        <span class="lang-en-only">Design Rescue Lab: Watch CRAP Principles Turn Chaos to Clarity!</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          أمامك بطاقة عرض وجبة مطعم "عم شريف" في حالتها الأصلية المربكة. شغّل وعطّل مبادئ CRAP الأربعة من الأزرار أدناه على السبورة الذكية، ولاحظ كيف يتفاعل مؤشر جودة التصميم وشاشات الفحص التحليلي:
+        </span>
+        <span class="lang-en-only">
+          Here is restaurant "Sharif Burger" meal card in its raw confusing state. Toggle the 4 CRAP switches below on the smartboard, and observe the live design health meter and analytical inspector:
+        </span>
+      </p>
+
+      <!-- Enhanced Live CRAP Playground Container -->
+      <div class="sim-container" style="background:#FAF8F5; border:2px solid var(--ink); border-radius:14px; padding:1.25rem;">
+        
+        <!-- Controls & Quick Presets Header -->
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.1rem; border-bottom:2px solid var(--gray-border); padding-bottom:0.85rem;">
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <span style="font-size:1.3rem;">🎛️</span>
+            <strong style="font-size:1.15rem; color:var(--ink);">
+              <span class="lang-ar-only">مفاتيح تطبيق مبادئ CRAP الأربعة:</span>
+              <span class="lang-en-only">CRAP Principle Switches:</span>
+            </strong>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="sim-btn" onclick="resetCrapChaos()" style="background:#FEE2E2; border-color:#EF4444; font-size:0.88rem;">
+              <span class="lang-ar-only">💥 إرجاع للفوضى الأصلية</span>
+              <span class="lang-en-only">💥 Reset to Raw Chaos</span>
+            </button>
+            <button class="sim-btn" onclick="solveAllCrap()" style="background:var(--lime); font-size:0.88rem;">
+              <span class="lang-ar-only">⚡ تطبيق الـ 4 مبادئ معاً (100%)</span>
+              <span class="lang-en-only">⚡ Apply 100% CRAP Perfection</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Switch Buttons -->
+        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:0.65rem; margin-bottom:1.25rem;">
+          <button class="sim-btn" id="btnToggleC" onclick="toggleCrapPrinciple('c')" style="padding:0.6rem 0.5rem; text-align:center;">
+            <span class="lang-ar-only"><strong>(C) التباين:</strong> معطل 🔴</span>
+            <span class="lang-en-only"><strong>(C) Contrast:</strong> OFF 🔴</span>
+          </button>
+          <button class="sim-btn" id="btnToggleR" onclick="toggleCrapPrinciple('r')" style="padding:0.6rem 0.5rem; text-align:center;">
+            <span class="lang-ar-only"><strong>(R) التكرار:</strong> معطل 🔴</span>
+            <span class="lang-en-only"><strong>(R) Repetition:</strong> OFF 🔴</span>
+          </button>
+          <button class="sim-btn" id="btnToggleA" onclick="toggleCrapPrinciple('a')" style="padding:0.6rem 0.5rem; text-align:center;">
+            <span class="lang-ar-only"><strong>(A) المحاذاة:</strong> معطل 🔴</span>
+            <span class="lang-en-only"><strong>(A) Alignment:</strong> OFF 🔴</span>
+          </button>
+          <button class="sim-btn" id="btnToggleP" onclick="toggleCrapPrinciple('p')" style="padding:0.6rem 0.5rem; text-align:center;">
+            <span class="lang-ar-only"><strong>(P) التقارب:</strong> معطل 🔴</span>
+            <span class="lang-en-only"><strong>(P) Proximity:</strong> OFF 🔴</span>
+          </button>
+        </div>
+
+        <!-- Two Columns: The Living Card (Left/Right) vs The Diagnostic Inspector -->
+        <div style="display:grid; grid-template-columns: 1.15fr 0.85fr; gap:1.25rem; align-items:stretch;">
+          
+          <!-- Column 1: The Interactive Living Product Card Stage -->
+          <div id="crapPlayground" style="background:#FFF; border:2px solid var(--ink); border-radius:12px; padding:1.25rem; position:relative; overflow:hidden; min-height:380px; display:flex; flex-direction:column; justify-content:center; transition:all 0.3s ease;">
+            
+            <!-- Alignment Visual Guide Line -->
+            <div id="crapAlignGuide" style="position:absolute; top:0; bottom:0; right:1.5rem; width:2px; border-right:2px dashed #3B82F6; display:none; z-index:5; pointer-events:none;"></div>
+
+            <!-- The Card Container -->
+            <div id="crapBox" style="display:flex; flex-direction:column; gap:2.8rem; transition:all 0.3s ease; position:relative; z-index:10;">
+              
+              <!-- Badges & Image Area -->
+              <div id="crapImgGroup" style="display:flex; flex-direction:column; align-items:center; transition:all 0.3s ease;">
+                
+                <!-- Promo Tags -->
+                <div id="crapBadgesArea" style="display:flex; gap:0.5rem; margin-bottom:0.5rem; justify-content:center; transition:all 0.3s ease;">
+                  <span id="crapBadgePromo" style="font-size:0.8rem; padding:0.15rem 0.5rem; border:1px solid #9CA3AF; border-radius:3px; background:#F3F4F6; color:#6B7280; transition:all 0.3s ease;">
+                    <span class="lang-ar-only">🔥 الأكثر مبيعاً</span>
+                    <span class="lang-en-only">🔥 #1 Best Seller</span>
+                  </span>
+                  <span id="crapBadgeRating" style="font-size:0.8rem; padding:0.15rem 0.5rem; border:1px solid #9CA3AF; border-radius:3px; background:#F3F4F6; color:#6B7280; transition:all 0.3s ease;">
+                    <span class="lang-ar-only">⭐ 4.9 (128 تقييم) &bull; ⏱️ 15 دقيقة</span>
+                    <span class="lang-en-only">⭐ 4.9 (128 Reviews) &bull; ⏱️ 15 Mins</span>
+                  </span>
+                </div>
+
+                <!-- Meal Graphic -->
+                <div id="crapImgWrapper" style="width:160px; height:105px; border:1px solid #9CA3AF; border-radius:4px; overflow:hidden; background:#F3F4F6; display:flex; align-items:center; justify-content:center; transition:all 0.3s ease;">
+                  <img id="crapMealImg" src="assets/media/unit4_lesson2_gourmet_burger_meal.png" alt="Gourmet Burger Meal" style="width:100%; height:100%; object-fit:cover; transition:all 0.3s ease;">
+                </div>
+              </div>
+
+              <!-- Title & Description -->
+              <div id="crapTextGroup" style="text-align:center; transition:all 0.3s ease;">
+                <h3 id="crapTitle" style="font-size:1.05rem; font-weight:400; color:#9CA3AF; margin-bottom:0.35rem; transition:all 0.3s ease;">
+                  <span class="lang-ar-only">وجبة برجر اللحم العائلي المزدوج (Double Beef Combo)</span>
+                  <span class="lang-en-only">Double Beef Family Combo Burger</span>
+                </h3>
+                <p id="crapDesc" style="font-size:0.92rem; color:#6B7280; font-family:serif; line-height:1.5; transition:all 0.3s ease;">
+                  <span class="lang-ar-only">شريحتان من اللحم البقري المشوي على الفحم مع الجبن الذائب، بطاطس عائلية مقرمشة، ومشروب مثلج منعش.</span>
+                  <span class="lang-en-only">Flame-grilled double beef patties with melted cheese, family crispy fries, and an iced drink.</span>
+                </p>
+              </div>
+
+              <!-- Pricing & Action Button -->
+              <div id="crapActionGroup" style="display:flex; justify-content:space-between; align-items:center; transition:all 0.3s ease;">
+                <div id="crapPriceGroup" style="display:flex; align-items:baseline; gap:0.4rem; transition:all 0.3s ease;">
+                  <span id="crapOldPrice" style="font-size:0.85rem; color:#9CA3AF; text-decoration:line-through; transition:all 0.3s ease;">
+                    <span class="lang-ar-only">190 ج.م</span>
+                    <span class="lang-en-only">190 EGP</span>
+                  </span>
+                  <span id="crapPrice" style="font-size:1rem; color:#9CA3AF; font-weight:normal; transition:all 0.3s ease;">
+                    <span class="lang-ar-only">145 ج.م</span>
+                    <span class="lang-en-only">145 EGP</span>
+                  </span>
+                </div>
+                <button id="crapBtn" style="padding:0.4rem 0.85rem; background:#E5E7EB; color:#9CA3AF; border:1px solid #999; border-radius:3px; cursor:pointer; font-size:0.9rem; transition:all 0.3s ease;">
+                  <span class="lang-ar-only">طلب</span>
+                  <span class="lang-en-only">Order</span>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Column 2: Diagnostic Health Meter & Pedagogical Inspector -->
+          <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <!-- Health Meter Header -->
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                <strong style="font-size:1.05rem; color:var(--ink);">
+                  <span class="lang-ar-only">📊 مؤشر جودة تجربة المستخدم:</span>
+                  <span class="lang-en-only">📊 UX Usability Quality Score:</span>
+                </strong>
+                <span id="crapScoreBadge" style="font-family:var(--font-mono); font-weight:700; font-size:1.1rem; color:#EF4444;">20%</span>
+              </div>
+
+              <!-- Visual Progress Bar -->
+              <div style="background:#E5E7EB; border:1.5px solid var(--ink); border-radius:8px; height:16px; overflow:hidden; margin-bottom:0.85rem;">
+                <div id="crapProgressBar" style="width:20%; height:100%; background:#EF4444; transition:all 0.3s ease;"></div>
+              </div>
+
+              <!-- Live Inspector Analysis Box -->
+              <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:8px; padding:0.85rem; margin-bottom:0.85rem;">
+                <div style="font-size:0.85rem; font-weight:700; font-family:var(--font-mono); color:var(--ink-muted); margin-bottom:0.35rem;">
+                  <span class="lang-ar-only">🔍 فحص الخبير البصري (Inspector Feed):</span>
+                  <span class="lang-en-only">🔍 Design Inspector Live Feed:</span>
+                </div>
+                <div id="crapInspectorNotes" style="font-size:0.92rem; line-height:1.55; color:var(--ink);">
+                  <span class="lang-ar-only">❌ التصميم الحالي مشتت: عناصر متباعدة، غياب تام للتباين، عدم توحيد الخطوط، ومحاذاة مشوهة.</span>
+                  <span class="lang-en-only">❌ Raw layout: Distant elements, washed-out contrast, mismatched fonts, and zero alignment.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Principle Impact Legend -->
+            <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.4rem; font-size:0.82rem; font-family:var(--font-mono);">
+              <div id="statC" style="padding:0.3rem 0.5rem; border-radius:6px; background:#FEE2E2; border:1px solid #EF4444; text-align:center;">C: Contrast [OFF]</div>
+              <div id="statR" style="padding:0.3rem 0.5rem; border-radius:6px; background:#FEE2E2; border:1px solid #EF4444; text-align:center;">R: Repetition [OFF]</div>
+              <div id="statA" style="padding:0.3rem 0.5rem; border-radius:6px; background:#FEE2E2; border:1px solid #EF4444; text-align:center;">A: Alignment [OFF]</div>
+              <div id="statP" style="padding:0.3rem 0.5rem; border-radius:6px; background:#FEE2E2; border:1px solid #EF4444; text-align:center;">P: Proximity [OFF]</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Dynamic Status Banner -->
+        <div id="crapStatusMsg" style="margin-top:1rem; font-weight:700; font-size:1.02rem; color:var(--ink); background:#FFFFFF; border:1.5px solid var(--ink); border-radius:8px; padding:0.65rem 1rem;">
+          <span class="lang-ar-only">💡 فكرة المعمل: مبادئ CRAP ليست رفاهية تجميلية، بل أدوات هندسية لحل مشاكل إدراكية حقيقية! جرّب تشغيل كل مبدأ على حدة لتفهم دوره بالتحديد.</span>
+          <span class="lang-en-only">💡 Core Insight: CRAP principles are functional engineering tools, not superficial decoration! Toggle each principle individually to understand its exact cognitive role.</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 14: WORKED EXAMPLE - MATCHING CRAP
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge exam">
+        <span class="lang-ar-only">✎ مثال محلول &bull; تمرين المطابقة الرسمي</span>
+        <span class="lang-en-only">✎ Worked Example &bull; Official CRAP Matching</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">تحدي المطابقة: طابق كل وصف مع المبدأ التصميمي الأنسب</span>
+        <span class="lang-en-only">Matching Challenge: Connect Description to Principle</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">من كتاب المدرسة: طابق كل وصف من (1 – 4) مع المبدأ التصميمي المناسب من (أ – د):</span>
+        <span class="lang-en-only">From the textbook: Match each description (1–4) with the appropriate principle (A–D):</span>
+      </p>
+
+      <div class="question-box">
+        <div class="options-grid" style="grid-template-columns:repeat(2, 1fr); gap:1rem; margin-bottom:1.5rem;">
+          <div class="concept-card">
+            <span class="card-header-tag">
+              <span class="lang-ar-only">الوصف 1</span>
+              <span class="lang-en-only">Description 1</span>
+            </span>
+            <p style="font-weight:700; font-size:1.1rem; margin-top:0.35rem;">
+              <span class="lang-ar-only">1. إبراز المعلومات المهمة والإشارة إلى الأولوية بصرياً</span>
+              <span class="lang-en-only">1. Highlight important information and visually indicate priority</span>
+            </p>
+          </div>
+
+          <div class="concept-card">
+            <span class="card-header-tag">
+              <span class="lang-ar-only">الوصف 2</span>
+              <span class="lang-en-only">Description 2</span>
+            </span>
+            <p style="font-weight:700; font-size:1.1rem; margin-top:0.35rem;">
+              <span class="lang-ar-only">2. تكرار نفس النمط لإعطاء مظهر موحد ومتسق</span>
+              <span class="lang-en-only">2. Repeat the same style to give a unified appearance</span>
+            </p>
+          </div>
+
+          <div class="concept-card">
+            <span class="card-header-tag">
+              <span class="lang-ar-only">الوصف 3</span>
+              <span class="lang-en-only">Description 3</span>
+            </span>
+            <p style="font-weight:700; font-size:1.1rem; margin-top:0.35rem;">
+              <span class="lang-ar-only">3. محاذاة مواضع العناصر لإعطاء مظهر منظم</span>
+              <span class="lang-en-only">3. Align the positions of elements to give an organized look</span>
+            </p>
+          </div>
+
+          <div class="concept-card">
+            <span class="card-header-tag">
+              <span class="lang-ar-only">الوصف 4</span>
+              <span class="lang-en-only">Description 4</span>
+            </span>
+            <p style="font-weight:700; font-size:1.1rem; margin-top:0.35rem;">
+              <span class="lang-ar-only">4. تجميع المعلومات المرتبطة قريبة من بعضها</span>
+              <span class="lang-en-only">4. Group related information close together</span>
+            </p>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px dashed var(--ink); border-radius:10px; padding:0.85rem 1.25rem; margin-bottom:1.25rem; font-family:var(--font-mono); font-size:1.05rem;">
+          <span class="lang-ar-only"><strong>[خيارات المبادئ]:</strong> (أ) التباين &bull; (ب) التكرار &bull; (جـ) المحاذاة &bull; (د) التقارب</span>
+          <span class="lang-en-only"><strong>[Principles Choices]:</strong> (A) Contrast &bull; (B) Repetition &bull; (C) Alignment &bull; (D) Proximity</span>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-worked-crap')">
+          <span>👁️</span>
+          <span class="lang-ar-only">كشف الحل النموذجي والمطابقة المعتمدة</span>
+          <span class="lang-en-only">Reveal Official Matching Solution</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-worked-crap">
+          <p><strong><span class="lang-ar-only">المطابقة الصحيحة المعتمدة من كتاب المدرسة:</span><span class="lang-en-only">Official Textbook Solution:</span></strong></p>
+          <ul style="padding-right:1.5rem; padding-left:1.5rem; margin-top:0.6rem; line-height:1.75; font-size:1.05rem;">
+            <li><span class="lang-ar-only"><strong>الوصف 1 ← (أ) التباين (Contrast):</strong> إبراز المعلومات المهمة هو التباين.</span><span class="lang-en-only"><strong>Description 1 ← (A) Contrast:</strong> Highlighting information is contrast.</span></li>
+            <li><span class="lang-ar-only"><strong>الوصف 2 ← (ب) التكرار (Repetition):</strong> خلق مظهر موحد ومتسق هو التكرار.</span><span class="lang-en-only"><strong>Description 2 ← (B) Repetition:</strong> Creating a unified appearance is repetition.</span></li>
+            <li><span class="lang-ar-only"><strong>الوصف 3 ← (جـ) المحاذاة (Alignment):</strong> محاذاة المواضع هندسياً هي المحاذاة.</span><span class="lang-en-only"><strong>Description 3 ← (C) Alignment:</strong> Aligning element positions is alignment.</span></li>
+            <li><span class="lang-ar-only"><strong>الوصف 4 ← (د) التقارب (Proximity):</strong> تجميع المعلومات المرتبطة هو التقارب.</span><span class="lang-en-only"><strong>Description 4 ← (D) Proximity:</strong> Grouping related information is proximity.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 15: TRY 2(2) & EXERCISE 3(1) - DISTRACTOR CHALLENGE
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge exam">
+        <span class="lang-ar-only">📝 تدرب 2 (2) &bull; تمارين 3 (1) &bull; فخ المشتتات</span>
+        <span class="lang-en-only">📝 Try 2 (2) &bull; Exercise 3 (1) &bull; Distractor Test</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">كشف المشتت الامتحاني وتصنيف تحسينات التصميم</span>
+        <span class="lang-en-only">Distractor Detection & Improvement Classification</span>
+      </h2>
+
+      <div class="question-box">
+        <div class="question-prompt">
+          <span class="lang-ar-only">
+            السؤال 1 (فخ المشتت): اختر الخيار الذي <u>لا يندرج</u> ضمن مبادئ التصميم البصرية الأربعة (CRAP):
+          </span>
+          <span class="lang-en-only">
+            Question 1 (Distractor): Choose the option that is <u>NOT included</u> in the 4 visual design principles (CRAP):
+          </span>
+        </div>
+
+        <div class="options-grid" style="grid-template-columns:repeat(4, 1fr);">
+          <div class="option-item"><span class="option-badge">A</span> <span class="lang-ar-only">التباين (Contrast)</span><span class="lang-en-only">Contrast</span></div>
+          <div class="option-item"><span class="option-badge">B</span> <span class="lang-ar-only">التشفير (Encryption)</span><span class="lang-en-only">Encryption</span></div>
+          <div class="option-item"><span class="option-badge">C</span> <span class="lang-ar-only">المحاذاة (Alignment)</span><span class="lang-en-only">Alignment</span></div>
+          <div class="option-item"><span class="option-badge">D</span> <span class="lang-ar-only">التقارب (Proximity)</span><span class="lang-en-only">Proximity</span></div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-distractor-crap')">
+          <span>👁️</span>
+          <span class="lang-ar-only">كشف إجابة السؤال 1 وتفسير المشتت</span>
+          <span class="lang-en-only">Reveal Question 1 Model Answer</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-distractor-crap">
+          <p>
+            <strong>
+              <span class="lang-ar-only">الإجابة: (ب) التشفير (B. Encryption)</span>
+              <span class="lang-en-only">Answer: (B) Encryption</span>
+            </strong>
+          </p>
+          <p style="margin-top:0.4rem;" class="lang-ar-only">
+            <strong>التفسير:</strong> التشفير مفهوم أمني تقني من الوحدة الأولى/الثالثة، بينما مبادئ CRAP هي: Contrast (التباين)، Repetition (التكرار)، Alignment (المحاذاة)، و Proximity (التقارب).
+          </p>
+          <p style="margin-top:0.4rem;" class="lang-en-only">
+            <strong>Rationale:</strong> Encryption is a cybersecurity concept, whereas CRAP stands exclusively for Contrast, Repetition, Alignment, and Proximity.
+          </p>
+        </div>
+      </div>
+
+      <div class="question-box" style="margin-top:1rem;">
+        <div class="question-prompt">
+          <span class="lang-ar-only">
+            السؤال 2 (تدرب 2 - 2): حدد المبدأ المناسب لكل تحسين تصميمي:
+          </span>
+          <span class="lang-en-only">
+            Question 2 (Try 2 - 2): Match each design improvement to its corresponding principle:
+          </span>
+        </div>
+        <p class="lang-ar-only" style="line-height:1.7;">
+          1. جعل العناوين كبيرة وغامقة لتمييزها عن نص المحتوى ← <strong>[ ؟ ]</strong><br>
+          2. تجميع أسماء المنتجات وصورها وأسعارها قريبة من بعضها ← <strong>[ ؟ ]</strong><br>
+          3. محاذاة الحواف اليمنى للنص العربي والعناصر المرتبطة وفق شبكة التصميم ← <strong>[ ؟ ]</strong><br>
+          4. توحيد خط ولون العناوين في جميع الصفحات ← <strong>[ ؟ ]</strong>
+        </p>
+        <p class="lang-en-only" style="line-height:1.7;">
+          1. Making headings large and bold to distinguish from body text ← <strong>[ ? ]</strong><br>
+          2. Grouping product names, prices, and photos close together ← <strong>[ ? ]</strong><br>
+          3. Aligning edges of text and elements precisely along design grid ← <strong>[ ? ]</strong><br>
+          4. Standardizing the font and color of headings across all pages ← <strong>[ ? ]</strong>
+        </p>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-try2-2')">
+          <span>👁️</span>
+          <span class="lang-ar-only">كشف حل التحسينات الأربعة</span>
+          <span class="lang-en-only">Reveal Improvements Solution</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-try2-2">
+          <p class="lang-ar-only">
+            <strong>1. التباين (Contrast)</strong> &bull; <strong>2. التقارب (Proximity)</strong> &bull; <strong>3. المحاذاة (Alignment)</strong> &bull; <strong>4. التكرار (Repetition)</strong>
+          </p>
+          <p class="lang-en-only">
+            <strong>1. Contrast</strong> &bull; <strong>2. Proximity</strong> &bull; <strong>3. Alignment</strong> &bull; <strong>4. Repetition</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 16: STATION 4 - USER-CENTERED DESIGN (UCD)
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge station">
+        <span class="lang-ar-only">🔄 المحطة الرابعة: التصميم المتمحور حول المستخدم (UCD)</span>
+        <span class="lang-en-only">🔄 Station 4: User-Centered Design (UCD)</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">فلسفة وحلقة التصميم المتمحور حول المستخدم (UCD)</span>
+        <span class="lang-en-only">Philosophy & The Iterative UCD Loop</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          <strong>التعريف الرسمي للكتاب:</strong> نهج تصميمي يصمم المواقع والخدمات <strong>من منظور المستخدم</strong>، وليس وفقاً لراحة أو تفضيلات مصمم الموقع ومطوره.
+        </span>
+        <span class="lang-en-only">
+          <strong>Official Textbook Definition:</strong> A design approach that designs websites and services from the perspective of the user, rather than the convenience of the creator or developer.
+        </span>
+      </p>
+
+      <div class="cards-grid cards-grid-3">
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">نقطة الانطلاق</span>
+            <span class="lang-en-only">Starting Point</span>
+          </span>
+          <h4 class="card-title">
+            <span class="lang-ar-only">ماذا يحتاج المستخدم؟</span>
+            <span class="lang-en-only">What the User Needs</span>
+          </h4>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              يبدأ التصميم دائماً من فهم ما يريده المستخدم وما هي المهمة التي يسعى لإنجازها والظروف التي سيستخدم فيها الموقع.
+            </span>
+            <span class="lang-en-only">
+              Design strictly begins from understanding user goals, the specific tasks to accomplish, and the real-world conditions of use.
+            </span>
+          </p>
+        </div>
+
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">حلقة التحسين</span>
+            <span class="lang-en-only">Iteration</span>
+          </span>
+          <h4 class="card-title">
+            <span class="lang-ar-only">الاختبار والتكرار المستمر</span>
+            <span class="lang-en-only">Testing & Refining Loop</span>
+          </h4>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              ينظم الفريق المعلومات، يصمم الحل، يختبره مع مستخدمين حقيقيين، ويكرر التحسين بناءً على الملاحظات الفعلية.
+            </span>
+            <span class="lang-en-only">
+              The team structures info, prototypes the solution, tests with real users, and iteratively refines based on measured feedback.
+            </span>
+          </p>
+        </div>
+
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">دور الأدوات</span>
+            <span class="lang-en-only">Tool Roles</span>
+          </span>
+          <h4 class="card-title">
+            <span class="lang-ar-only">أدوات وليست غايات</span>
+            <span class="lang-en-only">Tools, Not Dogma</span>
+          </h4>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              شخصية المستخدم (Persona) والمخطط الهيكلي (Wireframe) ومبادئ CRAP هي أدوات تنفيذية داخل UCD وليست شروطاً تعجيزية.
+            </span>
+            <span class="lang-en-only">
+              Persona, Wireframe, and CRAP are practical instruments within the overarching UCD mindset, not rigid administrative chores.
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson2_ucd_iterative_cycle.jpg" alt="User-Centered Design Iterative Loop">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 حلقة UCD التكرارية: فهم المستخدم ➔ الهيكلة ➔ تطبيق CRAP ➔ الاختبار مع مستخدمين ➔ التحسين المستمر</span>
+          <span class="lang-en-only">📸 Iterative UCD Loop: Understand Needs ➔ Wireframe ➔ Apply CRAP ➔ Test with Users ➔ Refine</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 17: UCD TWIN PILLARS - USABILITY VS ACCESSIBILITY
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge station">
+        <span class="lang-ar-only">🎯 هدفا التصميم الجيد: قابلية الاستخدام والوصول</span>
+        <span class="lang-en-only">🎯 Twin Goals of UCD: Usability & Accessibility</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">قابلية الاستخدام (Usability) مقابل إمكانية الوصول (Accessibility)</span>
+        <span class="lang-en-only">Usability vs Digital Accessibility</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">الهدف النهائي لأي مشروع ويب احترافي يرتكز على ركنين مستقلين متكاملين:</span>
+        <span class="lang-en-only">The ultimate success of any web product stands on two complementary pillars:</span>
+      </p>
+
+      <div class="cards-grid cards-grid-2">
+        <div class="concept-card highlight" style="border-color:var(--lime-dark);">
+          <span class="card-header-tag" style="background:#DCFCE7;">
+            <span class="lang-ar-only">الركن 1</span>
+            <span class="lang-en-only">Pillar 1</span>
+          </span>
+          <h3 class="card-title">
+            <span class="lang-ar-only">قابلية الاستخدام (Usability)</span>
+            <span class="lang-en-only">Usability</span>
+          </h3>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              <strong>التعريف الرسمي:</strong> مدى سهولة وفاعلية استخدام الزوار للموقع وإنجاز مهامهم (مثل إتمام الشراء أو معرفة موعد الحجز) دون تعقيد أو إهدار للوقت.
+            </span>
+            <span class="lang-en-only">
+              <strong>Official Definition:</strong> How easily and effectively users can navigate the site and accomplish their specific tasks without friction or confusion.
+            </span>
+          </p>
+        </div>
+
+        <div class="concept-card highlight" style="border-color:var(--accent-blue);">
+          <span class="card-header-tag" style="background:#E0F2FE;">
+            <span class="lang-ar-only">الركن 2</span>
+            <span class="lang-en-only">Pillar 2</span>
+          </span>
+          <h3 class="card-title">
+            <span class="lang-ar-only">إمكانية الوصول الرقمي (Accessibility)</span>
+            <span class="lang-en-only">Digital Accessibility</span>
+          </h3>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              <strong>التعريف الرسمي:</strong> تصميم المحتوى والواجهة بحيث يمكن <strong>لأصحاب القدرات والاحتياجات المختلفة</strong> استخدامها، بمن فيهم ذوو الإعاقة (كضعاف البصر وكبار السن ومن لا يملكون اتصالاً سريعاً).
+            </span>
+            <span class="lang-en-only">
+              <strong>Official Definition:</strong> Designing content and interface so it is usable by people of <strong>diverse abilities and needs</strong>, including those with disabilities, low vision, and limited connectivity.
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="question-box" style="border-left:5px solid var(--accent-danger); margin-top:0.75rem;">
+        <div class="question-prompt" style="font-size:1.1rem;">
+          <span class="lang-ar-only">⚠️ قاعدة منهجية حاسمة من الكتاب المدرسي:</span>
+          <span class="lang-en-only">⚠️ Critical Curriculum Rule from the Textbook:</span>
+        </div>
+        <p class="card-body">
+          <span class="lang-ar-only">
+            «المبادئ البصرية الأربعة (CRAP) تساعد على تنظيم الصفحة، <strong>لكنها لا تحل محل معايير قابلية الاستخدام أو إمكانية الوصول</strong>. تحقيق هذين الهدفين يتطلب اختبارات حقيقية وتطبيق معايير برمجية مستقلة (مثل التباين اللوني المرتفع وقارئات الشاشة والنصوص البديلة للصور)».
+          </span>
+          <span class="lang-en-only">
+            "The four visual principles (CRAP) organize layout, <strong>yet they do not replace usability or accessibility standards</strong>. Achieving true usability and accessibility requires dedicated testing, semantic markup, high-contrast ratios, and screen-reader support."
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 18: TRY 1 - CORE CONCEPTS RECALL
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge exam">
+        <span class="lang-ar-only">📝 تدرب 1 &bull; استرجاع المفاهيم والمصطلحات الأساسية</span>
+        <span class="lang-en-only">📝 Try 1 &bull; Core Terminology & Concept Recall</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">تحدي استرجاع المصطلحات الأربعة في 60 ثانية</span>
+        <span class="lang-en-only">The 60-Second Core Terminology Challenge</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">أجب عن الأسئلة التالية كما وردت في تمرين (تدرب 1) بالكتاب المدرسي:</span>
+        <span class="lang-en-only">Answer the official recall questions directly from textbook Try 1:</span>
+      </p>
+
+      <div class="question-box">
+        <div style="line-height:2; font-size:1.1rem;">
+          <p class="lang-ar-only">
+            <strong>1. ما اسم التمثيل الذي يلخص نوعاً من المستخدمين واحتياجاته وسياق استخدامه؟</strong><br>
+            <strong>2. ما المصطلح المستخدم لمخطط يوضح مكان وأولوية المعلومات في صفحة الويب؟</strong><br>
+            <strong>3. ما اسم المبادئ الأربعة للتصميم عند التعبير عنها بالأحرف الأولى بالإنجليزية؟</strong><br>
+            <strong>4. ما مصطلح نهج التصميم الذي يصمم المواقع والخدمات الإلكترونية من منظور المستخدم؟ واذكر اختصاره المكوّن من ثلاثة أحرف؟</strong>
+          </p>
+          <p class="lang-en-only">
+            <strong>1. What is the term for a typical user image of those who will use the website, set up as a concrete person?</strong><br>
+            <strong>2. What is the term for a blueprint that shows the placement and priority of information on a web page?</strong><br>
+            <strong>3. What are the four principles of design called when expressed by their English initials?</strong><br>
+            <strong>4. What is the term for the design approach that designs websites and services from the perspective of the user? (Include its 3-letter abbreviation).</strong>
+          </p>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-try1-all')" style="margin-top:1rem;">
+          <span>👁️</span>
+          <span class="lang-ar-only">كشف الإجابات النموذجية الرسمية</span>
+          <span class="lang-en-only">Reveal Official Model Answers</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-try1-all">
+          <ul style="padding-right:1.5rem; padding-left:1.5rem; line-height:1.8; font-size:1.05rem;">
+            <li><span class="lang-ar-only"><strong>1. شخصية المستخدم (Persona)</strong></span><span class="lang-en-only"><strong>1. Persona</strong></span></li>
+            <li><span class="lang-ar-only"><strong>2. المخطط الهيكلي (Wireframe)</strong></span><span class="lang-en-only"><strong>2. Wireframe</strong></span></li>
+            <li><span class="lang-ar-only"><strong>3. مبادئ CRAP (Contrast, Repetition, Alignment, Proximity)</strong></span><span class="lang-en-only"><strong>3. CRAP Principles (Contrast, Repetition, Alignment, Proximity)</strong></span></li>
+            <li><span class="lang-ar-only"><strong>4. التصميم المتمحور حول المستخدم &bull; واختصاره: (UCD)</strong></span><span class="lang-en-only"><strong>4. User-Centered Design (UCD)</strong></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 19: THINK AS AN ENGINEER - COMMUNITY CLINIC
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge challenge">
+        <span class="lang-ar-only">⚙️ فكر كمهندس &bull; مشروع عيادة الحي المجتمعية</span>
+        <span class="lang-en-only">⚙️ Think as an Engineer &bull; Community Clinic Project</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">مشروع عيادة الحي: قرر بناءً على البيانات لا على الذوق!</span>
+        <span class="lang-en-only">Community Clinic: Decide From Data, Not Taste!</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          تريد عيادة مجتمعية في مدينتك موقعاً إلكترونياً بسيطاً ليتمكن المرضى من معرفة ساعات العمل والخدمات والاتجاهات. أنت من يقود عملية التصميم!
+        </span>
+        <span class="lang-en-only">
+          A community clinic in your city wants a simple website so patients can find opening hours, services, and directions. You lead the design!
+        </span>
+      </p>
+
+      <div class="cards-grid cards-grid-3">
+        <div class="concept-card">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">الخطوة 1</span>
+            <span class="lang-en-only">Step 1</span>
+          </span>
+          <h4 class="card-title">
+            <span class="lang-ar-only">جمع البيانات (Tally)</span>
+            <span class="lang-en-only">Collect Data Tally</span>
+          </h4>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              سؤال 10 من الزملاء: <em>"لو فتحت موقع عيادة، ما أول شيء ستبحث عنه؟"</em> وتسجيل النتائج في جدول تكراري.
+            </span>
+            <span class="lang-en-only">
+              Survey 8-10 people: <em>"What is the one thing you look for first?"</em> Record responses in a tally table.
+            </span>
+          </p>
+        </div>
+
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">الخطوة 2</span>
+            <span class="lang-en-only">Step 2</span>
+          </span>
+          <h4 class="card-title">
+            <span class="lang-ar-only">تحليل تنوع المستخدمين</span>
+            <span class="lang-en-only">Analyze Diverse Users</span>
+          </h4>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              دراسة حالتين خاصتين: <strong>مريض مسن ضعيف البصر</strong> (يحتاج تباين عالي وخطوط واضحة)، و<strong>مستخدم لا يملك إنترنت منزلي</strong> يستخدم حاسوب المكتبة (يحتاج صفحة خفيفة وسريعة).
+            </span>
+            <span class="lang-en-only">
+              Analyze non-standard visitors: a <strong>low-vision elderly patient</strong> (needs high contrast & large text) and a <strong>visitor with no home Internet</strong> using a public library computer.
+            </span>
+          </p>
+        </div>
+
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">الخطوة 3</span>
+            <span class="lang-en-only">Step 3</span>
+          </span>
+          <h4 class="card-title">
+            <span class="lang-ar-only">القرار الهيكلي ومبدأ CRAP</span>
+            <span class="lang-en-only">Data-Driven Decision</span>
+          </h4>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              ترتيب أقسام الصفحة الرئيسية بناءً على الحاجة الأكثر تكراراً في الجدول، وتطبيق مبدأ CRAP الأنسب لحل أضعف نقطة للمستخدم.
+            </span>
+            <span class="lang-en-only">
+              Prioritize homepage blocks based on the highest tally, and apply the exact CRAP principle that fixes the weakest spot.
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson2_clinic_accessibility_project.png" alt="Community Clinic Accessibility Project Mockup">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 نموذج واجهة عيادة الحي: مواعيد العمل في الصدارة بناءً على البيانات &bull; زر التباين العالي لضعاف البصر &bull; تصميم خفيف جداً</span>
+          <span class="lang-en-only">📸 Community Clinic Architecture: Opening hours on top from tally data &bull; High contrast mode &bull; Lightweight accessibility</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 20: INTERACTIVE MOTION LAB 3 - CLINIC TALLY BOARD
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge simulator">
+        <span class="lang-ar-only">⚡ مختبر حركي تفاعلي 3: لوحة قرارات العيادة والبيانات</span>
+        <span class="lang-en-only">⚡ Interactive Lab 3: Clinic Tally & Priority Board</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">محاكاة عملية: كيف تحسم البيانات ترتيب عناصر الصفحة؟</span>
+        <span class="lang-en-only">Hands-On: How Data Decides Homepage Priority</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">اضغط على زر (الترتيب بالبيانات) لترى كيف يقفز العنصر الأعلى تصويتاً للقمة، وفعل وضع التباين العالي لضعاف البصر:</span>
+        <span class="lang-en-only">Click (Sort by Tally Data) to watch top voted needs jump to the top, and test the High Contrast mode toggle:</span>
+      </p>
+
+      <div class="sim-container">
+        <div class="sim-header">
+          <div class="sim-title">
+            <span>📊</span>
+            <span class="lang-ar-only">لوحة بيانات استطلاع المرضى (Tally Data Simulator)</span>
+            <span class="lang-en-only">Patient Tally Simulation Board</span>
+          </div>
+          <div class="sim-controls">
+            <button class="sim-btn" id="btnSortDesigner" onclick="sortClinicBlocks('designer')">
+              <span class="lang-ar-only">ترتيب بذوق المصمم (عشوائي)</span>
+              <span class="lang-en-only">Designer's Taste (Subjective)</span>
+            </button>
+            <button class="sim-btn active" id="btnSortData" onclick="sortClinicBlocks('data')">
+              <span class="lang-ar-only">ترتيب بالبيانات التكرارية (علمي)</span>
+              <span class="lang-en-only">Data-Driven Tally Order</span>
+            </button>
+            <button class="sim-btn" id="btnToggleClinicContrast" onclick="toggleClinicAccessibility()">
+              <span class="lang-ar-only">وضع التباين العالي: معطل ⚪</span>
+              <span class="lang-en-only">High Contrast Mode: OFF ⚪</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="clinicBlocksContainer" style="display:flex; flex-direction:column; gap:0.75rem; transition:all 0.3s ease;">
+          <div class="clinic-block" id="blockHours" style="border:2px solid var(--ink); border-radius:8px; padding:1rem; background:#F9FFF0; display:flex; justify-content:space-between; align-items:center; transition:all 0.3s ease;">
+            <div>
+              <span style="font-family:var(--font-mono); font-weight:700; background:var(--lime); padding:0.15rem 0.5rem; border-radius:4px; font-size:0.85rem; border:1px solid var(--ink);">
+                <span class="lang-ar-only">الأصوات: 12 مريضاً (الأعلى)</span>
+                <span class="lang-en-only">Tally: 12 Patients (Highest)</span>
+              </span>
+              <h4 style="font-size:1.15rem; margin-top:0.35rem;">
+                <span class="lang-ar-only">⏰ ساعات العمل والاستقبال ومواعيد الطوارئ</span>
+                <span class="lang-en-only">⏰ Opening Hours, Reception & Emergency</span>
+              </h4>
+            </div>
+            <span style="font-weight:700; color:var(--lime-dark); font-size:1.1rem;">
+              <span class="lang-ar-only">الأولوية #1</span>
+              <span class="lang-en-only">Priority #1</span>
+            </span>
+          </div>
+
+          <div class="clinic-block" id="blockDirections" style="border:2px solid var(--ink); border-radius:8px; padding:1rem; background:#FFF; display:flex; justify-content:space-between; align-items:center; transition:all 0.3s ease;">
+            <div>
+              <span style="font-family:var(--font-mono); font-weight:700; background:#FEF08A; padding:0.15rem 0.5rem; border-radius:4px; font-size:0.85rem; border:1px solid var(--ink);">
+                <span class="lang-ar-only">الأصوات: 8 مرضى</span>
+                <span class="lang-en-only">Tally: 8 Patients</span>
+              </span>
+              <h4 style="font-size:1.15rem; margin-top:0.35rem;">
+                <span class="lang-ar-only">📍 العنوان وخريطة الوصول ووسائل النقل</span>
+                <span class="lang-en-only">📍 Location, Address Map & Directions</span>
+              </h4>
+            </div>
+            <span style="font-weight:700; color:#B45309; font-size:1.1rem;">
+              <span class="lang-ar-only">الأولوية #2</span>
+              <span class="lang-en-only">Priority #2</span>
+            </span>
+          </div>
+
+          <div class="clinic-block" id="blockServices" style="border:2px solid var(--ink); border-radius:8px; padding:1rem; background:#FFF; display:flex; justify-content:space-between; align-items:center; transition:all 0.3s ease;">
+            <div>
+              <span style="font-family:var(--font-mono); font-weight:700; background:#E0E7FF; padding:0.15rem 0.5rem; border-radius:4px; font-size:0.85rem; border:1px solid var(--ink);">
+                <span class="lang-ar-only">الأصوات: 5 مرضى</span>
+                <span class="lang-en-only">Tally: 5 Patients</span>
+              </span>
+              <h4 style="font-size:1.15rem; margin-top:0.35rem;">
+                <span class="lang-ar-only">🩺 قائمة التخصصات الطبية والتحاليل المتاحة</span>
+                <span class="lang-en-only">🩺 Medical Specialties & Available Clinics</span>
+              </h4>
+            </div>
+            <span style="font-weight:700; color:#4338CA; font-size:1.1rem;">
+              <span class="lang-ar-only">الأولوية #3</span>
+              <span class="lang-en-only">Priority #3</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 21: IN A NEW CONTEXT - SCHOOL RESULTS
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge challenge">
+        <span class="lang-ar-only">🌍 طبق ما تعلمته &bull; نتائج المدرسة</span>
+        <span class="lang-en-only">🌍 In a New Context &bull; School Results Portal</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">إعادة تصميم صفحة نتائج المدرسة المزدحمة</span>
+        <span class="lang-en-only">Redesigning the School Cluttered Results Page</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          مدرسة تريد إعادة تصميم صفحة نتائجها المزدحمة ليتمكن أولياء الأمور من العثور على درجات أطفالهم بسرعة. اذكر: شخصية المستخدم، قراراً هيكلياً، ومبدأ CRAP الذي ستطبقه:
+        </span>
+        <span class="lang-en-only">
+          A school wants to redesign its cluttered results page so parents can find their child's grades quickly. Specify: the persona, one wireframe decision, and one CRAP principle:
+        </span>
+      </p>
+
+      <div class="question-box">
+        <div class="media-card" onclick="openMediaLightbox(this)">
+          <img src="assets/media/unit4_lesson2_school_results_redesign.png" alt="School Results Page Redesign Architecture">
+          <div class="media-caption">
+            <span class="lang-ar-only">📸 المقارنة: قبل التطوير (جدول فوضوي بطيء) في مقابل بعد التطوير (بحث فوري وبطاقة مجمعة بالتقارب)</span>
+            <span class="lang-en-only">📸 Architectural Redesign: Cluttered wall of grades vs Instant Search + Proximity grouping</span>
+            <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-school-redesign')">
+          <span>👁️</span>
+          <span class="lang-ar-only">كشف الحل الهندسي النموذجي للقرارات الثلاثة</span>
+          <span class="lang-en-only">Reveal 3-Pillar Engineering Solution</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-school-redesign">
+          <ul style="padding-right:1.5rem; padding-left:1.5rem; line-height:1.8; font-size:1.05rem;">
+            <li>
+              <span class="lang-ar-only"><strong>1. شخصية المستخدم (Persona):</strong> "أم مشغولة في العمل، تفتح الموقع من هاتفها الذكي وتبحث بتوتر عن نتيجة ابنها في دقيقة واحدة".</span>
+              <span class="lang-en-only"><strong>1. Target Persona:</strong> A working parent checking via smartphone during a brief office break, needing results in under 60 seconds.</span>
+            </li>
+            <li>
+              <span class="lang-ar-only"><strong>2. القرار الهيكلي (Wireframe):</strong> وضع حقل إدخال رقم الجلوس وزر البحث في أعلى الصفحة في المنتصف تماماً، وتأجيل أي أخبار مدرسية أو صور ترويجية إلى أسفل الصفحة.</span>
+              <span class="lang-en-only"><strong>2. Wireframe Decision:</strong> Placing the Seat Number search field prominently at the very top center, pushing all decorative school announcements below.</span>
+            </li>
+            <li>
+              <span class="lang-ar-only"><strong>3. مبدأ CRAP المطبق:</strong> تطبيق <strong>التقارب (Proximity)</strong> لتجميع اسم الطالب والدرجات والتقدير العام في بطاقة واحدة، و<strong>التباين (Contrast)</strong> لكتابة النتيجة وحالة النجاح بلون وحجم خط مميز جداً يلتقطه ولي الأمر في ثانية واحدة!</span>
+              <span class="lang-en-only"><strong>3. Applied CRAP Principle:</strong> Applying <strong>Proximity</strong> to group student name, subject marks, and final status in one cohesive card, and <strong>Contrast</strong> to make the 'Passed' badge pop instantly!</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 22: COMPREHENSIVE TEXTBOOK EXERCISES
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge exam">
+        <span class="lang-ar-only">📝 تمارين الكتاب 2 و 3 &bull; اختبار الفهم الشامل</span>
+        <span class="lang-en-only">📝 Exercises 2 & 3 &bull; Comprehensive Understanding</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">تحدي إكمال الفراغات واختيار التعريف الدقيق لـ UCD</span>
+        <span class="lang-en-only">Passage Fill-in-the-Blanks & UCD Definition</span>
+      </h2>
+
+      <div class="question-box">
+        <div class="question-prompt">
+          <span class="lang-ar-only">
+            تمرين 2: اقرأ الفقرة التالية ثم املأ الفراغات (1 – 3):
+          </span>
+          <span class="lang-en-only">
+            Exercise 2: Read the passage and fill in the blanks (1–3):
+          </span>
+        </div>
+        <p class="lang-ar-only" style="line-height:1.8; background:var(--bg-subtle); padding:1rem; border-radius:8px;">
+          «عند تصميم موقع، ابدأ بفهم المستخدم وسياق الاستخدام. ويمكنك استخدام <strong>( 1 )</strong> لتلخيص نوع من المستخدمين واحتياجاته، واستخدام <strong>( 2 )</strong> لتخطيط أماكن العناصر وأولوياتها. كما يمكن استخدام <strong>( 3 )</strong> — التباين والتكرار والمحاذاة والتقارب — لتنظيم الشكل، مع اختبار قابلية الاستخدام وإمكانية الوصول...»
+        </p>
+        <p class="lang-en-only" style="line-height:1.8; background:var(--bg-subtle); padding:1rem; border-radius:8px;">
+          "When designing a website, begin from user perspective. You can create a <strong>( a )</strong> to capture a typical user as a concrete person, and a <strong>( b )</strong> to determine placement and priority. To improve clarity, keep in mind the <strong>( c )</strong>—contrast, repetition, alignment, and proximity..."
+        </p>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-exercise-passage')" style="margin-top:0.75rem;">
+          <span>👁️</span>
+          <span class="lang-ar-only">كشف الكلمات المفقودة</span>
+          <span class="lang-en-only">Reveal Missing Terms</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-exercise-passage">
+          <p class="lang-ar-only">
+            <strong>(1) شخصية المستخدم (Persona)</strong> &bull; <strong>(2) المخطط الهيكلي (Wireframe)</strong> &bull; <strong>(3) مبادئ CRAP الأربعة للتصميم (CRAP Principles)</strong>
+          </p>
+          <p class="lang-en-only">
+            <strong>(a) Persona</strong> &bull; <strong>(b) Wireframe</strong> &bull; <strong>(c) CRAP Principles</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="question-box" style="margin-top:1rem;">
+        <div class="question-prompt">
+          <span class="lang-ar-only">
+            تمرين 3 (2): اختر الخيار الذي يصف مفهوم التصميم المتمحور حول المستخدم (UCD) بأنسب شكل:
+          </span>
+          <span class="lang-en-only">
+            Exercise 3 (2): Which option most appropriately describes User-Centered Design (UCD)?
+          </span>
+        </div>
+        <div class="options-grid">
+          <div class="option-item"><span class="option-badge">A</span> <span class="lang-ar-only">إعطاء الأولوية للتصميم الذي يجده المطور سهل الاستخدام.</span><span class="lang-en-only">Prioritize the design that the developer finds easy to use.</span></div>
+          <div class="option-item"><span class="option-badge">B</span> <span class="lang-ar-only">إعطاء الأهمية القصوى للتصميم البصري والزخارف.</span><span class="lang-en-only">Place the highest importance on visual decorations.</span></div>
+          <div class="option-item"><span class="option-badge">C</span> <span class="lang-ar-only">بدء التصميم انطلاقاً مما يحتاجه المستخدم.</span><span class="lang-en-only">Begin the design from what the user needs.</span></div>
+          <div class="option-item"><span class="option-badge">D</span> <span class="lang-ar-only">استخدام أكبر عدد ممكن من أحدث التقنيات البرمجية.</span><span class="lang-en-only">Use as many of the latest technologies as possible.</span></div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-exercise-ucd-mcq')">
+          <span>👁️</span>
+          <span class="lang-ar-only">كشف الإجابة المعتمدة</span>
+          <span class="lang-en-only">Reveal Correct Choice</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-exercise-ucd-mcq">
+          <p>
+            <strong>
+              <span class="lang-ar-only">الإجابة الصحيحة: (جـ) بدء التصميم انطلاقاً مما يحتاجه المستخدم</span>
+              <span class="lang-en-only">Correct Answer: (C) Begin the design from what the user needs</span>
+            </strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 23: REFLECT & CHALLENGE - ACCESSIBILITY TRADE-OFF
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge challenge">
+        <span class="lang-ar-only">⭐ فكر وتحدَّ نفسك &bull; مقايضة إمكانية الوصول</span>
+        <span class="lang-en-only">⭐ Reflect & Challenge &bull; Accessibility Trade-Off</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">تحدي المقايضة الهندسية: ما الذي ستتخلى عنه لخدمة المريض؟</span>
+        <span class="lang-en-only">The Trade-Off Challenge: What Would You Give Up?</span>
+      </h2>
+
+      <div class="question-box">
+        <div class="question-prompt" style="font-size:1.2rem;">
+          <span class="lang-ar-only">
+            تحدي الكتاب المدرسي: يمكن لعيادتك تمويل <u>تحسين واحد فقط</u> في إمكانية الوصول هذا العام. بالنسبة لضعيف البصر أو المستخدم بلا إنترنت منزلي: أي مبدأ من CRAP ستختار لتطبيقه؟ وما الميزة أو الزخرفة التي ستتخلى عنها لإفساح المجال له، ولماذا تخدم هذه المقايضة المستخدم بشكل أفضل؟
+          </span>
+          <span class="lang-en-only">
+            Textbook Challenge: Your clinic can fund only one accessibility improvement this year. For the low-vision or no-Internet user, choose one CRAP principle to apply—and state what you would give up (a decoration or feature) to make room for it, and why that trade-off serves the user better.
+          </span>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-tradeoff-challenge')">
+          <span>👁️</span>
+          <span class="lang-ar-only">كشف التحليل الهندسي والمقايضة النموذجية</span>
+          <span class="lang-en-only">Reveal Model Engineering Trade-Off</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-tradeoff-challenge">
+          <div style="line-height:1.75; font-size:1.05rem;">
+            <p class="lang-ar-only">
+              <strong>1. المبدأ المختار:</strong> مبدأ <strong>التباين (Contrast)</strong> لضعيف البصر ومستخدم حاسوب المكتبة القديم.<br><br>
+              <strong>2. ما سنتخلى عنه (التضحية الواعية):</strong> سنتخلى عن الصور الخلفية المزخرفة عالية الحجم ومقاطع الفيديو الترويجية المتحركة والخطوط الرمادية الرفيعة.<br><br>
+              <strong>3. لماذا تخدم المقايضة المستخدم بشكل أفضل؟</strong><br>
+              التخلي عن الزخارف الثقيلة يجعل الموقع سريع التحميل فوراً على أجهزة المكتبات وباقات الإنترنت الضعيفة، وتطبيق التباين المرتفع (نص أسود عريض 7:1 على خلفية واضحة) يمكّن المريض ضعيف البصر أو كبير السن من قراءة مواعيد العيادة ورقم الطوارئ خلال ثوانٍ معدودة دون إجهاد لعينيه. هذه هي روح <strong>التصميم المتمحور حول المستخدم (UCD)</strong>: التخلي عما يبهج المصمم لحساب ما ينقذ المستخدم!
+            </p>
+            <p class="lang-en-only">
+              <strong>1. Chosen Principle:</strong> <strong>Contrast</strong> for both low-vision patients and low-spec library computer users.<br><br>
+              <strong>2. What We Give Up (The Trade-Off):</strong> We sacrifice heavy background images, decorative auto-playing videos, and subtle low-contrast gray fonts.<br><br>
+              <strong>3. Why This Serves the User Better:</strong><br>
+              Dropping heavy media allows instant rendering on slow connections. High contrast (bold text at 7:1 contrast ratio) enables elderly and low-vision patients to locate clinic hours and emergency phones in seconds without eye strain. This is the essence of <strong>User-Centered Design (UCD)</strong>: sacrificing designer indulgence for real human utility!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 24: LESSON CONCLUSION & GOLDEN FORMULA
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge station">
+        <span class="lang-ar-only">🏆 ختام الدرس وقاعدة الذهب</span>
+        <span class="lang-en-only">🏆 Grand Conclusion & Golden Formula</span>
+      </div>
+
+      <h2 class="slide-title" style="margin-top:0.5rem;">
+        <span class="lang-ar-only">المعادلة الذهبية لتصميم الويب: صمم من المستخدم إلى الداخل</span>
+        <span class="lang-en-only">The Golden UX Formula: Design From the User Inward</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">ملخص المحطات الأربعة في مسار واحد يحفظه مهندس الويب مدى الحياة:</span>
+        <span class="lang-en-only">The complete 4-step UX equation every web engineer lives by:</span>
+      </p>
+
+      <div class="concept-card highlight" style="background:#F9FFF0; border:3px solid var(--lime-dark); padding:1.8rem; text-align:center; margin-bottom:1.5rem;">
+        <div style="font-size:1.55rem; font-weight:700; line-height:1.8; color:var(--ink);">
+          <span class="lang-ar-only">
+            شخصية المستخدم (مَن؟) &nbsp;⟶&nbsp; المخطط الهيكلي (أين؟) &nbsp;⟶&nbsp; مبادئ CRAP (اجعله واضحاً) &nbsp;⟶&nbsp; UCD (القرار لصالح المستخدم)
+          </span>
+          <span class="lang-en-only">
+            Persona (Who) &nbsp;⟶&nbsp; Wireframe (Where) &nbsp;⟶&nbsp; CRAP (Make it Clear) &nbsp;⟶&nbsp; UCD (Decide for the User)
+          </span>
+        </div>
+        <p style="font-size:1.15rem; color:var(--ink-muted); margin-top:0.75rem;">
+          <span class="lang-ar-only">«صمم من المستخدم إلى الداخل، ولا تدع ذوقك الشخصي يضلل زوار موقعك.»</span>
+          <span class="lang-en-only">"Design from the user inward. Never let personal taste mislead your visitors."</span>
+        </p>
+      </div>
+
+      <div class="cards-grid cards-grid-3">
+        <div class="concept-card">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">المعلم</span>
+            <span class="lang-en-only">Teacher</span>
+          </span>
+          <h4 class="card-title">
+            <span class="lang-ar-only">م/ أحمد عبدالمجيد</span>
+            <span class="lang-en-only">Eng. Ahmed Abdelmaged</span>
+          </h4>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              معلم خبير حاسب آلي وبرمجة وتكنولوجيا الويب للثانوية العامة.<br>
+              <strong>هاتف / واتساب:</strong> 01552136249
+            </span>
+            <span class="lang-en-only">
+              Expert Instructor in Computer Science, Web Technologies & Programming.<br>
+              <strong>Phone / WhatsApp:</strong> 01552136249
+            </span>
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">المنهج</span>
+            <span class="lang-en-only">Syllabus</span>
+          </span>
+          <h4 class="card-title">
+            <span class="lang-ar-only">الصف الثاني الثانوي</span>
+            <span class="lang-en-only">Secondary Grade 11</span>
+          </h4>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              الوحدة الرابعة: تصميم الويب والوسائط.<br>
+              الدرس 4-2: تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية.
+            </span>
+            <span class="lang-en-only">
+              Unit 4: Web and Media Design.<br>
+              Lesson 4-2: Information Design & User Experience for Websites.
+            </span>
+          </p>
+        </div>
+
+        <div class="concept-card highlight">
+          <span class="card-header-tag">
+            <span class="lang-ar-only">السبورة الذكية</span>
+            <span class="lang-en-only">Smartboard</span>
+          </span>
+          <h4 class="card-title">Less Noise. More Thinking.</h4>
+          <p class="card-body">
+            <span class="lang-ar-only">
+              تم إعداد العرض وفق معايير الهوية البصرية الرسمية، وتوافق 100% مع كتابي العربي ولغات الترم الأول.
+            </span>
+            <span class="lang-en-only">
+              Designed according to official master brand identity with 100% textbook fidelity for Arabic & Languages tracks.
+            </span>
+          </p>
+        </div>
+      </div>
+    </section>
+</main>
+
+  <!-- ==========================================
+       DECK FOOTER (NEO-BRUTALIST TACTILE CONTROLS)
+       ========================================== -->
+  <footer class="deck-footer">
+    <div class="footer-left">
+      <div class="slide-counter">
+        <span id="currentSlideNum">01</span>
+        <span>/</span>
+        <span id="totalSlideNum">24</span>
+      </div>
+      <div class="kbd-hint">
+        <kbd>→</kbd> <kbd>←</kbd>
+        <span class="lang-ar-only">للتنقل</span>
+        <span class="lang-en-only">Navigate</span>
+        &bull;
+        <kbd>L</kbd>
+        <span class="lang-ar-only">لغات/عربي</span>
+        <span class="lang-en-only">Lang</span>
+        &bull;
+        <kbd>O</kbd>
+        <span class="lang-ar-only">الفهرس</span>
+        <span class="lang-en-only">Index</span>
+      </div>
+    </div>
+
+    <div class="footer-right">
+      <button class="btn-deck-nav" onclick="prevSlide()" title="الشريحة السابقة (السهم الأيمن / Backspace)">
+        <span class="lang-ar-only">السابق ◀</span>
+        <span class="lang-en-only">◀ Prev</span>
+      </button>
+      <button class="btn-deck-nav" onclick="nextSlide()" title="الشريحة التالية (السهم الأيسر / المسطرة)" style="background:var(--lime);">
+        <span class="lang-ar-only">التالي ▶</span>
+        <span class="lang-en-only">Next ▶</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       MODAL: SLIDE OVERVIEW INDEX GRID
+       ========================================== -->
+  <div class="overview-modal" id="overviewModal" onclick="closeOverviewOnBackdrop(event)">
+    <div class="overview-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:2px solid var(--gray-border); padding-bottom:0.75rem;">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <span style="font-size:1.4rem;">📑</span>
+          <div>
+            <h3 style="font-size:1.25rem; font-weight:700;">
+              <span class="lang-ar-only">فهرس شرائح الحصة (24 شريحة)</span>
+              <span class="lang-en-only">Slide Deck Index (24 Slides)</span>
+            </h3>
+            <span style="font-size:0.85rem; color:var(--ink-muted); font-family:var(--font-mono);">
+              <span class="lang-ar-only">اضغط على أي شريحة للانتقال إليها مباشرة</span>
+              <span class="lang-en-only">Click any slide to jump directly</span>
+            </span>
+          </div>
+        </div>
+        <button class="btn-deck-nav" onclick="closeOverviewModal()">
+          <span class="lang-ar-only">✕ إغلاق</span>
+          <span class="lang-en-only">✕ Close</span>
+        </button>
+      </div>
+      <div class="overview-grid" id="overviewGrid">
+        <!-- Generated Dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL: LIGHTBOX ZOOM
+       ========================================== -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightboxOnBackdrop(event)">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <img id="lightboxImg" src="" alt="Zoomed Graphic">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- ==========================================
+       PRESENTATION SCRIPT ENGINE & SIMULATORS
+       ========================================== -->
+  <script>
+    // State Variables
+    let currentSlide = 1;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let isLangEn = false;
+
+    // Elements
+    const curNumEl = document.getElementById('currentSlideNum');
+    const totNumEl = document.getElementById('totalSlideNum');
+    totNumEl.textContent = String(totalSlides).padStart(2, '0');
+
+    // Thinking Path Mapping
+    const stepMap = {
+      'question': 'tp-question',
+      'think': 'tp-think',
+      'explore': 'tp-explore',
+      'solve': 'tp-solve',
+      'build': 'tp-build'
+    };
+
+    function updateSlide() {
+      slides.forEach((s, idx) => {
+        if (idx === currentSlide - 1) {
+          s.classList.add('active');
+          // Update Thinking Path Header
+          const step = s.getAttribute('data-step') || 'explore';
+          Object.values(stepMap).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('active');
+          });
+          if (stepMap[step]) {
+            const el = document.getElementById(stepMap[step]);
+            if (el) el.classList.add('active');
+          }
+        } else {
+          s.classList.remove('active');
+        }
+      });
+
+      curNumEl.textContent = String(currentSlide).padStart(2, '0');
+      const stage = document.getElementById('deckStage');
+      if (stage) stage.scrollTop = 0;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(num) {
+      if (num >= 1 && num <= totalSlides) {
+        currentSlide = num;
+        updateSlide();
+        closeOverviewModal();
+      }
+    }
+
+    // Question Reveal Toggle
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('revealed');
+      }
+    }
+
+    // Language Toggle
+    function setLanguage(lang) {
+      const label = document.getElementById('langLabel');
+      if (lang === 'en') {
+        document.body.classList.add('is-lang-en');
+        if (label) label.textContent = 'العربية / Arabic';
+        isLangEn = true;
+      } else {
+        document.body.classList.remove('is-lang-en');
+        if (label) label.textContent = 'English / لغات';
+        isLangEn = false;
+      }
+      buildOverviewGrid();
+      updateCrapDisplay();
+      updateClinicLanguage();
+    }
+
+    function toggleLanguage() {
+      setLanguage(isLangEn ? 'ar' : 'en');
+    }
+
+    // Lightbox Controls
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption || '';
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function openMediaLightbox(card) {
+      const img = card.querySelector('img');
+      if (!img) return;
+      const captionEl = isLangEn ? card.querySelector('.media-caption .lang-en-only') : card.querySelector('.media-caption .lang-ar-only');
+      const caption = captionEl ? captionEl.textContent.trim() : (img.alt || '');
+      openLightbox(img.src, caption);
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+    }
+
+    function closeLightboxOnBackdrop(e) {
+      if (e.target.id === 'lightboxModal') {
+        closeLightbox();
+      }
+    }
+
+    // Overview Index Modal
+    function toggleOverview() {
+      const modal = document.getElementById('overviewModal');
+      if (modal.classList.contains('open')) {
+        closeOverviewModal();
+      } else {
+        buildOverviewGrid();
+        modal.classList.add('open');
+      }
+    }
+
+    function closeOverviewModal() {
+      document.getElementById('overviewModal').classList.remove('open');
+    }
+
+    function closeOverviewOnBackdrop(e) {
+      if (e.target.id === 'overviewModal') {
+        closeOverviewModal();
+      }
+    }
+
+    function buildOverviewGrid() {
+      const grid = document.getElementById('overviewGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      slides.forEach((s, idx) => {
+        const titleEl = isLangEn ? (s.querySelector('.slide-title .lang-en-only') || s.querySelector('.slide-title')) : (s.querySelector('.slide-title .lang-ar-only') || s.querySelector('.slide-title'));
+        const title = titleEl ? titleEl.textContent.trim() : `Slide ${idx+1}`;
+        const card = document.createElement('div');
+        card.className = 'overview-card';
+        if (idx === currentSlide - 1) {
+          card.style.background = 'var(--lime)';
+          card.style.borderColor = 'var(--ink)';
+        }
+        card.innerHTML = `
+          <div style="font-family:var(--font-mono); font-size:0.8rem; font-weight:700; color:var(--ink-muted); margin-bottom:0.25rem;">#${String(idx+1).padStart(2, '0')}</div>
+          <div style="font-size:0.95rem; font-weight:700; line-height:1.3; color:var(--ink);">${title}</div>
+        `;
+        card.onclick = () => goToSlide(idx + 1);
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => console.log(err));
+      } else {
+        document.exitFullscreen().catch(err => console.log(err));
+      }
+    }
+
+    // ==========================================
+    // SIMULATOR 1: WIREFRAME-TO-UI MORPHING STUDIO
+    // ==========================================
+    function setWireframeMode(mode) {
+      const btnW = document.getElementById('btnModeWireframe');
+      const btnF = document.getElementById('btnModeFinal');
+      const canvas = document.getElementById('mockupCanvas');
+      const nav = document.getElementById('mockNav');
+      const logo = document.getElementById('mockLogo');
+      const links = document.getElementById('mockLinks');
+      const hero = document.getElementById('mockHero');
+      const heading = document.getElementById('mockHeading');
+      const heroText = document.getElementById('mockHeroText');
+      const heroBtn = document.getElementById('mockHeroBtn');
+      const cards = document.querySelectorAll('.mock-card');
+      const note = document.getElementById('simWireframeNote');
+
+      if (mode === 'final') {
+        btnW.classList.remove('active');
+        btnF.classList.add('active');
+
+        canvas.style.background = '#FFFFFF';
+        canvas.style.borderStyle = 'solid';
+        canvas.style.boxShadow = '6px 6px 0 var(--ink)';
+
+        nav.style.background = '#111318';
+        nav.style.color = '#FFFFFF';
+        logo.innerHTML = isLangEn ? '🍔 SHARIF BURGER' : '🍔 مطعم عم شريف';
+        logo.style.color = 'var(--lime)';
+        links.innerHTML = isLangEn ? '<span>Menu</span><span>Offers</span><span style="background:var(--lime); color:#111; padding:0.1rem 0.5rem; border-radius:4px; font-weight:700;">Order</span>' : '<span>المنيو</span><span>العروض</span><span style="background:var(--lime); color:#111; padding:0.1rem 0.5rem; border-radius:4px; font-weight:700;">اطلب الآن</span>';
+
+        hero.style.background = '#F9FFF0';
+        hero.style.borderColor = 'var(--lime-dark)';
+        heading.innerHTML = isLangEn ? 'Flame-Grilled Burgers in 15 Mins' : 'أشهى برجر مشوي على الفحم يوصلك في 15 دقيقة!';
+        heading.style.color = 'var(--ink)';
+        heroText.innerHTML = isLangEn ? 'Order directly from your phone and save 25% on your first combo.' : 'اطلب من هاتفك فوراً واحصل على خصم 25% على أول وجبة عائلية.';
+        heroBtn.innerHTML = isLangEn ? '🔥 ORDER NOW &bull; 25% OFF' : '🔥 اطلب الآن &bull; خصم 25%';
+        heroBtn.style.background = 'var(--lime)';
+        heroBtn.style.boxShadow = '3px 3px 0 var(--ink)';
+
+        cards.forEach((card, i) => {
+          card.style.background = '#FFFFFF';
+          card.style.borderColor = 'var(--ink)';
+          card.style.boxShadow = '3px 3px 0 var(--ink)';
+          const img = card.querySelector('div:first-child');
+          const title = card.querySelector('div:nth-child(2)');
+          const price = card.querySelector('div:nth-child(3)');
+          img.innerHTML = ['🍔', '🍟', '🥤'][i];
+          img.style.fontSize = '2rem';
+          img.style.background = '#F3F4F6';
+          title.innerHTML = isLangEn ? ['Double Beef Burger', 'Family Crispy Fries', 'Fresh Iced Drink'][i] : ['برجر بقري مزدوج', 'بطاطس مقرمشة عائلية', 'مشروب غازي مثلج'][i];
+          price.innerHTML = isLangEn ? ['120 EGP', '65 EGP', '35 EGP'][i] : ['120 ج.م', '65 ج.م', '35 ج.م'][i];
+          price.style.color = 'var(--lime-dark)';
+          price.style.fontWeight = '700';
+        });
+
+        note.innerHTML = isLangEn ? 
+          '<span style="color:#166534;">🎉 Final Polished UI: Notice how the layout stayed EXACTLY where the wireframe planned it, but now with brand colors, high contrast, and engaging visual excitement!</span>' :
+          '<span style="color:#166534;">🎉 الواجهة النهائية المتطورة: لاحظ كيف بقيت أماكن العناصر بنسبة 100% كما خُطط لها في الهيكل الرمادي، لكن أضيفت لها الألوان المتباينة والهوية البصرية الجذابة!</span>';
+
+      } else {
+        btnW.classList.add('active');
+        btnF.classList.remove('active');
+
+        canvas.style.background = '#FAFAFA';
+        canvas.style.borderStyle = 'dashed';
+        canvas.style.boxShadow = 'none';
+
+        nav.style.background = '#E5E7EB';
+        nav.style.color = 'var(--ink)';
+        logo.innerHTML = '[ LOGO / الشعار ]';
+        logo.style.color = 'var(--ink)';
+        links.innerHTML = '<span>[رابط 1]</span><span>[رابط 2]</span><span>[اتصل بنا]</span>';
+
+        hero.style.background = '#F3F4F6';
+        hero.style.borderColor = 'var(--ink)';
+        heading.innerHTML = '[ عنوان رئيسي كبير يبرز الأولويات ]';
+        heading.style.color = 'var(--ink)';
+        heroText.innerHTML = '[ مساحة مخصصة لنص قصير يصف القيمة الأساسية للموقع دون حشو ]';
+        heroBtn.innerHTML = '[ زر الإجراء الرئيسي: حجز أو شراء ]';
+        heroBtn.style.background = '#D1D5DB';
+        heroBtn.style.boxShadow = 'none';
+
+        cards.forEach((card, i) => {
+          card.style.background = '#E5E7EB';
+          card.style.borderColor = 'var(--ink)';
+          card.style.boxShadow = 'none';
+          const img = card.querySelector('div:first-child');
+          const title = card.querySelector('div:nth-child(2)');
+          const price = card.querySelector('div:nth-child(3)');
+          img.innerHTML = '[ صورة منتج ]';
+          img.style.fontSize = '0.85rem';
+          img.style.background = '#D1D5DB';
+          title.innerHTML = `[ وجبة رقم ${i+1} ]`;
+          price.innerHTML = `[ ${[120, 160, 190][i]} ج.م ]`;
+          price.style.color = '#4B5563';
+          price.style.fontWeight = 'normal';
+        });
+
+        note.innerHTML = isLangEn ?
+          '💡 Observation: In Wireframe mode, 100% of discussions focus on: Is the CTA prominent? Are products discoverable? Zero distraction over colors.' :
+          '💡 الملاحظة: في نمط المخطط الهيكلي (Wireframe)، ينصب النقاش بنسبة 100% على: هل مكان زر الحجز واضح؟ هل قائمة المنتجات ظاهرة للمستخدم؟ دون تشتت بالألوان.';
+      }
+    }
+
+    // ==========================================
+    // SIMULATOR 2: CRAP INTERACTIVE PLAYGROUND (ENHANCED)
+    // ==========================================
+    const crapState = { c: false, r: false, a: false, p: false };
+
+    function toggleCrapPrinciple(key) {
+      crapState[key] = !crapState[key];
+      updateCrapDisplay();
+    }
+
+    function resetCrapChaos() {
+      crapState.c = false;
+      crapState.r = false;
+      crapState.a = false;
+      crapState.p = false;
+      updateCrapDisplay();
+    }
+
+    function solveAllCrap() {
+      crapState.c = true;
+      crapState.r = true;
+      crapState.a = true;
+      crapState.p = true;
+      updateCrapDisplay();
+    }
+
+    function updateCrapDisplay() {
+      // 1. Buttons styling
+      const btnC = document.getElementById('btnToggleC');
+      const btnR = document.getElementById('btnToggleR');
+      const btnA = document.getElementById('btnToggleA');
+      const btnP = document.getElementById('btnToggleP');
+
+      if (btnC) {
+        btnC.innerHTML = crapState.c ? 
+          (isLangEn ? '<strong>(C) Contrast:</strong> ON 🟢' : '<strong>(C) التباين:</strong> مفعّل 🟢') : 
+          (isLangEn ? '<strong>(C) Contrast:</strong> OFF 🔴' : '<strong>(C) التباين:</strong> معطل 🔴');
+        btnC.classList.toggle('active', crapState.c);
+      }
+      if (btnR) {
+        btnR.innerHTML = crapState.r ? 
+          (isLangEn ? '<strong>(R) Repetition:</strong> ON 🟢' : '<strong>(R) التكرار:</strong> مفعّل 🟢') : 
+          (isLangEn ? '<strong>(R) Repetition:</strong> OFF 🔴' : '<strong>(R) التكرار:</strong> معطل 🔴');
+        btnR.classList.toggle('active', crapState.r);
+      }
+      if (btnA) {
+        btnA.innerHTML = crapState.a ? 
+          (isLangEn ? '<strong>(A) Alignment:</strong> ON 🟢' : '<strong>(A) المحاذاة:</strong> مفعّل 🟢') : 
+          (isLangEn ? '<strong>(A) Alignment:</strong> OFF 🔴' : '<strong>(A) المحاذاة:</strong> معطل 🔴');
+        btnA.classList.toggle('active', crapState.a);
+      }
+      if (btnP) {
+        btnP.innerHTML = crapState.p ? 
+          (isLangEn ? '<strong>(P) Proximity:</strong> ON 🟢' : '<strong>(P) التقارب:</strong> مفعّل 🟢') : 
+          (isLangEn ? '<strong>(P) Proximity:</strong> OFF 🔴' : '<strong>(P) التقارب:</strong> معطل 🔴');
+        btnP.classList.toggle('active', crapState.p);
+      }
+
+      // Elements to modify
+      const box = document.getElementById('crapBox');
+      const playground = document.getElementById('crapPlayground');
+      const alignGuide = document.getElementById('crapAlignGuide');
+      const title = document.getElementById('crapTitle');
+      const desc = document.getElementById('crapDesc');
+      const price = document.getElementById('crapPrice');
+      const oldPrice = document.getElementById('crapOldPrice');
+      const btn = document.getElementById('crapBtn');
+      const imgWrapper = document.getElementById('crapImgWrapper');
+      const imgGroup = document.getElementById('crapImgGroup');
+      const textGroup = document.getElementById('crapTextGroup');
+      const actionGroup = document.getElementById('crapActionGroup');
+      const priceGroup = document.getElementById('crapPriceGroup');
+      const badgesArea = document.getElementById('crapBadgesArea');
+      const badgePromo = document.getElementById('crapBadgePromo');
+      const badgeRating = document.getElementById('crapBadgeRating');
+
+      const scoreBadge = document.getElementById('crapScoreBadge');
+      const progressBar = document.getElementById('crapProgressBar');
+      const inspectorNotes = document.getElementById('crapInspectorNotes');
+      const statusMsg = document.getElementById('crapStatusMsg');
+
+      const statC = document.getElementById('statC');
+      const statR = document.getElementById('statR');
+      const statA = document.getElementById('statA');
+      const statP = document.getElementById('statP');
+
+      if (!box) return;
+
+      const activeCount = [crapState.c, crapState.r, crapState.a, crapState.p].filter(Boolean).length;
+      const score = 20 + activeCount * 20;
+
+      // Update Health Meter
+      if (scoreBadge && progressBar) {
+        scoreBadge.textContent = `${score}%`;
+        progressBar.style.width = `${score}%`;
+        if (score === 100) {
+          scoreBadge.style.color = '#15803D';
+          progressBar.style.background = '#22C55E';
+        } else if (score >= 60) {
+          scoreBadge.style.color = '#B45309';
+          progressBar.style.background = '#F59E0B';
+        } else {
+          scoreBadge.style.color = '#EF4444';
+          progressBar.style.background = '#EF4444';
+        }
+      }
+
+      // Update Principle Status Pills
+      if (statC) {
+        statC.innerHTML = crapState.c ? 'C: Contrast [ON]' : 'C: Contrast [OFF]';
+        statC.style.background = crapState.c ? '#DCFCE7' : '#FEE2E2';
+        statC.style.borderColor = crapState.c ? '#22C55E' : '#EF4444';
+        statC.style.color = crapState.c ? '#15803D' : '#991B1B';
+      }
+      if (statR) {
+        statR.innerHTML = crapState.r ? 'R: Repetition [ON]' : 'R: Repetition [OFF]';
+        statR.style.background = crapState.r ? '#DCFCE7' : '#FEE2E2';
+        statR.style.borderColor = crapState.r ? '#22C55E' : '#EF4444';
+        statR.style.color = crapState.r ? '#15803D' : '#991B1B';
+      }
+      if (statA) {
+        statA.innerHTML = crapState.a ? 'A: Alignment [ON]' : 'A: Alignment [OFF]';
+        statA.style.background = crapState.a ? '#DCFCE7' : '#FEE2E2';
+        statA.style.borderColor = crapState.a ? '#22C55E' : '#EF4444';
+        statA.style.color = crapState.a ? '#15803D' : '#991B1B';
+      }
+      if (statP) {
+        statP.innerHTML = crapState.p ? 'P: Proximity [ON]' : 'P: Proximity [OFF]';
+        statP.style.background = crapState.p ? '#DCFCE7' : '#FEE2E2';
+        statP.style.borderColor = crapState.p ? '#22C55E' : '#EF4444';
+        statP.style.color = crapState.p ? '#15803D' : '#991B1B';
+      }
+
+      // 1. PROXIMITY (P): Groups related info together with tight spacing, card border, padding
+      if (crapState.p) {
+        box.style.gap = '0.75rem';
+        box.style.padding = '1.35rem';
+        box.style.border = '2px solid var(--ink)';
+        box.style.borderRadius = '14px';
+        box.style.background = '#F9FFF0';
+        box.style.boxShadow = '4px 4px 0 var(--ink)';
+      } else {
+        box.style.gap = '2.8rem';
+        box.style.padding = '0';
+        box.style.border = 'none';
+        box.style.borderRadius = '0';
+        box.style.background = 'transparent';
+        box.style.boxShadow = 'none';
+      }
+
+      // 2. ALIGNMENT (A): Snaps elements to common margin baseline
+      if (crapState.a) {
+        const alignDir = 'flex-start';
+        const textAlign = isLangEn ? 'left' : 'right';
+        imgGroup.style.alignItems = alignDir;
+        textGroup.style.textAlign = textAlign;
+        badgesArea.style.justifyContent = alignDir;
+        if (alignGuide) {
+          alignGuide.style.display = 'block';
+          if (isLangEn) {
+            alignGuide.style.right = 'auto';
+            alignGuide.style.left = '1.5rem';
+          } else {
+            alignGuide.style.left = 'auto';
+            alignGuide.style.right = '1.5rem';
+          }
+        }
+      } else {
+        imgGroup.style.alignItems = 'center';
+        textGroup.style.textAlign = 'center';
+        badgesArea.style.justifyContent = 'center';
+        if (alignGuide) alignGuide.style.display = 'none';
+      }
+
+      // 3. CONTRAST (C): High visual weight, prominent headings, accent call-to-action
+      if (crapState.c) {
+        title.style.fontSize = '1.4rem';
+        title.style.fontWeight = '700';
+        title.style.color = 'var(--ink)';
+
+        price.style.fontSize = '1.45rem';
+        price.style.fontWeight = '700';
+        price.style.color = '#15803D';
+
+        oldPrice.style.fontSize = '0.95rem';
+        oldPrice.style.color = '#DC2626';
+
+        btn.style.background = 'var(--lime)';
+        btn.style.color = 'var(--ink)';
+        btn.style.fontWeight = '700';
+        btn.style.border = '2px solid var(--ink)';
+        btn.style.boxShadow = '3px 3px 0 var(--ink)';
+        btn.style.padding = '0.6rem 1.4rem';
+        btn.style.borderRadius = '8px';
+
+        imgWrapper.style.width = '100%';
+        imgWrapper.style.height = '145px';
+        imgWrapper.style.borderColor = 'var(--ink)';
+      } else {
+        title.style.fontSize = '1.05rem';
+        title.style.fontWeight = '400';
+        title.style.color = '#9CA3AF';
+
+        price.style.fontSize = '1rem';
+        price.style.fontWeight = 'normal';
+        price.style.color = '#9CA3AF';
+
+        oldPrice.style.fontSize = '0.85rem';
+        oldPrice.style.color = '#9CA3AF';
+
+        btn.style.background = '#E5E7EB';
+        btn.style.color = '#9CA3AF';
+        btn.style.fontWeight = 'normal';
+        btn.style.border = '1px solid #999';
+        btn.style.boxShadow = 'none';
+        btn.style.padding = '0.4rem 0.85rem';
+        btn.style.borderRadius = '3px';
+
+        imgWrapper.style.width = '160px';
+        imgWrapper.style.height = '105px';
+        imgWrapper.style.borderColor = '#9CA3AF';
+      }
+
+      // 4. REPETITION (R): Consistent typography, uniform pill badges, matching geometry
+      if (crapState.r) {
+        desc.style.fontFamily = 'var(--font-ar)';
+        desc.style.fontSize = '0.98rem';
+        desc.style.color = 'var(--ink-muted)';
+
+        badgePromo.style.background = '#FEF08A';
+        badgePromo.style.borderColor = 'var(--ink)';
+        badgePromo.style.color = 'var(--ink)';
+        badgePromo.style.fontWeight = '700';
+        badgePromo.style.borderRadius = '6px';
+
+        badgeRating.style.background = '#E0F2FE';
+        badgeRating.style.borderColor = 'var(--ink)';
+        badgeRating.style.color = 'var(--ink)';
+        badgeRating.style.fontWeight = '700';
+        badgeRating.style.borderRadius = '6px';
+      } else {
+        desc.style.fontFamily = 'serif';
+        desc.style.fontSize = '0.92rem';
+        desc.style.color = '#6B7280';
+
+        badgePromo.style.background = '#F3F4F6';
+        badgePromo.style.borderColor = '#9CA3AF';
+        badgePromo.style.color = '#6B7280';
+        badgePromo.style.fontWeight = 'normal';
+        badgePromo.style.borderRadius = '3px';
+
+        badgeRating.style.background = '#F3F4F6';
+        badgeRating.style.borderColor = '#9CA3AF';
+        badgeRating.style.color = '#6B7280';
+        badgeRating.style.fontWeight = 'normal';
+        badgeRating.style.borderRadius = '3px';
+      }
+
+      // Build Live Inspector Explanations
+      if (inspectorNotes) {
+        let notesAr = [];
+        let notesEn = [];
+
+        if (crapState.c) {
+          notesAr.push('🎯 <strong>التباين:</strong> برز العنوان وزر الشراء باللون الفسفوري وتمايز السعر الجديد عن القديم.');
+          notesEn.push('🎯 <strong>Contrast:</strong> Heading & CTA pop with lime accent; sale price strongly differentiates from old price.');
+        }
+        if (crapState.r) {
+          notesAr.push('🔄 <strong>التكرار:</strong> توحدت الخطوط وشارات التقييم والتوصيل بنمط هندسي موحد.');
+          notesEn.push('🔄 <strong>Repetition:</strong> Fonts, pill geometry, and rating badges follow unified design rhythm.');
+        }
+        if (crapState.a) {
+          notesAr.push('📐 <strong>المحاذاة:</strong> استقامت حواف الصورة والعناوين والزر على خط أساس شبكي واحد.');
+          notesEn.push('📐 <strong>Alignment:</strong> Left/right edges snap strictly along a unified baseline grid.');
+        }
+        if (crapState.p) {
+          notesAr.push('🧩 <strong>التقارب:</strong> جُمعت بيانات الوجبة في كتلة واحدة متماسكة ألغت التشتت.');
+          notesEn.push('🧩 <strong>Proximity:</strong> Meal data packed into one cohesive card, perceived instantly as 1 unit.');
+        }
+
+        if (notesAr.length === 0) {
+          inspectorNotes.innerHTML = isLangEn ? 
+            '<span style="color:#EF4444;">❌ Raw layout: Distant elements, washed-out contrast, mismatched fonts, and zero alignment.</span>' :
+            '<span style="color:#EF4444;">❌ التصميم الحالي مشتت: عناصر متباعدة، غياب التباين، خطوط غير متناسقة، ومحاذاة مشوهة.</span>';
+        } else {
+          inspectorNotes.innerHTML = isLangEn ?
+            notesEn.join('<br>') :
+            notesAr.join('<br>');
+        }
+      }
+
+      // Update Bottom Banner Status
+      if (statusMsg) {
+        if (activeCount === 4) {
+          statusMsg.innerHTML = isLangEn ? 
+            '<span style="color:#15803D;">🏆 100% CRAP Perfection: The card is now visually clear, cohesive, perfectly aligned, and leads the user effortlessly to order!</span>' :
+            '<span style="color:#15803D;">🏆 اكتملت مبادئ CRAP بنسبة 100%: البطاقة الآن واضحة للعين، مجمعة بالتقارب، متسقة بالتكرار، مستقيمة بالمحاذاة، وبارزة بالتباين فوراً!</span>';
+        } else if (activeCount > 0) {
+          statusMsg.innerHTML = isLangEn ?
+            `⚡ Active Principles (${activeCount}/4): Observe how each applied principle fixes a concrete usability flaw!` :
+            `⚡ المبادئ المفعلة (${activeCount} من 4): لاحظ كيف يعالج كل مبدأ عيباً تصميمياً ملموساً في تجربة المستخدم!`;
+        } else {
+          statusMsg.innerHTML = isLangEn ?
+            '💡 Core Insight: CRAP principles are functional engineering tools, not superficial decoration! Toggle each principle individually to understand its exact cognitive role.' :
+            '💡 فكرة المعمل: مبادئ CRAP ليست رفاهية تجميلية، بل أدوات هندسية لحل مشاكل إدراكية حقيقية! جرّب تشغيل كل مبدأ على حدة لتفهم دوره بالتحديد.';
+        }
+      }
+    }
+
+    // ==========================================
+    // SIMULATOR 3: CLINIC TALLY & PRIORITY BOARD
+    // ==========================================
+    let isHighContrast = false;
+
+    function sortClinicBlocks(order) {
+      const container = document.getElementById('clinicBlocksContainer');
+      const bHours = document.getElementById('blockHours');
+      const bDir = document.getElementById('blockDirections');
+      const bServ = document.getElementById('blockServices');
+      const btnD = document.getElementById('btnSortDesigner');
+      const btnData = document.getElementById('btnSortData');
+
+      if (!container) return;
+
+      if (order === 'designer') {
+        btnD.classList.add('active');
+        btnData.classList.remove('active');
+        // Designer's personal subjective order: Services first, then Directions, then Hours at the bottom!
+        container.appendChild(bServ);
+        container.appendChild(bDir);
+        container.appendChild(bHours);
+      } else {
+        btnData.classList.add('active');
+        btnD.classList.remove('active');
+        // Data-driven order: Hours (12 votes), Directions (8 votes), Services (5 votes)
+        container.appendChild(bHours);
+        container.appendChild(bDir);
+        container.appendChild(bServ);
+      }
+    }
+
+    function toggleClinicAccessibility() {
+      isHighContrast = !isHighContrast;
+      const btn = document.getElementById('btnToggleClinicContrast');
+      const container = document.getElementById('clinicBlocksContainer');
+      const blocks = document.querySelectorAll('.clinic-block');
+
+      if (btn) {
+        btn.innerHTML = isHighContrast ?
+          (isLangEn ? 'High Contrast Mode: ON 🟡' : 'وضع التباين العالي: مفعّل 🟡') :
+          (isLangEn ? 'High Contrast Mode: OFF ⚪' : 'وضع التباين العالي: معطل ⚪');
+        btn.classList.toggle('active', isHighContrast);
+      }
+
+      if (container) {
+        if (isHighContrast) {
+          container.style.background = '#000000';
+          container.style.padding = '1.25rem';
+          container.style.borderRadius = '12px';
+          blocks.forEach(b => {
+            b.style.background = '#111318';
+            b.style.borderColor = '#C7F36B';
+            b.style.borderWidth = '3px';
+            b.style.color = '#FFFFFF';
+            const h4 = b.querySelector('h4');
+            if (h4) h4.style.color = '#FFFFFF';
+          });
+        } else {
+          container.style.background = 'transparent';
+          container.style.padding = '0';
+          blocks.forEach(b => {
+            b.style.background = '#FFFFFF';
+            b.style.borderColor = 'var(--ink)';
+            b.style.borderWidth = '2px';
+            b.style.color = 'var(--ink)';
+            const h4 = b.querySelector('h4');
+            if (h4) h4.style.color = 'var(--ink)';
+          });
+          const bH = document.getElementById('blockHours');
+          if (bH) bH.style.background = '#F9FFF0';
+        }
+      }
+    }
+
+    function updateClinicLanguage() {
+      // Nothing extra needed, handled via lang classes
+    }
+
+    // Keyboard Shortcuts Listener
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowRight' || e.key === 'Backspace' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(totalSlides);
+      } else if (e.key.toLowerCase() === 'l') {
+        e.preventDefault();
+        toggleLanguage();
+      } else if (e.key.toLowerCase() === 'o') {
+        e.preventDefault();
+        toggleOverview();
+      } else if (e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (e.key === 'Escape') {
+        closeLightbox();
+        closeOverviewModal();
+      }
+    });
+
+    // Initial setup on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSlide();
+      buildOverviewGrid();
+    });
+  </script>
+</body>
+</html>

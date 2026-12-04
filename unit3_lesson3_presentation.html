@@ -1,0 +1,3416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدرس 3-3: أساسيات تقنية الواجهة الأمامية | Frontend Fundamentals | م/ أحمد عبدالمجيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       AHMED ABDELMAGED BRAND IDENTITY SYSTEM (OFFICIAL GUIDELINES)
+       Theme: Minimal Modern Tech + Human Mentor (70% Quiet Tech / 30% Human Mentor)
+       Palette: Warm Off-White (#F5F1E8) | Ink Black (#111318) | Electric Lime (#C7F36B) | Neutral Gray (#8F939A)
+       Typography: IBM Plex Sans Arabic + JetBrains Mono
+       ========================================================= */
+    :root {
+      --bg-base: #F5F1E8;          /* Warm Off-White */
+      --bg-surface: #FFFFFF;       /* Pure clean card surface */
+      --bg-subtle: #EFEAE0;        /* Layered warm surface */
+      --ink: #111318;              /* Deep technical ink */
+      --ink-muted: #575D68;        /* Readable secondary text */
+      --gray-border: #DCD5C8;      /* Precise minimal border */
+      --lime: #C7F36B;              /* Signature Electric Lime */
+      --lime-dark: #8DB82C;        /* Contrast lime for borders/text */
+      --danger: #D9383A;           /* Alert red */
+      --blue: #1A64DB;             /* Technical blue accent */
+      --purple: #8B5CF6;           /* Accent purple */
+      --teal: #0D9488;             /* Accent teal */
+      --orange: #EA580C;           /* Accent warm orange */
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--bg-base);
+      color: var(--ink);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s;
+    }
+
+    /* LTR Support for Languages Mode */
+    body.is-lang-en {
+      direction: ltr;
+      text-align: left;
+    }
+
+    body.is-lang-en .slide {
+      text-align: left;
+    }
+
+    body.is-lang-en table.data-table {
+      text-align: left;
+    }
+
+    body.is-lang-en table.data-table th,
+    body.is-lang-en table.data-table td {
+      border-left: none;
+      border-right: 1px solid var(--gray-border);
+    }
+
+    body.is-lang-en table.data-table th:last-child,
+    body.is-lang-en table.data-table td:last-child {
+      border-right: none;
+    }
+
+    body.is-lang-en .reveal-answer {
+      border-right: none;
+      border-left: 5px solid var(--lime-dark);
+    }
+
+    body.is-lang-en .story-character-tag {
+      right: auto;
+      left: 2rem;
+    }
+
+    /* TOP BRAND NAVIGATION BAR */
+    header.brand-nav {
+      height: 64px;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #000;
+      object-fit: cover;
+    }
+
+    .brand-text h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Language Switcher Component */
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-lang {
+      font-family: var(--font-ar);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-lang.active {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1.5px var(--ink);
+    }
+
+    /* Thinking Path Header Indicator */
+    .thinking-path-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--gray-border);
+    }
+
+    .thinking-path-nav span.step {
+      color: var(--ink-muted);
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .thinking-path-nav span.step.active {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: 0 0 0 1px var(--ink);
+    }
+
+    .thinking-path-nav span.sep {
+      color: var(--gray-border);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-quiet {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--gray-border);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-quiet:hover {
+      background: var(--lime);
+      border-color: var(--ink);
+    }
+
+    /* MAIN STAGE SLIDE CONTAINER */
+    main.deck-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 2rem 1.5rem;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 1rem 2rem 1.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 1.75rem 2.75rem;
+      display: none;
+      flex-direction: column;
+      box-shadow: 5px 5px 0px var(--ink);
+      animation: slideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TYPOGRAPHY */
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.25rem 1rem;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      margin-bottom: 0.75rem;
+      width: fit-content;
+    }
+
+    .slide-badge.bridge {
+      background: #E0F2FE;
+      color: #0369A1;
+      border-color: #0284C7;
+    }
+
+    .slide-badge.metaphor {
+      background: #FEF3C7;
+      color: #B45309;
+      border-color: #F59E0B;
+    }
+
+    .slide-title {
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.5px;
+    }
+
+    .slide-title .lime-highlight {
+      background: var(--lime);
+      padding: 0 0.4rem;
+      border-radius: 4px;
+    }
+
+    .slide-desc {
+      font-size: 1.18rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 1rem;
+      max-width: 95%;
+    }
+
+    /* Languages (English Key Terms Tags) */
+    .term-en-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      margin: 0 0.3rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Real-World Egyptian Badge */
+    .eg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #FFFBEB;
+      color: #B45309;
+      border: 1px solid #FCD34D;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-right: 0.5rem;
+    }
+
+    /* Language conditional display */
+    .lang-en-only {
+      display: none !important;
+    }
+    body.is-lang-en .lang-en-only {
+      display: block !important;
+    }
+    body.is-lang-en .lang-ar-only {
+      display: none !important;
+    }
+    body.is-lang-en .lang-en-inline {
+      display: inline-block !important;
+    }
+    .lang-en-inline {
+      display: none !important;
+    }
+
+    /* NARRATIVE DRAMA BOXES */
+    .story-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .story-character-tag {
+      position: absolute;
+      top: -12px;
+      right: 2rem;
+      background: var(--ink);
+      color: var(--lime);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.2rem 0.85rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+    }
+
+    .story-body {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    /* COMPARISON CARDS & CALLOUTS */
+    .bridge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .bridge-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .bridge-header {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1.5px dashed var(--gray-border);
+    }
+
+    /* SMARTBOARD INTERACTIVE QUESTION CARDS (UNANSWERED RULE) */
+    .question-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1rem;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed var(--gray-border);
+    }
+
+    .q-badge {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.2rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .q-points {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .q-text {
+      font-size: 1.28rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .btn-reveal {
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: var(--font-ar);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.5rem 1.3rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .btn-reveal:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+      background: #bbf055;
+    }
+
+    .reveal-answer {
+      display: none;
+      margin-top: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-subtle);
+      border-right: 5px solid var(--lime-dark);
+      border-radius: 10px;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: var(--ink);
+      animation: fadeIn 0.2s ease forwards;
+    }
+
+    .reveal-answer.revealed {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FULL TABLE DESIGN */
+    .table-container {
+      overflow-x: auto;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+      margin: 0.85rem 0;
+      background: var(--bg-surface);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    table.data-table th, table.data-table td {
+      padding: 0.95rem 1.25rem;
+      border-bottom: 1px solid var(--gray-border);
+      border-left: 1px solid var(--gray-border);
+      font-size: 1.08rem;
+      line-height: 1.5;
+    }
+
+    table.data-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 1.15rem;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table td:last-child, table.data-table th:last-child {
+      border-left: none;
+    }
+
+    /* SMARTBOARD IMAGE PREVIEW WITH LIGHTBOX */
+    .media-card {
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      box-shadow: 3px 3px 0 var(--ink);
+      margin: 0.85rem 0;
+      cursor: zoom-in;
+    }
+
+    .media-card img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .media-card:hover img {
+      transform: scale(1.015);
+    }
+
+    .media-caption {
+      padding: 0.75rem 1.25rem;
+      background: var(--bg-subtle);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--gray-border);
+    }
+
+    /* BOTTOM CONTROLS BAR */
+    footer.deck-footer {
+      height: 60px;
+      background: var(--bg-base);
+      border-top: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .slide-counter {
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .footer-center {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-nav {
+      background: var(--bg-surface);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: var(--font-ar);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.4rem 1.4rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--lime);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* =========================================================
+       INTERACTIVE WIDGET 1: THE PACKET INSPECTOR SIMULATOR
+       ========================================================= */
+    .sim-container {
+      background: #111318;
+      color: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin: 0.85rem 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #333a48;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .sim-scenarios-row {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-sim-preset {
+      background: #1E232D;
+      color: #E2E8F0;
+      border: 1.5px solid #3B4252;
+      border-radius: 8px;
+      padding: 0.4rem 0.85rem;
+      font-family: var(--font-ar);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-sim-preset.active {
+      background: var(--lime);
+      color: var(--ink);
+      border-color: var(--lime);
+      box-shadow: 0 0 12px rgba(199, 243, 107, 0.4);
+    }
+
+    .sim-visual-track {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      position: relative;
+      padding: 1rem 0.5rem;
+      border: 1px dashed #3B4252;
+      border-radius: 12px;
+      background: #151921;
+      margin-bottom: 1rem;
+    }
+
+    .sim-endpoint {
+      background: #1E232D;
+      border: 2px solid #4C566A;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      text-align: center;
+      width: 160px;
+      transition: all 0.3s;
+    }
+
+    .sim-endpoint.highlight {
+      border-color: var(--lime);
+      box-shadow: 0 0 15px rgba(199, 243, 107, 0.3);
+    }
+
+    .sim-channel {
+      flex: 1;
+      position: relative;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0D1017;
+      border-radius: 8px;
+      border: 1px solid #2D3748;
+      overflow: hidden;
+    }
+
+    .sim-flying-packet {
+      position: absolute;
+      background: var(--lime);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      box-shadow: 0 0 15px rgba(199, 243, 107, 0.7);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      display: none;
+      z-index: 5;
+    }
+
+    .sim-code-preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+    }
+
+    .sim-box-panel {
+      background: #1A1F29;
+      border: 1px solid #2E3440;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+
+    .sim-box-title {
+      color: #94A3B8;
+      font-size: 0.75rem;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* =========================================================
+       INTERACTIVE WIDGET 2: API & JSON LIVE SANDBOX
+       ========================================================= */
+    .api-sandbox {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 0.85rem 0;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .api-control-bar {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.5rem 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .api-method-badge {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: #0284C7;
+      color: #FFFFFF;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    .api-method-badge.post {
+      background: #16A34A;
+    }
+
+    .api-url-input {
+      flex: 1;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      outline: none;
+      font-weight: 600;
+    }
+
+    .btn-api-send {
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.4rem 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-api-send:hover {
+      background: #bbf055;
+      transform: translateY(-1px);
+    }
+
+    .api-json-display {
+      background: #0E131F;
+      color: #E2E8F0;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      border: 1.5px solid var(--ink);
+      line-height: 1.6;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    /* =========================================================
+       INTERACTIVE WIDGET 3: SMARTBOARD CLASSROOM QUIZ
+       ========================================================= */
+    .quiz-container {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 0.85rem 0;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed var(--gray-border);
+    }
+
+    .quiz-score-badge {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .quiz-task-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .quiz-task-prompt {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    .quiz-task-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .quiz-choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-quiz-choice {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.85rem 1.25rem;
+      font-family: var(--font-ar);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 2px 2px 0 var(--ink);
+      text-align: center;
+    }
+
+    .btn-quiz-choice:hover:not(:disabled) {
+      background: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    .btn-quiz-choice.correct {
+      background: #DCFCE7 !important;
+      border-color: #16A34A !important;
+      color: #15803D !important;
+    }
+
+    .btn-quiz-choice.wrong {
+      background: #FEE2E2 !important;
+      border-color: #DC2626 !important;
+      color: #B91C1C !important;
+    }
+
+    .quiz-feedback {
+      font-size: 1.15rem;
+      line-height: 1.55;
+      font-weight: 600;
+      min-height: 2.5rem;
+      text-align: center;
+    }
+
+    /* MODAL OVERLAYS (OVERVIEW & THEATER) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.15s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      width: 90%;
+      max-width: 1050px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 8px 8px 0 var(--ink);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 1.1rem 1.75rem;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .btn-close-modal {
+      background: transparent;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .modal-scroll {
+      padding: 1.75rem;
+      overflow-y: auto;
+    }
+
+    /* OVERVIEW GRID */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .overview-tile {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--gray-border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .overview-tile:hover {
+      border-color: var(--ink);
+      background: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    .overview-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .overview-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    /* LIGHTBOX */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 2rem;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    .lightbox-modal img {
+      max-width: 90vw;
+      max-height: 80vh;
+      border-radius: 12px;
+      border: 2px solid var(--lime);
+      box-shadow: 0 0 30px rgba(199, 243, 107, 0.3);
+    }
+
+    .lightbox-caption {
+      margin-top: 1rem;
+      color: #FFFFFF;
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      left: 2rem;
+      color: var(--lime);
+      font-size: 2.25rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body {
+        overflow: visible;
+        height: auto;
+      }
+      header.brand-nav, footer.deck-footer, .modal-overlay, .lightbox-modal, .btn-reveal {
+        display: none !important;
+      }
+      main.deck-stage {
+        padding: 0;
+      }
+      .slide {
+        display: flex !important;
+        position: static !important;
+        inset: auto !important;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        page-break-after: always;
+        height: 100vh;
+        margin-bottom: 2rem;
+      }
+      .reveal-answer {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TOP BRAND NAVIGATION BAR ================= -->
+  <header class="brand-nav">
+    <div class="brand-id">
+      <img src="assets/ahmed_avatar_new.png" alt="Eng. Ahmed Abdelmaged" class="brand-avatar" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <h1>م/ أحمد عبدالمجيد</h1>
+        <span>Less Noise. More Thinking. &bull; 01552136249</span>
+      </div>
+    </div>
+
+    <!-- Thinking Path 5-Step Journey -->
+    <div class="thinking-path-nav">
+      <span class="step" id="tp-question">QUESTION</span>
+      <span class="sep">&rsaquo;</span>
+      <span class="step" id="tp-think">THINK</span>
+      <span class="sep">&rsaquo;</span>
+      <span class="step" id="tp-explore">EXPLORE</span>
+      <span class="sep">&rsaquo;</span>
+      <span class="step" id="tp-solve">SOLVE</span>
+      <span class="sep">&rsaquo;</span>
+      <span class="step" id="tp-build">BUILD</span>
+    </div>
+
+    <!-- Right Actions: Language Switcher & Controls -->
+    <div class="top-actions">
+      <div class="lang-switcher">
+        <button class="btn-lang active" id="btnLangAr" onclick="setLanguage('ar')">عربي (عام)</button>
+        <button class="btn-lang" id="btnLangEn" onclick="setLanguage('en')">اللغات (Languages)</button>
+      </div>
+      <button class="btn-quiet" id="btnIndex" title="فهرس الشرائح (O)">📑 <span>الفهرس</span></button>
+      <button class="btn-quiet" id="btnTheater" onclick="openTheaterModal()" title="سينما الحصة والمحاكيات (V)">🎬 <span>المحاكاة</span></button>
+      <button class="btn-quiet" id="btnFull" title="ملء الشاشة (F)">⛶ <span>تكبير</span></button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN STAGE SLIDE CONTAINER ================= -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- ================= SLIDE 1: COVER & TITLE ================= -->
+    <section class="slide active" data-step="question">
+      <div class="slide-badge">
+        <span class="lang-ar-only">الوحدة الثالثة &bull; الدرس 3-3</span>
+        <span class="lang-en-only">Unit 3 &bull; Lesson 3-3</span>
+      </div>
+      <h1 class="slide-title">
+        <span class="lang-ar-only">أساسيات تقنية الواجهة الأمامية <span class="lime-highlight">Frontend Fundamentals</span></span>
+        <span class="lang-en-only">Fundamentals of Frontend Technology <span class="lime-highlight">HTML, CSS & JS</span></span>
+      </h1>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          عندما تفتح أي صفحة ويب، فإنك ترى ثلاث تقنيات تعمل معاً في تناغم هندسي متقن: لغة HTML تبني الهيكل والبنية (العناوين والفقرات والروابط مثل إطار المبنى)، ولغة CSS تضفي المظهر الجذاب (الألوان والتخطيط والخطوط مثل ديكور المبنى الداخلي والخارجي)، ولغة JavaScript تضيف السلوك والتفاعل الحي (مربعات البحث التي تستجيب، والأزرار التي تعد، والشاشات التي تتحدث لحظياً). أما الواجهة الأمامية الحديثة، فترتقي إلى أبعد من ذلك لتجعل الصفحات ذات معنى دلالي، ومتجاوبة مع كل الشاشات، وأكثر كفاءة في البناء والتطوير!
+        </span>
+        <span class="lang-en-only">
+          Open any web page and you are seeing three technologies at work together. HTML builds the structure — the headings, paragraphs, and links, like the frame of a building. CSS adds the appearance — colors, layout, and fonts, like a building's interior. JavaScript adds behavior — search boxes that respond, buttons that count, screens that update. A modern frontend goes further: it makes pages meaningful, adaptable to every screen, and faster to build.
+        </span>
+      </p>
+
+      <div class="media-card" onclick="openLightbox('assets/media/unit3_lesson3_roles_triad_diagram.jpg', 'معمارية الواجهة الأمامية: تكامل ثلاثية HTML و CSS و JavaScript')">
+        <img src="assets/media/unit3_lesson3_roles_triad_diagram.jpg" alt="Frontend Technology Triad">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 تكامل ثلاثية الواجهة الأمامية: الهيكل (HTML) &bull; المظهر (CSS) &bull; السلوك التفاعلي (JavaScript)</span>
+          <span class="lang-en-only">📸 The Frontend Triad: Structure (HTML) &bull; Appearance (CSS) &bull; Dynamic Behavior (JavaScript)</span>
+          <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-muted);">[اضغط للتكبير 🔍]</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 2: THE HOOK / EGYPTIAN REAL-WORLD STORY ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🎬 مدخل القصة الواقعية</span>
+        <span class="lang-en-only">🎬 The Real-World Scenario</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">سيناريو معرض المبتكر الصغير: كواليس موقع المشروعات 🚀</span>
+        <span class="lang-en-only">The Young Innovator Expo: Behind the Project Showcase</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">سيناريو من واقع حياة الطلاب في مصر 🇪🇬</div>
+        <div class="story-body">
+          <div class="lang-ar-only">
+            <p>
+              في مدرسة المتفوقين في العلوم والتكنولوجيا (STEM) بمدينة العبور، كان الطالبان <strong>«زياد»</strong> و<strong>«سارة»</strong> يستعدان لإطلاق البوابة الرسمية لمعرض «المبتكر الصغير» على مستوى مدارس الجمهورية.
+            </p>
+            <p style="margin-top:0.75rem;">
+              عندما فتح زياد ملف الموقع لأول مرة، صرخت سارة بدهشة: <em>«يا زياد! الموقع عبارة عن نصوص سوداء عارية وروابط زرقاء بدائية كأننا في تسعينيات القرن الماضي! ولما بضغط على زر التصويت للمشروع، الصفحة مش بتعمل أي حاجة ولا العداد بيزيد! ولما فتحت الموقع على هاتفي في أوتوبيس المدرسة، الكلام دخل في بعضه والصور طلعت برة الشاشة!»</em>.
+            </p>
+            <p style="margin-top:0.75rem; font-weight:700; color:var(--blue);">
+              دخل الباشمهندس أحمد عبدالمجيد المعمل مبتسماً وقال: <strong>«لا تقلقي يا سارة! موقعكم الآن يملك فقط هيكل العظام (HTML)! لكي يتحول الموقع إلى تطبيق عصري مبهر، يحتاج إلى ثوب وألوان وتنسيق متجاوب مع كل شاشات الهواتف (CSS)، وعقل محرك يدير التفاعل اللحظي (JavaScript)، وأطر عمل متقدمة (Frameworks) تجعل البناء سريعاً ومنظماً كالمحترفين!»</strong>
+            </p>
+          </div>
+          <div class="lang-en-only">
+            <p>
+              At the STEM High School in Obour City, students <strong>Ziyad</strong> and <strong>Sara</strong> were preparing the official portal for the National "Young Innovator Expo."
+            </p>
+            <p style="margin-top:0.75rem;">
+              When Sara previewed the page, she exclaimed: <em>"Ziyad! The page is just plain black text and blue links! When I click the vote button, nothing happens and the counter doesn't move! And on my phone, the text overflows and images break off-screen!"</em>
+            </p>
+            <p style="margin-top:0.75rem; font-weight:700; color:var(--blue);">
+              Eng. Ahmed Abdelmaged smiled and said: <strong>"Don't worry, Sara! Your website currently only has bones (HTML). To make it a professional app, it needs styling and responsive design for mobile screens (CSS), an active engine for real-time interaction (JavaScript), and modern frameworks to build efficiently like top software engineers!"</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 3: BRIDGING WITH LESSON 3-2 ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge bridge">
+        <span class="lang-ar-only">🌉 جسر المفاهيم &bull; الربط مع الدرس السابق (3-2)</span>
+        <span class="lang-en-only">🌉 Concept Bridge &bull; Connection to Lesson 3-2</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">من رسائل الطلب والاستجابة.. إلى ما يراه المستخدم على الشاشة! 🖥️</span>
+        <span class="lang-en-only">From Request & Response Packets to Visual User Screens</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">كيف ترتبط هندسة الاتصال (درس 3-2) بتقنيات الواجهة الأمامية (درس 3-3)؟</span>
+        <span class="lang-en-only">How does network communication connect directly to frontend rendering?</span>
+      </p>
+
+      <div class="bridge-grid">
+        <div class="bridge-card">
+          <div class="bridge-header" style="color:var(--blue);">
+            <span>📡</span>
+            <span class="lang-ar-only">ما تعلمناه في الدرس 3-2 (الاتصال والشبكة)</span>
+            <span class="lang-en-only">Lesson 3-2: Communication & Network</span>
+          </div>
+          <div style="font-size:1.15rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              &bull; العميل أرسل طلب <strong>HTTP GET</strong> عبر الإنترنت إلى الخادم.<br>
+              &bull; الخادم عالج الطلب ورد برمز الحالة <strong>200 OK</strong> مع حزم البيانات.<br>
+              &bull; جسم الاستجابة (Response Body) حمل ملفات الواجهة الثلاثة: <code>.html</code> و <code>.css</code> و <code>.js</code>.
+            </div>
+            <div class="lang-en-only">
+              &bull; Client sent an <strong>HTTP GET</strong> request over the network.<br>
+              &bull; Server responded with status code <strong>200 OK</strong> and delivered data packets.<br>
+              &bull; Response body carried frontend files: <code>.html</code>, <code>.css</code>, and <code>.js</code>.
+            </div>
+          </div>
+        </div>
+
+        <div class="bridge-card">
+          <div class="bridge-header" style="color:var(--teal);">
+            <span>🎨</span>
+            <span class="lang-ar-only">ما سنتعلمه في الدرس 3-3 (تقنيات الواجهة الأمامية)</span>
+            <span class="lang-en-only">Lesson 3-3: Frontend Rendering</span>
+          </div>
+          <div style="font-size:1.15rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              &bull; المتصفح يقرأ <strong>HTML</strong> لبناء شجرة العناصر وهيكل المحتوى.<br>
+              &bull; المتصفح يطبق قواعد <strong>CSS</strong> لرسم الألوان، الخطوط، والتنسيق المتجاوب.<br>
+              &bull; المتصفح يشغل كود <strong>JavaScript</strong> للاستماع للنقرات ومعالجة التفاعل الحي!
+            </div>
+            <div class="lang-en-only">
+              &bull; Browser parses <strong>HTML</strong> to construct the document tree and skeleton.<br>
+              &bull; Browser applies <strong>CSS</strong> rules to paint colors, typography, and responsive layout.<br>
+              &bull; Browser executes <strong>JavaScript</strong> to handle user events and live screen updates!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 4: THE ARCHITECTURAL BUILDING METAPHOR ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge metaphor">
+        <span class="lang-ar-only">🏛️ التشبيه المعماري الأبسط</span>
+        <span class="lang-en-only">🏛️ The Building Analogy</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تشبيه «هندسة المبنى»: افهم الواجهة الأمامية في دقيقة! 🏢</span>
+        <span class="lang-en-only">The Building Metaphor: Master Frontend in 60s!</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">اعتمد كتاب الوزارة تشبيهاً معمارياً عبقرياً لفهم استقلالية وتكامل لغات الويب الثلاث:</span>
+        <span class="lang-en-only">The textbook uses an architectural analogy to explain how HTML, CSS, and JS combine:</span>
+      </p>
+
+      <div class="media-card" onclick="openLightbox('assets/media/unit3_lesson3_building_analogy_art.jpg', 'تشبيه هندسة المبنى: الهيكل العظمي، التشطيب الداخلي والخارجي، وشبكات الكهرباء والسباكة')">
+        <img src="assets/media/unit3_lesson3_building_analogy_art.jpg" alt="Building Analogy for Frontend">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 التشبيه المعماري المعتمد: الهيكل الخرساني (HTML) &bull; الدهانات والديكور (CSS) &bull; الكهرباء والمصاعد (JavaScript)</span>
+          <span class="lang-en-only">📸 Official Analogy: Building Frame (HTML) &bull; Interior & Exterior (CSS) &bull; Electrical & Plumbing (JavaScript)</span>
+          <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-muted);">[اضغط للتكبير 🔍]</span>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem; margin-top:0.5rem;">
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem;">
+          <div style="font-weight:700; color:var(--blue); margin-bottom:0.3rem;">🏗️ إطار وهيكل المبنى (HTML)</div>
+          <div style="font-size:1rem; line-height:1.5;">
+            الأعمدة الخرسانية والجدران والأسقف. تحدد مكان كل غرفة وباب، لكن بدون دهان أو إضاءة تكون مجرد خرسانة صامتة.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem;">
+          <div style="font-weight:700; color:var(--teal); margin-bottom:0.3rem;">🎨 ديكور المبنى الداخلي والخارجي (CSS)</div>
+          <div style="font-size:1rem; line-height:1.5;">
+            الدهانات، ورق الحائط، السيراميك، الواجهات الزجاجية، وتوزيع الإضاءة الجمالية لجعل المبنى مريحاً وجذاباً للعين.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem;">
+          <div style="font-weight:700; color:var(--lime-dark); margin-bottom:0.3rem;">⚡ شبكات الكهرباء والسباكة (JavaScript)</div>
+          <div style="font-size:1rem; line-height:1.5;">
+            المصاعد التي تتحرك عند الضغط على الزر، صنابير المياه الأوتوماتيكية، وشبكة الكهرباء الذكية التي تبث الحياة في المبنى.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 5: THE GUIDING QUESTION ================= -->
+    <section class="slide" data-step="question">
+      <div class="slide-badge">
+        <span class="lang-ar-only">❓ السؤال الرئيسي للكتاب المدرسي</span>
+        <span class="lang-en-only">❓ Textbook Guiding Question</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">السؤال الاسترشادي: كيف تتكامل لغات الويب الثلاث؟</span>
+        <span class="lang-en-only">Guiding Question: How do HTML, CSS, and JS Work Together?</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">GUIDING QUESTION</span>
+          <span class="q-points">الكتاب المدرسي ص 63</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «كيف تعمل تقنيات HTML و CSS و JavaScript معاً لبناء صفحة الويب، وما الذي يجعل الواجهة الأمامية الحديثة ذات دلالة، ومتكيفة مع كل شاشة، وأكثر كفاءة في البناء؟»
+          </div>
+          <div class="lang-en-only">
+            "How do HTML, CSS, and JavaScript work together to build a web page, and what makes a modern frontend meaningful, adaptable, and efficient to build?"
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-guiding-33')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-guiding-33">
+          <div class="lang-ar-only">
+            <strong>خلاصة الإجابة النموذجية للدرس:</strong>
+            <br>1. <strong>التكامل الثلاثي:</strong> تتكامل التقنيات الثلاث بأدوار مستقلة: <strong>HTML</strong> توفر الهيكل والبنية، <strong>CSS</strong> تضفي المظهر الجمالي والألوان، و<strong>JavaScript</strong> تضيف السلوك والتفاعل الحي.
+            <br>2. <strong>صفات الواجهة الحديثة:</strong>
+            <br>&bull; <strong>ذات دلالة (Meaningful):</strong> باستخدام <strong>HTML الدلالي (Semantic HTML)</strong> لتمكين قارئات الشاشة وتحسين الـ SEO.
+            <br>&bull; <strong>متكيفة (Adaptable):</strong> باستخدام <strong>التصميم المتجاوب (Responsive Design)</strong> مع إعطاء الأولوية للجوال (Mobile-First).
+            <br>&bull; <strong>عالية الكفاءة (Efficient):</strong> بالاعتماد على <strong>أطر العمل (Frameworks)</strong> مثل React و Vue و Next.js لإعادة استخدام المكونات الجاهزة.
+          </div>
+          <div class="lang-en-only">
+            <strong>Model Core Takeaway:</strong>
+            <br>1. <strong>The Triad Integration:</strong> HTML builds the structural skeleton, CSS specifies appearance and styling, and JavaScript adds dynamic behavior.
+            <br>2. <strong>Modern Frontend Qualities:</strong>
+            <br>&bull; <strong>Meaningful:</strong> via Semantic HTML improving screen-reader accessibility and SEO.
+            <br>&bull; <strong>Adaptable:</strong> via Responsive & Mobile-First design adapting layout across all screen sizes.
+            <br>&bull; <strong>Efficient:</strong> via modern frameworks (React, Vue, Next.js) assembling pre-built components rapidly.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 6: KEY CONCEPTS & TERMS ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🗺️ خريطة مفاهيم الدرس</span>
+        <span class="lang-en-only">🗺️ Key Concepts & Terms</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">خريطة مفاهيم ومصطلحات الدرس الرسمية <span class="lime-highlight">Key Concepts</span></span>
+        <span class="lang-en-only">Official Lesson Key Concepts & Terminology</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">المفاهيم الستة الجوهرية المعتمدة في المنهج الوزاري (عربي ولغات):</span>
+        <span class="lang-en-only">The 6 core foundational concepts covered in the official curriculum:</span>
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1.25rem;">
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.25rem; box-shadow:3px 3px 0 var(--ink);">
+          <div style="font-size:1.8rem; margin-bottom:0.4rem;">🧱</div>
+          <div style="font-weight:700; font-size:1.25rem; color:var(--ink); margin-bottom:0.3rem;">
+            HTML &bull; البنية
+          </div>
+          <div style="font-size:1rem; line-height:1.5; color:var(--ink-muted);">
+            بناء الهيكل، العناوين، الفقرات، الصور، ونقاط الربط التشعبية في صفحة الويب.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.25rem; box-shadow:3px 3px 0 var(--ink);">
+          <div style="font-size:1.8rem; margin-bottom:0.4rem;">🎨</div>
+          <div style="font-weight:700; font-size:1.25rem; color:var(--ink); margin-bottom:0.3rem;">
+            CSS &bull; المظهر
+          </div>
+          <div style="font-size:1rem; line-height:1.5; color:var(--ink-muted);">
+            تحديد الألوان، التخطيط، أحجام العناصر، الخطوط، وقواعد التنسيق الجمالي.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.25rem; box-shadow:3px 3px 0 var(--ink);">
+          <div style="font-size:1.8rem; margin-bottom:0.4rem;">⚡</div>
+          <div style="font-weight:700; font-size:1.25rem; color:var(--ink); margin-bottom:0.3rem;">
+            JavaScript &bull; السلوك
+          </div>
+          <div style="font-size:1rem; line-height:1.5; color:var(--ink-muted);">
+            إضافة التفاعل، الاستجابة للأزرار، وتحديث أجزاء من الشاشة بدون إعادة تحميل.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.25rem; box-shadow:3px 3px 0 var(--ink);">
+          <div style="font-size:1.8rem; margin-bottom:0.4rem;">🏷️</div>
+          <div style="font-weight:700; font-size:1.25rem; color:var(--ink); margin-bottom:0.3rem;">
+            Semantic HTML &bull; الدلالي
+          </div>
+          <div style="font-size:1rem; line-height:1.5; color:var(--ink-muted);">
+            استخدام وسوم تعبر عن معناها (header, nav, main, footer) لخدمة Accessibility و SEO.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.25rem; box-shadow:3px 3px 0 var(--ink);">
+          <div style="font-size:1.8rem; margin-bottom:0.4rem;">📱</div>
+          <div style="font-weight:700; font-size:1.25rem; color:var(--ink); margin-bottom:0.3rem;">
+            Responsive &bull; المتجاوب
+          </div>
+          <div style="font-size:1rem; line-height:1.5; color:var(--ink-muted);">
+            تعديل التخطيط تلقائياً حسب حجم الشاشة مع التركيز على مبدأ <strong>Mobile-First</strong>.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.25rem; box-shadow:3px 3px 0 var(--ink);">
+          <div style="font-size:1.8rem; margin-bottom:0.4rem;">📦</div>
+          <div style="font-weight:700; font-size:1.25rem; color:var(--ink); margin-bottom:0.3rem;">
+            Framework &bull; إطار العمل
+          </div>
+          <div style="font-size:1rem; line-height:1.5; color:var(--ink-muted);">
+            هيكل يوفر وظائف ومكونات مسبقة البناء لتطوير تطبيقات الويب بكفاءة وسرعة فائقة.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 7: STATION 1: THE ROLE OF HTML ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 1 &bull; مفهوم أساسي</span>
+        <span class="lang-en-only">Station 1 &bull; Key Concept</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">1. دور لغة HTML <span class="lime-highlight">Structure & Skeleton</span></span>
+        <span class="lang-en-only">1. The Role of HTML <span class="lime-highlight">Document Structure</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">النص الرسمي لكتاب الوزارة ص 63 مدعوماً بأمثلة تطبيقية:</span>
+        <span class="lang-en-only">Official Ministry Textbook Definition (Page 63) with engineering examples:</span>
+      </p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.25rem;">
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+            <span style="font-size:1.8rem;">🧱</span>
+            <h3 style="font-size:1.4rem; color:var(--ink);">
+              <span class="lang-ar-only">التعريف الرسمي <span class="term-en-tag">HTML Definition</span></span>
+              <span class="lang-en-only">Official Definition</span>
+            </h3>
+          </div>
+          <div style="font-size:1.18rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              <strong>(1) لغة HTML:</strong> تُعرّف <strong>بنية (الهيكل العظمي Skeleton)</strong> لصفحة الويب.<br>
+              &bull; تصف العناصر الأساسية للمحتوى مثل: <strong>العناوين</strong> (Headings)، و<strong>الفقرات</strong> (Paragraphs)، و<strong>الصور</strong> (Images)، و<strong>الروابط</strong> (Links).<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">🏛️ التشبيه المعتمد:</span> <strong>إطار وهيكل المبنى (The frame of a building)</strong>.
+              </div>
+            </div>
+            <div class="lang-en-only">
+              <strong>(1) HTML:</strong> Defines the <strong>structure (skeleton)</strong> of a web page.<br>
+              &bull; Describes elements such as headings, paragraphs, images, and links.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">Analogy:</span> The <strong>frame of a building</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+            <span style="font-size:1.8rem;">📄</span>
+            <h3 style="font-size:1.4rem; color:var(--ink);">
+              <span class="lang-ar-only">خصائص HTML الهندسية <span class="term-en-tag">Characteristics</span></span>
+              <span class="lang-en-only">Engineering Characteristics</span>
+            </h3>
+          </div>
+          <div style="font-size:1.18rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              &bull; بدون HTML لا توجد صفحة ويب على الإطلاق، لأن المتصفح يحتاج وسوماً لبناء شجرة الوثيقة (DOM).<br>
+              &bull; لغة توصيفية (Markup Language) تعتمد على فتح الوسوم وإغلاقها <code>&lt;tag&gt;...&lt;/tag&gt;</code>.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">💡 نصيحة المهندس:</span> HTML لا تصمم الألوان ولا تعالج الحسابات؛ إنها تقدم فقط <strong>المحتوى والترتيب المنطقي</strong>!
+              </div>
+            </div>
+            <div class="lang-en-only">
+              &bull; Without HTML there is no document, as the browser requires markup to build the DOM.<br>
+              &bull; Uses opening and closing tags <code>&lt;tag&gt;...&lt;/tag&gt;</code> to enclose content.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">Pro Tip:</span> HTML defines raw content and semantics, leaving visuals to CSS and actions to JS!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 8: STATION 2: THE ROLE OF CSS ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 2 &bull; مفهوم أساسي</span>
+        <span class="lang-en-only">Station 2 &bull; Key Concept</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">2. دور لغة CSS <span class="lime-highlight">Appearance & Styling</span></span>
+        <span class="lang-en-only">2. The Role of CSS <span class="lime-highlight">Visual Styling</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">النص الرسمي لكتاب الوزارة ص 63 مدعوماً بالتشبيه المعماري:</span>
+        <span class="lang-en-only">Official Ministry Textbook Definition (Page 63) with design properties:</span>
+      </p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.25rem;">
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+            <span style="font-size:1.8rem;">🎨</span>
+            <h3 style="font-size:1.4rem; color:var(--ink);">
+              <span class="lang-ar-only">التعريف الرسمي <span class="term-en-tag">CSS Definition</span></span>
+              <span class="lang-en-only">Official Definition</span>
+            </h3>
+          </div>
+          <div style="font-size:1.18rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              <strong>(2) لغة CSS (صفحات الأنماط الانسيابية):</strong> تُحدد <strong>مظهر وشكل (Appearance)</strong> صفحة الويب.<br>
+              &bull; تتحكم في: <strong>الألوان</strong> (Colors)، <strong>التخطيط</strong> (Layout)، <strong>الأحجام</strong> (Size)، و<strong>الخطوط</strong> (Fonts).<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">🏛️ التشبيه المعتمد:</span> <strong>ديكور المبنى الداخلي والخارجي (Interior & exterior of a building)</strong>.
+              </div>
+            </div>
+            <div class="lang-en-only">
+              <strong>(2) CSS:</strong> Specifies the <strong>appearance</strong> of a web page.<br>
+              &bull; Controls colors, layout, sizing, and fonts.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">Analogy:</span> The <strong>interior and exterior</strong> of a building.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+            <span style="font-size:1.8rem;">✨</span>
+            <h3 style="font-size:1.4rem; color:var(--ink);">
+              <span class="lang-ar-only">الأثر البصري لـ CSS <span class="term-en-tag">Visual Impact</span></span>
+              <span class="lang-en-only">Visual Impact</span>
+            </h3>
+          </div>
+          <div style="font-size:1.18rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              &bull; تفصل المحتوى عن التصميم تماماً؛ فيمكن تغيير مظهر موقع كامل بتعديل ملف CSS واحد دون مساس بنصوص الـ HTML.<br>
+              &bull; هي الأساس التقني المسؤول عن جعل الموقع متجاوباً ومريحاً للقراءة على مختلف الشاشات.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">💡 نصيحة المهندس:</span> بدون CSS، تبدو أقوى منصات العالم كملف وورد أبيض وأسود يعود لعام 1993!
+              </div>
+            </div>
+            <div class="lang-en-only">
+              &bull; Separates content from presentation, enabling sitewide redesign by modifying a single stylesheet.<br>
+              &bull; Foundation for responsive layouts, media queries, animations, and typography.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">Pro Tip:</span> Without CSS, even Google and YouTube look like plain black-and-white 1990s documents!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 9: STATION 3: THE ROLE OF JAVASCRIPT ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 3 &bull; مفهوم أساسي</span>
+        <span class="lang-en-only">Station 3 &bull; Key Concept</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">3. دور لغة JavaScript <span class="lime-highlight">Behavior & Interactivity</span></span>
+        <span class="lang-en-only">3. The Role of JavaScript <span class="lime-highlight">Behavior & Logic</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">النص الرسمي لكتاب الوزارة ص 63 مدعوماً بالتفاعل الحي:</span>
+        <span class="lang-en-only">Official Ministry Textbook Definition (Page 63) with dynamic features:</span>
+      </p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.25rem;">
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+            <span style="font-size:1.8rem;">⚡</span>
+            <h3 style="font-size:1.4rem; color:var(--ink);">
+              <span class="lang-ar-only">التعريف الرسمي <span class="term-en-tag">JS Definition</span></span>
+              <span class="lang-en-only">Official Definition</span>
+            </h3>
+          </div>
+          <div style="font-size:1.18rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              <strong>(3) لغة JavaScript:</strong> تُضيف <strong>السلوك والتفاعل (Behavior & Interactivity)</strong> إلى صفحة الويب.<br>
+              &bull; <strong>تُفعّل الاستجابة</strong> عند الضغط على الأزرار، وتُحدّث <strong>جزءاً محدداً من الشاشة</strong> دون الحاجة لإعادة تحميل الصفحة بالكامل.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">🏛️ التشبيه المعتمد:</span> <strong>الشبكات الكهربائية والمائية والمصاعد في المبنى (Electrical & plumbing systems)</strong>.
+              </div>
+            </div>
+            <div class="lang-en-only">
+              <strong>(3) JavaScript:</strong> Adds <strong>behavior and interactivity</strong> to a web page.<br>
+              &bull; Activates responses when buttons are pressed and updates only part of the screen.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">Analogy:</span> The <strong>electrical and plumbing systems</strong> of a building.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+            <span style="font-size:1.8rem;">🔄</span>
+            <h3 style="font-size:1.4rem; color:var(--ink);">
+              <span class="lang-ar-only">قوة التحديث الجزئي <span class="term-en-tag">Partial DOM Update</span></span>
+              <span class="lang-en-only">Partial DOM Update</span>
+            </h3>
+          </div>
+          <div style="font-size:1.18rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              &bull; في الويب القديم، كان النقر على زر يتطلب إعادة تحميل الصفحة بالكامل من الخادم.<br>
+              &bull; مع JavaScript، يمكن إرسال إعجاب (Like)، تصفية نتائج البحث، أو إضافة منتج للسلة <em>في نفس اللحظة</em> دون وميض الشاشة.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">💡 نصيحة المهندس:</span> JavaScript هي لغة البرمجة الفعلية الوحيدة التي تعمل أصلياً داخل كل متصفحات الويب!
+              </div>
+            </div>
+            <div class="lang-en-only">
+              &bull; Early web required full page reload for any action.<br>
+              &bull; JavaScript listens to user events and mutates the DOM in place instantly.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">Pro Tip:</span> JavaScript is the only true native programming language executing in all web browsers!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 10: OFFICIAL COMPARISON TABLE ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">📊 جدول المقارنة الرسمي للكتاب ص 63</span>
+        <span class="lang-en-only">📊 Official Comparison Table &bull; Page 63</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">ثلاثية تقنيات الويب: الأدوار والتشبيه المعماري ⚖️</span>
+        <span class="lang-en-only">Web Frontend Triad: Roles & Architectural Analogies</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">الجدول المعتمد نصياً من كتاب الوزارة (ص 63) - قاعدة ذهبية لأسئلة الامتحان:</span>
+        <span class="lang-en-only">The official comparison table from the textbook (Page 63) — core exam benchmark:</span>
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:20%;">التقنية (Technology)</th>
+            <th style="width:45%;">الدور الوظيفي في صفحة الويب (Role)</th>
+            <th style="width:35%;">التشبيه المعماري (Building Analogy)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700; color:var(--blue); font-size:1.15rem;">
+              HTML
+            </td>
+            <td>
+              <span class="lang-ar-only"><strong>تُحدد بنية (الهيكل) لصفحة الويب.</strong> تصف عناصر مثل العناوين والفقرات والصور والروابط.</span>
+              <span class="lang-en-only"><strong>Defines the structure (skeleton) of a web page.</strong> Describes elements like headings, paragraphs, images, and links.</span>
+            </td>
+            <td>
+              <span class="lang-ar-only"><strong>إطار وهيكل المبنى</strong> (The frame of a building)</span>
+              <span class="lang-en-only">The frame of a building</span>
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight:700; color:var(--teal); font-size:1.15rem;">
+              CSS
+            </td>
+            <td>
+              <span class="lang-ar-only"><strong>تُحدد مظهر وشكل صفحة الويب.</strong> تضبط الألوان، التخطيط، الأحجام، الخطوط، وغيرها.</span>
+              <span class="lang-en-only"><strong>Specifies the appearance of a web page.</strong> Sets colors, layout, size, fonts, etc.</span>
+            </td>
+            <td>
+              <span class="lang-ar-only"><strong>ديكور المبنى الداخلي والخارجي</strong> (Interior & exterior of a building)</span>
+              <span class="lang-en-only">The interior and exterior of a building</span>
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight:700; color:var(--lime-dark); font-size:1.15rem;">
+              JavaScript
+            </td>
+            <td>
+              <span class="lang-ar-only"><strong>تُضيف السلوك والتفاعل إلى صفحة الويب.</strong> تُفعّل الاستجابة عند الضغط وتُحدّث جزءاً من الشاشة.</span>
+              <span class="lang-en-only"><strong>Adds behavior and interactivity to a web page.</strong> Activates responses upon clicks and updates partial screen.</span>
+            </td>
+            <td>
+              <span class="lang-ar-only"><strong>الشبكات الكهربائية والمائية في المبنى</strong> (Electrical & plumbing systems)</span>
+              <span class="lang-en-only">The electrical and plumbing systems of a building</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem 1.25rem; font-size:1.1rem; line-height:1.6;">
+        <span class="lang-ar-only"><strong>💡 الاستنتاج الهندسي (ص 63):</strong> هذه التقنيات الثلاث لكل منها دور مستقل تماماً، ولكن صفحة الويب الحديثة لا تكتمل إلا <strong>باستخدامها جميعاً في تناغم وترابط متكامل</strong>!</span>
+        <span class="lang-en-only"><strong>💡 Engineering Rule (p. 63):</strong> These three technologies each have independent roles, and a modern web page is created using all of them in combination.</span>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 11: TRIAD EVOLUTION DIAGRAM ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">📈 التطور التراكمي للواجهة</span>
+        <span class="lang-en-only">📈 Figure 3.3.1 &bull; Layer Progression</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مخطط التدرج الثلاثي: الشكل 3.3.1 من كتاب اللغات 🎨</span>
+        <span class="lang-en-only">Roles of HTML, CSS, and JavaScript (Figure 3.3.1)</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">انظر كيف تترقى الصفحة وتتطور خطوة بخطوة عند إضافة كل طبقة تقنية:</span>
+        <span class="lang-en-only">Observe how the user interface evolves sequentially as each layer is applied:</span>
+      </p>
+
+      <div class="media-card" onclick="openLightbox('assets/media/unit3_lesson3_roles_triad_diagram.jpg', 'الشكل 3.3.1: تطور صفحة الويب عبر الطبقات الثلاث من كتاب اللغات')">
+        <img src="assets/media/unit3_lesson3_roles_triad_diagram.jpg" alt="Figure 3.3.1 Roles Evolution">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 الشكل 3.3.1: (1) HTML Only: بنية فقط &bull; (2) + CSS: بنية + مظهر &bull; (3) + JavaScript: بنية + مظهر + سلوك تفاعلي</span>
+          <span class="lang-en-only">📸 Figure 3.3.1: (1) HTML Only (Structure) &bull; (2) + CSS (Style) &bull; (3) + JavaScript (Behavior)</span>
+          <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-muted);">[اضغط للتكبير 🔍]</span>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem; margin-top:0.5rem;">
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem;">
+          <div style="font-weight:700; color:var(--ink); margin-bottom:0.25rem;">① HTML فقط (Structure)</div>
+          <div style="font-size:0.95rem; line-height:1.5; color:var(--ink-muted);">
+            تحدد المحتوى والنصوص والروابط؛ الصفحة بالأبيض والأسود بدون أي تنسيق جمالي.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem;">
+          <div style="font-weight:700; color:var(--teal); margin-bottom:0.25rem;">② + CSS (Style)</div>
+          <div style="font-size:0.95rem; line-height:1.5; color:var(--ink-muted);">
+            تضيف التصميم البصري، ألوان الخلفية، الأزرار الأنيقة، والخطوط المتناسقة والمريحة.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem;">
+          <div style="font-weight:700; color:var(--lime-dark); margin-bottom:0.25rem;">③ + JavaScript (Behavior)</div>
+          <div style="font-size:0.95rem; line-height:1.5; color:var(--ink-muted);">
+            تضيف التفاعل؛ عداد إعجابات يزيد عند النقر، وتحديث لحظي لقائمة الكتب دون تحميل!
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 12: PAUSE & THINK 1 ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">توقف وفكر &bull; Pause & Think</span>
+        <span class="lang-en-only">Critical Thinking &bull; Pause & Think</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">توقف وفكر (1): تشريح صفحة تستخدمها يومياً 🔍</span>
+        <span class="lang-en-only">Pause & Think (1): Dissecting a Page You Use Often</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">PAUSE & THINK</span>
+          <span class="q-points">الكتاب المدرسي ص 64</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «في صفحة ويب تستخدمها كثيراً (مثل فيسبوك، يوتيوب، أو موقع مدرستك): ما هي الأجزاء التي تُمثل البنية (HTML)، وما الأجزاء التي تُمثل المظهر (CSS)، وما الأجزاء التي تتفاعل معك (JavaScript)؟»
+          </div>
+          <div class="lang-en-only">
+            "On a web page you use often, which parts are structure (HTML), which are style (CSS), and which react to you (JavaScript)?"
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-pt-1')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-pt-1">
+          <div class="lang-ar-only">
+            <strong>تحليل مهندس الويب لموقع مثل (يوتيوب YouTube):</strong>
+            <br>1. <strong>الهيكل (HTML):</strong> عنوان الفيديو، اسم القناة، وصف المحتوى، شريط البحث، والروابط وقوائم الفيديوهات المقترحة.
+            <br>2. <strong>المظهر (CSS):</strong> الوضع الليلي (Dark Mode) باللون الأسود، تباعد عناصر شبكة الفيديوهات (Grid Layout)، وشكل زر الاشتراك الأحمر الأنيق وحجم الخطوط.
+            <br>3. <strong>السلوك والتفاعل (JavaScript):</strong> تشغيل وإيقاف الفيديو، زيادة عداد المشاهدات والإعجابات لحظياً فور الضغط، واقتراح الكلمات تلقائياً في مربع البحث أثناء الكتابة دون تحديث الصفحة!
+          </div>
+          <div class="lang-en-only">
+            <strong>Engineering Dissection of a Platform (e.g. YouTube):</strong>
+            <br>1. <strong>Structure (HTML):</strong> Video title, channel name, search input bar, video listing containers.
+            <br>2. <strong>Appearance (CSS):</strong> Dark theme styling, video card grid margins, red subscribe button shape, and typography.
+            <br>3. <strong>Behavior (JavaScript):</strong> Playing/pausing video player, incrementing like counter immediately without reload, and autocompleting search suggestions as you type.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 13: INTERACTIVE LAB 1 ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🧪 معمل تفاعلي على السبورة الذكية</span>
+        <span class="lang-en-only">🧪 Interactive Smartboard Lab 1</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">معمل تجربة ثلاثية الويب: شغل وعطل الطبقات حياً! 🎛️</span>
+        <span class="lang-en-only">Interactive Triad Playground: Toggle Layers Live!</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">المس الأزرار على السبورة لتفعيل أو تعطيل كل لغة ولاحظ فوراً ماذا يحدث لصفحة المكتبة:</span>
+        <span class="lang-en-only">Touch layer controls to enable/disable each technology and watch the live library card react:</span>
+      </p>
+
+      <div class="question-card" style="box-shadow:none; border-width:2px; padding:1.25rem;">
+        <div style="display:flex; gap:0.75rem; justify-content:center; margin-bottom:1rem; flex-wrap:wrap;">
+          <button class="btn-reveal" id="btn-lab-html" onclick="toggleSimLayer('html')" style="background:var(--lime); padding:0.4rem 1rem;">
+            <span>🧱 HTML (البنية): مفعل</span>
+          </button>
+          <button class="btn-reveal" id="btn-lab-css" onclick="toggleSimLayer('css')" style="background:var(--lime); padding:0.4rem 1rem;">
+            <span>🎨 CSS (المظهر): مفعل</span>
+          </button>
+          <button class="btn-reveal" id="btn-lab-js" onclick="toggleSimLayer('js')" style="background:var(--lime); padding:0.4rem 1rem;">
+            <span>⚡ JS (السلوك): مفعل</span>
+          </button>
+        </div>
+
+        <!-- Simulator Live Canvas -->
+        <div id="simLivePreview" style="background:#fff; border:2px dashed var(--gray-border); border-radius:12px; padding:1.25rem; min-height:190px;">
+          <!-- Managed by JS applySimState -->
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 14: STATION 4: SEMANTIC HTML ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 4 &bull; مفهوم أساسي</span>
+        <span class="lang-en-only">Station 4 &bull; Key Concept</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">4. مفهوم HTML الدلالي <span class="lime-highlight">Semantic HTML</span></span>
+        <span class="lang-en-only">4. Semantic HTML <span class="lime-highlight">Meaningful Markup</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">النص الرسمي لكتاب الوزارة ص 64: وصف أجزاء الصفحة بوسوم تدل على معناها:</span>
+        <span class="lang-en-only">Official Ministry Textbook Definition (Page 64): Describing parts using meaningful tag names:</span>
+      </p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.25rem;">
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+            <span style="font-size:1.8rem;">🏷️</span>
+            <h3 style="font-size:1.4rem; color:var(--ink);">
+              <span class="lang-ar-only">التعريف الرسمي <span class="term-en-tag">Definition</span></span>
+              <span class="lang-en-only">Official Definition</span>
+            </h3>
+          </div>
+          <div style="font-size:1.18rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              <strong>(Semantic HTML):</strong> مفهوم وصف كل جزء من صفحة الويب باستخدام <strong>أسماء عناصر (وسوم Tags) تدل على معناها الوظيفي</strong>.<br>
+              &bull; <strong>أمثلة الكتاب الرسمي:</strong>
+              <ul style="margin:0.4rem 1.25rem 0 0; line-height:1.6;">
+                <li><code>&lt;header&gt;</code> أعلى الصفحة (رأس الموقع).</li>
+                <li><code>&lt;nav&gt;</code> لشريط روابط التنقل والتصفح.</li>
+                <li><code>&lt;main&gt;</code> للمحتوى الأساسي والرئيسي للصفحة.</li>
+                <li><code>&lt;footer&gt;</code> أسفل الصفحة (تذييل الموقع وحقوق النشر).</li>
+              </ul>
+            </div>
+            <div class="lang-en-only">
+              <strong>Semantic HTML:</strong> The concept of describing each part of a web page using <strong>element names (tags) that indicate their meaning</strong>.<br>
+              &bull; <strong>Official examples:</strong>
+              <ul style="margin:0.4rem 0 0 1.25rem; line-height:1.6;">
+                <li><code>&lt;header&gt;</code> at top of page.</li>
+                <li><code>&lt;nav&gt;</code> for navigation links.</li>
+                <li><code>&lt;main&gt;</code> for the primary body content.</li>
+                <li><code>&lt;footer&gt;</code> at bottom of page.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+            <span style="font-size:1.8rem;">⚖️</span>
+            <h3 style="font-size:1.4rem; color:var(--ink);">
+              <span class="lang-ar-only">المقارنة: القديم vs الحديث <span class="term-en-tag">Old vs Modern</span></span>
+              <span class="lang-en-only">Old vs Semantic</span>
+            </h3>
+          </div>
+          <div style="font-size:1.18rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              &bull; <strong>الأسلوب القديم غير الدلالي:</strong> استخدام وسوم صامتة عديمة المعنى مثل <code>&lt;div&gt;</code> و <code>&lt;span&gt;</code> لكل شيء، فلا يفهم الحاسوب الفرق بين الإعلان والمقال!<br>
+              &bull; <strong>الأسلوب الحديث الدلالي:</strong> منح المتصفح ومحركات البحث خارطة واضحة لمعنى ووظيفة كل كتلة نصية على حدة.
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">💡 نصيحة المهندس:</span> الوسم الدلالي يمنح كودك صفة "النضج الهندسي" ويسهل صيانته مستقبلاً!
+              </div>
+            </div>
+            <div class="lang-en-only">
+              &bull; <strong>Old Generic Style:</strong> Using meaningless <code>&lt;div&gt;</code> boxes everywhere.<br>
+              &bull; <strong>Modern Semantic Style:</strong> Providing machines with an explicit map of document semantics and purpose.
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">Pro Tip:</span> Semantic markup turns unreadable spaghetti code into a clean, maintainable architecture!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 15: BENEFITS OF SEMANTIC HTML ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 4 &bull; فوائد معمارية</span>
+        <span class="lang-en-only">Station 4 &bull; Architectural Benefits</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">فوائد استخدام HTML الدلالي: إمكانية الوصول والـ SEO 🌐</span>
+        <span class="lang-en-only">Benefits of Semantic HTML: Accessibility & SEO</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">الفائدتان الرسميتان المعتمدتان في كتاب الوزارة (ص 64):</span>
+        <span class="lang-en-only">The two primary benefits defined in the official curriculum (Page 64):</span>
+      </p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.25rem;">
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+            <span style="font-size:1.8rem;">♿</span>
+            <h3 style="font-size:1.4rem; color:var(--ink);">
+              <span class="lang-ar-only">1. تحسين إمكانية الوصول <span class="term-en-tag">Accessibility</span></span>
+              <span class="lang-en-only">1. Improved Accessibility</span>
+            </h3>
+          </div>
+          <div style="font-size:1.18rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              &bull; يمكن لبرامج <strong>قارئ الشاشة (Screen Reader)</strong> فهم هيكل الصفحة وبنيتها بشكل صحيح ودقيق.<br>
+              &bull; تصبح المعلومات أسهل في النقل والشرح للمستخدمين من <strong>ذوي الإعاقة البصرية (المكفوفين وضعاف البصر)</strong>.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">💡 تطبيق إنساني:</span> القارئ الصوتي ينطق للمستخدم: <em>«أنت الآن في قائمة التنقل الرئيسية»</em> أو <em>«وصلت إلى بداية المقال الرئيسي»</em>!
+              </div>
+            </div>
+            <div class="lang-en-only">
+              &bull; <strong>Screen reader software</strong> can accurately parse document hierarchy and structure.<br>
+              &bull; Information becomes effortlessly accessible to users with <strong>visual impairments</strong>.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">Human Impact:</span> The reader announces: <em>"Entering main navigation"</em> or <em>"Main article body"</em> directly!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+            <span style="font-size:1.8rem;">🔍</span>
+            <h3 style="font-size:1.4rem; color:var(--ink);">
+              <span class="lang-ar-only">2. تحسين محركات البحث <span class="term-en-tag">SEO</span></span>
+              <span class="lang-en-only">2. Improved SEO</span>
+            </h3>
+          </div>
+          <div style="font-size:1.18rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              &bull; تستطيع محركات البحث (مثل <strong>Google</strong>) فهم محتوى صفحة الويب بشكل صحيح ودقيق دون تشويش.<br>
+              &bull; تصبح الصفحة أكثر ترجيحاً للظهور <strong>في المراتب الأولى بنتائج البحث</strong> للزوار المهتمين.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">📈 قيمة هندسية:</span> جوجل يمنح تقييماً أعلى وأولوية تصدر للمواقع التي تستخدم وسوماً دلالية منظمة!
+              </div>
+            </div>
+            <div class="lang-en-only">
+              &bull; Search engine crawlers understand page content semantically and distinguish core articles from sidebars.<br>
+              &bull; Pages achieve higher ranking and display appropriately in search results.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">SEO Value:</span> Algorithms reward clean semantic markup with better visibility and traffic!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 16: PAUSE & THINK 2 ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">توقف وفكر &bull; Pause & Think</span>
+        <span class="lang-en-only">Critical Thinking &bull; Pause & Think</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">توقف وفكر (2): لغز قارئ الشاشة 🎧</span>
+        <span class="lang-en-only">Pause & Think (2): The Screen Reader Mystery</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">PAUSE & THINK</span>
+          <span class="q-points">الكتاب المدرسي ص 65</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «لماذا يفهم برنامج قارئ الشاشة (Screen Reader) الصفحة بشكل أفضل عندما تستخدم وسوم دلالية مثل &lt;header&gt; و &lt;nav&gt; و &lt;main&gt; بدلاً من الصناديق العادية &lt;div&gt;؟»
+          </div>
+          <div class="lang-en-only">
+            "Why does a screen reader understand a page better when it uses &lt;header&gt;, &lt;nav&gt;, and &lt;main&gt; instead of plain boxes &lt;div&gt;?"
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-pt-2')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-pt-2">
+          <div class="lang-ar-only">
+            <strong>التحليل الهندسي الدقيق:</strong>
+            <br>&bull; الوسم العام <code>&lt;div&gt;</code> هو مجرد "حاوية مجهولة الهوية" لا تحمل أي معلومة عن محتواها؛ يراها قارئ الشاشة ككتلة صامتة لا دلالة لها.
+            <br>&bull; أما الوسوم الدلالية مثل <code>&lt;nav&gt;</code> و <code>&lt;main&gt;</code> فتُنشئ نقاط علام استرشادية (Landmarks) في شجرة إمكانية الوصول (Accessibility Tree)؛ مما يُمكّن الكفيف بضغطة زر على لوحة المفاتيح من <strong>القفز مباشرة إلى المحتوى الأساسي وتخطي مئات روابط القوائم</strong>!
+          </div>
+          <div class="lang-en-only">
+            <strong>Precise Technical Explanation:</strong>
+            <br>&bull; The generic <code>&lt;div&gt;</code> is a completely neutral box without semantic metadata; assistive software cannot infer its role.
+            <br>&bull; Semantic tags establish accessibility landmarks (e.g. Navigation, Main), allowing visually impaired users to jump directly to the primary article with a single keystroke, bypassing repetitive menu links!
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 17: STATION 5: RESPONSIVE DESIGN ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 5 &bull; مفهوم أساسي</span>
+        <span class="lang-en-only">Station 5 &bull; Key Concept</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">5. التصميم المتجاوب ومبدأ الأولوية للجوال <span class="lime-highlight">Responsive Design</span></span>
+        <span class="lang-en-only">5. Responsive Design & Mobile-First Strategy</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">النص الرسمي لكتاب الوزارة ص 64: تكيف التخطيط تلقائياً مع أحجام الشاشات المختلفة:</span>
+        <span class="lang-en-only">Official Ministry Textbook Definition (Page 64): Auto-adapting layouts across devices:</span>
+      </p>
+
+      <div class="media-card" onclick="openLightbox('assets/media/unit3_lesson3_responsive_devices_art.jpg', 'التصميم المتجاوب: صفحة ويب واحدة تتكيف بسلاسة على الكمبيوتر، التابلت، والهواتف الذكية')">
+        <img src="assets/media/unit3_lesson3_responsive_devices_art.jpg" alt="Responsive Design Devices">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 صفحة ويب واحدة تتكيف تلقائياً عبر كل الشاشات: شاشة الحاسوب (PC) &bull; الأجهزة اللوحية (Tablets) &bull; الهواتف الذكية (Smartphones)</span>
+          <span class="lang-en-only">📸 Single Web Page re-flowing across devices: PC &bull; Tablet &bull; Smartphone</span>
+          <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-muted);">[اضغط للتكبير 🔍]</span>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;">
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.25rem;">
+          <div style="font-weight:700; font-size:1.25rem; color:var(--ink); margin-bottom:0.4rem;">
+            📱 التصميم المتجاوب (Responsive Design)
+          </div>
+          <div style="font-size:1.1rem; line-height:1.6; color:var(--ink);">
+            مفهوم تصميمي يتم فيه <strong>تعديل تخطيط الصفحة تلقائياً</strong> وفقاً لأحجام الشاشات المختلفة مثل أجهزة الكمبيوتر والهواتف الذكية والأجهزة اللوحية.<br>
+            <strong>النتيجة:</strong> بصفحة ويب واحدة، يتحقق عرض يسهل تصفحه وقراءته من أي جهاز دون تشوه!
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.25rem;">
+          <div style="font-weight:700; font-size:1.25rem; color:var(--lime-dark); margin-bottom:0.4rem;">
+            🚀 الأولوية للجوال (Mobile-First) في عام 2026
+          </div>
+          <div style="font-size:1.1rem; line-height:1.6; color:var(--ink);">
+            <strong>اعتباراً من عام 2026:</strong> يتم الوصول إلى مواقع الويب بصورة متكررة وكاسحة من الهواتف الذكية.<br>
+            <strong>نهج (Mobile-First):</strong> إعطاء الأولوية للشاشات الصغيرة كالهواتف منذ مرحلة التصميم الأولى ثم التوسع للشاشات الأكبر.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 18: INTERACTIVE LAB 2 ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🧪 معمل تفاعلي على السبورة الذكية</span>
+        <span class="lang-en-only">🧪 Interactive Smartboard Lab 2</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">معمل محاكاة أبعاد الشاشات: كمبيوتر ↔ تابلت ↔ هاتف 📱</span>
+        <span class="lang-en-only">Responsive Viewport Simulator: PC ↔ Tablet ↔ Mobile</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">المس خيارات الجهاز على السبورة وشاهد كيف يعيد التصميم المتجاوب تنظيم البطاقات تلقائياً:</span>
+        <span class="lang-en-only">Switch viewport widths live on the smartboard to watch layout reflow dynamically:</span>
+      </p>
+
+      <div class="question-card" style="box-shadow:none; border-width:2px; padding:1.25rem;">
+        <div style="display:flex; gap:0.75rem; justify-content:center; margin-bottom:1rem; flex-wrap:wrap;">
+          <button class="btn-reveal" id="btn-vp-desk" onclick="setSimViewport('desktop')" style="background:var(--ink); color:#fff; padding:0.4rem 1.25rem;">
+            <span>🖥️ كمبيوتر مكتبي (Desktop 100%)</span>
+          </button>
+          <button class="btn-reveal" id="btn-vp-tab" onclick="setSimViewport('tablet')" style="background:var(--lime); color:var(--ink); padding:0.4rem 1.25rem;">
+            <span>💻 تابلت (Tablet 768px)</span>
+          </button>
+          <button class="btn-reveal" id="btn-vp-mob" onclick="setSimViewport('mobile')" style="background:var(--lime); color:var(--ink); padding:0.4rem 1.25rem;">
+            <span>📱 هاتف ذكي (Mobile 375px)</span>
+          </button>
+        </div>
+
+        <div id="simViewportFrame" style="max-width:100%; margin:0 auto; transition:max-width 0.35s ease; border:2px solid var(--ink); border-radius:12px; background:#fff; padding:1.25rem; overflow:hidden;">
+          <div style="font-weight:700; font-size:1.2rem; color:var(--blue); margin-bottom:0.5rem; text-align:center;">
+            بوابة مدرسة النيل للمتفوقين 🏫
+          </div>
+          <div id="simGridContainer" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.75rem;">
+            <div style="background:var(--bg-subtle); padding:0.75rem; border-radius:8px; border:1px solid var(--gray-border);">
+              <strong>📚 جدول الحصص اليومي</strong>
+              <p style="font-size:0.9rem; margin-top:0.3rem; color:var(--ink-muted);">معاينة الحصص من الحصة 1 إلى 7.</p>
+            </div>
+            <div style="background:var(--bg-subtle); padding:0.75rem; border-radius:8px; border:1px solid var(--gray-border);">
+              <strong>🏆 درجات الشهر</strong>
+              <p style="font-size:0.9rem; margin-top:0.3rem; color:var(--ink-muted);">درجات الحاسب والذكاء الاصطناعي.</p>
+            </div>
+            <div style="background:var(--bg-subtle); padding:0.75rem; border-radius:8px; border:1px solid var(--gray-border);">
+              <strong>🚌 مسار حافلة المدرسة</strong>
+              <p style="font-size:0.9rem; margin-top:0.3rem; color:var(--ink-muted);">تتبع خط سير الأوتوبيس لحظياً.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 19: STATION 6: FRONTEND FRAMEWORKS ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 6 &bull; مفهوم أساسي</span>
+        <span class="lang-en-only">Station 6 &bull; Key Concept</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">6. أطر عمل الواجهة الأمامية <span class="lime-highlight">Frontend Frameworks</span></span>
+        <span class="lang-en-only">6. Frontend Frameworks & Component Engineering</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">النص الرسمي لكتاب الوزارة ص 64: بناء تطبيقات الويب بكفاءة وسرعة فائقة:</span>
+        <span class="lang-en-only">Official Ministry Textbook Definition (Page 64): Pre-built components for efficient development:</span>
+      </p>
+
+      <div class="media-card" onclick="openLightbox('assets/media/unit3_lesson3_frameworks_assembly_art.jpg', 'أطر العمل: تجميع التطبيقات من مكونات جاهزة سريعة الصنع مثل مكعبات البناء المتقنة')">
+        <img src="assets/media/unit3_lesson3_frameworks_assembly_art.jpg" alt="Frameworks Assembly Analogy">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 فكرة إطار العمل: بدلاً من صناعة العجلة وكتابة كل شيء من الصفر، تجمع التطبيق من مكونات مسبقة الصنع عالية الكفاءة</span>
+          <span class="lang-en-only">📸 Framework Concept: Assembling applications from pre-made components rather than starting from scratch</span>
+          <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-muted);">[اضغط للتكبير 🔍]</span>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.25rem;">
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+            <span style="font-size:1.8rem;">📦</span>
+            <h3 style="font-size:1.4rem; color:var(--ink);">
+              <span class="lang-ar-only">ما هو إطار العمل؟ <span class="term-en-tag">Definition</span></span>
+              <span class="lang-en-only">What is a Framework?</span>
+            </h3>
+          </div>
+          <div style="font-size:1.18rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              <strong>(1) إطار العمل (Framework):</strong> هيكل برمجي يوفر <strong>وظائف ومكونات شائعة الاستخدام مسبقاً (in advance)</strong>، من أجل جعل تطوير تطبيقات الويب أكثر كفاءة وسرعة.<br>
+              <strong>(2) الأثر العملي:</strong> باستخدام إطار العمل، <strong>لا يحتاج المطورون إلى كتابة جميع الأكواد من الصفر (from scratch)</strong>!
+            </div>
+            <div class="lang-en-only">
+              <strong>(1) Framework:</strong> A structure that provides commonly used functions and components in advance, in order to make web application development more efficient.<br>
+              <strong>(2) Benefit:</strong> Developers do not need to write all code from scratch and can build large apps efficiently.
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+            <span style="font-size:1.8rem;">🧩</span>
+            <h3 style="font-size:1.4rem; color:var(--ink);">
+              <span class="lang-ar-only">مبدأ المكونات <span class="term-en-tag">Components</span></span>
+              <span class="lang-en-only">Reusable Components</span>
+            </h3>
+          </div>
+          <div style="font-size:1.18rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              &bull; تقسيم الصفحة إلى قطع مستقلة (بطاقة خبر، زر إعجاب، شريط ملاحة) يتم برمجتها مرة واحدة واستدعاؤها آلاف المرات.<br>
+              &bull; عندما تحتاج تعديل زر في الموقع، تعدل مكونه الأصلي فقط فيتحدث تلقائياً في كل الصفحات!
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">💡 معلومة للمتفوقين:</span> أطر العمل مبنية أصلاً فوق JavaScript و HTML و CSS وليست لغات بديلة عنها!
+              </div>
+            </div>
+            <div class="lang-en-only">
+              &bull; Divide the UI into independent, reusable chunks (cards, buttons, navbars) rendered on demand.<br>
+              &bull; Updates to a component reflect instantly everywhere across the application.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">Pro Insight:</span> Frameworks enhance JavaScript rather than replacing the native web stack!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 20: MAJOR FRAMEWORKS TABLE ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">📊 مقارنة أطر العمل المعتمدة ص 64</span>
+        <span class="lang-en-only">📊 Major Frontend Frameworks &bull; Page 64</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مقارنة أطر العمل الكبرى: React و Vue و Next.js ⚡</span>
+        <span class="lang-en-only">Major Frontend Frameworks: React, Vue, and Next.js</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">الجدول الرسمي المعتمد في كتاب الوزارة (ص 64) - أساس أسئلة الاختيار والامتحانات:</span>
+        <span class="lang-en-only">The official curriculum comparison table (Page 64) — exam benchmark:</span>
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:25%;">اسم إطار العمل (Framework Name)</th>
+            <th style="width:75%;">الخصائص والمميزات الهندسية (Characteristics)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700; color:var(--blue); font-size:1.2rem;">
+              React
+            </td>
+            <td>
+              <span class="lang-ar-only">
+                <strong>طوّرته شركة Meta (فيسبوك سابقاً).</strong><br>
+                &bull; يتميز بقدرته الفائقة على <strong>تحديث جزء محدد فقط من الشاشة بكفاءة (efficiently update only part of the screen)</strong>.<br>
+                &bull; <strong>ملائم تماماً لتطبيقات الويب الضخمة وواسعة النطاق (large-scale web applications).</strong>
+              </span>
+              <span class="lang-en-only">
+                <strong>Developed by Meta (formerly Facebook).</strong><br>
+                &bull; Efficiently updates only part of the screen without re-rendering everything.<br>
+                &bull; Highly suited to large-scale, complex web applications.
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight:700; color:var(--teal); font-size:1.2rem;">
+              Vue
+            </td>
+            <td>
+              <span class="lang-ar-only">
+                <strong>يتميز ببنية بسيطة وسلسة (simple structure).</strong><br>
+                &bull; يتيح بناء تطبيقات الويب <strong>تدريجياً انطلاقاً من ميزات صغيرة (incrementally from small features)</strong>.<br>
+                &bull; منحنى تعلم سهل جداً ومرونة تامة للبدء في المشاريع الصغيرة والمتوسطة.
+              </span>
+              <span class="lang-en-only">
+                <strong>Has a simple structure.</strong><br>
+                &bull; Allows web applications to be built incrementally from small features.<br>
+                &bull; Very gentle learning curve and excellent developer agility.
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight:700; color:var(--lime-dark); font-size:1.2rem;">
+              Next.js
+            </td>
+            <td>
+              <span class="lang-ar-only">
+                <strong>مبني أساساً فوق إطار React (In addition to React's features).</strong><br>
+                &bull; يتضمن <strong>آليات خاصة لتسريع عرض الصفحات (mechanisms to speed up page display)</strong> مثل التصيير المسبق على السيرفر (SSR) ونظام توجيه تلقائي للصفحات.
+              </span>
+              <span class="lang-en-only">
+                <strong>Built on top of React.</strong><br>
+                &bull; In addition to React's features, includes mechanisms to speed up page display (SSR/SSG).
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem 1.25rem; font-size:1.1rem; line-height:1.6;">
+        <span class="lang-ar-only"><strong>💡 سؤال الذكاء الوزاري:</strong> هل Next.js ينافس React؟ <strong>الإجابة:</strong> لا! Next.js هو امتداد وتطوير فوق React ليضيف إليه سرعة العرض والتوجيه السهل!</span>
+        <span class="lang-en-only"><strong>💡 Exam Insight:</strong> Does Next.js replace React? No! Next.js builds on top of React to supercharge page load speed and routing.</span>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 21: WORKED EXAMPLE 1 ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">✎ المثال المحلول (1) • الكتاب ص 65</span>
+        <span class="lang-en-only">Textbook Worked Example 1 &bull; Page 65</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تحدي صواب أم خطأ: فحص دقة المفاهيم (الكتاب ص 65) ✍️</span>
+        <span class="lang-en-only">Worked Example 1: True or False Statements</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">ضع علامة ( ◯ ) إذا كانت العبارة صحيحة أو علامة ( ✕ ) إذا كانت خاطئة (الكتاب ص 65):</span>
+        <span class="lang-en-only">Mark each statement (A-D) with O if true or x if false (Page 65):</span>
+      </p>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">WORKED EXAMPLE 1 &bull; TRUE / FALSE</span>
+          <span class="q-points">الكتاب المدرسي ص 65</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            <strong>A.</strong> لغة HTML هي تقنية تحدد بنية (هيكل) صفحة الويب.<br>
+            <strong>B.</strong> لغة CSS هي تقنية تضيف السلوك والتفاعل إلى صفحة الويب.<br>
+            <strong>C.</strong> التصميم المتجاوب هو مفهوم يتم فيه تعديل التخطيط تلقائياً وفقاً لأحجام الشاشات المختلفة.<br>
+            <strong>D.</strong> استخدام إطار العمل يلغي الحاجة إلى كتابة جميع الأكواد من الصفر ويسمح بالتطوير الفعال.
+          </div>
+          <div class="lang-en-only">
+            <strong>A.</strong> HTML is a technology that defines the structure (skeleton) of a web page.<br>
+            <strong>B.</strong> CSS is a technology that adds behavior to a web page.<br>
+            <strong>C.</strong> Responsive design is a concept where layout adjusts automatically across screen sizes.<br>
+            <strong>D.</strong> Using a framework eliminates the need to write all code from scratch and allows efficient development.
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-we-1')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-we-1">
+          <div class="lang-ar-only">
+            <strong>نموذج الحل والتعليل الهندسي المعتمد (الكتاب ص 65):</strong>
+            <br>&bull; <strong>A: ( ◯ ) صواب.</strong> لأن HTML هي المسؤولة فعلياً عن تحديد بنية وهيكل الصفحة.
+            <br>&bull; <strong>B: ( ✕ ) خطأ.</strong> التعليل: لغة CSS تحدد <strong>مظهر وشكل</strong> الصفحة؛ بينما التقنية التي تضيف السلوك هي <strong>JavaScript</strong>.
+            <br>&bull; <strong>C: ( ◯ ) صواب.</strong> تعريف دقيق وصحيح لمفهوم التصميم المتجاوب وتكيفه مع الشاشات.
+            <br>&bull; <strong>D: ( ◯ ) صواب.</strong> وصف سليم ومطابق لميزة أطر العمل وتوفيرها مكونات جاهزة.
+          </div>
+          <div class="lang-en-only">
+            <strong>Official Solution & Technical Reasoning:</strong>
+            <br>&bull; <strong>A: ( O ) True.</strong> HTML defines the skeleton and layout of the page.
+            <br>&bull; <strong>B: ( x ) False.</strong> CSS specifies appearance; behavior is added by <strong>JavaScript</strong>.
+            <br>&bull; <strong>C: ( O ) True.</strong> Precise definition of responsive design.
+            <br>&bull; <strong>D: ( O ) True.</strong> Correct description of framework reusability and efficiency.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 22: WORKED EXAMPLE 2 ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">✎ المثال المحلول (2) • الكتاب ص 65</span>
+        <span class="lang-en-only">Textbook Worked Example 2 &bull; Page 65</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تحدي المطابقة: ربط الوظيفة بالتقنية المناسبة (ص 65) 🧩</span>
+        <span class="lang-en-only">Worked Example 2: Matching Roles to Technologies</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">طابق كل دور وظيفي (أ - ج) بالتقنية الأنسب من الخيارات أدناه [ A: HTML | B: CSS | C: JavaScript ]:</span>
+        <span class="lang-en-only">Match each role (a-c) with the most appropriate technology from [ A: HTML | B: CSS | C: JavaScript ]:</span>
+      </p>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">WORKED EXAMPLE 2 &bull; MATCHING</span>
+          <span class="q-points">الكتاب المدرسي ص 65</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            <strong>a.</strong> تُحدد بنية وهيكل صفحة الويب (Defines the structure of a web page).<br>
+            <strong>b.</strong> تُحدد مظهر وشكل صفحة الويب (Specifies the appearance of a web page).<br>
+            <strong>c.</strong> تُضيف السلوك والتفاعل إلى صفحة الويب (Adds behavior and interactivity to a web page).<br>
+            <br><strong>الخيارات المتاحة:</strong> [ <strong>A:</strong> HTML &nbsp;|&nbsp; <strong>B:</strong> CSS &nbsp;|&nbsp; <strong>C:</strong> JavaScript ]
+          </div>
+          <div class="lang-en-only">
+            <strong>a.</strong> Defines the structure of a web page.<br>
+            <strong>b.</strong> Specifies the appearance of a web page.<br>
+            <strong>c.</strong> Adds behavior and interactivity to a web page.<br>
+            <br><strong>Choices:</strong> [ <strong>A:</strong> HTML &nbsp;|&nbsp; <strong>B:</strong> CSS &nbsp;|&nbsp; <strong>C:</strong> JavaScript ]
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-we-2')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-we-2">
+          <div class="lang-ar-only">
+            <strong>الحل النموذجي المعتمد (الكتاب ص 65):</strong>
+            <br>&bull; <strong>a &larr; A (HTML):</strong> لأن HTML هي التي تبني الهيكل وتصف العناصر والروابط.
+            <br>&bull; <strong>b &larr; B (CSS):</strong> لأن CSS هي التي تختص بالمظهر الخارجي، الألوان، والأبعاد.
+            <br>&bull; <strong>c &larr; C (JavaScript):</strong> لأن JavaScript هي التي تمنح الصفحة الحيوية والتفاعل الحي.
+          </div>
+          <div class="lang-en-only">
+            <strong>Official Solution:</strong>
+            <br>&bull; <strong>a &rarr; A (HTML):</strong> Defining structure is HTML.
+            <br>&bull; <strong>b &rarr; B (CSS):</strong> Specifying appearance is CSS.
+            <br>&bull; <strong>c &rarr; C (JavaScript):</strong> Adding behavior is JavaScript.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 23: 6-MARK EXAM QUESTION ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">★ سؤال مقالي بنمط امتحانات الوزارة • [6 درجات]</span>
+        <span class="lang-en-only">Official Exam Style Question &bull; [6 Marks]</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">سؤال مقالي وزاري: هندسة صفحة البحث في المكتبة 🏛️</span>
+        <span class="lang-en-only">Ministry Exam Question: Engineering a Library Search Page</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">سؤال مقالي شامل يربط بين نواتج التعلم الثلاثة وفق توزيع درجات نموذج التصحيح:</span>
+        <span class="lang-en-only">Comprehensive essay question testing triad integration per official rubric:</span>
+      </p>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">EXAM QUESTION &bull; 6 MARKS</span>
+          <span class="q-points">الكتاب المدرسي ص 65</span>
+        </div>
+        <div class="q-text" style="font-size:1.18rem;">
+          <div class="lang-ar-only">
+            «اشرح كيف تُسهم كل من لغات <code class="code-tag">HTML</code> و <code class="code-tag">CSS</code> و <code class="code-tag">JavaScript</code> في بناء صفحة ويب لمكتبة: تعرض قائمة بالكتب، وتظهر بمظهر جذاب ومنسق، وتقوم بتصفية وفلترة نتائج الكتب لحظياً أثناء كتابة المستخدم في مربع البحث. <strong>[6 درجات]</strong>
+            <br><em>(أشر بالتفصيل إلى: البنية Structure، المظهر Appearance، والسلوك Behavior).</em>»
+          </div>
+          <div class="lang-en-only">
+            "Explain how HTML, CSS, and JavaScript each contribute to a library page that lists books, is styled, and filters the results as the user types. <strong>[6 Marks]</strong> (Refer to: structure, appearance, behavior)."
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-exam-6m')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-exam-6m">
+          <div class="lang-ar-only">
+            <strong>توزيع الدرجات ونموذج الإجابة المعتمد (2 + 2 + 2 = 6 درجات):</strong>
+            <br><br>1. <strong>البنية &bull; HTML [درجتان]:</strong>
+            <br>تبني هيكل عناصر الصفحة؛ توفر حقل الإدخال للبحث <code>&lt;input type="search"&gt;</code>، وعنوان الصفحة الرئيسي <code>&lt;h1&gt;</code>، وقائمة حاويات لعرض بطاقات الكتب <code>&lt;article&gt;</code> مع أسماء المؤلفين وأغلفتها.
+            <br><br>2. <strong>المظهر &bull; CSS [درجتان]:</strong>
+            <br>تحدد التنسيق البصري الجمالي؛ توزيع بطاقات الكتب في شبكة مرنة متجاوبة (Responsive Grid)، وضبط ألوان النصوص والخلفيات، وتنسيق حقل البحث وظلال الأزرار بما يتكيف مع شاشات الهواتف وأجهزة الكمبيوتر.
+            <br><br>3. <strong>السلوك &bull; JavaScript [درجتان]:</strong>
+            <br>تضيف التفاعل والمنطق البرمجي الحي؛ تستمع لحدث الكتابة <code>input</code> في مربع البحث، وتقارن الحروف المدخلة بأسماء الكتب لحظياً، وتقوم بتحديث قائمة الكتب على الشاشة وإخفاء الكتب غير المتطابقة فوراً دون إعادة تحميل الصفحة!
+          </div>
+          <div class="lang-en-only">
+            <strong>Official Model Answer & Rubric [2 + 2 + 2 = 6 Marks]:</strong>
+            <br>1. <strong>Structure &bull; HTML [2 Marks]:</strong> Builds elements: search input field, headings, and containers holding book cards, titles, and thumbnails.
+            <br>2. <strong>Appearance &bull; CSS [2 Marks]:</strong> Specifies visual presentation: responsive grid layout, typography, margins, colors, and adapts across PC and smartphone screens.
+            <br>3. <strong>Behavior &bull; JavaScript [2 Marks]:</strong> Adds dynamic logic: listens to keystroke events in the input box, filters books against search terms, and mutates DOM elements live without full page reload.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 24: TRY 1 ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">★ تمرين تطبيقي • جرّب بنفسك (1)</span>
+        <span class="lang-en-only">Ministry Curriculum Practice 1</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">جرّب بنفسك (1): ضبط المصطلحات والوظائف 🎯</span>
+        <span class="lang-en-only">Try It Yourself (1): Key Terminology & Functions</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">أجب شفهياً على السبورة الذكية، ثم اضغط على زر المعلم للتأكد من صياغتك الدقيقة:</span>
+        <span class="lang-en-only">Answer verbally on the board, then reveal the approved textbook phrasing:</span>
+      </p>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">PRACTICE 1 &bull; 4 QUESTIONS</span>
+          <span class="q-points">الكتاب المدرسي ص 65</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            1. ما التكنولوجيا المسؤولة عن بناء هيكل وبنية صفحة الويب؟ وما تشبيهها المعماري؟<br>
+            2. ما الفرق الجوهري بين تأثير لغة CSS وتأثير لغة JavaScript على الصفحة؟<br>
+            3. اذكر فائدتين رئيسيتين لاستخدام HTML الدلالي (Semantic HTML).<br>
+            4. ما المقصود بنهج "الأولوية للجوال" (Mobile-First) ولماذا أصبح توجهاً عالمياً في 2026؟
+          </div>
+          <div class="lang-en-only">
+            1. What technology defines structure, and what is its architectural analogy?<br>
+            2. What is the fundamental difference between CSS and JavaScript's impact on a page?<br>
+            3. State two primary benefits of Semantic HTML.<br>
+            4. What is Mobile-First design, and why is it essential as of 2026?
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-try-1')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-try-1">
+          <div class="lang-ar-only">
+            <strong>الإجابات النموذجية المعتمدة:</strong>
+            <br>1. <strong>لغة HTML:</strong> تبني الهيكل وتصف العناصر. تشبيهها: <strong>إطار وهيكل المبنى</strong>.
+            <br>2. <strong>الفرق:</strong> CSS تحدد <strong>المظهر البصري الساكن</strong> (ديكور وألوان)، بينما JavaScript تحدد <strong>السلوك والتفاعل الديناميكي</strong> وتحديث الشاشة الجزئي.
+            <br>3. <strong>الفائدتان:</strong> (أ) <strong>إمكانية الوصول (Accessibility):</strong> مساعدة قارئات الشاشة للمكفوفين. (ب) <strong>تحسين محركات البحث (SEO):</strong> مساعدة Google على تصدر الصفحة بنتائج البحث.
+            <br>4. <strong>Mobile-First:</strong> البدء بتصميم واجهة الهاتف الذكي أولاً من مرحلة التخطيط ثم التوسع للشاشات الكبرى، لأن غالبية زيارات الإنترنت عالمياً في 2026 تتم عبر الهواتف الذكية.
+          </div>
+          <div class="lang-en-only">
+            <strong>Model Answers:</strong>
+            <br>1. <strong>HTML:</strong> Skeleton of page; analogy: frame of a building.
+            <br>2. <strong>CSS vs JS:</strong> CSS styles static appearance; JS governs dynamic interactivity and runtime updates.
+            <br>3. <strong>Two Benefits:</strong> Accessibility for screen readers + SEO indexing for search engines.
+            <br>4. <strong>Mobile-First:</strong> Prioritizing small mobile screen layout from the initial design phase because smartphone usage dominates web traffic in 2026.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 25: TRY 2 ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">★ تدريب تحليلي • جرّب بنفسك (2)</span>
+        <span class="lang-en-only">Ministry Curriculum Practice 2</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">جرّب بنفسك (2): فحص أطر العمل وتحليل المشتتات 🔍</span>
+        <span class="lang-en-only">Try It Yourself (2): Framework Analysis & Distractor Dissection</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">ميز بين الوظيفة الحقيقية لإطار العمل والادعاءات المضللة شائعة الحدوث:</span>
+        <span class="lang-en-only">Differentiate between genuine framework roles and misleading claims:</span>
+      </p>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">PRACTICE 2 &bull; FRAMEWORK ANALYSIS</span>
+          <span class="q-points">الكتاب المدرسي ص 66</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            <strong>قضية للنقاش:</strong> «ادعى أحد الطلاب أنه بمجرد تعلمه إطار عمل مثل React أو Vue، فلن يعود بحاجة نهائياً إلى تعلم أو كتابة أكواد HTML و CSS. فهل ادعاؤه صحيح هندسياً؟ وما الإطار الذي طوّرته شركة Meta؟ وما الإطار المتميز بآليات تسريع عرض الصفحات؟»
+          </div>
+          <div class="lang-en-only">
+            <strong>Debate:</strong> "A student claimed that by learning React or Vue, they never need to learn or write HTML and CSS again. Is this technically true? Which framework was created by Meta? Which speeds page display?"
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-try-2')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-try-2">
+          <div class="lang-ar-only">
+            <strong>التحليل الهندسي المعتمد:</strong>
+            <br>&bull; <strong>الادعاء خاطئ ومضلل تماماً (✕):</strong> أطر العمل مثل React و Vue مبنية ومصممة خصيصاً لتوليد وتنسيق لغات الويب القياسية (HTML و CSS و JavaScript). المتصفح لا يفهم سوى هذه اللغات الثلاث، وكل مكون في React يحتوي بداخله على هيكل HTML وتنسيق CSS.
+            <br>&bull; <strong>الإطار الذي طوّرته Meta:</strong> هو <strong>React</strong> (ملائم للتطبيقات الكبرى والتحديث الجزئي).
+            <br>&bull; <strong>الإطار الذي يتميز ببنية بسيطة وبناء تدريجي:</strong> هو <strong>Vue</strong>.
+            <br>&bull; <strong>الإطار الذي يسرع عرض الصفحات ومبني فوق React:</strong> هو <strong>Next.js</strong>.
+          </div>
+          <div class="lang-en-only">
+            <strong>Approved Engineering Analysis:</strong>
+            <br>&bull; <strong>Claim is False (x):</strong> Frameworks do not replace native web technologies; they assemble and render HTML, CSS, and JS under the hood. Browsers exclusively execute these standards.
+            <br>&bull; <strong>Meta Framework:</strong> <strong>React</strong> (large scale, partial update).
+            <br>&bull; <strong>Simple & Incremental:</strong> <strong>Vue</strong>.
+            <br>&bull; <strong>Speeding page display built on React:</strong> <strong>Next.js</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 26: THINK AS AN ENGINEER ================= -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge">
+        <span class="lang-ar-only">⚙️ تحدي هندسي تطبيقي • فكّر كمهندس</span>
+        <span class="lang-en-only">Engineering Problem Solving &bull; Think as an Engineer</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">فكر كمهندس: هندسة بوابة نادي الابتكار المدرسي 🛠️</span>
+        <span class="lang-en-only">Think as an Engineer: Architecture of School Innovation Club</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">طُلب من مهندس الواجهة الأمامية تصميم بوابة المشروعات وفق المتطلبات الرسمية (الكتاب ص 66):</span>
+        <span class="lang-en-only">The frontend engineer is tasked with building the portal per official specs (Page 66):</span>
+      </p>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">THINK AS AN ENGINEER</span>
+          <span class="q-points">الكتاب المدرسي ص 66</span>
+        </div>
+        <div class="q-text" style="font-size:1.18rem;">
+          <div class="lang-ar-only">
+            «تريد مدرستك إطلاق بوابة لعرض مشروعات الطلاب وابتكاراتهم. بصفتك مهندس البرمجيات، حدد كيف توظف التقنيات الثلاث وأحدث المفاهيم لتحقيق المعايير الآتية:
+            <br>1. <strong>إمكانية وصول الطلاب المكفوفين:</strong> كيف تجعل برامج قراءة الشاشة تقرأ عنوان ووصف كل مشروع بدقة؟
+            <br>2. <strong>تصفح الطلاب في الحافلة عبر هواتفهم:</strong> كيف تضمن عدم تشوه الصفحة وتناسق أبعاد الصور والخطوط؟
+            <br>3. <strong>التصويت التفاعلي المباشر:</strong> كيف تُمكّن الزائر من الضغط على زر "إعجاب" ورؤية العداد يزيد فوراً دون وميض أو إعادة تحميل؟»
+          </div>
+          <div class="lang-en-only">
+            "Your school is launching a student project portal. As software engineer, architect the frontend to satisfy:
+            <br>1. <strong>Accessibility for blind students:</strong> How will screen readers parse project info?
+            <br>2. <strong>Mobile browsing on the bus:</strong> How will you prevent broken layouts on phones?
+            <br>3. <strong>Live interactive voting:</strong> How will like counts increment in real time without page reload?"
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-engineer-portal')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-engineer-portal">
+          <div class="lang-ar-only">
+            <strong>التقرير الهندسي المعتمد (الروشتة المعمارية):</strong>
+            <br>1. <strong>معيار المكفوفين (HTML الدلالي):</strong> استخدام وسوم دلالية صريحة؛ وسم <code>&lt;header&gt;</code> لاسم النادي، ووسم <code>&lt;nav&gt;</code> لروابط الأقسام، ووسم <code>&lt;article&gt;</code> لكل بطاقة مشروع ابتكاري مع عنوان <code>&lt;h2&gt;</code>، فيستطيع قارئ الشاشة قراءة اسم المشروع ومبتكره مباشرة.
+            <br>2. <strong>معيار الهواتف (التصميم المتجاوب & Mobile-First):</strong> تطبيق قواعد CSS المتجاوبة عبر استعلامات الوسائط (Media Queries) وتقنيات Grid/Flexbox، مع إعطاء الأولوية لشاشات الهواتف من البداية لضمان تصفح مريح باللمس.
+            <br>3. <strong>معيار التصويت (JavaScript والتحديث الجزئي):</strong> ربط زر التصويت بحدث نقر <code>click</code> في JavaScript يُرسل الصوت ويُحدّث عداد المشروع المعني فقط داخل شجرة الـ DOM لحظياً دون الحاجة لإعادة تحميل الصفحة!
+          </div>
+          <div class="lang-en-only">
+            <strong>Engineering Specification Blueprint:</strong>
+            <br>1. <strong>Accessibility (Semantic HTML):</strong> Enclosing each project inside an <code>&lt;article&gt;</code> tag with meaningful <code>&lt;h2&gt;</code> headings allows screen readers to announce project details cleanly.
+            <br>2. <strong>Mobile Support (Responsive & Mobile-First):</strong> Designing mobile-first using flexible CSS grids and media queries guarantees touch-friendly sizing on mobile buses.
+            <br>3. <strong>Live Voting (JavaScript DOM Update):</strong> Binding click events to async JS handlers mutates the specific like-counter element without triggering a whole page reload.
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 27: IN A NEW CONTEXT ================= -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🌐 نقل أثر التعلم • في سياق جديد</span>
+        <span class="lang-en-only">Transfer of Learning &bull; SEO Case Study</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">في سياق جديد: المنصة الإخبارية وتصدر محركات البحث 📰</span>
+        <span class="lang-en-only">In a New Context: A Breaking News Platform & SEO</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">استثمر مهاراتك الهندسية لإنقاذ موقع إخباري مصري يعاني من تراجع الزيارات (ص 66):</span>
+        <span class="lang-en-only">Deploy your engineering expertise to rescue a major news portal facing SEO decline:</span>
+      </p>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">NEW CONTEXT &bull; BREAKING NEWS</span>
+          <span class="q-points">الكتاب المدرسي ص 66</span>
+        </div>
+        <div class="q-text" style="font-size:1.18rem;">
+          <div class="lang-ar-only">
+            «قام مطور مبتدئ ببناء موقع صحيفة إخبارية كبرى باستخدام وسوم <code>&lt;div&gt;</code> عامة في كل مكان، وكانت الصفحة غير متجاوبة:
+            <br>&bull; <strong>المشكلة 1:</strong> تراجع ترتيب أخبار الموقع العاجلة في محرك بحث Google لأن خوارزميات الفهرسة لم تعد تميز المقال الإخباري عن الإعلانات الجانبية!
+            <br>&bull; <strong>المشكلة 2:</strong> شكاوى ملايين القراء من صعوبة تصفح الأخبار على هواتفهم الذكية بسبب تداخل النصوص والأزرار.
+            <br><strong>بصفتك كبير مهندسي الويب:</strong> ما هي خطتك التقنية الفورية لإعادة هيكلة الواجهة الأمامية وإنقاذ المنصة؟»
+          </div>
+          <div class="lang-en-only">
+            "A news website was built using generic <code>&lt;div&gt;</code> tags without responsive design. Google rankings dropped because crawlers cannot distinguish articles from ads, and mobile readers complain of broken layouts. As lead engineer, what is your architectural prescription?"
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-context-news')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-context-news">
+          <div class="lang-ar-only">
+            <strong>خطة العلاج الهندسي الفورية:</strong>
+            <br>1. <strong>إعادة الهيكلة بـ HTML الدلالي (Semantic Refactor):</strong> استبدال الصناديق العشوائية بوسوم <code>&lt;main&gt;</code> للكتلة الرئيسية، ووسم <code>&lt;article&gt;</code> لكل خبر عاجل، ووسم <code>&lt;time&gt;</code> لتوقيت النشر، ووسم <code>&lt;aside&gt;</code> للإعلانات. النتيجة: يتعرف Google فوراً على الخبر الرئيسي وتوقيته ويتصدر نتائج الأخبار فوراً!
+            <br>2. <strong>التحول الكامل لنهج Mobile-First:</strong> إعادة بناء CSS انطلاقاً من شاشات الهواتف الذكية مع ضبط أحجام الخطوط لتكون مريحة وتكبير أزرار المشاركة لتلائم لمس الإبهام بسلاسة.
+            <br>3. <strong>استخدام إطار Next.js:</strong> تسريع عرض الأخبار العاجلة بآليات التصيير السريع من جانب الخادم (Server-Side Rendering) لفتح المقال في أقل من ثانية!
+          </div>
+          <div class="lang-en-only">
+            <strong>The Lead Architect Prescription:</strong>
+            <br>1. <strong>Semantic HTML Migration:</strong> Replace divs with <code>&lt;article&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;time&gt;</code>, and <code>&lt;aside&gt;</code> so Google News bots index primary reporting with priority.
+            <br>2. <strong>Mobile-First Styling:</strong> Refactor responsive CSS starting from small smartphone viewports with legible typography and thumb-friendly buttons.
+            <br>3. <strong>Next.js Deployment:</strong> Leverage SSR mechanisms to deliver blazing-fast page loads under 1 second!
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SLIDE 28: EXERCISES 2 & 3 + GOLDEN SUMMARY ================= -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🌟 التمارين الرسمية والخلاصة الذهبية</span>
+        <span class="lang-en-only">Textbook Exercises &bull; Golden Takeaways</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تمارين الكتاب المقررة والخلاصة الذهبية للدرس 🏆</span>
+        <span class="lang-en-only">Official Exercises 2 & 3 &bull; Lesson 3-3 Master Summary</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">تمارين نهاية الدرس الرسمية من كتاب الوزارة ص 67 والروشتة الهندسية المتكاملة:</span>
+        <span class="lang-en-only">Official end-of-lesson exercises from Page 67 and the comprehensive master summary:</span>
+      </p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-bottom:1rem;">
+        <!-- Exercise 2 -->
+        <div class="question-card" style="margin-bottom:0;">
+          <div class="question-header">
+            <span class="q-badge">EXERCISE 2 &bull; إكمال الفراغات</span>
+            <span class="q-points">الكتاب ص 67</span>
+          </div>
+          <div class="q-text" style="font-size:1.1rem; line-height:1.6;">
+            1. لغة ... مسؤولة عن بنية وهيكل الصفحة.<br>
+            2. لغة ... مسؤولة عن تحديد المظهر والألوان.<br>
+            3. لغة ... تضيف التفاعل والاستجابة عند النقر.<br>
+            4. مفهوم ... يعني تكيف تخطيط الصفحة تلقائياً مع الشاشات.
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('q-ex-2-u3l3')">
+            <span>كشف الإجابة 👁️</span>
+          </button>
+          <div class="reveal-answer" id="q-ex-2-u3l3">
+            <strong>1.</strong> HTML &nbsp;|&nbsp; <strong>2.</strong> CSS &nbsp;|&nbsp; <strong>3.</strong> JavaScript &nbsp;|&nbsp; <strong>4.</strong> التصميم المتجاوب (Responsive Design)
+          </div>
+        </div>
+
+        <!-- Exercise 3 -->
+        <div class="question-card" style="margin-bottom:0;">
+          <div class="question-header">
+            <span class="q-badge">EXERCISE 3 &bull; تصنيف المهام</span>
+            <span class="q-points">الكتاب ص 67</span>
+          </div>
+          <div class="q-text" style="font-size:1.1rem; line-height:1.6;">
+            صنف المهام إلى (HTML / CSS / JS):<br>
+            &bull; تغيير لون الزر عند الوقوف عليه: [ ... ]<br>
+            &bull; إضافة حقل إدخال للبريد الإلكتروني: [ ... ]<br>
+            &bull; التحقق من صحة البريد قبل الإرسال: [ ... ]<br>
+            &bull; <em>سؤال:</em> لماذا نعتمد نهج Mobile-First في 2026؟
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('q-ex-3-u3l3')">
+            <span>كشف الإجابة 👁️</span>
+          </button>
+          <div class="reveal-answer" id="q-ex-3-u3l3">
+            &bull; لون الزر عند التحويم: <strong>CSS</strong><br>
+            &bull; إضافة حقل الإدخال: <strong>HTML</strong><br>
+            &bull; التحقق من صحة البيانات: <strong>JavaScript</strong><br>
+            &bull; سبب Mobile-First: لأن غالبية زيارات الإنترنت عالمياً تتم عبر الهواتف الذكية.
+          </div>
+        </div>
+      </div>
+
+      <!-- Golden Summary Card -->
+      <div style="background:var(--ink); color:#fff; border:2px solid var(--lime); border-radius:14px; padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <div style="color:var(--lime); font-family:var(--font-mono); font-weight:700; font-size:1rem; margin-bottom:0.3rem;">
+            THE FRONTEND MASTER ARCHITECTURE 🚀
+          </div>
+          <div style="font-size:1.05rem; line-height:1.6; color:#E5E7EB;">
+            <strong>HTML (البنية)</strong> + <strong>CSS (المظهر والتجاوب)</strong> + <strong>JavaScript (السلوك التفاعلي)</strong> + <strong>أطر العمل (الكفاءة وسرعة البناء)</strong>.
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <div style="background:var(--lime); color:var(--ink); font-weight:700; padding:0.35rem 1rem; border-radius:8px; font-family:var(--font-mono); font-size:1rem;">
+            م/ أحمد عبدالمجيد &bull; 01552136249
+          </div>
+          <button class="btn-reveal" onclick="goToSlide(1)" style="margin:0; padding:0.4rem 1rem; background:transparent; color:#fff; border-color:#fff;">
+            البداية ↺
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= BOTTOM DECK FOOTER ================= -->
+  <footer class="deck-footer">
+    <div class="footer-left">
+      <div class="slide-counter">
+        <span id="currentSlideNum">01</span>
+        <span>/</span>
+        <span id="totalSlideNum">28</span>
+      </div>
+      <div style="color:var(--ink-muted); font-size:0.85rem;" class="lang-ar-only">
+        أساسيات تقنية الواجهة الأمامية &bull; 3-3
+      </div>
+      <div style="color:var(--ink-muted); font-size:0.85rem;" class="lang-en-only">
+        Fundamentals of Frontend Technology &bull; 3-3
+      </div>
+    </div>
+
+    <div class="footer-center">
+      <button class="btn-nav" id="btnPrev" title="الشريحة السابقة (السهم الأيمن &rarr;)">
+        <span>السابق</span>
+        <span>&rarr;</span>
+      </button>
+      <button class="btn-nav" id="btnNext" title="الشريحة التالية (السهم الأيسر &larr; أو المسافة)">
+        <span>&larr;</span>
+        <span>التالي</span>
+      </button>
+    </div>
+
+    <div class="footer-right">
+      <button class="btn-quiet" onclick="window.print()" title="طباعة العرض كملف PDF">🖨️ <span>طباعة PDF</span></button>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL: SLIDE OVERVIEW (INDEX) ================= -->
+  <div class="modal-overlay" id="overviewModal">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2>📑 فهرس شرائح الحصة (28 محطة تفاعلية)</h2>
+        <button class="btn-close-modal" onclick="closeOverviewModal()">&times;</button>
+      </div>
+      <div class="modal-scroll">
+        <div class="overview-grid" id="overviewGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CINEMA & SIMULATOR LAB ================= -->
+  <div class="modal-overlay" id="theaterModal">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2>🎬 سينما الحصة ومعمل المحاكيات التفاعلية (Off-line Lab)</h2>
+        <button class="btn-close-modal" onclick="closeTheaterModal()">&times;</button>
+      </div>
+      <div class="modal-scroll">
+        <div style="margin-bottom:1.5rem;">
+          <h3 style="font-size:1.3rem; margin-bottom:0.5rem; color:var(--ink);">🎯 اختبار المهارات السريع على السبورة الذكية:</h3>
+          <p style="font-size:1.05rem; color:var(--ink-muted); margin-bottom:1rem;">
+            استدعِ أحد الطلاب إلى السبورة لاختيار تصنيف الطرق ورموز الحالة مباشرة:
+          </p>
+
+          <div class="quiz-container">
+            <div class="quiz-header">
+              <span style="font-family:var(--font-mono); font-size:0.9rem; font-weight:700;">CHALLENGE LAB</span>
+              <span class="quiz-score-badge" id="quizScoreText">النقاط: 0 / 5</span>
+            </div>
+
+            <div class="quiz-task-card">
+              <div class="quiz-task-prompt" id="quizTaskPrompt">العملية المطلوبة على الويب:</div>
+              <div class="quiz-task-title" id="quizTaskTitle">إرسال اسم المستخدم وكلمة المرور في صفحة الدخول</div>
+            </div>
+
+            <div class="quiz-choices-grid" id="quizChoicesGrid">
+              <!-- Choices rendered by JS -->
+            </div>
+
+            <div class="quiz-feedback" id="quizFeedback"></div>
+
+            <div style="text-align:center; margin-top:0.75rem;">
+              <button class="btn-reveal" onclick="nextQuizTask()">السؤال التالي &larr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightboxImg" src="" alt="Zoomed view" onclick="event.stopPropagation()">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // State Variables
+    let currentSlide = 1;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let isLangEn = false;
+
+    // Elements
+    const curNumEl = document.getElementById('currentSlideNum');
+    const totNumEl = document.getElementById('totalSlideNum');
+    totNumEl.textContent = String(totalSlides).padStart(2, '0');
+
+    // Thinking Path Mapping
+    const stepMap = {
+      'question': 'tp-question',
+      'think': 'tp-think',
+      'explore': 'tp-explore',
+      'solve': 'tp-solve',
+      'build': 'tp-build'
+    };
+
+    function updateSlide() {
+      slides.forEach((s, idx) => {
+        if (idx === currentSlide - 1) {
+          s.classList.add('active');
+          // Update Thinking Path Header
+          const step = s.getAttribute('data-step') || 'explore';
+          Object.values(stepMap).forEach(id => {
+            document.getElementById(id).classList.remove('active');
+          });
+          if (stepMap[step]) {
+            document.getElementById(stepMap[step]).classList.add('active');
+          }
+        } else {
+          s.classList.remove('active');
+        }
+      });
+
+      curNumEl.textContent = String(currentSlide).padStart(2, '0');
+      document.getElementById('deckStage').scrollTop = 0;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(num) {
+      if (num >= 1 && num <= totalSlides) {
+        currentSlide = num;
+        updateSlide();
+        closeOverviewModal();
+      }
+    }
+
+    // Question Reveal Toggle
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('revealed');
+      }
+    }
+
+    // Language Toggle
+    function setLanguage(lang) {
+      if (lang === 'en') {
+        document.body.classList.add('is-lang-en');
+        document.getElementById('btnLangEn').classList.add('active');
+        document.getElementById('btnLangAr').classList.remove('active');
+        isLangEn = true;
+      } else {
+        document.body.classList.remove('is-lang-en');
+        document.getElementById('btnLangAr').classList.add('active');
+        document.getElementById('btnLangEn').classList.remove('active');
+        isLangEn = false;
+      }
+      renderQuizTask();
+    }
+
+    // Lightbox Controls
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+    }
+
+    // Overview Index Modal
+    function toggleOverview() {
+      const modal = document.getElementById('overviewModal');
+      if (modal.classList.contains('open')) {
+        closeOverviewModal();
+      } else {
+        buildOverviewGrid();
+        modal.classList.add('open');
+      }
+    }
+
+    function closeOverviewModal() {
+      document.getElementById('overviewModal').classList.remove('open');
+    }
+
+    function buildOverviewGrid() {
+      const grid = document.getElementById('overviewGrid');
+      grid.innerHTML = '';
+      slides.forEach((s, idx) => {
+        const titleEl = s.querySelector('.slide-title');
+        let titleText = titleEl ? titleEl.innerText.replace(/\n/g, ' ') : `شريحة ${idx + 1}`;
+        if (titleText.length > 40) titleText = titleText.substring(0, 40) + '...';
+
+        const tile = document.createElement('div');
+        tile.className = 'overview-tile';
+        tile.onclick = () => goToSlide(idx + 1);
+        tile.innerHTML = `
+          <div class="overview-num">محطة #${String(idx + 1).padStart(2, '0')}</div>
+          <div class="overview-title">${titleText}</div>
+        `;
+        grid.appendChild(tile);
+      });
+    }
+
+    // Theater / Sim Modal
+    function openTheaterModal() {
+      document.getElementById('theaterModal').classList.add('open');
+      renderQuizTask();
+    }
+
+    function closeTheaterModal() {
+      document.getElementById('theaterModal').classList.remove('open');
+    }
+
+    // =========================================================
+    // SIMULATOR 1 LOGIC: PACKET INSPECTOR
+    // =========================================================
+    let currentSimScenario = 1;
+    const simScenarios = [
+      {
+        num: 1,
+        title: 'Load Home Page',
+        method: 'METHOD: GET',
+        packet: 'GET /index.html',
+        status: 'STATUS: 200 OK',
+        req: 'GET /index.html HTTP/1.1\nHost: nile-robotics.edu.eg\nUser-Agent: Chrome/120.0',
+        res: 'HTTP/1.1 200 OK\nContent-Type: text/html; charset=UTF-8\nContent-Length: 4096 bytes',
+        desc: 'نجاح: استرجع المتصفح كود صفحة الويب بنجاح!'
+      },
+      {
+        num: 2,
+        title: 'Submit Login Credentials',
+        method: 'METHOD: POST [TLS]',
+        packet: 'POST /api/auth 🔒',
+        status: 'STATUS: 200 OK',
+        req: 'POST /api/auth/login HTTP/1.1\nHost: nile-robotics.edu.eg\nContent-Type: application/json\n\n{"user":"karim","pass":"*****"}',
+        res: 'HTTP/1.1 200 OK\nSet-Cookie: session_token=xyz987\nContent-Type: application/json\n\n{"status":"authenticated"}',
+        desc: 'أمان وتشفير: أُرسلت بيانات الدخول بأمان عبر HTTPS!'
+      },
+      {
+        num: 3,
+        title: 'Missing Page URL',
+        method: 'METHOD: GET',
+        packet: 'GET /old-rules',
+        status: 'STATUS: 404 NOT FOUND',
+        req: 'GET /tournament-rules-2022.html HTTP/1.1\nHost: nile-robotics.edu.eg',
+        res: 'HTTP/1.1 404 Not Found\nContent-Type: text/html\n\n<h1>404 Page Not Found</h1>',
+        desc: 'تنبيه: الرابط المطلوب غير موجود بالخادم (خطأ عميل)!'
+      },
+      {
+        num: 4,
+        title: 'Database Server Crash',
+        method: 'METHOD: GET',
+        packet: 'GET /api/database',
+        status: 'STATUS: 500 SERVER ERROR',
+        req: 'GET /api/scores/live HTTP/1.1\nHost: nile-robotics.edu.eg',
+        res: 'HTTP/1.1 500 Internal Server Error\nContent-Type: application/json\n\n{"error":"DB Connection Timeout"}',
+        desc: 'انهيار: السيرفر واجه مشكلة برمجية داخلية تمنع الإجابة!'
+      }
+    ];
+
+    function setSimScenario(num) {
+      currentSimScenario = num;
+      document.querySelectorAll('.btn-sim-preset').forEach((btn, idx) => {
+        if (idx === num - 1) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+
+      const sc = simScenarios[num - 1];
+      document.getElementById('simClientMethod').textContent = sc.method;
+      document.getElementById('simServerStatus').textContent = sc.status;
+      document.getElementById('simPacket').textContent = sc.packet;
+      document.getElementById('simReqText').textContent = sc.req;
+      document.getElementById('simResText').textContent = sc.res;
+      document.getElementById('simStatusBadge').textContent = 'SCENARIO LOADED';
+      document.getElementById('simStatusBadge').style.color = 'var(--lime)';
+    }
+
+    function runSimDispatch() {
+      const packet = document.getElementById('simPacket');
+      const badge = document.getElementById('simStatusBadge');
+      const clientBox = document.getElementById('simClientBox');
+      const serverBox = document.getElementById('simServerBox');
+
+      clientBox.classList.add('highlight');
+      badge.textContent = 'TRANSMITTING REQUEST...';
+      badge.style.color = '#38BDF8';
+
+      packet.style.display = 'block';
+      packet.style.left = '10%';
+      packet.style.right = 'auto';
+
+      setTimeout(() => {
+        packet.style.left = '75%';
+      }, 50);
+
+      setTimeout(() => {
+        clientBox.classList.remove('highlight');
+        serverBox.classList.add('highlight');
+        badge.textContent = 'SERVER PROCESSING & RETURNING...';
+        badge.style.color = '#A3E635';
+
+        setTimeout(() => {
+          serverBox.classList.remove('highlight');
+          badge.textContent = 'CYCLE COMPLETED: ' + simScenarios[currentSimScenario - 1].status;
+          packet.style.display = 'none';
+        }, 800);
+      }, 700);
+    }
+
+    // =========================================================
+    // SIMULATOR 2 LOGIC: API & JSON STUDIO
+    // =========================================================
+    const apiPresets = {
+      weather: {
+        method: 'GET',
+        display: `{\n  "service": "Egyptian Meteorological Authority API",\n  "status": "success",\n  "http_code": 200,\n  "data": {\n    "city": "Alexandria",\n    "temperature": "24°C",\n    "condition": "Clear Sky",\n    "humidity": "62%",\n    "forecast_summary": "Ideal conditions for outdoor robotics competition!"\n  }\n}`
+      },
+      timetable: {
+        method: 'GET',
+        display: `{\n  "school_system": "Ministry Smart School Portal",\n  "academic_year": "2025/2026",\n  "grade": "Second Secondary",\n  "today_schedule": [\n    {"period": 1, "subject": "Computer Science & ICT", "room": "Lab 3"},\n    {"period": 2, "subject": "Pure Mathematics", "room": "Class 201"},\n    {"period": 3, "subject": "Physics", "room": "Lab 1"}\n  ]\n}`
+      },
+      login: {
+        method: 'POST',
+        display: `{\n  "auth_status": "SUCCESS_TOKEN_ISSUED",\n  "http_code": 200,\n  "user_profile": {\n    "student_id": "EG-2026-9812",\n    "name": "Karim Mahmoud",\n    "role": "Team Leader",\n    "school": "Mansoura STEM School"\n  },\n  "session_expires_in": "3600s"\n}`
+      }
+    };
+
+    function updateApiPreset() {
+      const sel = document.getElementById('apiEndpointSelect').value;
+      const data = apiPresets[sel];
+      const badge = document.getElementById('apiMethodBadge');
+      badge.textContent = data.method;
+      if (data.method === 'POST') badge.classList.add('post');
+      else badge.classList.remove('post');
+    }
+
+    function sendMockApiRequest() {
+      const sel = document.getElementById('apiEndpointSelect').value;
+      const data = apiPresets[sel];
+      const disp = document.getElementById('apiJsonDisplay');
+      disp.innerHTML = '<span style="color:var(--lime);">// إرسال الطلب عبر HTTPS... استلام حزمة JSON خلال 38ms</span><br>' + data.display;
+    }
+
+    // =========================================================
+    // MINI-GAME: CLASSROOM METHOD & STATUS MASTER
+    // =========================================================
+    const quizTasks = [
+      {
+        prompt: "المسؤول عن توفير هيكل وبنية الصفحة وعناصرها الأساسية:",
+        options: ["HTML", "CSS", "JavaScript", "SQL"],
+        answer: 0,
+        exp: "لغة HTML هي المسؤولة عن بناء شجرة العناصر والهيكل العظمي للموقع (مثل إطار المبنى)."
+      },
+      {
+        prompt: "تنسيق مظهر الصفحة وضبط الألوان والخطوط والتخطيط المتجاوب:",
+        options: ["HTML", "CSS", "JavaScript", "JSON"],
+        answer: 1,
+        exp: "صفحات الأنماط CSS تتحكم في المظهر الجمالي الداخلي والخارجي للموقع."
+      },
+      {
+        prompt: "إضافة السلوك التفاعلي وتحديث أجزاء من الشاشة لحظياً دون إعادة تحميل:",
+        options: ["CSS", "HTML", "JavaScript", "HTTP"],
+        answer: 2,
+        exp: "لغة JavaScript هي المحرك البرمجي المسؤول عن الأحداث والتفاعل الديناميكي."
+      },
+      {
+        prompt: "استخدام وسم <header> و <main> بدلاً من <div> لتحسين محركات البحث وقارئات الشاشة:",
+        options: ["HTML الدلالي (Semantic)", "CSS Grid", "React Hooks", "Babel"],
+        answer: 0,
+        exp: "HTML الدلالي يمنح كل جزء معنى صريحاً يفهمه قارئ الشاشة وخوارزميات Google."
+      },
+      {
+        prompt: "إطار عمل شهير طورته شركة Meta ومناسب للتطبيقات الضخمة بتحديث جزئي فعال:",
+        options: ["Vue", "React", "Next.js", "Django"],
+        answer: 1,
+        exp: "إطار React طورته Meta ويتميز بمكونات قابلة لإعادة الاستخدام وتحديث جزئي فائق السرعة."
+      }
+    ];
+
+    let quizIdx = 0;
+    let quizScore = 0;
+
+    function renderQuizTask() {
+      const task = quizTasks[quizIdx];
+      document.getElementById('quizTaskTitle').textContent = isLangEn ? task.promptEn : task.promptAr;
+      document.getElementById('quizFeedback').textContent = '';
+      const grid = document.getElementById('quizChoicesGrid');
+      grid.innerHTML = '';
+
+      task.choices.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-quiz-choice';
+        btn.textContent = ch;
+        btn.onclick = () => handleQuizAnswer(ch, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(choice, btnEl) {
+      const task = quizTasks[quizIdx];
+      const feedback = document.getElementById('quizFeedback');
+      document.querySelectorAll('.btn-quiz-choice').forEach(b => b.disabled = true);
+
+      if (choice.includes(task.correctChoice)) {
+        btnEl.classList.add('correct');
+        quizScore++;
+        feedback.innerHTML = `🎉 <strong>${isLangEn ? 'Correct!' : 'إجابة ممتازة!'}</strong> ${isLangEn ? task.expEn : task.expAr}`;
+        feedback.style.color = 'var(--lime-dark)';
+      } else {
+        btnEl.classList.add('wrong');
+        feedback.innerHTML = `❌ <strong>${isLangEn ? 'Try Again!' : 'حاول ثانية!'}</strong> ${isLangEn ? task.expEn : task.expAr}`;
+        feedback.style.color = 'var(--danger)';
+      }
+
+      document.getElementById('quizScoreText').textContent = isLangEn ? `Score: ${quizScore} / ${quizTasks.length}` : `النقاط: ${quizScore} / ${quizTasks.length}`;
+    }
+
+    function nextQuizTask() {
+      quizIdx = (quizIdx + 1) % quizTasks.length;
+      renderQuizTask();
+    }
+
+    // Keyboard Listeners
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+
+      if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowRight' || e.key === 'Backspace' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'Home') {
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        goToSlide(totalSlides);
+      } else if (e.key === 'o' || e.key === 'O' || e.key === 'خ') {
+        toggleOverview();
+      } else if (e.key === 'l' || e.key === 'L' || e.key === 'م') {
+        setLanguage(document.body.classList.contains('is-lang-en') ? 'ar' : 'en');
+      } else if (e.key === 'v' || e.key === 'V' || e.key === 'ر') {
+        openTheaterModal();
+      } else if (e.key === 'f' || e.key === 'F' || e.key === 'ب') {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+      } else if (e.key === 'Escape') {
+        closeLightbox();
+        closeOverviewModal();
+        closeTheaterModal();
+      }
+    });
+
+    // Button Click Listeners
+    document.getElementById('btnNext').addEventListener('click', nextSlide);
+    document.getElementById('btnPrev').addEventListener('click', prevSlide);
+    document.getElementById('btnIndex').addEventListener('click', toggleOverview);
+    document.getElementById('btnFull').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    // Initialize Deck
+    
+    // ================= LESSON 3 SIMULATORS =================
+    // Simulator 1: Triad Playground Logic
+    let simHtmlActive = true;
+    let simCssActive = true;
+    let simJsActive = true;
+    let simVotes = 12;
+
+    function toggleSimLayer(layer) {
+      if (layer === 'html') {
+        simHtmlActive = !simHtmlActive;
+        const b = document.getElementById('btn-lab-html');
+        if (b) {
+          b.style.background = simHtmlActive ? 'var(--lime)' : 'var(--bg-subtle)';
+          b.querySelector('span').textContent = '🧱 HTML (البنية): ' + (simHtmlActive ? 'مفعل' : 'معطل');
+        }
+      } else if (layer === 'css') {
+        simCssActive = !simCssActive;
+        const b = document.getElementById('btn-lab-css');
+        if (b) {
+          b.style.background = simCssActive ? 'var(--lime)' : 'var(--bg-subtle)';
+          b.querySelector('span').textContent = '🎨 CSS (المظهر): ' + (simCssActive ? 'مفعل' : 'معطل');
+        }
+      } else if (layer === 'js') {
+        simJsActive = !simJsActive;
+        const b = document.getElementById('btn-lab-js');
+        if (b) {
+          b.style.background = simJsActive ? 'var(--lime)' : 'var(--bg-subtle)';
+          b.querySelector('span').textContent = '⚡ JS (السلوك): ' + (simJsActive ? 'مفعل' : 'معطل');
+        }
+      }
+      applySimState();
+    }
+
+    function applySimState() {
+      const preview = document.getElementById('simLivePreview');
+      if (!preview) return;
+
+      if (!simHtmlActive) {
+        preview.innerHTML = '<div style="padding:2.5rem; text-align:center; color:#999; font-style:italic; font-size:1.1rem;">[الصفحة فارغة تماماً - تم إلغاء هيكل HTML / Document Tree is Empty]</div>';
+        return;
+      }
+
+      let content = `
+        <div id="simInnerCard" style="${simCssActive ? 'background:#FBF9F5; border:2px solid var(--ink); border-radius:10px; padding:1.25rem;' : 'font-family:serif; color:#000;'}">
+          <h3 style="${simCssActive ? 'color:var(--blue); font-size:1.3rem; margin-bottom:0.4rem;' : 'font-size:1.2rem; font-weight:bold; margin-bottom:0.25rem;'}">
+            مكتبة المستقبل للذكاء الاصطناعي 📚
+          </h3>
+          <p style="${simCssActive ? 'color:var(--ink-muted); font-size:1rem; margin-bottom:0.75rem;' : 'margin-bottom:0.5rem;'}">
+            ابحث واستعر أحدث مراجع التكنولوجيا والواجهة الأمامية:
+          </p>
+          <div style="margin-bottom:0.75rem;">
+            <input type="text" id="simSearchInput" placeholder="اكتب اسم الكتاب للتصفية..." oninput="handleSimSearch(event)" style="${simCssActive ? 'width:70%; padding:0.45rem 0.85rem; border:2px solid var(--ink); border-radius:6px; font-size:0.95rem;' : 'border:1px solid #000; padding:2px;'}">
+          </div>
+          <div id="simBookList" style="${simCssActive ? 'display:flex; flex-direction:column; gap:0.4rem; margin-bottom:0.85rem;' : 'margin-bottom:0.5rem;'}">
+            <div class="sim-book-item" style="${simCssActive ? 'background:#fff; border:1px solid var(--gray-border); padding:0.4rem 0.75rem; border-radius:6px;' : 'padding:2px 0;'}">📘 أساسيات تقنية الواجهة الأمامية (2026)</div>
+            <div class="sim-book-item" style="${simCssActive ? 'background:#fff; border:1px solid var(--gray-border); padding:0.4rem 0.75rem; border-radius:6px;' : 'padding:2px 0;'}">📗 هندسة أطر العمل: React و Next.js</div>
+            <div class="sim-book-item" style="${simCssActive ? 'background:#fff; border:1px solid var(--gray-border); padding:0.4rem 0.75rem; border-radius:6px;' : 'padding:2px 0;'}">📙 تصميم تجربة المستخدم والتصميم المتجاوب</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <button onclick="handleSimVote()" style="${simCssActive ? 'background:var(--lime); color:var(--ink); border:2px solid var(--ink); padding:0.4rem 1rem; border-radius:6px; font-weight:700; cursor:pointer;' : 'border:1px solid #000; background:#ddd; padding:2px 6px; cursor:pointer;'}">
+              ❤️ تصويت للكتاب
+            </button>
+            <span id="simVoteCount" style="${simCssActive ? 'font-weight:700; font-family:var(--font-mono); font-size:1.05rem;' : 'font-weight:bold;'}">${simVotes} إعجاب</span>
+          </div>
+        </div>
+      `;
+      preview.innerHTML = content;
+    }
+
+    function handleSimVote() {
+      if (!simJsActive) {
+        alert('⚠️ التفاعل معطل لأن لغة JavaScript غير مفعلة! الأزرار لا تستجيب.');
+        return;
+      }
+      simVotes++;
+      const el = document.getElementById('simVoteCount');
+      if (el) el.textContent = simVotes + ' إعجاب';
+    }
+
+    function handleSimSearch(e) {
+      if (!simJsActive) return;
+      const term = (e.target.value || '').toLowerCase();
+      const items = document.querySelectorAll('.sim-book-item');
+      items.forEach(item => {
+        if (item.textContent.toLowerCase().includes(term)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // Simulator 2: Responsive Viewport Resizer Logic
+    function setSimViewport(device) {
+      const frame = document.getElementById('simViewportFrame');
+      const btnDesk = document.getElementById('btn-vp-desk');
+      const btnTab = document.getElementById('btn-vp-tab');
+      const btnMob = document.getElementById('btn-vp-mob');
+      
+      [btnDesk, btnTab, btnMob].forEach(b => {
+        if (b) {
+          b.style.background = 'var(--lime)';
+          b.style.color = 'var(--ink)';
+        }
+      });
+
+      if (device === 'mobile') {
+        if (frame) frame.style.maxWidth = '375px';
+        if (btnMob) {
+          btnMob.style.background = 'var(--ink)';
+          btnMob.style.color = '#fff';
+        }
+      } else if (device === 'tablet') {
+        if (frame) frame.style.maxWidth = '768px';
+        if (btnTab) {
+          btnTab.style.background = 'var(--ink)';
+          btnTab.style.color = '#fff';
+        }
+      } else {
+        if (frame) frame.style.maxWidth = '100%';
+        if (btnDesk) {
+          btnDesk.style.background = 'var(--ink)';
+          btnDesk.style.color = '#fff';
+        }
+      }
+    }
+
+    updateSlide();
+    applySimState();
+  </script>
+</body>
+</html>

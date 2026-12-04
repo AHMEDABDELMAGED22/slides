@@ -1,0 +1,2955 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طرق تقييم المواقع الإلكترونية (4-3) | م/ أحمد عبدالمجيد</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       NEO-BRUTALIST BRAND SYSTEM (70% QUIET TECH / 30% MENTOR)
+       ========================================== */
+    :root {
+      --bg-base: #F5F1E8;          /* Warm Off-White */
+      --bg-surface: #FFFFFF;       /* Pure white card surface */
+      --bg-subtle: #EFEAE0;        /* Secondary warm surface */
+      --ink: #111318;              /* Deep technical ink */
+      --ink-muted: #575D68;        /* Secondary text */
+      --gray-border: #DCD5C8;      /* Structural borders */
+      --lime: #C7F36B;             /* Signature Electric Lime */
+      --lime-dark: #8DB82C;        /* Contrast lime for borders */
+      --accent-warm: #FDE047;      /* Warm golden accent */
+      --accent-danger: #EF4444;    /* Danger alert accent */
+      --accent-blue: #38BDF8;      /* Interactive blue accent */
+      --shadow-solid: 4px 4px 0px var(--ink);
+      --shadow-hover: 6px 6px 0px var(--ink);
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* English / Languages Mode Rules */
+    body.is-lang-en {
+      direction: ltr;
+      text-align: left;
+    }
+
+    body.is-lang-en .slide {
+      text-align: left;
+    }
+
+    body.is-lang-en table.data-table {
+      text-align: left;
+    }
+
+    body.is-lang-en table.data-table th,
+    body.is-lang-en table.data-table td {
+      border-left: none;
+      border-right: 1px solid var(--gray-border);
+    }
+
+    body.is-lang-en table.data-table th:last-child,
+    body.is-lang-en table.data-table td:last-child {
+      border-right: none;
+    }
+
+    body.is-lang-en .reveal-answer {
+      border-right: none;
+      border-left: 5px solid var(--lime-dark);
+    }
+
+    body.is-lang-en .story-character-tag {
+      right: auto;
+      left: 2rem;
+    }
+
+    .term-en-tag {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      font-weight: 700;
+      background: #F0FDF4;
+      border: 1.5px solid var(--lime-dark);
+      color: var(--ink);
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 0 0.15rem;
+    }
+
+    /* TOP BRAND NAVIGATION BAR */
+    header.brand-nav {
+      height: 64px;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #000;
+      object-fit: cover;
+    }
+
+    .brand-text h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      display: block;
+    }
+
+    /* THINKING PATH STEPPER */
+    .thinking-path {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      padding: 0.25rem 0.5rem;
+      border-radius: 12px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .tp-step {
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      color: var(--ink-muted);
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+    }
+
+    .tp-step.active {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .tp-sep {
+      color: var(--gray-border);
+      font-size: 0.8rem;
+    }
+
+    /* NAV CONTROLS & SWITCHERS */
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.35rem 0.75rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .lang-switcher:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .lang-switcher:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .btn-nav-action {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav-action:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    /* ==========================================
+       STAGE & SLIDE VIEWPORT ARCHITECTURE
+       ========================================== */
+    .deck-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-base);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 1rem 2rem 1.5rem;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 1rem 2rem 1.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 2.2rem 2.8rem;
+      overflow-y: auto;
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      opacity: 1;
+      transform: translateY(0);
+      z-index: 10;
+    }
+
+    /* SLIDE HEADER & TYPOGRAPHY */
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      background: var(--bg-subtle);
+      box-shadow: 2px 2px 0 var(--ink);
+      width: fit-content;
+    }
+
+    .slide-badge.station { background: var(--lime); }
+    .slide-badge.metaphor { background: var(--accent-warm); }
+    .slide-badge.code { background: #E0E7FF; }
+    .slide-badge.exam { background: #FEE2E2; }
+    .slide-badge.challenge { background: #FEF08A; }
+    .slide-badge.simulator { background: #CCFBF1; }
+
+    .slide-lesson-tag {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    .slide-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 0.65rem;
+    }
+
+    .slide-desc {
+      font-size: 1.18rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin-bottom: 1.35rem;
+    }
+
+    /* NEO-BRUTALIST CARDS & GRIDS */
+    .cards-grid {
+      display: grid;
+      gap: 1.2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .cards-grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .cards-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .cards-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .concept-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      position: relative;
+    }
+
+    .concept-card.highlight {
+      background: #F9FFF0;
+      border-color: var(--lime-dark);
+    }
+
+    .card-header-tag {
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      display: inline-block;
+      width: fit-content;
+      background: var(--bg-subtle);
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-body {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    /* STORY CALLOUT BOX */
+    .story-callout {
+      background: #FFFBEB;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem 1.8rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      position: relative;
+      margin-bottom: 1.3rem;
+    }
+
+    .story-character-tag {
+      position: absolute;
+      top: -14px;
+      right: 2rem;
+      background: var(--accent-warm);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .story-dialogue {
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    /* MEDIA & ILLUSTRATION CARDS (16:9 FULL DISPLAY) */
+    .media-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--ink);
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .media-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .media-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+      border-bottom: 2px solid var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    .media-caption {
+      padding: 0.75rem 1.25rem;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--bg-surface);
+    }
+
+    /* DATA TABLES */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      background: var(--bg-surface);
+      text-align: right;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid var(--gray-border);
+      border-left: 1px solid var(--gray-border);
+      font-size: 1.05rem;
+      line-height: 1.55;
+      vertical-align: top;
+    }
+
+    table.data-table th:last-child,
+    table.data-table td:last-child {
+      border-left: none;
+    }
+
+    table.data-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 1.1rem;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table tr:hover td {
+      background: #FAF8F5;
+    }
+
+    /* ZERO-SPOILERS REVEAL CARDS */
+    .question-box {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 1.3rem;
+    }
+
+    .question-prompt {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.6;
+      margin-bottom: 0.85rem;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--gray-border);
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .option-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .btn-reveal {
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.6rem 1.25rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-reveal:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .btn-reveal:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .reveal-answer {
+      display: none;
+      background: #F9FFF0;
+      border: 2px solid var(--lime-dark);
+      border-right: 5px solid var(--lime-dark);
+      border-radius: 10px;
+      padding: 1.1rem 1.3rem;
+      margin-top: 1rem;
+      font-size: 1.08rem;
+      line-height: 1.65;
+    }
+
+    .reveal-answer.revealed {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* INTERACTIVE SIMULATOR CONTAINERS */
+    .sim-container {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 1.4rem;
+    }
+
+    .sim-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .sim-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sim-controls {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .sim-btn {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .sim-btn.active, .sim-btn:hover {
+      background: var(--lime);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    /* BILINGUAL VISIBILITY SWITCH RULES */
+    .lang-en-only { display: none !important; }
+    .lang-ar-only { display: block; }
+    span.lang-ar-only, strong.lang-ar-only, b.lang-ar-only, em.lang-ar-only { display: inline-block; }
+
+    body.is-lang-en .lang-ar-only { display: none !important; }
+    body.is-lang-en .lang-en-only { display: block !important; }
+    body.is-lang-en span.lang-en-only,
+    body.is-lang-en strong.lang-en-only,
+    body.is-lang-en b.lang-en-only,
+    body.is-lang-en em.lang-en-only,
+    body.is-lang-en .lang-en-inline {
+      display: inline-block !important;
+    }
+
+    /* OVERVIEW MODAL */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.85);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .overview-modal.open {
+      display: flex;
+    }
+
+    /* LIGHTBOX MODAL (FULLSCREEN EXPANSION + BOTTOM COMPACT CAPTION) */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 13, 18, 0.94);
+      z-index: 2000;
+      display: none;
+      flex-direction: column !important;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox-modal.open {
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    .lightbox-modal img {
+      max-width: 95vw;
+      max-height: 86vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 3px solid var(--lime);
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+      background: #111318;
+    }
+
+    .lightbox-caption {
+      color: #F5F1E8;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-top: 0.65rem;
+      text-align: center;
+      max-width: 90vw;
+      line-height: 1.4;
+      background: rgba(17, 19, 24, 0.75);
+      padding: 0.35rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      letter-spacing: 0.2px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      color: #FFF;
+      font-size: 2.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 2010;
+      line-height: 1;
+      background: rgba(0, 0, 0, 0.6);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: var(--lime);
+      color: var(--ink);
+      transform: scale(1.08);
+    }
+
+    .overview-content {
+      background: var(--bg-surface);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 8px 8px 0 var(--ink);
+      width: 90vw;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 1.5rem 2rem;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      overflow-y: auto;
+      padding: 1rem 0;
+    }
+
+    .overview-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.85rem;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .overview-card:hover {
+      background: var(--lime);
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    /* DECK FOOTER STYLES */
+    footer.deck-footer {
+      height: 60px;
+      background: var(--bg-base);
+      border-top: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .footer-left, .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.35rem 0.85rem;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-deck-nav {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.45rem 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-deck-nav:hover {
+      background: var(--lime);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .btn-deck-nav:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    kbd {
+      background: var(--bg-subtle);
+      border: 1px solid var(--ink);
+      border-radius: 4px;
+      padding: 0.1rem 0.35rem;
+      font-size: 0.75rem;
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    @media print {
+      header.brand-nav, footer.deck-footer { display: none !important; }
+      body, .deck-stage { height: auto !important; overflow: visible !important; display: block !important; padding: 0 !important; }
+      .slide { position: relative !important; inset: auto !important; display: block !important; opacity: 1 !important; transform: none !important; page-break-after: always; margin-bottom: 1.5rem; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       TOP BRAND NAVIGATION BAR
+       ========================================== -->
+  <header class="brand-nav">
+    <div class="brand-id">
+      <img src="assets/ahmed_avatar_new.png" alt="Eng. Ahmed Abdelmaged" class="brand-avatar">
+      <div class="brand-text">
+        <h1>
+          <span class="lang-ar-only">م/ أحمد عبدالمجيد</span>
+          <span class="lang-en-only">Eng. Ahmed Abdelmaged</span>
+        </h1>
+        <span>Less Noise. More Thinking. &bull; 01552136249</span>
+      </div>
+    </div>
+
+    <!-- 5-Step Thinking Path Stepper -->
+    <div class="thinking-path" id="thinkingPath">
+      <span class="tp-step active" id="tp-question">1. Question</span>
+      <span class="tp-sep">&bull;</span>
+      <span class="tp-step" id="tp-think">2. Think</span>
+      <span class="tp-sep">&bull;</span>
+      <span class="tp-step" id="tp-explore">3. Explore</span>
+      <span class="tp-sep">&bull;</span>
+      <span class="tp-step" id="tp-solve">4. Solve</span>
+      <span class="tp-sep">&bull;</span>
+      <span class="tp-step" id="tp-build">5. Build</span>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="nav-controls">
+      <button class="lang-switcher" onclick="toggleLanguage()" title="تبديل اللغة / Toggle Language (Press L)">
+        <span>🌐</span>
+        <span id="langLabel">English / لغات</span>
+      </button>
+      <button class="btn-nav-action" onclick="window.print()" title="طباعة PDF / Print PDF">
+        <span>🖨️</span>
+      </button>
+      <button class="btn-nav-action" onclick="toggleOverview()" title="فهرس الشرائح / Slide Index (Press O)">
+        <span>📑</span>
+      </button>
+      <button class="btn-nav-action" onclick="toggleFullscreen()" title="ملء الشاشة / Fullscreen (Press F)">
+        <span>⛶</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       STAGE CONTAINER FOR SLIDES
+       ========================================== -->
+  <main class="deck-stage" id="deckStage">
+<!-- ==========================================
+         SLIDE 1: COVER & LESSON COMPASS
+         ========================================== -->
+    <section class="slide active" data-step="question">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">🎯 المحطة الأولى: بوصلة الدرس</span>
+          <span class="lang-en-only">🎯 Station 1: Lesson Compass</span>
+        </span>
+        <span class="slide-lesson-tag">
+          <span class="lang-ar-only">الوحدة الرابعة &bull; الدرس 4-3</span>
+          <span class="lang-en-only">Unit 4 &bull; Lesson 4-3</span>
+        </span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">طرق تقييم المواقع الإلكترونية</span>
+        <span class="lang-en-only">Methods for Evaluating Websites</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          بعد تخطيط الموقع من منظور المستخدم، نحتاج إلى أدلة لمعرفة ما إذا كان التصميم يعمل فعلاً! تُقيَّم المواقع نوعياً (<strong>لماذا</strong> — اختبارات قابلية الاستخدام، المقابلات، التقييم الإرشادي) وكمياً (<strong>كم</strong> — تحليلات الويب: <span class="term-en-tag">PV</span>، معدل الارتداد، <span class="term-en-tag">CVR</span>)؛ والجمع بين الاثنين يعطي أوضح صورة.
+        </span>
+        <span class="lang-en-only">
+          After planning a website from the user's perspective, we need real evidence of whether the design actually works! Websites are evaluated <strong>qualitatively</strong> (<em>why</em> — usability tests, interviews, heuristic checks) and <strong>quantitatively</strong> (<em>how much</em> — web analytics: <span class="term-en-tag">PV</span>, <span class="term-en-tag">Bounce Rate</span>, <span class="term-en-tag">CVR</span>); combining both gives the clearest picture.
+        </span>
+      </p>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson3_hero_cover.png" alt="Website Evaluation Architecture">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 خريطة تقييم المواقع: الأرقام الكمية (كم؟) + التقييم النوعي وأصوات المستخدمين (لماذا؟) = أوضح صورة للتحسين</span>
+          <span class="lang-en-only">📸 Website Evaluation Map: Quantitative Metrics ("How Much?") + Qualitative Voices &amp; Expert Checks ("Why?") = Clearest Path</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+
+      <div class="question-box" style="background:#F0FDF4; border-color:var(--lime-dark); margin-top:0.25rem;">
+        <div class="question-prompt" style="font-size:1.15rem; margin-bottom:0;">
+          <span class="lang-ar-only">❓ السؤال الرئيسي للدرس: كيف يمكن تقييم موقع إلكتروني، ولماذا من المفيد الجمع بين الأرقام وآراء المستخدمين؟</span>
+          <span class="lang-en-only">❓ Guiding Question: How can a website be evaluated, and why is it useful to combine numbers with users' voices?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 2: THE STORY HOOK - LAUNCH SHOCK!
+         ========================================== -->
+    <section class="slide" data-step="question">
+      <div class="slide-meta">
+        <span class="slide-badge metaphor">
+          <span class="lang-ar-only">🍔 تكملة القصة &bull; صدمة ما بعد الإطلاق!</span>
+          <span class="lang-en-only">🍔 Story Continuation &bull; Post-Launch Shock!</span>
+        </span>
+        <span class="slide-lesson-tag">90 Mins Classroom Hook</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">10,000 زيارة في الأسبوع.. و 20 أورد فقط؟!</span>
+        <span class="lang-en-only">10,000 Views This Week... Only 20 Orders?!</span>
+      </h2>
+
+      <div class="story-callout" style="margin-top:0.85rem;">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">مكالمة طارئة مع العميل</span>
+          <span class="lang-en-only">Urgent Client Call</span>
+        </div>
+        <div class="story-dialogue">
+          <p class="lang-ar-only">
+            <strong>الحاج شريف (صاحب المطعم، مذهولاً):</strong> <em>"يا باشمهندس! الموقع الجديد اشتغل وبقت الزيارات <strong>10,000 مشاهدة (<span class="term-en-tag">PV</span>)</strong> من إعلانات السوشيال ميديا! بس فيه لغز غريب: 85% من الزوار بيخرجوا من أول صفحة، وما جالناش غير <strong>20 طلب شراء بس (<span class="term-en-tag">CVR = 0.2%</span>)</strong>! الأرقام دي مخوّفاني ومش عارف الناس بتمشي ليه!"</em><br><br>
+            <strong>أنت (المهندس المحلل بثقة):</strong> <em>"اهدأ يا حاج شريف! الأرقام عملت دورها وقالت لنا <strong>«إيه اللي بيحصل»</strong> (<span class="term-en-tag">Quantitative</span>). دلوقتي دورنا نكتشف <strong>«ليه بيحصل»</strong> (<span class="term-en-tag">Qualitative</span>) عن طريق مراقبة زبائن حقيقيين، سماع شكواهم، ومراجعة الواجهة بخبرة!"</em>
+          </p>
+          <p class="lang-en-only">
+            <strong>Mr. Sharif (Restaurant Owner, stunned):</strong> <em>"Engineer! Our new site went live and hit <strong>10,000 Page Views (<span class="term-en-tag">PV</span>)</strong> from social ads! Yet there's a bizarre mystery: 85% leave right after the first page, and we only got <strong>20 orders (<span class="term-en-tag">CVR = 0.2%</span>)</strong>! These numbers show trouble, but I have no idea WHY people are leaving!"</em><br><br>
+            <strong>You (UX Analyst, calmly):</strong> <em>"Stay calm, Mr. Sharif! Numbers already did their job showing <strong>WHAT is happening</strong> (<span class="term-en-tag">Quantitative Evaluation</span>). Now we uncover <strong>WHY it is happening</strong> (<span class="term-en-tag">Qualitative Evaluation</span>) by watching real customers, listening to their voices, and inspecting the UI!"</em>
+          </p>
+        </div>
+      </div>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson3_sharif_analytics_mystery.png" alt="Mr. Sharif Analytics Mystery">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 لغز مطعم عم شريف: 10,000 مشاهدة مقابل 20 طلباً فقط — الأرقام ترصد المشكلة، والتقييم النوعي يكشف السبب!</span>
+          <span class="lang-en-only">📸 Mr. Sharif's Mystery: 10,000 PV vs Only 20 Orders — Numbers spot the drop; Qualitative methods reveal the cause!</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 3: LESSON MAP & PAUSE & THINK #1
+         ========================================== -->
+    <section class="slide" data-step="think">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">🗺️ خريطة المفاهيم + توقف وفكر #1</span>
+          <span class="lang-en-only">🗺️ Concept Map + Pause &amp; Think #1</span>
+        </span>
+        <span class="slide-lesson-tag">Key Concepts &amp; Warm-Up</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">المفاهيم الخمسة الأساسية في درسنا</span>
+        <span class="lang-en-only">The 5 Core Concepts of Website Evaluation</span>
+      </h2>
+
+      <div class="cards-grid cards-grid-3" style="margin-bottom:1.25rem;">
+        <div class="concept-card highlight">
+          <span class="card-header-tag">01 &bull; WHY?</span>
+          <div class="card-title">
+            <span class="lang-ar-only">التقييم النوعي</span>
+            <span class="lang-en-only">Qualitative Evaluation</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">يستخدم الملاحظة والمقابلات والأدلة الوصفية لفهم تجربة المستخدم والأسباب المحتملة.</span>
+            <span class="lang-en-only">The "why" from users' voices, observations, and descriptive behavioral evidence.</span>
+          </div>
+        </div>
+
+        <div class="concept-card highlight">
+          <span class="card-header-tag">02 &bull; HOW MUCH?</span>
+          <div class="card-title">
+            <span class="lang-ar-only">التقييم الكمي</span>
+            <span class="lang-en-only">Quantitative Evaluation</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">يستخدم البيانات العددية والمقاييس المحددة لقياس السلوك والنتائج بالأرقام.</span>
+            <span class="lang-en-only">The "how much" from numerical data and specific statistical metrics.</span>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <span class="card-header-tag">03 &bull; KPIs</span>
+          <div class="card-title">
+            <span class="lang-ar-only">تحليلات الويب والمؤشرات</span>
+            <span class="lang-en-only">Web Analytics &amp; Indicators</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">جمع وتحليل أرقام الوصول والتفاعل: <span class="term-en-tag">PV</span>، <span class="term-en-tag">Bounce Rate</span>، <span class="term-en-tag">CVR</span>.</span>
+            <span class="lang-en-only">Numerical tracking of access &amp; engagement: <span class="term-en-tag">PV</span>, <span class="term-en-tag">Bounce Rate</span>, <span class="term-en-tag">CVR</span>.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid cards-grid-2" style="margin-bottom:1.25rem;">
+        <div class="concept-card">
+          <span class="card-header-tag">04 &bull; EXPERT CHECK</span>
+          <div class="card-title">
+            <span class="lang-ar-only">التقييم الإرشادي (<span class="term-en-tag">Heuristic Evaluation</span>)</span>
+            <span class="lang-en-only">Heuristic Evaluation</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">مراجعة يجريها خبراء لواجهة المستخدم (<span class="term-en-tag">UI</span>) استناداً إلى قواعد إرشادية عملية.</span>
+            <span class="lang-en-only">Experts check the UI against practical rules of thumb (heuristics).</span>
+          </div>
+        </div>
+
+        <div class="concept-card" style="background:#FFFBEB;">
+          <span class="card-header-tag">05 &bull; GOLDEN RULE</span>
+          <div class="card-title">
+            <span class="lang-ar-only">تكامل الأدلة</span>
+            <span class="lang-en-only">Combining Both Evidence Types</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">الجمع بين الأرقام وآراء المستخدمين مع مراجعة الخبراء هو الأكثر فائدة.</span>
+            <span class="lang-en-only">Combining numbers with user voices and expert checks yields maximum clarity.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-box" style="background:#FFFBEB;">
+        <div class="question-prompt">
+          <span class="lang-ar-only">💡 توقف وفكّر (صفحة 83): هل يخبرك عدّ الزيارات لماذا يغادر الناس الصفحة؟ أي طريقة تخبرك بذلك؟</span>
+          <span class="lang-en-only">💡 PAUSE &amp; THINK (Page 89): Would counting visits tell you why people leave a page? Which method would?</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('ans-pause1')">
+          <span>👁️</span>
+          <span class="lang-ar-only">طب فكّر معايا .. كشف الإجابة</span>
+          <span class="lang-en-only">Think with me .. Reveal Answer</span>
+        </button>
+        <div class="reveal-answer" id="ans-pause1">
+          <p class="lang-ar-only"><strong>لا!</strong> عدّ الزيارات (التقييم الكمي) يخبرك فقط <em>بعدد</em> الزائرين أو المغادرين، لكنه لا يفسر السبب. لمعرفة <strong>لماذا يغادر الناس</strong> نحتاج إلى <strong>التقييم النوعي</strong> (مثل اختبار قابلية الاستخدام، المقابلات، أو التقييم الإرشادي).</p>
+          <p class="lang-en-only"><strong>No!</strong> Counting visits (quantitative evaluation) only tells you <em>how many</em> visited or left. To discover <strong>why people leave</strong>, you need <strong>qualitative evaluation</strong> (such as usability testing, user interviews, or heuristic checks).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 4: STATION 1 - QUALITATIVE VS QUANTITATIVE
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">🔬 المحطة 1: الفئتان الرئيسيتان للتقييم</span>
+          <span class="lang-en-only">🔬 Station 1: The 2 Evaluation Categories</span>
+        </span>
+        <span class="slide-lesson-tag">Textbook Section 1</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">التقييم النوعي مقابل التقييم الكمي</span>
+        <span class="lang-en-only">Qualitative vs. Quantitative Evaluation</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          تنقسم طرق التقييم عموماً إلى فئتين رئيسيتين: <strong>التقييم النوعي</strong> (يركز على الفهم التفصيلي للأسباب) و<strong>التقييم الكمي</strong> (يركز على القياس بالأرقام). وتنطبق هذه المفاهيم على تقييم المواقع الإلكترونية ومجموعة واسعة من التطبيقات.
+        </span>
+        <span class="lang-en-only">
+          Evaluation methods generally fall into two main categories: <strong>Qualitative Evaluation</strong> (watches users to uncover "why") and <strong>Quantitative Evaluation</strong> (reads numbers to measure "how much"). These concepts apply widely across apps and websites.
+        </span>
+      </p>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson3_qual_vs_quant_matrix.png" alt="Qualitative vs Quantitative Showdown">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 مقارنة شاملة: التقييم النوعي (الملاحظة والمقابلات والخبراء) في مواجهة التقييم الكمي (تحليلات الويب واختبار A/B)</span>
+          <span class="lang-en-only">📸 Complete Showdown: Qualitative Evaluation (Usability, Interviews, Heuristics) vs Quantitative Evaluation (Web Analytics, A/B Testing)</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 5: FULL TEXTBOOK COMPARISON TABLE
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-meta">
+        <span class="slide-badge code">
+          <span class="lang-ar-only">📋 جدول الكتاب الرسمي (صفحة 82 / 89)</span>
+          <span class="lang-en-only">📋 Official Textbook Table (Page 82 / 89)</span>
+        </span>
+        <span class="slide-lesson-tag">Verbatim Curriculum Table</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مقارنة طرق التقييم وتقنياتها المحددة</span>
+        <span class="lang-en-only">Comparison of Evaluation Methods &amp; Techniques</span>
+      </h2>
+
+      <!-- Arabic Table -->
+      <div class="lang-ar-only">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">طريقة التقييم</th>
+              <th style="width:35%;">الوصف (الغرض)</th>
+              <th style="width:45%;">تقنيات محددة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>التقييم النوعي</strong><br><span class="term-en-tag">Qualitative</span></td>
+              <td>فهم تجربة المستخدم وأسباب السلوك والمشكلات من خلال المالحظة والمقابلات وغيرها.</td>
+              <td>
+                &bull; <strong>اختبار قابلية الاستخدام (<span class="term-en-tag">Usability Testing</span>):</strong> مراقبة العمليات الفعلية لتحديد النقاط التي يصعب استخدامها.<br>
+                &bull; <strong>المقابالت (<span class="term-en-tag">Interviews</span>):</strong> الاستماع إلى آراء المستخدمين المباشرة لفهم احتياجاتهم واستيائهم.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>التقييم الكمي</strong><br><span class="term-en-tag">Quantitative</span></td>
+              <td>قياس السلوك والنتائج باستخدام بيانات عددية ومقاييس محددة بوضوح.</td>
+              <td>
+                &bull; <strong>تحليلات الويب (<span class="term-en-tag">Web Analytics</span>):</strong> تحليل مؤشرات مثل عدد <span class="term-en-tag">PV</span> والوقت المستغرق.<br>
+                &bull; <strong>اختبار A/B (<span class="term-en-tag">A/B Testing</span>):</strong> مقارنة خيارين للتحقق من أيهما يؤدي إلى نتائج أفضل.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- English Table -->
+      <div class="lang-en-only">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">Evaluation Method</th>
+              <th style="width:35%;">Description (Purpose)</th>
+              <th style="width:45%;">Specific Techniques</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Qualitative evaluation</strong></td>
+              <td>Explore in depth the &ldquo;reasons&rdquo; behind users' psychology and behavior, and evaluate qualitative aspects that cannot be expressed in numbers.</td>
+              <td>
+                &bull; <strong>Usability testing:</strong> observe actual operations to identify points that are hard to use.<br>
+                &bull; <strong>Interviews:</strong> hear users' direct voices to understand their needs and dissatisfactions.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Quantitative evaluation</strong></td>
+              <td>Use numerical data such as access counts and time, and evaluate the current state objectively and statistically.</td>
+              <td>
+                &bull; <strong>Web analytics:</strong> analyze metrics such as PV count and time spent.<br>
+                &bull; <strong>A/B testing:</strong> compare two options to verify which leads to better results.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="concept-card highlight">
+        <div class="card-title" style="font-size:1.2rem;">
+          <span class="lang-ar-only">📌 قاعدة الكتاب (2):</span>
+          <span class="lang-en-only">📌 Textbook Rule (2):</span>
+        </div>
+        <div class="card-body">
+          <span class="lang-ar-only">تُستخدم الطرق النوعية لفهم تجربة المستخدم وأسباب السلوك (لماذا يصعب استخدامه؟)، والطرق الكمية لقياس السلوك والنتائج بالأرقام (كم يُستخدم؟)، <strong>وقد تجمع الدراسة الواحدة بين النوعين</strong> للحصول على تقييم أدق.</span>
+          <span class="lang-en-only">Qualitative evaluation is suited to exploring the cause of &ldquo;why is it hard to use,&rdquo; while quantitative evaluation is suited to grasping the overall trend of &ldquo;how much is it being used.&rdquo; <strong>By combining both, more accurate evaluation is possible.</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 6: DEEP DIVE - QUALITATIVE TECHNIQUES
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">🔍 تعمق: أدوات التقييم النوعي</span>
+          <span class="lang-en-only">🔍 Deep Dive: Qualitative Techniques</span>
+        </span>
+        <span class="slide-lesson-tag">Story Application: Watching &amp; Asking</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">كيف نكشف أسرار المستخدمين؟ (الملاحظة والمقابلة)</span>
+        <span class="lang-en-only">Uncovering User Struggles: Observation &amp; Interviews</span>
+      </h2>
+
+      <div class="cards-grid cards-grid-2">
+        <div class="concept-card highlight">
+          <span class="card-header-tag">TECHNIQUE 1 &bull; WATCH</span>
+          <div class="card-title">
+            <span class="lang-ar-only">👀 اختبار قابلية الاستخدام (<span class="term-en-tag">Usability Testing</span>)</span>
+            <span class="lang-en-only">👀 Usability Testing</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">
+              <strong>كيف يعمل؟</strong> نجلس بجوار مستخدم حقيقي ونطلب منه تنفيذ مهمة فعلية (مثل: «اطلب ساندوتش برجر الآن من هاتفك») دون أن نساعده!<br><br>
+              <strong>ماذا نكتشف؟</strong> نراقب أين توقف إصبعه، أو أي زر لم يره! في مطعم عم شريف، لاحظنا أن الزبون يضغط على صورة البرجر متوقعاً أن تفتح السلة لكنها لم تكن قابلة للضغط!
+            </span>
+            <span class="lang-en-only">
+              <strong>How it works:</strong> Observe real users performing actual operations (e.g., &ldquo;Try to order a combo meal on your phone&rdquo;) without guiding them.<br><br>
+              <strong>What we spot:</strong> Exactly which button they hesitate on or overlook! On Sharif's site, we watched testers tap the burger photo repeatedly expecting it to open checkout—while the real order button was hidden below!
+            </span>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <span class="card-header-tag">TECHNIQUE 2 &bull; LISTEN</span>
+          <div class="card-title">
+            <span class="lang-ar-only">🎙️ المقابلات (<span class="term-en-tag">Interviews</span>)</span>
+            <span class="lang-en-only">🎙️ User Interviews</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">
+              <strong>كيف تعمل؟</strong> الاستماع إلى آراء المستخدمين المباشرة وطرح أسئلة مفتوحة لفهم احتياجاتهم ومصدر استيائهم.<br><br>
+              <strong>ماذا نسمع؟</strong> <em>&laquo;خرجت من الموقع لأنني لم أعرف هل توصيلكم يصل لمنطقتي أم لا، وشعرت أن الصفحة مزدحمة!&raquo;</em> — هذا الكلام الصريح لا يظهر أبداً في عدّاد الزيارات.
+            </span>
+            <span class="lang-en-only">
+              <strong>How it works:</strong> Hear users' direct voices through structured questions to uncover their needs, expectations, and frustrations.<br><br>
+              <strong>What we hear:</strong> <em>&ldquo;I left because I couldn't tell if you deliver to my street, and the form looked scary!&rdquo;</em> — honest qualitative insights that raw numbers can never express.
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-callout">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">تنبيه مهندس ذكي</span>
+          <span class="lang-en-only">Smart Engineer Note</span>
+        </div>
+        <div class="story-dialogue">
+          <span class="lang-ar-only">⚠️ <strong>تذكّر (من إجابة الكتاب):</strong> الملاحظة النوعية تعطي تفاصيل غنية عن «لماذا»، لكنها تُجرى على عينة صغيرة من المستخدمين فلا تمثل جميع المستخدمين بالضرورة؛ لذلك نحتاج للأرقام الكمية معها!</span>
+          <span class="lang-en-only">⚠️ <strong>Keep in mind:</strong> Qualitative observations reveal rich causes on a small group, so they do not necessarily represent all users—that's why pairing them with broad quantitative data is essential!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 7: DEEP DIVE - QUANTITATIVE TECHNIQUES
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-meta">
+        <span class="slide-badge code">
+          <span class="lang-ar-only">📊 تعمق: أدوات التقييم الكمي</span>
+          <span class="lang-en-only">📊 Deep Dive: Quantitative Techniques</span>
+        </span>
+        <span class="slide-lesson-tag">Web Analytics &amp; A/B Testing</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">الحكم بالأرقام: تحليلات الويب واختبار A/B</span>
+        <span class="lang-en-only">Measuring Objectively: Web Analytics &amp; A/B Testing</span>
+      </h2>
+
+      <div class="cards-grid cards-grid-2">
+        <div class="concept-card highlight">
+          <span class="card-header-tag">TOOL 1 &bull; TELEMETRY</span>
+          <div class="card-title">
+            <span class="lang-ar-only">📈 تحليلات الويب (<span class="term-en-tag">Web Analytics</span>)</span>
+            <span class="lang-en-only">📈 Web Analytics</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">
+              جمع وقياس وتحليل بيانات استخدام الموقع لفهم <strong>الوصول والتفاعل والنتائج</strong>.<br><br>
+              &bull; تقيس مؤشرات واضحة مثل: عدد مشاهدات الصفحة (<span class="term-en-tag">PV</span>)، والوقت المستغرق، ومعدل الارتداد، ومعدل التحويل (<span class="term-en-tag">CVR</span>).<br>
+              &bull; <strong>ملاحظة هامة:</strong> تختلف أسماء المقاييس وطرق حسابها باختلاف أداة التحليل وإعداداتها.
+            </span>
+            <span class="lang-en-only">
+              A technique for collecting, measuring, and analyzing website usage data to understand <strong>reach, engagement, and outcomes</strong>.<br><br>
+              &bull; Tracks clear indicators like <span class="term-en-tag">PV</span> count, time spent, bounce rate, and <span class="term-en-tag">CVR</span>.<br>
+              &bull; It is the central quantitative evaluation method for websites.
+            </span>
+          </div>
+        </div>
+
+        <div class="concept-card">
+          <span class="card-header-tag">TOOL 2 &bull; EXPERIMENT</span>
+          <div class="card-title">
+            <span class="lang-ar-only">⚖️ اختبار A/B (<span class="term-en-tag">A/B Testing</span>)</span>
+            <span class="lang-en-only">⚖️ A/B Testing</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">
+              <strong>كيف يعمل؟</strong> مقارنة خيارين (النسخة A مقابل النسخة B) عبر عرض كل نسخة لنصف الزوار، ثم قياس أيهما يحقق نتائج أفضل بالأرقام!<br><br>
+              &bull; مثال: هل يحقق زر <strong>«اطلب الآن» الأخضر اللامع</strong> مبيعات أعلى أم الزر الرمادي القديم؟ الأرقام تحسم الجدل بدون تخمين!
+            </span>
+            <span class="lang-en-only">
+              <strong>How it works:</strong> Prepare two patterns (Version A vs Version B), show each to a live slice of users, and compare the numerical data to verify which leads to better results.<br><br>
+              &bull; Example: Does a high-contrast Lime <strong>&ldquo;Order Now&rdquo;</strong> button beat a plain gray link? Data proves the winner!
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept-card" style="background:#EFF6FF; border-color:#3B82F6;">
+        <div class="card-body" style="text-align:center; font-weight:700;">
+          <span class="lang-ar-only">🎯 قاعدة الحفظ السريع: إذا اعتمدت الأداة على <u>أرقام وإحصائيات</u> فهي <strong>تقييم كمي</strong> (تحليلات الويب، اختبار A/B). وإذا اعتمدت على <u>سلوك وملاحظة وآراء</u> فهي <strong>تقييم نوعي</strong> (اختبار قابلية الاستخدام، المقابلات، التقييم الإرشادي).</span>
+          <span class="lang-en-only">🎯 Quick Memory Rule: Relies on <u>numbers &amp; statistics</u> ➔ <strong>Quantitative</strong> (Web Analytics, A/B Testing). Relies on <u>observations, voices, &amp; expert rules</u> ➔ <strong>Qualitative</strong> (Usability Testing, Interviews, Heuristic Review).</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 8: STATION 2 - WEB ANALYTICS INDICATORS FUNNEL
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">📡 المحطة 2: المؤشرات الثلاثة لتحليلات الويب</span>
+          <span class="lang-en-only">📡 Station 2: The 3 Major Analytics Indicators</span>
+        </span>
+        <span class="slide-lesson-tag">PV &bull; Bounce Rate &bull; CVR</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">رحلة الزائر في تحليلات الويب: من المشاهدة حتى الشراء</span>
+        <span class="lang-en-only">The Visitor Funnel: From Page Views to Conversion</span>
+      </h2>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson3_web_analytics_funnel.png" alt="The 3 Web Analytics Indicators Funnel">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 قمع تحليلات الويب: 1) مشاهدات الصفحة PV (احذر: يشمل التكرار!) ➔ 2) معدل الارتداد Bounce Rate (مؤشر تفاعل تختلف طريقة حسابه) ➔ 3) معدل التحويل CVR (تحقيق الهدف)</span>
+          <span class="lang-en-only">📸 Analytics Funnel: 1) PV (Total views incl. repeats ≠ unique users) ➔ 2) Bounce Rate (Single-page exits) ➔ 3) CVR (Target actions achieved)</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 9: TEXTBOOK INDICATORS TABLE + PAUSE & THINK #2
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-meta">
+        <span class="slide-badge code">
+          <span class="lang-ar-only">📊 جدول مؤشرات الويب الرسمي (صفحة 83 / 90)</span>
+          <span class="lang-en-only">📊 Official Analytics Metrics Table (Page 83 / 90)</span>
+        </span>
+        <span class="slide-lesson-tag">Precision Definitions</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تفاصيل المؤشرات الثلاثة + فخ الامتحان المهم!</span>
+        <span class="lang-en-only">Inside PV, Bounce Rate &amp; CVR + Exam Precision</span>
+      </h2>
+
+      <!-- Arabic Table -->
+      <div class="lang-ar-only">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">المؤشر</th>
+              <th style="width:40%;">المعنى</th>
+              <th style="width:42%;">الوصف</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><span class="term-en-tag">PV</span><br>(مشاهدات الصفحة)</strong></td>
+              <td>العدد الإجمالي لمرات مشاهدة الصفحة.</td>
+              <td>يقيس إجمالي مرات المشاهدة، وقد يشمل <strong>مشاهدات متكررة</strong>؛ ولا يساوي عدد الأشخاص الفريدين.</td>
+            </tr>
+            <tr>
+              <td><strong>معدل الارتداد<br>(<span class="term-en-tag">Bounce Rate</span>)</strong></td>
+              <td>مؤشر تختلف طريقة حسابه بين أدوات التحليلات؛ لذلك يجب الرجوع إلى تعريف الأداة المستخدمة (ومن أمثلته المبسطة: نسبة الجلسات التي تنتهي بعد صفحة واحدة).</td>
+              <td>قد يساعد مع مؤشرات أخرى على ملاحظة ضعف التفاعل، <strong>لكنه لا يفسر السبب وحده</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>معدل التحويل<br>(<span class="term-en-tag">CVR</span>)</strong></td>
+              <td>نسبة المستخدمين أو الجلسات التي حققت إجراءً مستهدفاً، مع تحديد المقام وطريقة الحساب.</td>
+              <td>مؤشر يساعد على قياس تحقيق هدف محدد، مثل <strong>التسجيل أو الشراء</strong>، بحسب هدف الموقع.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- English Table -->
+      <div class="lang-en-only">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">Indicator</th>
+              <th style="width:36%;">Meaning</th>
+              <th style="width:44%;">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PV (Page View)</strong></td>
+              <td>The total number of times a page has been viewed.</td>
+              <td>A basic indicator that measures how widely the site is seen and how much exposure it gets (may include repeat views).</td>
+            </tr>
+            <tr>
+              <td><strong>Bounce rate</strong></td>
+              <td>The share of visits that end after only one page.</td>
+              <td>An indicator of whether the page content matched the user's expectations and whether further actions were prompted (tool-dependent).</td>
+            </tr>
+            <tr>
+              <td><strong>Conversion rate (CVR)</strong></td>
+              <td>The share of visits that reach the target action (purchase, registration, etc.).</td>
+              <td>A very important indicator that measures how much the site contributes to business results (profits).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="question-box" style="background:#FFFBEB;">
+        <div class="question-prompt">
+          <span class="lang-ar-only">💡 توقف وفكّر (صفحة 84): طابق السؤال بالطريقة: «كم؟» مقابل «لماذا؟»</span>
+          <span class="lang-en-only">💡 PAUSE &amp; THINK (Page 90): Match the question to the method: &ldquo;how many?&rdquo; vs &ldquo;why?&rdquo;</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('ans-pause2')">
+          <span>👁️</span>
+          <span class="lang-ar-only">كشف المطابقة</span>
+          <span class="lang-en-only">Reveal Match</span>
+        </button>
+        <div class="reveal-answer" id="ans-pause2">
+          <p class="lang-ar-only">
+            &bull; <strong>«كم؟»</strong> (<span class="term-en-tag">How many?</span>) ➔ يطابق <strong>التقييم الكمي</strong> (تحليلات الويب: PV، معدل الارتداد، CVR، واختبار A/B).<br>
+            &bull; <strong>«لماذا؟»</strong> (<span class="term-en-tag">Why?</span>) ➔ يطابق <strong>التقييم النوعي</strong> (اختبار قابلية الاستخدام، المقابلات، التقييم الإرشادي).
+          </p>
+          <p class="lang-en-only">
+            &bull; <strong>&ldquo;How many?&rdquo;</strong> ➔ Matches <strong>Quantitative evaluation</strong> (Web analytics: PV, Bounce Rate, CVR, A/B testing).<br>
+            &bull; <strong>&ldquo;Why?&rdquo;</strong> ➔ Matches <strong>Qualitative evaluation</strong> (Usability testing, Interviews, Heuristic evaluation).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 10: INTERACTIVE MOTION LAB 1 - LIVE ANALYTICS & DETECTIVE
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-meta">
+        <span class="slide-badge simulator">
+          <span class="lang-ar-only">⚡ مختبر حركي 1: محقق البيانات والتقييم الحي</span>
+          <span class="lang-en-only">⚡ Motion Lab 1: Live Telemetry &amp; Qualitative Detective</span>
+        </span>
+        <span class="slide-lesson-tag">Interactive Classroom Lab</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">حلّ لغز مطعم «عم شريف» مباشرة على السبورة!</span>
+        <span class="lang-en-only">Solve Mr. Sharif's Conversion Mystery Live!</span>
+      </h2>
+
+      <div class="sim-container">
+        <div class="sim-header">
+          <div class="sim-title">
+            <span>📡</span>
+            <span class="lang-ar-only">لوحة التحكم الحية (اختر مرحلة التحقيق):</span>
+            <span class="lang-en-only">Live Analytics Investigation Controls:</span>
+          </div>
+          <div class="sim-controls">
+            <button class="sim-btn active" id="btnLabCrisis" onclick="setAnalyticsStage('crisis')">
+              <span class="lang-ar-only">1. الأرقام الصادمة (الكمي)</span>
+              <span class="lang-en-only">1. Raw Crisis (Quant)</span>
+            </button>
+            <button class="sim-btn" id="btnLabQual" onclick="setAnalyticsStage('qual')">
+              <span class="lang-ar-only">2. كشف السبب (النوعي)</span>
+              <span class="lang-en-only">2. Find Why (Qual)</span>
+            </button>
+            <button class="sim-btn" id="btnLabAB" onclick="setAnalyticsStage('ab')">
+              <span class="lang-ar-only">3. اختبار A/B والنتيجة!</span>
+              <span class="lang-en-only">3. A/B Test &amp; Win!</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Live Telemetry Meters -->
+        <div class="cards-grid cards-grid-3" style="margin-bottom:1rem;">
+          <div class="concept-card" style="text-align:center; padding:1rem;">
+            <span class="card-header-tag" style="margin:0 auto;">PV (Page Views)</span>
+            <div id="simPvVal" style="font-family:var(--font-mono); font-size:2.4rem; font-weight:900; color:var(--ink);">10,000</div>
+            <div style="height:10px; background:#E5E7EB; border-radius:99px; overflow:hidden;">
+              <div id="simPvBar" style="width:90%; height:100%; background:#38BDF8; transition:all 0.4s ease;"></div>
+            </div>
+            <small id="simPvSub" style="color:var(--ink-muted); font-weight:600;">مشاهدات عالية (تشمل التكرار)</small>
+          </div>
+
+          <div class="concept-card" style="text-align:center; padding:1rem;">
+            <span class="card-header-tag" style="margin:0 auto;">Bounce Rate</span>
+            <div id="simBounceVal" style="font-family:var(--font-mono); font-size:2.4rem; font-weight:900; color:#DC2626;">85%</div>
+            <div style="height:10px; background:#E5E7EB; border-radius:99px; overflow:hidden;">
+              <div id="simBounceBar" style="width:85%; height:100%; background:#EF4444; transition:all 0.4s ease;"></div>
+            </div>
+            <small id="simBounceSub" style="color:#991B1B; font-weight:600;">خروج فوري من أول صفحة!</small>
+          </div>
+
+          <div class="concept-card" style="text-align:center; padding:1rem;">
+            <span class="card-header-tag" style="margin:0 auto;">CVR (Conversion)</span>
+            <div id="simCvrVal" style="font-family:var(--font-mono); font-size:2.4rem; font-weight:900; color:#DC2626;">0.2%</div>
+            <div style="height:10px; background:#E5E7EB; border-radius:99px; overflow:hidden;">
+              <div id="simCvrBar" style="width:5%; height:100%; background:#8DB82C; transition:all 0.4s ease;"></div>
+            </div>
+            <small id="simCvrSub" style="color:#991B1B; font-weight:600;">20 طلباً فقط من 10,000!</small>
+          </div>
+        </div>
+
+        <!-- Diagnostic Story Box -->
+        <div id="simAnalyticsFeed" style="background:#FFFFFF; border:2px solid var(--ink); border-radius:12px; padding:1.15rem 1.35rem; font-size:1.05rem; line-height:1.65;">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 11: STATION 3 - HEURISTIC EVALUATION
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">🩺 المحطة 3: التقييم الإرشادي (فحص الخبراء)</span>
+          <span class="lang-en-only">🩺 Station 3: Heuristic Evaluation (Expert Check)</span>
+        </span>
+        <span class="slide-lesson-tag">Textbook Section 3</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">ما هو التقييم الإرشادي (<span class="term-en-tag">Heuristic Evaluation</span>)؟</span>
+        <span class="lang-en-only">What is Heuristic Evaluation?</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          مراجعة يجريها <strong>خبراء</strong> لواجهة المستخدم (<span class="term-en-tag">UI</span>) استناداً إلى <strong>قواعد أو مبادئ إرشادية عملية</strong> (<span class="term-en-tag">heuristics</span>). وهي شكل من أشكال <strong>التقييم النوعي</strong>، وتُستخدم إلى جانب اختبار قابلية الاستخدام وطرق أخرى لبحث أسباب مشكلات قابلية الاستخدام.
+        </span>
+        <span class="lang-en-only">
+          A method in which <strong>experts</strong> identify problems in a website's <strong>UI (user interface)</strong> based on <strong>rules of thumb (heuristics)</strong>. It is a form of <strong>qualitative evaluation</strong>, used alongside usability testing to investigate the causes of usability problems.
+        </span>
+      </p>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson3_heuristic_3_rules.png" alt="The 3 Heuristic Evaluation Rules">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 القواعد الإرشادية الثلاث في درسنا: 1) الاتساق Consistency &bull; 2) منع الأخطاء Error Prevention &bull; 3) وضوح حالة النظام Visibility of System Status</span>
+          <span class="lang-en-only">📸 The 3 Lesson Heuristics: 1) Consistency &bull; 2) Error Prevention &bull; 3) Visibility of System Status</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 12: THE 3 HEURISTIC PERSPECTIVES
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-meta">
+        <span class="slide-badge code">
+          <span class="lang-ar-only">📋 القواعد الإرشادية الثلاث بالتفصيل (صفحة 83 / 90)</span>
+          <span class="lang-en-only">📋 Detailed 3 Heuristic Perspectives (Page 83 / 90)</span>
+        </span>
+        <span class="slide-lesson-tag">Official Textbook Perspectives</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">كيف يفحص الخبير واجهة موقعك في دقائق؟</span>
+        <span class="lang-en-only">How Experts Inspect Your UI Using 3 Rules</span>
+      </h2>
+
+      <div class="cards-grid cards-grid-3">
+        <div class="concept-card highlight">
+          <span class="card-header-tag">RULE ①</span>
+          <div class="card-title">
+            <span class="lang-ar-only">الاتساق (<span class="term-en-tag">Consistency</span>)</span>
+            <span class="lang-en-only">① Consistency</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">
+              ما إذا كان <strong>التصميم والعمليات موحدة عبر الموقع</strong>.<br><br>
+              <em>مثال عملي:</em> لو زر «تأكيد الطلب» في صفحة السلة لونه أخضر وفي اليمين، فلا تجعله في الصفحة التالية أحمر وفي اليسار!
+            </span>
+            <span class="lang-en-only">
+              Whether the <strong>design and operations are unified across the site</strong>.<br><br>
+              <em>Example:</em> If &ldquo;Confirm Order&rdquo; is a lime button on the right in Step 1, keep the exact same style and position in Step 2!
+            </span>
+          </div>
+        </div>
+
+        <div class="concept-card" style="background:#FFFBEB;">
+          <span class="card-header-tag">RULE ②</span>
+          <div class="card-title">
+            <span class="lang-ar-only">منع الأخطاء (<span class="term-en-tag">Error Prevention</span>)</span>
+            <span class="lang-en-only">② Error Prevention</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">
+              ما إذا كان التصميم <strong>يجعل من الصعب على المستخدمين ارتكاب الأخطاء</strong>.<br><br>
+              <em>مثال عملي:</em> منع إدخال حروف في خانة رقم الهاتف، وإظهار رسالة تأكيد قبل حذف الطلب نهائياً.
+            </span>
+            <span class="lang-en-only">
+              Whether the design <strong>makes it hard for users to make mistakes</strong>.<br><br>
+              <em>Example:</em> Blocking letters inside a phone number input, and asking for confirmation before canceling an order.
+            </span>
+          </div>
+        </div>
+
+        <div class="concept-card" style="background:#EFF6FF;">
+          <span class="card-header-tag">RULE ③</span>
+          <div class="card-title">
+            <span class="lang-ar-only">وضوح حالة النظام (<span class="term-en-tag">Visibility of System Status</span>)</span>
+            <span class="lang-en-only">③ Visibility of System Status</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">
+              ما إذا كانت <strong>حالة النظام موضحة بوضوح للمستخدمين</strong> (مثل: <strong>مؤشرات المعالجة</strong>، و<strong>رسائل أخطاء الإدخال</strong>).<br><br>
+              <em>مثال عملي:</em> عند الضغط على «دفع»، يظهر مؤشر «جاري تأكيد الطلب ⏳» بدلاً من شاشة صامتة!
+            </span>
+            <span class="lang-en-only">
+              Whether <strong>system status is clearly indicated to users</strong> (e.g., <strong>processing indicators</strong>, <strong>input error messages</strong>).<br><br>
+              <em>Example:</em> Showing &ldquo;Processing payment... ⏳&rdquo; or highlighting a missing field in red instead of freezing silently!
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept-card highlight" style="margin-top:0.5rem;">
+        <div class="card-title" style="font-size:1.15rem;">
+          <span class="lang-ar-only">⭐ الفكرة الرئيسة (صفحة 83):</span>
+          <span class="lang-en-only">⭐ Main Idea Summary:</span>
+        </div>
+        <div class="card-body">
+          <span class="lang-ar-only">لتقييم موقع إلكتروني جيداً، اجمع بين <strong>«كم»</strong> الخاصة بالبيانات الكمية (<span class="term-en-tag">PV</span>، معدل الارتداد، <span class="term-en-tag">CVR</span>) و<strong>«لماذا»</strong> الخاصة بالطرق النوعية (اختبارات قابلية الاستخدام، المقابلات، التقييم الإرشادي) — فالأرقام تكشف ما يحدث، والمستخدمون يكشفون الأسباب.</span>
+          <span class="lang-en-only">To evaluate a website clearly, combine <strong>&ldquo;how much&rdquo;</strong> from quantitative data (<span class="term-en-tag">PV</span>, Bounce Rate, <span class="term-en-tag">CVR</span>) with <strong>&ldquo;why&rdquo;</strong> from qualitative methods (Usability Tests, Interviews, Heuristic Evaluation) — numbers reveal what happens; users and experts reveal the causes.</span>
+        </div>
+      </div>
+    </section>
+<!-- ==========================================
+         SLIDE 13: INTERACTIVE MOTION LAB 2 - HEURISTIC UI DOCTOR & A/B TEST
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-meta">
+        <span class="slide-badge simulator">
+          <span class="lang-ar-only">🩺 مختبر حركي 2: فحص التقييم الإرشادي + اختبار A/B</span>
+          <span class="lang-en-only">🩺 Motion Lab 2: Heuristic UI Doctor &amp; A/B Lab</span>
+        </span>
+        <span class="slide-lesson-tag">Interactive UI Inspection</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">اختبر القواعد الإرشادية الثلاث بنفسك على نموذج الطلب!</span>
+        <span class="lang-en-only">Test the 3 Heuristic Rules Live on the Checkout Form!</span>
+      </h2>
+
+      <div class="sim-container">
+        <div class="sim-header">
+          <div class="sim-title">
+            <span>🔧</span>
+            <span class="lang-ar-only">مفاتيح التقييم الإرشادي (شغّل كل قاعدة وشاهد الفرق):</span>
+            <span class="lang-en-only">Heuristic Rules Switches (Toggle each rule to fix the UI):</span>
+          </div>
+          <div class="sim-controls">
+            <button class="sim-btn" id="btnH1" onclick="toggleHeuristic('consistency')">
+              <span class="lang-ar-only">1. الاتساق (Consistency): معطل 🔴</span>
+              <span class="lang-en-only">1. Consistency: OFF 🔴</span>
+            </button>
+            <button class="sim-btn" id="btnH2" onclick="toggleHeuristic('prevention')">
+              <span class="lang-ar-only">2. منع الأخطاء (Error Prevention): معطل 🔴</span>
+              <span class="lang-en-only">2. Error Prevention: OFF 🔴</span>
+            </button>
+            <button class="sim-btn" id="btnH3" onclick="toggleHeuristic('status')">
+              <span class="lang-ar-only">3. وضوح حالة النظام (System Status): معطل 🔴</span>
+              <span class="lang-en-only">3. System Status: OFF 🔴</span>
+            </button>
+            <button class="sim-btn" onclick="applyAllHeuristics()" style="background:var(--lime);">
+              <span class="lang-ar-only">⚡ تفعيل الكل</span>
+              <span class="lang-en-only">⚡ Enable All</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cards-grid cards-grid-2" style="margin-bottom:0;">
+          <!-- Interactive Checkout Widget -->
+          <div id="heurPreviewBox" style="background:#FFFFFF; border:2px solid var(--ink); border-radius:12px; padding:1.25rem; display:flex; flex-direction:column; gap:0.85rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:1.1rem;">
+                <span class="lang-ar-only">🍔 إتمام طلب عم شريف</span>
+                <span class="lang-en-only">🍔 Sharif Burger Checkout</span>
+              </strong>
+              <span id="heurScorePill" style="font-family:var(--font-mono); font-size:0.82rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:6px; background:#FEE2E2; border:1.5px solid #EF4444; color:#991B1B;">UX: 0/3</span>
+            </div>
+
+            <div>
+              <label style="font-size:0.95rem; font-weight:700; display:block; margin-bottom:0.35rem;">
+                <span class="lang-ar-only">رقم الهاتف للتوصيل:</span>
+                <span class="lang-en-only">Delivery Phone Number:</span>
+              </label>
+              <input id="heurPhoneInput" type="text" value="abc-12" oninput="validateHeurPhone()" style="width:100%; padding:0.55rem 0.85rem; border:2px solid var(--ink); border-radius:8px; font-family:var(--font-mono); font-size:1rem;">
+              <div id="heurInputHint" style="font-size:0.88rem; margin-top:0.35rem; color:var(--ink-muted);"></div>
+            </div>
+
+            <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center;">
+              <button id="heurBtnBack" type="button" onclick="simulateBackAction()" style="padding:0.55rem 1rem; border-radius:20px; border:none; background:#EC4899; color:#FFF; font-weight:700; cursor:pointer;">
+                <span class="lang-ar-only">رجوع للمنيو</span>
+                <span class="lang-en-only">Go Back</span>
+              </button>
+              <button id="heurBtnPay" type="button" onclick="simulateCheckoutSubmit()" style="padding:0.55rem 1.2rem; border-radius:4px; border:1px solid #9CA3AF; background:#E5E7EB; color:#374151; font-weight:700; cursor:pointer;">
+                <span class="lang-ar-only">دفع وتأكيد</span>
+                <span class="lang-en-only">Pay Now</span>
+              </button>
+            </div>
+
+            <div id="heurStatusBanner" style="min-height:44px; padding:0.65rem 0.85rem; border-radius:8px; background:var(--bg-subtle); border:1.5px dashed var(--gray-border); font-size:0.95rem; font-weight:600;">
+              <span class="lang-ar-only">اضغط «دفع وتأكيد» أو عدّل رقم الهاتف لاختبار استجابة الواجهة...</span>
+              <span class="lang-en-only">Click &ldquo;Pay Now&rdquo; or edit the phone input to test UI feedback...</span>
+            </div>
+          </div>
+
+          <!-- Expert Audit Feed -->
+          <div style="background:#FFFFFF; border:2px solid var(--ink); border-radius:12px; padding:1.25rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.75rem;">
+            <div>
+              <strong style="font-size:1.1rem; display:block; margin-bottom:0.5rem;">
+                <span class="lang-ar-only">📋 تقرير الخبير الإرشادي (الآني):</span>
+                <span class="lang-en-only">📋 Live Expert Heuristic Report:</span>
+              </strong>
+              <ul id="heurReportList" style="list-style:none; display:flex; flex-direction:column; gap:0.65rem; font-size:0.98rem; line-height:1.5;">
+              </ul>
+            </div>
+
+            <div style="background:#F0FDF4; border:1.5px solid var(--lime-dark); border-radius:8px; padding:0.75rem 1rem; font-size:0.92rem;">
+              <span class="lang-ar-only">💡 <strong>جرّب الآن:</strong> اكتب حروفاً في خانة الهاتف أو اضغط «دفع وتأكيد» قبل وبعد تفعيل القواعد الإرشادية الثلاث!</span>
+              <span class="lang-en-only">💡 <strong>Try it live:</strong> Type letters in the phone box or click &ldquo;Pay Now&rdquo; before and after turning ON all 3 heuristic rules!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 14: WORKED EXAMPLE (1) - TRUE / FALSE (UNANSWERED!)
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge exam">
+          <span class="lang-ar-only">✎ مثال محلول (1) — صح أم خطأ (صفحة 84 / 90)</span>
+          <span class="lang-en-only">✎ Worked Example (1) — True / False (Page 84 / 90)</span>
+        </span>
+        <span class="slide-lesson-tag">Zero Spoilers Mode</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">ضع علامة ○ أو × أمام كل عبارة حسب صحتها</span>
+        <span class="lang-en-only">Mark Each Statement (A–D) with ○ if True or × if False</span>
+      </h2>
+
+      <div class="question-box">
+        <div class="options-grid">
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">أ</span><span class="lang-en-only">A</span></span>
+            <span class="lang-ar-only">التقييم النوعي طريقة تستخدم بيانات عددية للتقييم كمياً.</span>
+            <span class="lang-en-only">Qualitative evaluation is a method that uses numerical data to evaluate quantitatively.</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">ب</span><span class="lang-en-only">B</span></span>
+            <span class="lang-ar-only"><span class="term-en-tag">PV</span> (مشاهدات الصفحة) مؤشر يوضح عدد مرات مشاهدة صفحة ما.</span>
+            <span class="lang-en-only">PV (Page View) is an indicator showing the number of times a page has been viewed.</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">جـ</span><span class="lang-en-only">C</span></span>
+            <span class="lang-ar-only">معدل الارتداد مؤشر يوضح نسبة المستخدمين الذين حققوا إجراءً مستهدفاً.</span>
+            <span class="lang-en-only">The bounce rate is an indicator showing the proportion of visits that achieved a target action.</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">د</span><span class="lang-en-only">D</span></span>
+            <span class="lang-ar-only">التقييم الإرشادي طريقة يحدد فيها الخبراء مشكلات واجهة المستخدم استناداً إلى قواعد عملية.</span>
+            <span class="lang-en-only">Heuristic evaluation is a method in which experts identify UI problems based on rules of thumb.</span>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-worked1')">
+          <span>👁️</span>
+          <span class="lang-ar-only">طب فكّر معايا .. كشف الحل والتعليل</span>
+          <span class="lang-en-only">Think with me .. Reveal Solution</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-worked1">
+          <p class="lang-ar-only">
+            <strong>أ: (×) خطأ</strong> — التقييم النوعي يراقب آراء المستخدمين وسلوكهم للتقييم نوعياً. استخدام البيانات العددية هو <u>التقييم الكمي</u>.<br>
+            <strong>ب: (○) صحيح</strong> — تعريف صحيح لمؤشر <span class="term-en-tag">PV</span>.<br>
+            <strong>جـ: (×) خطأ</strong> — يختلف تعريف معدل الارتداد وطريقة حسابه بحسب أداة التحليل (ومن أمثلته المبسطة نسبة الجلسات التي تنتهي بعد صفحة واحدة). أما نسبة تحقيق الإجراء المستهدف فهي <u>معدل التحويل (CVR)</u>.<br>
+            <strong>د: (○) صحيح</strong> — تعريف صحيح للتقييم الإرشادي.
+          </p>
+          <p class="lang-en-only">
+            <strong>A: (×) False</strong> — Qualitative evaluation observes user voices and behavior to evaluate qualitatively. Using numerical data is <u>quantitative evaluation</u>.<br>
+            <strong>B: (○) True</strong> — Correct definition of PV.<br>
+            <strong>C: (×) False</strong> — The bounce rate is the proportion of visits that ended after viewing only the first page (tool-dependent). The proportion of target action achievement is the <u>conversion rate (CVR)</u>.<br>
+            <strong>D: (○) True</strong> — Correct definition of heuristic evaluation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 15: WORKED EXAMPLE (2) - MATCHING (UNANSWERED!)
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge exam">
+          <span class="lang-ar-only">✎ مثال محلول (2) — طابق الوصف بالمؤشر (صفحة 84 / 90)</span>
+          <span class="lang-en-only">✎ Worked Example (2) — Indicator Matching (Page 84 / 90)</span>
+        </span>
+        <span class="slide-lesson-tag">Zero Spoilers Mode</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">طابق كل وصف (1 – 3) بالمؤشر الأنسب (أ – جـ)</span>
+        <span class="lang-en-only">Match Each Description (a–c) with the Most Appropriate Indicator (A–C)</span>
+      </h2>
+
+      <div class="question-box">
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--ink); border-radius:10px; padding:0.85rem 1.1rem; margin-bottom:1rem; font-weight:700;">
+          <span class="lang-ar-only">[الخيارات]: &nbsp;&nbsp; <strong>أ.</strong> <span class="term-en-tag">PV</span> (مشاهدات الصفحة) &nbsp;&nbsp;|&nbsp;&nbsp; <strong>ب.</strong> معدل الارتداد &nbsp;&nbsp;|&nbsp;&nbsp; <strong>جـ.</strong> معدل التحويل (<span class="term-en-tag">CVR</span>)</span>
+          <span class="lang-en-only">[Choices]: &nbsp;&nbsp; <strong>A.</strong> PV (Page View) &nbsp;&nbsp;|&nbsp;&nbsp; <strong>B.</strong> Bounce rate &nbsp;&nbsp;|&nbsp;&nbsp; <strong>C.</strong> Conversion rate</span>
+        </div>
+
+        <div class="options-grid">
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">1</span><span class="lang-en-only">a</span></span>
+            <span class="lang-ar-only">عدد مرات مشاهدة صفحة ما</span>
+            <span class="lang-en-only">The number of times a page has been viewed</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">2</span><span class="lang-en-only">b</span></span>
+            <span class="lang-ar-only">نسبة المستخدمين الذين غادروا الموقع بعد مشاهدة الصفحة الأولى فقط</span>
+            <span class="lang-en-only">The proportion of visits that ended after viewing only the first page</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">3</span><span class="lang-en-only">c</span></span>
+            <span class="lang-ar-only">نسبة المستخدمين الذين حققوا إجراءً مستهدفاً</span>
+            <span class="lang-en-only">The proportion of visits that achieved a target action (purchase, registration, etc.)</span>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-worked2')">
+          <span>👁️</span>
+          <span class="lang-ar-only">طب فكّر معايا .. كشف الحل</span>
+          <span class="lang-en-only">Think with me .. Reveal Solution</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-worked2">
+          <p class="lang-ar-only">
+            <strong>1 ➔ أ:</strong> عدد مشاهدات الصفحة هو <span class="term-en-tag">PV</span>.<br>
+            <strong>2 ➔ ب:</strong> هذا مثال مبسط على <u>معدل الارتداد</u> (الذي يختلف تعريفه بحسب الأداة).<br>
+            <strong>3 ➔ جـ:</strong> نسبة من حققوا إجراءً مستهدفاً هي <u>معدل التحويل (CVR)</u>.
+          </p>
+          <p class="lang-en-only">
+            <strong>a ➔ A:</strong> The number of page views is <u>PV</u>.<br>
+            <strong>b ➔ B:</strong> The proportion who left after only the first page is the <u>bounce rate</u>.<br>
+            <strong>c ➔ C:</strong> The proportion who achieved a target is the <u>conversion rate</u>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 16: EXAM-STYLE QUESTION [6 MARKS]
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge exam">
+          <span class="lang-ar-only">📝 سؤال على نمط الامتحان [6 درجات]</span>
+          <span class="lang-en-only">📝 EXAM-STYLE QUESTION [6 Marks]</span>
+        </span>
+        <span class="slide-lesson-tag">Page 84 AR / Page 91 EN</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تحدي المقال الوزاري: لماذا نجمع بين النوعي والكمي؟</span>
+        <span class="lang-en-only">Exam Essay Challenge [6 Marks]</span>
+      </h2>
+
+      <div class="question-box" style="background:#FFFBEB;">
+        <div class="question-prompt" style="font-size:1.3rem;">
+          <span class="lang-ar-only">📝 اشرح لماذا ينبغي لفريق موقع إلكتروني استخدام كل من التقييم النوعي والكمي بدلاً من استخدام أحدهما فقط. [6 درجات]</span>
+          <span class="lang-en-only">📝 Explain why a website team should use both qualitative and quantitative evaluation rather than only one. [6]</span>
+        </div>
+
+        <div style="background:#FFFFFF; border:1.5px dashed var(--ink); border-radius:8px; padding:0.75rem 1rem; margin-bottom:1rem; font-size:1rem; color:var(--ink-muted);">
+          <span class="lang-ar-only">📌 <strong>راجع / تلميح:</strong> ما تُظهره الأرقام وما تُظهره آراء المستخدمين.</span>
+          <span class="lang-en-only">📌 <strong>Refer to:</strong> what numbers show and what users' voices show.</span>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-exam6')">
+          <span>👁️</span>
+          <span class="lang-ar-only">كشف نموذج الإجابة (توزيع الـ 6 درجات)</span>
+          <span class="lang-en-only">Reveal 6-Mark Model Answer</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-exam6">
+          <p class="lang-ar-only">
+            1. <strong>دور التقييم الكمي (درجتان):</strong> يقيس السلوك والنتائج بالأرقام والمقاييس المحددة (مثل <span class="term-en-tag">PV</span>، معدل الارتداد، <span class="term-en-tag">CVR</span>)، فيكشف حجم الاستخدام وأين توجد المشكلة (<strong>«كم»</strong> و<strong>«ما الذي يحدث»</strong>)، لكنه <strong>لا يفسر السبب</strong> وحده.<br>
+            2. <strong>دور التقييم النوعي (درجتان):</strong> يستخدم الملاحظة واختبارات قابلية الاستخدام والمقابلات والتقييم الإرشادي لاستكشاف تجربة المستخدم وفهم <strong>«لماذا»</strong> يحدث ذلك وتحديد أسباب صعوبة الاستخدام، لكنه قد يركز على عينة محدودة ولا يمثل كل المستخدمين بالأرقام.<br>
+            3. <strong>الجمع بينهما (درجتان):</strong> يعطي الصورة الأوضح والأكثر دقة، حيث تشير الأرقام إلى مواطن الخلل، وتفسر آراء المستخدمين وفحص الخبراء سببها وتحدد المسار الصحيح للتحسين.
+          </p>
+          <p class="lang-en-only">
+            1. <strong>What numbers show (Quantitative - 2 marks):</strong> Measures usage and results statistically (e.g., <span class="term-en-tag">PV</span>, bounce rate, <span class="term-en-tag">CVR</span>) to reveal the overall trend (&ldquo;how much&rdquo; and what is happening), but numbers alone cannot explain the cause.<br>
+            2. <strong>What users' voices show (Qualitative - 2 marks):</strong> Uses usability testing, interviews, and heuristic evaluation to uncover user psychology, behaviors, and causes (&ldquo;why&rdquo; a site is hard to use), though qualitative observations do not statistically represent all users.<br>
+            3. <strong>Combining both (2 marks):</strong> Gives the most accurate, clearest evaluation and actionable path to improvement by linking <em>where</em> a problem happens with <em>why</em> it happens.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 17: TRY 1 (تدرب 1) - TERM RECALL
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge challenge">
+          <span class="lang-ar-only">✍️ تدرب (1) — اكتب المصطلح العلمي (صفحة 84 / 91)</span>
+          <span class="lang-en-only">✍️ Try (1) — Key Terms Recall (Page 84 / 91)</span>
+        </span>
+        <span class="slide-lesson-tag">Unanswered Classroom Drill</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">أجب عن الأسئلة الأربعة التالية (ما المصطلح / الاختصار؟)</span>
+        <span class="lang-en-only">Answer the Following Questions (Identify Each Term)</span>
+      </h2>
+
+      <div class="question-box">
+        <div class="options-grid">
+          <div class="option-item">
+            <span class="option-badge">1</span>
+            <span class="lang-ar-only">ما المصطلح الخاص بالطريقة التي تُقيّم نوعياً من خلال مراقبة آراء المستخدمين وسلوكهم؟</span>
+            <span class="lang-en-only">What is the term for the method that evaluates qualitatively by observing user voices and behavior?</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge">2</span>
+            <span class="lang-ar-only">ما المصطلح الخاص بالطريقة التي تُقيّم كمياً باستخدام بيانات عددية؟</span>
+            <span class="lang-en-only">What is the term for the method that evaluates quantitatively using numerical data?</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge">3</span>
+            <span class="lang-ar-only">ما الاختصار المكوّن من حرفين للمؤشر الذي يُظهر عدد مرات مشاهدة صفحة ما؟</span>
+            <span class="lang-en-only">What is the two-letter abbreviation for the indicator showing the number of times a page has been viewed?</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge">4</span>
+            <span class="lang-ar-only">ما المصطلح الخاص بالطريقة التي يحدد فيها الخبراء مشكلات واجهة المستخدم استناداً إلى قواعد عملية؟</span>
+            <span class="lang-en-only">What is the term for the method in which experts identify UI problems based on rules of thumb?</span>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-try1')">
+          <span>👁️</span>
+          <span class="lang-ar-only">طب فكّر معايا .. كشف الإجابات</span>
+          <span class="lang-en-only">Think with me .. Reveal Answers</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-try1">
+          <p class="lang-ar-only">
+            1. <strong>التقييم النوعي</strong> (<span class="term-en-tag">Qualitative evaluation</span>)<br>
+            2. <strong>التقييم الكمي</strong> (<span class="term-en-tag">Quantitative evaluation</span>)<br>
+            3. <strong><span class="term-en-tag">PV</span></strong> (مشاهدات الصفحة / Page View)<br>
+            4. <strong>التقييم الإرشادي</strong> (<span class="term-en-tag">Heuristic evaluation</span>)
+          </p>
+          <p class="lang-en-only">
+            1. <strong>Qualitative evaluation</strong><br>
+            2. <strong>Quantitative evaluation</strong><br>
+            3. <strong>PV</strong> (Page View)<br>
+            4. <strong>Heuristic evaluation</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 18: TRY 2 (تدرب 2) + PAUSE & THINK #3
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge challenge">
+          <span class="lang-ar-only">✍️ تدرب (2) + توقف وفكّر #3 (صفحة 84-85 / 91-92)</span>
+          <span class="lang-en-only">✍️ Try (2) + Pause &amp; Think #3 (Page 91-92)</span>
+        </span>
+        <span class="slide-lesson-tag">Multi-Select &amp; MCQ</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تحدي الاختيارات: طرق التقييم الكمي ومعدل التحويل</span>
+        <span class="lang-en-only">Selection Drills: Quantitative Methods &amp; Conversion Rate</span>
+      </h2>
+
+      <div class="cards-grid cards-grid-2">
+        <!-- Try 2 (1) -->
+        <div class="question-box" style="margin-bottom:0;">
+          <div class="question-prompt">
+            <span class="lang-ar-only">(1) اختر <u>جميع</u> المصطلحات التي تُعد جزءاً من طرق التقييم الكمي:</span>
+            <span class="lang-en-only">(1) Choose <u>all</u> terms that are part of quantitative evaluation methods:</span>
+          </div>
+          <div class="options-grid">
+            <div class="option-item"><span class="option-badge"><span class="lang-ar-only">أ</span><span class="lang-en-only">A</span></span><span class="lang-ar-only">اختبار قابلية الاستخدام</span><span class="lang-en-only">Usability testing</span></div>
+            <div class="option-item"><span class="option-badge"><span class="lang-ar-only">ب</span><span class="lang-en-only">B</span></span><span class="lang-ar-only">تحليلات الويب</span><span class="lang-en-only">Web analytics</span></div>
+            <div class="option-item"><span class="option-badge"><span class="lang-ar-only">جـ</span><span class="lang-en-only">C</span></span><span class="lang-ar-only">المقابلات</span><span class="lang-en-only">Interviews</span></div>
+            <div class="option-item"><span class="option-badge"><span class="lang-ar-only">د</span><span class="lang-en-only">D</span></span><span class="lang-ar-only">اختبار A/B</span><span class="lang-en-only">A/B testing</span></div>
+          </div>
+          <p style="font-size:0.95rem; font-weight:700; color:#92400E; margin-bottom:0.75rem;">
+            <span class="lang-ar-only">💡 توقف وفكّر: أي من الأربعة أعلاه تعتمد على الأرقام، وأيها يعتمد على كلمات الناس؟</span>
+            <span class="lang-en-only">💡 Pause &amp; Think: Which of the four above rely on numbers, and which on people's words?</span>
+          </p>
+          <button class="btn-reveal" onclick="toggleAnswer('ans-try2-1')">
+            <span>👁️</span>
+            <span class="lang-ar-only">كشف الإجابة</span>
+            <span class="lang-en-only">Reveal Answer</span>
+          </button>
+          <div class="reveal-answer" id="ans-try2-1">
+            <p class="lang-ar-only"><strong>طرق التقييم الكمي: ب (تحليلات الويب) و د (اختبار A/B)</strong> لأنهما يعتمدان على الأرقام والبيانات الإحصائية. بينما (أ) و(جـ) نوعية وتعتمد على مراقبة السلوك وكلمات الناس.</p>
+            <p class="lang-en-only"><strong>Quantitative methods: B (Web analytics) and D (A/B testing)</strong> because they rely on numbers. A &amp; C are qualitative and rely on observing behavior and people's words.</p>
+          </div>
+        </div>
+
+        <!-- Try 2 (2) -->
+        <div class="question-box" style="margin-bottom:0;">
+          <div class="question-prompt">
+            <span class="lang-ar-only">(2) اختر الخيار الذي يصف <u>معدل التحويل (CVR)</u> بأفضل شكل:</span>
+            <span class="lang-en-only">(2) Choose the one option that most appropriately describes the <u>conversion rate</u>:</span>
+          </div>
+          <div class="options-grid">
+            <div class="option-item"><span class="option-badge"><span class="lang-ar-only">أ</span><span class="lang-en-only">A</span></span><span class="lang-ar-only">نسبة مرات مشاهدة صفحة ما</span><span class="lang-en-only">The proportion of times a page has been viewed</span></div>
+            <div class="option-item"><span class="option-badge"><span class="lang-ar-only">ب</span><span class="lang-en-only">B</span></span><span class="lang-ar-only">نسبة المستخدمين الذين غادروا الموقع بعد مشاهدة الصفحة الأولى فقط</span><span class="lang-en-only">The proportion of visits that ended after viewing only the first page</span></div>
+            <div class="option-item"><span class="option-badge"><span class="lang-ar-only">جـ</span><span class="lang-en-only">C</span></span><span class="lang-ar-only">نسبة المستخدمين الذين حققوا إجراءً مستهدفاً (شراء منتج، تسجيل عضوية، إلخ)</span><span class="lang-en-only">The proportion of visits that achieved a target action (product purchase, member registration, etc.)</span></div>
+            <div class="option-item"><span class="option-badge"><span class="lang-ar-only">د</span><span class="lang-en-only">D</span></span><span class="lang-ar-only">نسبة الصفحات المشاهدة إلى إجمالي عدد صفحات الموقع</span><span class="lang-en-only">The proportion of viewed pages relative to the total number of pages on the site</span></div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('ans-try2-2')">
+            <span>👁️</span>
+            <span class="lang-ar-only">كشف الإجابة</span>
+            <span class="lang-en-only">Reveal Answer</span>
+          </button>
+          <div class="reveal-answer" id="ans-try2-2">
+            <p class="lang-ar-only"><strong>الإجابة: جـ</strong> — لأن معدل التحويل (CVR) يقيس نسبة المستخدمين أو الجلسات التي حققت الإجراء المستهدف (الشراء، التسجيل، إلخ). أما (ب) فهو مثال مبسط لمعدل الارتداد.</p>
+            <p class="lang-en-only"><strong>Answer: C</strong> — Conversion rate (CVR) measures the proportion of visits that achieved a target action (purchase, registration, etc.). (B describes bounce rate.)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 19: THINK AS AN ENGINEER - ONLINE BOOKSTORE
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">⚙️ فكّر كمهندس: ابحث ثم قرّر — متجر الكتب (صفحة 85 / 92)</span>
+          <span class="lang-en-only">⚙️ Think as an Engineer — Local Bookstore (Page 92)</span>
+        </span>
+        <span class="slide-lesson-tag">Investigate &amp; Decide</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">متجر كتب إلكتروني: مشاهدات <span class="term-en-tag">PV</span> مرتفعة ولكن <span class="term-en-tag">CVR</span> منخفض جداً!</span>
+        <span class="lang-en-only">Online Bookstore Case: High PV + Very Low CVR!</span>
+      </h2>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson3_bookstore_engineer_case.png" alt="Online Bookstore Engineering Investigation">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 سيناريو متجر الكتب: 1) جمع البيانات من 5 زملاء &bull; 2) تحليل الفجوة والمستخدم المخفي (موبايل / زائر لأول مرة) &bull; 3) اختيار الطريقتين وأهم مؤشر</span>
+          <span class="lang-en-only">📸 Online Bookstore: 1) Collect 5 classmates' data &bull; 2) Analyze High PV/Low CVR &amp; hidden phone/first-time users &bull; 3) Decide 2 methods + top KPI</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div class="question-prompt" style="font-size:1.08rem;">
+          <span class="lang-ar-only">
+            متجر كتب صغير يريد التأكد مما إذا كان موقعه يعمل لصالح العملاء. كيف تخطط لتقييمه؟<br>
+            ☐ الاعتماد على رأي صاحب المتجر &nbsp;&nbsp;&nbsp; ☐ استخدام الطرق الكمية والنوعية معاً<br>
+            <strong>1· اجمع البيانات:</strong> سجّل من 5 زملاء رقماً مقاساً (مثل عدد الصفحات) وشيئاً واحداً مربكاً. &nbsp;
+            <strong>2· حلّل الإشارات:</strong> <span class="term-en-tag">PV</span> مرتفع لكن <span class="term-en-tag">CVR</span> منخفض — ماذا يعني؟ وأي صعوبة لمستخدم هاتف صغير أو زائر لأول مرة لا يظهرها عدّ <span class="term-en-tag">PV</span>؟ &nbsp;
+            <strong>3· قرّر:</strong> أوصِ بطريقتين للتقييم وسببين وأكثر مؤشر فائدة.
+          </span>
+          <span class="lang-en-only">
+            A small online bookstore wants to know whether its website really works for customers:<br>
+            ☐ Rely on the owner's opinion &nbsp;&nbsp;&nbsp; ☐ Use both quantitative and qualitative methods<br>
+            <strong>1· Collect data:</strong> Record 1 metric + 1 confusing point from 5 classmates. &nbsp;
+            <strong>2· Analyze signals:</strong> High PV + very low CVR — what does it mean, what method tells why, and what hidden difficulty faces a small-phone or first-time user? &nbsp;
+            <strong>3· Decide:</strong> Recommend 2 methods first, 2 reasons, and the single most useful indicator.
+          </span>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-engineer-bookstore')">
+          <span>👁️</span>
+          <span class="lang-ar-only">كشف التلميح والقرار الهندسي النموذجي</span>
+          <span class="lang-en-only">Reveal Stuck? Hint &amp; Engineer Decision</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-engineer-bookstore">
+          <p class="lang-ar-only">
+            &bull; <strong>الاختيار الصحيح:</strong> ☑ استخدام الطرق الكمية والنوعية معاً (لأن رأي المالك متحيز ولا يكشف تجربة الزبائن).<br>
+            &bull; <strong>تلميح الكتاب وتحليل الإشارة:</strong> ارتفاع <span class="term-en-tag">PV</span> مع انخفاض <span class="term-en-tag">CVR</span> يعني أن الناس يصلون للمتجر لكنهم لا يكملون الشراء! الأرقام تشير فقط إلى <em>أين تنظر</em>، لذا نستخدم <strong>الطريقة النوعية (اختبار قابلية استخدام قصير أو مقابلة)</strong> لمعرفة السبب.<br>
+            &bull; <strong>المستخدم المخفي وراء <span class="term-en-tag">PV</span>:</strong> متسوق عبر <strong>شاشة هاتف صغيرة</strong> قد يجد زر الشراء خارج الشاشة أو الجدول مكسوراً، أو <strong>زائر لأول مرة</strong> يرتبك من خطوات الدفع أو مصاريف الشحن الخفية — عدّ <span class="term-en-tag">PV</span> يظهر فقط أنه دخل ولا يكشف هذه الصعوبة!<br>
+            &bull; <strong>القرار الهندسي:</strong> الجمع بين <strong>تحليلات الويب</strong> (كمي) و<strong>اختبار قابلية الاستخدام</strong> (نوعي)، وأهم مؤشر لتتبعه هو <strong>معدل التحويل (<span class="term-en-tag">CVR</span>)</strong> لأنه يقيس المبيعات الفعلية للكتب.
+          </p>
+          <p class="lang-en-only">
+            &bull; <strong>Decision:</strong> ☑ Use both quantitative and qualitative methods (owner opinion is biased).<br>
+            &bull; <strong>Signal Gap:</strong> High PV + low CVR means shoppers arrive but don't buy. Numbers point where to look; a <strong>qualitative usability test or short interview</strong> answers why.<br>
+            &bull; <strong>Hidden Customer Difficulty:</strong> A <strong>small phone shopper</strong> struggles with tiny Checkout buttons or broken responsive layouts, or a <strong>first-time visitor</strong> gets confused by unclear shipping/payment steps—raw PV still logs +1 and hides the struggle.<br>
+            &bull; <strong>Top 2 Methods &amp; KPI:</strong> 1) Web Analytics (track drops), 2) Usability Testing (watch checkout friction). Single best KPI: <strong>Conversion Rate (CVR)</strong> because it directly tracks completed book orders.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 20: IN A NEW CONTEXT & REFLECT / CHALLENGE
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-meta">
+        <span class="slide-badge challenge">
+          <span class="lang-ar-only">🌍 طبّق ما تعلمته + ⭐ فكّر وتحدّ نفسك (صفحة 85-86 / 93)</span>
+          <span class="lang-en-only">🌍 In a New Context + ⭐ Reflect &amp; Challenge (Page 93)</span>
+        </span>
+        <span class="slide-lesson-tag">Critical Thinking Prompts</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مواقف جديدة وتحديات التفكير النقدي</span>
+        <span class="lang-en-only">Applying to a School Website &amp; Personal Challenge</span>
+      </h2>
+
+      <div class="cards-grid cards-grid-2">
+        <!-- In a New Context -->
+        <div class="question-box" style="margin-bottom:0; background:#F0FDF4;">
+          <div class="question-prompt">
+            <span class="lang-ar-only">🌍 <strong>طبّق ما تعلمته (موقع المدرسة):</strong> إذا أظهرت أداة التحليلات مؤشراً يشير إلى ضعف التفاعل في موقع مدرسة (يزوره كثيرون لكن معظمهم يغادرون بعد الصفحة الأولى)، اذكر:<br>1) مقياساً كمياً يساعد على ملاحظة المشكلة، 2) طريقة نوعية لفهم سببها، 3) حلاً محتملاً يحتاج إلى اختبار.</span>
+            <span class="lang-en-only">🌍 <strong>In a New Context:</strong> A school's new website gets many visits, but most people leave after the first page. Name:<br>1) One quantitative indicator revealing this problem, 2) One qualitative method to find its cause, 3) One likely fix.</span>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('ans-new-context')">
+            <span>👁️</span>
+            <span class="lang-ar-only">كشف الحل الهندسي</span>
+            <span class="lang-en-only">Reveal Answer</span>
+          </button>
+          <div class="reveal-answer" id="ans-new-context">
+            <p class="lang-ar-only">
+              1. <strong>المقياس الكمي:</strong> <u>معدل الارتداد (Bounce Rate)</u> المرتفع.<br>
+              2. <strong>الطريقة النوعية:</strong> <u>اختبار قابلية الاستخدام</u> أو <u>مقابلة قصيرة</u> مع طلاب وأولياء أمور (أو التقييم الإرشادي).<br>
+              3. <strong>الحل المحتمل للاختبار:</strong> وضع روابط واضحة لجدول الحصص والنتائج في أعلى الصفحة الأولى وتجربته عبر اختبار A/B.
+            </p>
+            <p class="lang-en-only">
+              1. <strong>Quantitative Indicator:</strong> High <u>Bounce Rate</u>.<br>
+              2. <strong>Qualitative Method:</strong> <u>Usability testing</u> or short <u>interviews</u> with parents/students (or Heuristic check).<br>
+              3. <strong>Likely Fix to Test:</strong> Place clear links to Timetables/Grades above the fold on page 1 and verify via A/B testing.
+            </p>
+          </div>
+        </div>
+
+        <!-- Reflect & Challenge -->
+        <div class="question-box" style="margin-bottom:0; background:#FFFBEB;">
+          <div class="question-prompt">
+            <span class="lang-ar-only">⭐ <strong>فكّر وتحدّ نفسك:</strong><br>
+            &bull; <strong>تأمل:</strong> إذا كان بإمكانك رؤية مؤشر واحد فقط لموقع تستخدمه، فهل تختار <span class="term-en-tag">PV</span> أم معدل الارتداد أم <span class="term-en-tag">CVR</span> — ولماذا؟<br>
+            &bull; <strong>تحدٍّ:</strong> صفحة ما لديها معدل ارتداد مرتفع. صمّم اختباراً نوعياً قصيراً يكشف السبب، وحدد ما الذي ستغيره أولاً.</span>
+            <span class="lang-en-only">⭐ <strong>REFLECT &amp; CHALLENGE:</strong><br>
+            &bull; <strong>Reflect:</strong> If you could see only one metric for a site you use, would you choose PV, bounce rate, or CVR — and why?<br>
+            &bull; <strong>Challenge:</strong> A page has a high bounce rate. Design a short qualitative test that would reveal the cause, and say what you would change first.</span>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('ans-reflect-challenge')">
+            <span>👁️</span>
+            <span class="lang-ar-only">كشف نموذج التفكير</span>
+            <span class="lang-en-only">Reveal Model Response</span>
+          </button>
+          <div class="reveal-answer" id="ans-reflect-challenge">
+            <p class="lang-ar-only">
+              &bull; <strong>التأمل:</strong> غالباً يُختار <strong><span class="term-en-tag">CVR</span></strong> لأنه يقيس مباشرة هل حقق الموقع هدفه الحقيقي (مثل الشراء أو التسجيل) أم لا؛ بينما <span class="term-en-tag">PV</span> وحده قد يخدعنا بمشاهدات دون فائدة.<br>
+              &bull; <strong>التحدي:</strong> أطلب من 5 مستخدمين فتح الصفحة أثناء تسجيل الشاشة والتفكير بصوت عالٍ (اختبار قابلية استخدام قصير لمدة 3 دقائق) ثم أسألهم: «ماذا توقعت أن تجد هنا ولم تجده؟». أول تغيير: تحسين وضوح العنوان الرئيسي وزر الإجراء الأهم في أعلى الصفحة (<span class="term-en-tag">Above the fold</span>).
+            </p>
+            <p class="lang-en-only">
+              &bull; <strong>Reflect:</strong> Choosing <strong>CVR</strong> is usually strongest because it proves whether visitors completed the actual site goal (purchase/signup), whereas high PV without action creates a false sense of success.<br>
+              &bull; <strong>Challenge:</strong> Run a 3-minute &ldquo;think-aloud&rdquo; usability test with 5 users opening the landing page, followed by 1 interview question: &ldquo;What confused you or fell short of your expectation?&rdquo; First change: clarify the main headline and primary CTA button at the top of the page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 21: EXERCISE 2 - FILL IN THE BLANKS PASSAGE
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge exam">
+          <span class="lang-ar-only">📝 تمارين (2) — أكمل الفراغات (صفحة 86 / 93)</span>
+          <span class="lang-en-only">📝 Exercise (2) — Fill in the Blanks (Page 93)</span>
+        </span>
+        <span class="slide-lesson-tag">Zero Spoilers Mode</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">اقرأ الفقرة التالية واملأ الفراغات (1) – (5)</span>
+        <span class="lang-en-only">Read the Following Passage and Fill in Blanks (a)–(e)</span>
+      </h2>
+
+      <div class="question-box">
+        <div class="question-prompt" style="font-size:1.22rem; line-height:1.95; background:var(--bg-subtle); padding:1.35rem; border-radius:12px; border:1.5px solid var(--ink);">
+          <span class="lang-ar-only">
+            تشمل طرق تقييم الموقع تقييماً <strong>( 1 )</strong> يساعد على فهم تجربة المستخدم من خلال الملاحظة والمقابلات، وتقييماً <strong>( 2 )</strong> يقيس السلوك والنتائج بالأرقام. ومن المقاييس الشائعة <strong>( 3 )</strong> لإجمالي مرات مشاهدة الصفحة، و<strong>( 4 )</strong> الذي يختلف تعريفه بحسب أداة التحليلات ويستخدم لمتابعة التفاعل، و<strong>( 5 )</strong> لنسبة المستخدمين أو الجلسات التي حققت هدفاً محدداً وفق طريقة الحساب.
+          </span>
+          <span class="lang-en-only">
+            Methods for evaluating a website include <strong>( a )</strong> evaluation, which observes user voices and behavior, and <strong>( b )</strong> evaluation, which analyzes using numerical data. Typical indicators used in <strong>( b )</strong> evaluation are <strong>( c )</strong>, which shows the number of times a page has been viewed; <strong>( d )</strong>, which shows the proportion of visits that ended after viewing only the first page; and <strong>( e )</strong>, which shows the proportion of visits that achieved a target action.
+          </span>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-ex2')">
+          <span>👁️</span>
+          <span class="lang-ar-only">طب فكّر معايا .. كشف الكلمات الناقصة</span>
+          <span class="lang-en-only">Think with me .. Reveal Missing Terms</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-ex2">
+          <p class="lang-ar-only">
+            <strong>(1)</strong> نوعياً (التقييم النوعي) &nbsp;&bull;&nbsp;
+            <strong>(2)</strong> كمياً (التقييم الكمي) &nbsp;&bull;&nbsp;
+            <strong>(3)</strong> <span class="term-en-tag">PV</span> (مشاهدات الصفحة) &nbsp;&bull;&nbsp;
+            <strong>(4)</strong> معدل الارتداد (<span class="term-en-tag">Bounce Rate</span>) &nbsp;&bull;&nbsp;
+            <strong>(5)</strong> معدل التحويل (<span class="term-en-tag">CVR</span>)
+          </p>
+          <p class="lang-en-only">
+            <strong>(a)</strong> qualitative &nbsp;&bull;&nbsp;
+            <strong>(b)</strong> quantitative &nbsp;&bull;&nbsp;
+            <strong>(c)</strong> PV (Page View) &nbsp;&bull;&nbsp;
+            <strong>(d)</strong> bounce rate &nbsp;&bull;&nbsp;
+            <strong>(e)</strong> CVR (conversion rate)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 22: EXERCISE 3 - CLASSIFICATION & HEURISTIC MCQ
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge exam">
+          <span class="lang-ar-only">📝 تمارين (3) — تصنيف الطرق واختيار التقييم الإرشادي (صفحة 86 / 93-94)</span>
+          <span class="lang-en-only">📝 Exercise (3) — Classification &amp; Heuristic MCQ (Page 93-94)</span>
+        </span>
+        <span class="slide-lesson-tag">Zero Spoilers Mode</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تمارين ختام الدرس الشاملة</span>
+        <span class="lang-en-only">Final Textbook Exercise Challenge</span>
+      </h2>
+
+      <div class="cards-grid cards-grid-2">
+        <!-- Ex 3 (1) -->
+        <div class="question-box" style="margin-bottom:0;">
+          <div class="question-prompt">
+            <span class="lang-ar-only">(1) حدّد الفئة: <strong>أ</strong> التقييم النوعي، <strong>ب</strong> التقييم الكمي:</span>
+            <span class="lang-en-only">(1) Indicate category: <strong>A</strong> Qualitative, <strong>B</strong> Quantitative:</span>
+          </div>
+          <div class="options-grid">
+            <div class="option-item"><span class="option-badge"><span class="lang-ar-only">1</span><span class="lang-en-only">a</span></span><span class="lang-ar-only">جعل المستخدمين يستكشفون الموقع الإلكتروني فعلياً ومراقبة قابلية استخدامه</span><span class="lang-en-only">Have users actually explore the website and observe its usability</span></div>
+            <div class="option-item"><span class="option-badge"><span class="lang-ar-only">2</span><span class="lang-en-only">b</span></span><span class="lang-ar-only">إحصاء عدد مرات الوصول ومشاهدات الصفحة للموقع الإلكتروني</span><span class="lang-en-only">Tally the access counts and page views of the website</span></div>
+            <div class="option-item"><span class="option-badge"><span class="lang-ar-only">3</span><span class="lang-en-only">c</span></span><span class="lang-ar-only">إجراء مقابلات مع المستخدمين للاستماع إلى انطباعاتهم وطلبات التحسين</span><span class="lang-en-only">Interview users to hear their impressions and improvement requests</span></div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('ans-ex3-1')">
+            <span>👁️</span>
+            <span class="lang-ar-only">كشف التصنيف</span>
+            <span class="lang-en-only">Reveal Classification</span>
+          </button>
+          <div class="reveal-answer" id="ans-ex3-1">
+            <p class="lang-ar-only">
+              <strong>1 ➔ أ (التقييم النوعي)</strong> (اختبار قابلية الاستخدام)<br>
+              <strong>2 ➔ ب (التقييم الكمي)</strong> (تحليلات الويب)<br>
+              <strong>3 ➔ أ (التقييم النوعي)</strong> (المقابلات)
+            </p>
+            <p class="lang-en-only">
+              <strong>a ➔ A (Qualitative evaluation)</strong> (Usability testing)<br>
+              <strong>b ➔ B (Quantitative evaluation)</strong> (Web analytics)<br>
+              <strong>c ➔ A (Qualitative evaluation)</strong> (Interviews)
+            </p>
+          </div>
+        </div>
+
+        <!-- Ex 3 (2) -->
+        <div class="question-box" style="margin-bottom:0;">
+          <div class="question-prompt">
+            <span class="lang-ar-only">(2) اختر الخيار الذي يصف <u>التقييم الإرشادي</u> بأفضل شكل:</span>
+            <span class="lang-en-only">(2) Choose the option that best describes <u>heuristic evaluation</u>:</span>
+          </div>
+          <div class="options-grid">
+            <div class="option-item"><span class="option-badge"><span class="lang-ar-only">أ</span><span class="lang-en-only">A</span></span><span class="lang-ar-only">طريقة يستكشف فيها المستخدمون الموقع وتُراقب قابلية الاستخدام</span><span class="lang-en-only">A method in which users explore the site and usability is observed</span></div>
+            <div class="option-item"><span class="option-badge"><span class="lang-ar-only">ب</span><span class="lang-en-only">B</span></span><span class="lang-ar-only">طريقة يتم فيها إحصاء بيانات عددية وتحليل استخدام الموقع</span><span class="lang-en-only">A method in which numerical data is tallied and site usage is analyzed</span></div>
+            <div class="option-item"><span class="option-badge"><span class="lang-ar-only">جـ</span><span class="lang-en-only">C</span></span><span class="lang-ar-only">طريقة يحدد فيها الخبراء مشكلات واجهة المستخدم استناداً إلى قواعد عملية</span><span class="lang-en-only">A method in which experts identify UI problems based on rules of thumb</span></div>
+            <div class="option-item"><span class="option-badge"><span class="lang-ar-only">د</span><span class="lang-en-only">D</span></span><span class="lang-ar-only">طريقة يتم فيها إعداد نمطين ومقارنتهما بالبيانات لمعرفة أيهما أكثر فعالية</span><span class="lang-en-only">A method in which two patterns are prepared and compared with data to see which is more effective</span></div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('ans-ex3-2')">
+            <span>👁️</span>
+            <span class="lang-ar-only">كشف الإجابة</span>
+            <span class="lang-en-only">Reveal Answer</span>
+          </button>
+          <div class="reveal-answer" id="ans-ex3-2">
+            <p class="lang-ar-only"><strong>الإجابة الصحيحة: جـ</strong> (لاحظ أن: أ = اختبار قابلية الاستخدام، ب = تحليلات الويب، د = اختبار A/B).</p>
+            <p class="lang-en-only"><strong>Correct Answer: C</strong> (Note: A = Usability testing, B = Web analytics, D = A/B testing).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 23: GUIDING QUESTION ANSWERED & STORY VICTORY
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">❓ إجابة السؤال الرئيسي + نهاية القصة</span>
+          <span class="lang-en-only">❓ Guiding Question Answered + Story Victory</span>
+        </span>
+        <span class="slide-lesson-tag">Page 85 AR / Page 93 EN</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">كيف نقيم موقعاً؟ ولماذا نجمع بين الأرقام وآراء الناس؟</span>
+        <span class="lang-en-only">How to Evaluate &amp; Why Combine Numbers with Voices</span>
+      </h2>
+
+      <div class="concept-card highlight" style="margin-bottom:1.25rem;">
+        <div class="card-title">
+          <span class="lang-ar-only">📌 الإجابة الرسمية للسؤال الرئيسي (صفحة 85 / 93):</span>
+          <span class="lang-en-only">📌 Official Lesson Question Answer (Page 93):</span>
+        </div>
+        <div class="card-body">
+          <span class="lang-ar-only">
+            يركز <strong>التقييم الكمي</strong> على قياس السلوك والنتائج بالأرقام، مثل إجمالي المشاهدات (<span class="term-en-tag">PV</span>) ومعدل الارتداد ومعدل التحويل (<span class="term-en-tag">CVR</span>)، مع تعريف كل مقياس وطريقة حسابه. ويساعد <strong>التقييم النوعي</strong> على فهم تجربة المستخدم والأسباب المحتملة من خلال اختبار قابلية الاستخدام والمقابلات، كما يراجع الخبراء الواجهة وفق قواعد إرشادية في <strong>التقييم الإرشادي</strong>.<br><br>
+            <strong>لماذا نجمع بينهما؟</strong> لأن المؤشر الكمي لا يفسر السبب وحده، والملاحظة النوعية لا تمثل جميع المستخدمين بالضرورة؛ لذلك تجمع الدراسة الواحدة بين الأدلة النوعية والكمية لإعطاء أدق تقييم وأوضح مسار للتحسين!
+          </span>
+          <span class="lang-en-only">
+            <strong>Quantitative evaluation</strong> uses numerical data — through web analytics indicators such as <strong>PV</strong> (how many views), <strong>bounce rate</strong> (how many leave after the first page), and <strong>CVR</strong> (how many reach a target action) — to show <em>how much</em> a site is used. <strong>Qualitative evaluation</strong> explores the reasons behind users' behavior through usability testing, interviews, and <strong>heuristic evaluation</strong>.<br><br>
+            <strong>Why combine both?</strong> Numbers reveal <em>what</em> is happening but not why; users' voices and expert checks reveal the causes. Combining both — the &ldquo;how much&rdquo; and the &ldquo;why&rdquo; — gives the most accurate evaluation and the clearest path to improvement.
+          </span>
+        </div>
+      </div>
+
+      <div class="story-callout" style="background:#F0FDF4; border-color:var(--lime-dark);">
+        <div class="story-character-tag" style="background:var(--lime);">
+          <span class="lang-ar-only">🎉 انتصار عم شريف النهائي</span>
+          <span class="lang-en-only">🎉 Mr. Sharif's Final Victory</span>
+        </div>
+        <div class="story-dialogue">
+          <p class="lang-ar-only">
+            <strong>الحاج شريف (يضحك بسعادة):</strong> <em>&laquo;يا باشمهندس، لما جمعنا أرقام التحليلات مع مقابلة 5 زبائن وفحص الواجهة، صلحنا زر الطلب ووضعنا رسالة خطأ واضحة للهاتف.. والـ <span class="term-en-tag">CVR</span> طلع من 0.2% لـ 8.5%! التقييم المستمر طلع أهم من كتابة الكود نفسه!&raquo;</em>
+          </p>
+          <p class="lang-en-only">
+            <strong>Mr. Sharif (smiling proudly):</strong> <em>&ldquo;Engineer! Once we combined analytics numbers with 5 user interviews and an expert UI check, we fixed the Checkout button and phone validation—and CVR jumped from 0.2% to 8.5%! Smart evaluation saved the business!&rdquo;</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 24: LESSON CONCLUSION & KEY TAKEAWAY
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">🏆 الخلاصة الذهبية &bull; الوحدة 4 - الدرس 3</span>
+          <span class="lang-en-only">🏆 Key Takeaway &bull; Unit 4 - Lesson 3</span>
+        </span>
+        <span class="slide-lesson-tag">End of Lesson 4-3</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">المعادلة الذهبية لتقييم المواقع الإلكترونية</span>
+        <span class="lang-en-only">The Golden Formula of Website Evaluation</span>
+      </h2>
+
+      <div class="cards-grid cards-grid-3">
+        <div class="concept-card highlight">
+          <span class="card-header-tag">RULE 1 &bull; HOW MUCH?</span>
+          <div class="card-title">
+            <span class="lang-ar-only">📊 الأرقام الكمية</span>
+            <span class="lang-en-only">📊 Quantitative ("How Much")</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only"><span class="term-en-tag">PV</span>، معدل الارتداد، <span class="term-en-tag">CVR</span>، واختبار A/B تكشف حجم الاستخدام وأين يقف المستخدم.</span>
+            <span class="lang-en-only">PV, Bounce Rate, CVR, and A/B Testing quantify usage volume and pinpoint drop-offs.</span>
+          </div>
+        </div>
+
+        <div class="concept-card" style="background:#FFFBEB;">
+          <span class="card-header-tag">RULE 2 &bull; WHY?</span>
+          <div class="card-title">
+            <span class="lang-ar-only">🗣️ الأدلة النوعية</span>
+            <span class="lang-en-only">🗣️ Qualitative ("Why")</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">اختبارات قابلية الاستخدام، المقابلات، والتقييم الإرشادي (الاتساق، منع الأخطاء، حالة النظام) تفسر السبب.</span>
+            <span class="lang-en-only">Usability tests, interviews, and heuristic checks (Consistency, Error Prevention, Status) reveal the cause.</span>
+          </div>
+        </div>
+
+        <div class="concept-card" style="background:#EFF6FF;">
+          <span class="card-header-tag">RULE 3 &bull; SYNERGY</span>
+          <div class="card-title">
+            <span class="lang-ar-only">🎯 اجمع بينهما دائماً</span>
+            <span class="lang-en-only">🎯 Always Combine Both</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">التقييم الكمي (كم) + التقييم النوعي (لماذا) = تطوير مستمر مبني على الأدلة!</span>
+            <span class="lang-en-only">Quantitative (How Much) + Qualitative (Why) = Clear, evidence-based improvement!</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept-card" style="background:var(--ink); color:#FFFFFF; text-align:center; padding:1.75rem;">
+        <div style="display:flex; align-items:center; justify-content:center; gap:1.25rem; flex-wrap:wrap;">
+          <img src="assets/ahmed_avatar_new.png" alt="Eng. Ahmed Abdelmaged" style="width:72px; height:72px; border-radius:50%; border:3px solid var(--lime); object-fit:cover;">
+          <div style="text-align:start;">
+            <h3 style="font-size:1.5rem; color:var(--lime); margin-bottom:0.25rem;">
+              <span class="lang-ar-only">م/ أحمد عبدالمجيد &bull; Less Noise. More Thinking.</span>
+              <span class="lang-en-only">Eng. Ahmed Abdelmaged &bull; Less Noise. More Thinking.</span>
+            </h3>
+            <p style="font-family:var(--font-mono); font-size:1rem; color:#D1D5DB;">
+              <span class="lang-ar-only">بالتوفيق يا أبطال الصف الثاني الثانوي! &bull; للتواصل: 01552136249</span>
+              <span class="lang-en-only">Good luck, 2nd Secondary Engineers! &bull; Contact: 01552136249</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+</main>
+
+  <!-- ==========================================
+       DECK FOOTER (NEO-BRUTALIST TACTILE CONTROLS)
+       ========================================== -->
+  <footer class="deck-footer">
+    <div class="footer-left">
+      <div class="slide-counter">
+        <span id="currentSlideNum">01</span>
+        <span>/</span>
+        <span id="totalSlideNum">24</span>
+      </div>
+      <div class="kbd-hint">
+        <kbd>→</kbd> <kbd>←</kbd>
+        <span class="lang-ar-only">للتنقل</span>
+        <span class="lang-en-only">Navigate</span>
+        &bull;
+        <kbd>L</kbd>
+        <span class="lang-ar-only">لغات/عربي</span>
+        <span class="lang-en-only">Lang</span>
+        &bull;
+        <kbd>O</kbd>
+        <span class="lang-ar-only">الفهرس</span>
+        <span class="lang-en-only">Index</span>
+      </div>
+    </div>
+
+    <div class="footer-right">
+      <button class="btn-deck-nav" onclick="prevSlide()" title="الشريحة السابقة (السهم الأيمن / Backspace)">
+        <span class="lang-ar-only">السابق ◀</span>
+        <span class="lang-en-only">◀ Prev</span>
+      </button>
+      <button class="btn-deck-nav" onclick="nextSlide()" title="الشريحة التالية (السهم الأيسر / المسطرة)" style="background:var(--lime);">
+        <span class="lang-ar-only">التالي ▶</span>
+        <span class="lang-en-only">Next ▶</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       MODAL: SLIDE OVERVIEW INDEX GRID
+       ========================================== -->
+  <div class="overview-modal" id="overviewModal" onclick="closeOverviewOnBackdrop(event)">
+    <div class="overview-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:2px solid var(--gray-border); padding-bottom:0.75rem;">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <span style="font-size:1.4rem;">📑</span>
+          <div>
+            <h3 style="font-size:1.25rem; font-weight:700;">
+              <span class="lang-ar-only">فهرس شرائح الحصة (24 شريحة)</span>
+              <span class="lang-en-only">Slide Deck Index (24 Slides)</span>
+            </h3>
+            <span style="font-size:0.85rem; color:var(--ink-muted); font-family:var(--font-mono);">
+              <span class="lang-ar-only">اضغط على أي شريحة للانتقال إليها مباشرة</span>
+              <span class="lang-en-only">Click any slide to jump directly</span>
+            </span>
+          </div>
+        </div>
+        <button class="btn-deck-nav" onclick="closeOverviewModal()">
+          <span class="lang-ar-only">✕ إغلاق</span>
+          <span class="lang-en-only">✕ Close</span>
+        </button>
+      </div>
+      <div class="overview-grid" id="overviewGrid">
+        <!-- Generated Dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL: LIGHTBOX ZOOM
+       ========================================== -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightboxOnBackdrop(event)">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <img id="lightboxImg" src="" alt="Zoomed Graphic">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- ==========================================
+       PRESENTATION SCRIPT ENGINE & SIMULATORS
+       ========================================== -->
+  <script>
+    let currentSlide = 1;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let isLangEn = false;
+
+    const curNumEl = document.getElementById('currentSlideNum');
+    const totNumEl = document.getElementById('totalSlideNum');
+    totNumEl.textContent = String(totalSlides).padStart(2, '0');
+
+    const stepMap = {
+      'question': 'tp-question',
+      'think': 'tp-think',
+      'explore': 'tp-explore',
+      'solve': 'tp-solve',
+      'build': 'tp-build'
+    };
+
+    function updateSlide() {
+      slides.forEach((s, idx) => {
+        if (idx === currentSlide - 1) {
+          s.classList.add('active');
+          const step = s.getAttribute('data-step') || 'explore';
+          Object.values(stepMap).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('active');
+          });
+          if (stepMap[step]) {
+            const el = document.getElementById(stepMap[step]);
+            if (el) el.classList.add('active');
+          }
+          s.scrollTop = 0;
+        } else {
+          s.classList.remove('active');
+        }
+      });
+      curNumEl.textContent = String(currentSlide).padStart(2, '0');
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(num) {
+      if (num >= 1 && num <= totalSlides) {
+        currentSlide = num;
+        updateSlide();
+        closeOverviewModal();
+      }
+    }
+
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('revealed');
+    }
+
+    function setLanguage(lang) {
+      const label = document.getElementById('langLabel');
+      if (lang === 'en') {
+        document.body.classList.add('is-lang-en');
+        if (label) label.textContent = 'العربية / Arabic';
+        isLangEn = true;
+      } else {
+        document.body.classList.remove('is-lang-en');
+        if (label) label.textContent = 'English / لغات';
+        isLangEn = false;
+      }
+      buildOverviewGrid();
+      renderAnalyticsStage();
+      renderHeuristicState();
+    }
+
+    function toggleLanguage() {
+      setLanguage(isLangEn ? 'ar' : 'en');
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption || '';
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function openMediaLightbox(card) {
+      const img = card.querySelector('img');
+      if (!img) return;
+      const captionEl = isLangEn
+        ? card.querySelector('.media-caption .lang-en-only')
+        : card.querySelector('.media-caption .lang-ar-only');
+      const caption = captionEl ? captionEl.textContent.trim() : (img.alt || '');
+      openLightbox(img.src, caption);
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+    }
+
+    function closeLightboxOnBackdrop(e) {
+      if (e.target.id === 'lightboxModal') closeLightbox();
+    }
+
+    function toggleOverview() {
+      const modal = document.getElementById('overviewModal');
+      if (modal.classList.contains('open')) {
+        closeOverviewModal();
+      } else {
+        buildOverviewGrid();
+        modal.classList.add('open');
+      }
+    }
+
+    function closeOverviewModal() {
+      document.getElementById('overviewModal').classList.remove('open');
+    }
+
+    function closeOverviewOnBackdrop(e) {
+      if (e.target.id === 'overviewModal') closeOverviewModal();
+    }
+
+    function buildOverviewGrid() {
+      const grid = document.getElementById('overviewGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      slides.forEach((s, idx) => {
+        const titleEl = isLangEn
+          ? (s.querySelector('.slide-title .lang-en-only') || s.querySelector('.slide-title'))
+          : (s.querySelector('.slide-title .lang-ar-only') || s.querySelector('.slide-title'));
+        const title = titleEl ? titleEl.textContent.trim() : `Slide ${idx + 1}`;
+        const card = document.createElement('div');
+        card.className = 'overview-card';
+        if (idx === currentSlide - 1) {
+          card.style.background = 'var(--lime)';
+        }
+        card.innerHTML = `
+          <div style="font-family:var(--font-mono); font-size:0.8rem; font-weight:700; color:var(--ink-muted); margin-bottom:0.25rem;">#${String(idx + 1).padStart(2, '0')}</div>
+          <div style="font-size:0.95rem; font-weight:700; line-height:1.3; color:var(--ink);">${title}</div>
+        `;
+        card.onclick = () => goToSlide(idx + 1);
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // ==========================================
+    // SIMULATOR 1: ANALYTICS & QUALITATIVE DETECTIVE
+    // ==========================================
+    let currentAnalyticsStage = 'crisis';
+
+    function setAnalyticsStage(stage) {
+      currentAnalyticsStage = stage;
+      document.getElementById('btnLabCrisis')?.classList.toggle('active', stage === 'crisis');
+      document.getElementById('btnLabQual')?.classList.toggle('active', stage === 'qual');
+      document.getElementById('btnLabAB')?.classList.toggle('active', stage === 'ab');
+      renderAnalyticsStage();
+    }
+
+    function renderAnalyticsStage() {
+      const pvVal = document.getElementById('simPvVal');
+      const pvBar = document.getElementById('simPvBar');
+      const pvSub = document.getElementById('simPvSub');
+      const bVal = document.getElementById('simBounceVal');
+      const bBar = document.getElementById('simBounceBar');
+      const bSub = document.getElementById('simBounceSub');
+      const cVal = document.getElementById('simCvrVal');
+      const cBar = document.getElementById('simCvrBar');
+      const cSub = document.getElementById('simCvrSub');
+      const feed = document.getElementById('simAnalyticsFeed');
+      if (!feed) return;
+
+      if (currentAnalyticsStage === 'crisis') {
+        pvVal.textContent = '10,000';
+        pvBar.style.width = '90%';
+        pvSub.textContent = isLangEn ? 'High exposure (includes repeat views)' : 'مشاهدات عالية (تشمل التكرار)';
+        bVal.textContent = '85%'; bVal.style.color = '#DC2626';
+        bBar.style.width = '85%'; bBar.style.background = '#EF4444';
+        bSub.textContent = isLangEn ? 'Single-page exits!' : 'خروج فوري من أول صفحة!';
+        cVal.textContent = '0.2%'; cVal.style.color = '#DC2626';
+        cBar.style.width = '5%';
+        cSub.textContent = isLangEn ? 'Only 20 orders out of 10,000!' : '20 طلباً فقط من 10,000!';
+        feed.innerHTML = isLangEn
+          ? '<strong>📊 Stage 1 — Quantitative Warning (Web Analytics):</strong> Numbers clearly expose <em>WHAT</em> is happening (massive traffic, huge drop-off, tiny CVR). However, analytics alone <strong>never tells us WHY</strong> visitors leave on page 1!'
+          : '<strong>📊 المرحلة 1 — إنذار تحليلات الويب (التقييم الكمي):</strong> الأرقام كشفت بوضوح <em>ما يحدث</em> (زيارات ضخمة لكن ارتداد 85% وتحويل 0.2%). لكن الأرقام وحدها <strong>لا تفسر لماذا</strong> يخرج الزوار من أول صفحة!';
+      } else if (currentAnalyticsStage === 'qual') {
+        pvVal.textContent = '10,000';
+        pvBar.style.width = '90%';
+        bVal.textContent = '85%'; bVal.style.color = '#D97706';
+        bBar.style.width = '85%'; bBar.style.background = '#F59E0B';
+        cVal.textContent = '0.2%'; cVal.style.color = '#D97706';
+        cBar.style.width = '5%';
+        feed.innerHTML = isLangEn
+          ? '<strong>👀🎙️ Stage 2 — Qualitative Discovery (Usability Test + Interviews):</strong> Watching 5 students try to order revealed: (1) They tapped the burger image expecting a cart, while the real "Order" button sat hidden below the fold on phones. (2) Interviewees said: <em>"We did not see delivery coverage or clear phone error messages!"</em>'
+          : '<strong>👀🎙️ المرحلة 2 — الاكتشاف النوعي (اختبار قابلية الاستخدام + المقابلات):</strong> عند مراقبة 5 طلاب وهم يحاولون الشراء اكتشفنا: (1) كانوا يضغطون على صورة البرجر بينما زر «اطلب الآن» مختفٍ أسفل شاشة الموبايل! (2) قالوا في المقابلة: <em>«لم نعرف هل يوجد توصيل لمنطقتنا أم لا!»</em>';
+      } else {
+        pvVal.textContent = '10,500';
+        pvBar.style.width = '95%';
+        pvSub.textContent = isLangEn ? 'Consistent high traffic' : 'استمرار الزيارات المرتفعة';
+        bVal.textContent = '28%'; bVal.style.color = '#15803D';
+        bBar.style.width = '28%'; bBar.style.background = '#8DB82C';
+        bSub.textContent = isLangEn ? 'Users explore deeper!' : 'انخفض الارتداد — الزوار يكملون التصفح!';
+        cVal.textContent = '8.5%'; cVal.style.color = '#15803D';
+        cBar.style.width = '85%';
+        cSub.textContent = isLangEn ? '892 Orders! Version B wins!' : '892 طلباً! النسخة B انتصرت!';
+        feed.innerHTML = isLangEn
+          ? '<strong>⚖️🏆 Stage 3 — A/B Test Proof (Quant + Qual Synergy):</strong> Version A (old hidden button: 0.2% CVR) vs Version B (clear Lime CTA above the fold + delivery badge: <strong>8.5% CVR</strong>). Combining both evaluation families solved the crisis!'
+          : '<strong>⚖️🏆 المرحلة 3 — إثبات اختبار A/B (قوة الدمج):</strong> قارنا النسخة A (القديمة: 0.2% CVR) مع النسخة B (زر «اطلب الآن» الأخضر أعلى الشاشة + شارة التوصيل الواضحة: <strong>8.5% CVR</strong>). الجمع بين النوعي والكمي حسم النجاح بالأدلة!';
+      }
+    }
+
+    // ==========================================
+    // SIMULATOR 2: HEURISTIC UI DOCTOR
+    // ==========================================
+    const heurState = { consistency: false, prevention: false, status: false };
+
+    function toggleHeuristic(key) {
+      heurState[key] = !heurState[key];
+      renderHeuristicState();
+    }
+
+    function applyAllHeuristics() {
+      heurState.consistency = true;
+      heurState.prevention = true;
+      heurState.status = true;
+      renderHeuristicState();
+    }
+
+    function validateHeurPhone() {
+      const inp = document.getElementById('heurPhoneInput');
+      const hint = document.getElementById('heurInputHint');
+      const banner = document.getElementById('heurStatusBanner');
+      if (!inp || !hint) return;
+
+      if (heurState.prevention) {
+        inp.value = inp.value.replace(/[^0-9]/g, '').slice(0, 11);
+        hint.textContent = isLangEn
+          ? '🛡️ Error Prevention ON: Only digits allowed (11 digits max).'
+          : '🛡️ منع الأخطاء مفعّل: يُسمح بالأرقام فقط (11 رقماً بحد أقصى).';
+        hint.style.color = '#15803D';
+      } else {
+        hint.textContent = isLangEn
+          ? '⚠️ No input guardrail: Letters and invalid characters are accepted!'
+          : '⚠️ لا يوجد منع للأخطاء: يقبل الحروف والرموز الخاطئة بسهولة!';
+        hint.style.color = '#991B1B';
+      }
+
+      if (heurState.status && inp.value.length > 0 && inp.value.length < 11) {
+        banner.style.background = '#FEE2E2';
+        banner.style.borderColor = '#EF4444';
+        banner.innerHTML = isLangEn
+          ? '❗ Input Error Message: Phone number must be 11 digits (currently ' + inp.value.length + ').'
+          : '❗ رسالة خطأ إدخال واضحة: رقم الهاتف يجب أن يكون 11 رقماً (المكتوب حالياً ' + inp.value.length + ').';
+      }
+    }
+
+    function simulateBackAction() {
+      const banner = document.getElementById('heurStatusBanner');
+      if (!banner) return;
+      banner.style.background = '#FFFBEB';
+      banner.style.borderColor = '#D97706';
+      banner.innerHTML = heurState.prevention
+        ? (isLangEn ? '🛡️ Confirmation Guardrail: Are you sure you want to leave checkout?' : '🛡️ منع الأخطاء: هل أنت متأكد من الرجوع وإلغاء بيانات الطلب الحالية؟')
+        : (isLangEn ? '💥 Instantly wiped your cart with zero warning!' : '💥 تم مسح بيانات السلة فوراً بدون تحذير!');
+    }
+
+    function simulateCheckoutSubmit() {
+      const inp = document.getElementById('heurPhoneInput');
+      const banner = document.getElementById('heurStatusBanner');
+      if (!banner || !inp) return;
+
+      if (!heurState.status) {
+        banner.style.background = '#F3F4F6';
+        banner.style.borderColor = '#9CA3AF';
+        banner.innerHTML = isLangEn
+          ? '😶 Silence... Did it submit? Did it fail? User has NO visibility of system status!'
+          : '😶 صمت تام! لا مؤشر تحميل ولا رسالة خطأ — المستخدم لا يدري هل تم الطلب أم تعطل النظام!';
+        return;
+      }
+
+      if (!/^[0-9]{11}$/.test(inp.value)) {
+        banner.style.background = '#FEE2E2';
+        banner.style.borderColor = '#EF4444';
+        banner.innerHTML = isLangEn
+          ? '❗ Visible Input Error: Please enter a valid 11-digit phone number before paying.'
+          : '❗ رسالة خطأ واضحة: من فضلك أدخل رقم هاتف صحيحاً مكوناً من 11 رقماً قبل الدفع.';
+      } else {
+        banner.style.background = '#111318';
+        banner.style.borderColor = '#8DB82C';
+        banner.style.color = '#C7F36B';
+        banner.innerHTML = isLangEn
+          ? '⏳ Processing Order... Confirmed! Thank you for choosing Sharif Burger.'
+          : '⏳ جاري معالجة الطلب... تم التأكيد بنجاح! وجبتك في الطريق.';
+        setTimeout(() => { banner.style.color = ''; }, 2500);
+      }
+    }
+
+    function renderHeuristicState() {
+      const btn1 = document.getElementById('btnH1');
+      const btn2 = document.getElementById('btnH2');
+      const btn3 = document.getElementById('btnH3');
+      const pill = document.getElementById('heurScorePill');
+      const backBtn = document.getElementById('heurBtnBack');
+      const payBtn = document.getElementById('heurBtnPay');
+      const list = document.getElementById('heurReportList');
+      if (!btn1 || !list) return;
+
+      btn1.classList.toggle('active', heurState.consistency);
+      btn2.classList.toggle('active', heurState.prevention);
+      btn3.classList.toggle('active', heurState.status);
+
+      btn1.innerHTML = isLangEn
+        ? `1. Consistency: ${heurState.consistency ? 'ON 🟢' : 'OFF 🔴'}`
+        : `1. الاتساق (Consistency): ${heurState.consistency ? 'مفعّل 🟢' : 'معطل 🔴'}`;
+      btn2.innerHTML = isLangEn
+        ? `2. Error Prevention: ${heurState.prevention ? 'ON 🟢' : 'OFF 🔴'}`
+        : `2. منع الأخطاء (Error Prevention): ${heurState.prevention ? 'مفعّل 🟢' : 'معطل 🔴'}`;
+      btn3.innerHTML = isLangEn
+        ? `3. System Status: ${heurState.status ? 'ON 🟢' : 'OFF 🔴'}`
+        : `3. وضوح حالة النظام: ${heurState.status ? 'مفعّل 🟢' : 'معطل 🔴'}`;
+
+      const score = (heurState.consistency ? 1 : 0) + (heurState.prevention ? 1 : 0) + (heurState.status ? 1 : 0);
+      pill.textContent = `UX: ${score}/3`;
+      pill.style.background = score === 3 ? '#C7F36B' : (score > 0 ? '#FEF08A' : '#FEE2E2');
+      pill.style.color = '#111318';
+
+      if (heurState.consistency) {
+        backBtn.style.cssText = 'padding:0.55rem 1.1rem; border-radius:8px; border:2px solid #111318; background:#EFEAE0; color:#111318; font-weight:700; cursor:pointer; box-shadow:2px 2px 0 #111318;';
+        payBtn.style.cssText = 'padding:0.55rem 1.25rem; border-radius:8px; border:2px solid #111318; background:#C7F36B; color:#111318; font-weight:700; cursor:pointer; box-shadow:2px 2px 0 #111318;';
+      } else {
+        backBtn.style.cssText = 'padding:0.55rem 1rem; border-radius:20px; border:none; background:#EC4899; color:#FFF; font-weight:700; cursor:pointer;';
+        payBtn.style.cssText = 'padding:0.55rem 1.2rem; border-radius:4px; border:1px solid #9CA3AF; background:#E5E7EB; color:#374151; font-weight:700; cursor:pointer;';
+      }
+
+      validateHeurPhone();
+
+      list.innerHTML = isLangEn ? `
+        <li>${heurState.consistency ? '✅' : '❌'} <strong>Consistency:</strong> ${heurState.consistency ? 'Buttons share unified borders, radius &amp; Neo-Brutalist hierarchy.' : 'Mismatched pink pill vs dull gray submit button confuses users.'}</li>
+        <li>${heurState.prevention ? '✅' : '❌'} <strong>Error Prevention:</strong> ${heurState.prevention ? 'Phone field strips letters &amp; asks confirmation before leaving.' : 'Users can type letters in phone numbers &amp; lose data in 1 click.'}</li>
+        <li>${heurState.status ? '✅' : '❌'} <strong>Visibility of System Status:</strong> ${heurState.status ? 'Shows live validation alerts &amp; processing progress.' : 'Clicking Pay gives zero processing indicator or error feedback.'}</li>
+      ` : `
+        <li>${heurState.consistency ? '✅' : '❌'} <strong>1. الاتساق (Consistency):</strong> ${heurState.consistency ? 'الأزرار موحدة الشكل والحدود واللون المتوقع عبر الموقع.' : 'أزرار عشوائية (وردي دائري ورمادي باهت) تشتت انتباه المستخدم.'}</li>
+        <li>${heurState.prevention ? '✅' : '❌'} <strong>2. منع الأخطاء (Error Prevention):</strong> ${heurState.prevention ? 'خانة الهاتف تمنع الحروف وتؤكد قبل فقدان السلة.' : 'يسمح بإدخال حروف في رقم الهاتف ويمسح السلة بضغطة غير مقصودة.'}</li>
+        <li>${heurState.status ? '✅' : '❌'} <strong>3. وضوح حالة النظام:</strong> ${heurState.status ? 'يعرض مؤشر المعالجة ورسائل أخطاء الإدخال فوراً بوضوح.' : 'صمت تام عند الضغط أو الخطأ بدون أي إشعار للمستخدم.'}</li>
+      `;
+    }
+
+    // Keyboard Shortcuts Listener
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowRight' || e.key === 'Backspace' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(totalSlides);
+      } else if (e.key.toLowerCase() === 'l') {
+        e.preventDefault();
+        toggleLanguage();
+      } else if (e.key.toLowerCase() === 'o') {
+        e.preventDefault();
+        toggleOverview();
+      } else if (e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (e.key === 'Escape') {
+        closeLightbox();
+        closeOverviewModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSlide();
+      buildOverviewGrid();
+      setAnalyticsStage('crisis');
+      renderHeuristicState();
+    });
+  </script>
+</body>
+</html>

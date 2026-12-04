@@ -1,0 +1,3170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدرس 3-1: البنية العامة لتطبيقات الويب | The Overall Structure of Web Applications | م/ أحمد عبدالمجيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       AHMED ABDELMAGED BRAND IDENTITY SYSTEM (OFFICIAL GUIDELINES)
+       Theme: Minimal Modern Tech + Human Mentor (70% Quiet Tech / 30% Human Mentor)
+       Palette: Warm Off-White (#F5F1E8) | Ink Black (#111318) | Electric Lime (#C7F36B) | Neutral Gray (#8F939A)
+       Typography: IBM Plex Sans Arabic + JetBrains Mono
+       ========================================================= */
+    :root {
+      --bg-base: #F5F1E8;          /* Warm Off-White */
+      --bg-surface: #FFFFFF;       /* Pure clean card surface */
+      --bg-subtle: #EFEAE0;        /* Layered warm surface */
+      --ink: #111318;              /* Deep technical ink */
+      --ink-muted: #575D68;        /* Readable secondary text */
+      --gray-border: #DCD5C8;      /* Precise minimal border */
+      --lime: #C7F36B;              /* Signature Electric Lime */
+      --lime-dark: #8DB82C;        /* Contrast lime for borders/text */
+      --danger: #D9383A;           /* Alert red */
+      --blue: #1A64DB;             /* Technical blue accent */
+      --purple: #8B5CF6;           /* Accent purple */
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--bg-base);
+      color: var(--ink);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s;
+    }
+
+    /* LTR Support for Languages Mode */
+    body.is-lang-en {
+      direction: ltr;
+      text-align: left;
+    }
+
+    body.is-lang-en .slide {
+      text-align: left;
+    }
+
+    body.is-lang-en table.data-table {
+      text-align: left;
+    }
+
+    body.is-lang-en table.data-table th,
+    body.is-lang-en table.data-table td {
+      border-left: none;
+      border-right: 1px solid var(--gray-border);
+    }
+
+    body.is-lang-en table.data-table th:last-child,
+    body.is-lang-en table.data-table td:last-child {
+      border-right: none;
+    }
+
+    body.is-lang-en .reveal-answer {
+      border-right: none;
+      border-left: 5px solid var(--lime-dark);
+    }
+
+    body.is-lang-en .story-character-tag {
+      right: auto;
+      left: 2rem;
+    }
+
+    /* TOP BRAND NAVIGATION BAR */
+    header.brand-nav {
+      height: 64px;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #000;
+      object-fit: cover;
+    }
+
+    .brand-text h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Language Switcher Component */
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-lang {
+      font-family: var(--font-ar);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-lang.active {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1.5px var(--ink);
+    }
+
+    /* Thinking Path Header Indicator */
+    .thinking-path-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--gray-border);
+    }
+
+    .thinking-path-nav span.step {
+      color: var(--ink-muted);
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .thinking-path-nav span.step.active {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: 0 0 0 1px var(--ink);
+    }
+
+    .thinking-path-nav span.sep {
+      color: var(--gray-border);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-quiet {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--gray-border);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-quiet:hover {
+      background: var(--lime);
+      border-color: var(--ink);
+    }
+
+    /* MAIN STAGE SLIDE CONTAINER */
+    main.deck-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 2rem 1.5rem;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 1rem 2rem 1.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 1.75rem 2.75rem;
+      display: none;
+      flex-direction: column;
+      box-shadow: 5px 5px 0px var(--ink);
+      animation: slideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TYPOGRAPHY */
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.25rem 1rem;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      margin-bottom: 0.75rem;
+      width: fit-content;
+    }
+
+    .slide-title {
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.5px;
+    }
+
+    .slide-title .lime-highlight {
+      background: var(--lime);
+      padding: 0 0.4rem;
+      border-radius: 4px;
+    }
+
+    .slide-desc {
+      font-size: 1.18rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 1rem;
+      max-width: 95%;
+    }
+
+    /* Languages (English Key Terms Tags) */
+    .term-en-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      margin: 0 0.3rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Language conditional display */
+    .lang-en-only {
+      display: none !important;
+    }
+    body.is-lang-en .lang-en-only {
+      display: block !important;
+    }
+    body.is-lang-en .lang-ar-only {
+      display: none !important;
+    }
+    body.is-lang-en .lang-en-inline {
+      display: inline-block !important;
+    }
+    .lang-en-inline {
+      display: none !important;
+    }
+
+    /* NARRATIVE DRAMA BOXES */
+    .story-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .story-character-tag {
+      position: absolute;
+      top: -12px;
+      right: 2rem;
+      background: var(--ink);
+      color: var(--lime);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.2rem 0.85rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+    }
+
+    .story-body {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    /* SMARTBOARD INTERACTIVE QUESTION CARDS (UNANSWERED RULE) */
+    .question-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1rem;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed var(--gray-border);
+    }
+
+    .q-badge {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.2rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .q-points {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .q-text {
+      font-size: 1.28rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .btn-reveal {
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: var(--font-ar);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.5rem 1.3rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .btn-reveal:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+      background: #bbf055;
+    }
+
+    .reveal-answer {
+      display: none;
+      margin-top: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-subtle);
+      border-right: 5px solid var(--lime-dark);
+      border-radius: 10px;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: var(--ink);
+      animation: fadeIn 0.2s ease forwards;
+    }
+
+    .reveal-answer.revealed {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 3-TIER COMPARISON GRID */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .tier-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.35rem;
+      box-shadow: 3px 3px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s;
+    }
+
+    .tier-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .tier-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+      width: fit-content;
+    }
+
+    .tier-pill.frontend { background: #E0F2FE; color: #0369A1; border: 1.5px solid #0284C7; }
+    .tier-pill.backend { background: #FEF3C7; color: #B45309; border: 1.5px solid #F59E0B; }
+    .tier-pill.database { background: #DCFCE7; color: #15803D; border: 1.5px solid #22C55E; }
+
+    .tier-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+
+    .tier-role {
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 0.85rem;
+      flex-grow: 1;
+    }
+
+    .tier-examples {
+      background: var(--bg-subtle);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.98rem;
+      border: 1px dashed var(--gray-border);
+    }
+
+    /* FULL TABLE DESIGN */
+    .table-container {
+      overflow-x: auto;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+      margin: 0.85rem 0;
+      background: var(--bg-surface);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    table.data-table th, table.data-table td {
+      padding: 0.95rem 1.25rem;
+      border-bottom: 1px solid var(--gray-border);
+      border-left: 1px solid var(--gray-border);
+      font-size: 1.08rem;
+      line-height: 1.5;
+    }
+
+    table.data-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 1.15rem;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table td:last-child, table.data-table th:last-child {
+      border-left: none;
+    }
+
+    /* SMARTBOARD IMAGE PREVIEW WITH LIGHTBOX */
+    .media-card {
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      box-shadow: 3px 3px 0 var(--ink);
+      margin: 0.85rem 0;
+      cursor: zoom-in;
+    }
+
+    .media-card img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .media-card:hover img {
+      transform: scale(1.015);
+    }
+
+    .media-caption {
+      padding: 0.75rem 1.25rem;
+      background: var(--bg-subtle);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--gray-border);
+    }
+
+    /* BOTTOM CONTROLS BAR */
+    footer.deck-footer {
+      height: 60px;
+      background: var(--bg-base);
+      border-top: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .slide-counter {
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .footer-center {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-nav {
+      background: var(--bg-surface);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: var(--font-ar);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.4rem 1.4rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--lime);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* =========================================================
+       INTERACTIVE WIDGET 1: THE 6-STEP DATA FLOW SIMULATOR
+       ========================================================= */
+    .flow-sim-container {
+      background: #111318;
+      color: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin: 0.85rem 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #333a48;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .sim-stages-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+      padding: 0.75rem 0.5rem;
+    }
+
+    .sim-tier-box {
+      flex: 1;
+      background: #1E232D;
+      border: 2px solid #3B4252;
+      border-radius: 12px;
+      padding: 0.85rem;
+      text-align: center;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .sim-tier-box.active-tier {
+      border-color: var(--lime);
+      box-shadow: 0 0 20px rgba(199, 243, 107, 0.35);
+      transform: translateY(-4px);
+      background: #252D3D;
+    }
+
+    .sim-tier-icon {
+      font-size: 1.85rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .sim-tier-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #E2E8F0;
+    }
+
+    .sim-tier-sub {
+      font-size: 0.75rem;
+      color: #94A3B8;
+      font-family: var(--font-mono);
+    }
+
+    .sim-flow-arrow {
+      font-size: 1.3rem;
+      color: #64748B;
+      transition: color 0.3s;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .sim-flow-arrow.pulse {
+      color: var(--lime);
+      animation: pulseGlow 0.8s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from { transform: scale(1); filter: drop-shadow(0 0 2px var(--lime)); }
+      to { transform: scale(1.15); filter: drop-shadow(0 0 8px var(--lime)); }
+    }
+
+    .sim-step-detail {
+      background: #1A1F29;
+      border: 1.5px solid #2E3440;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .sim-step-text {
+      font-size: 1.15rem;
+      line-height: 1.55;
+    }
+
+    .sim-step-badge {
+      font-family: var(--font-mono);
+      background: var(--lime);
+      color: var(--ink);
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .sim-controls-bar {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+      justify-content: center;
+    }
+
+    .btn-sim {
+      background: #2E3440;
+      color: #ECEFF4;
+      border: 1px solid #4C566A;
+      font-family: var(--font-ar);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.45rem 1.15rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    .btn-sim:hover {
+      background: var(--lime);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* =========================================================
+       INTERACTIVE WIDGET 2: TIER CLASSIFIER MINI-GAME
+       ========================================================= */
+    .game-container {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 0.85rem 0;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed var(--gray-border);
+    }
+
+    .game-score-badge {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .game-task-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .game-task-prompt {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    .game-task-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .game-options-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .btn-game-choice {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 1.1rem 0.85rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-ar);
+      font-size: 1.15rem;
+      font-weight: 700;
+      box-shadow: 2.5px 2.5px 0 var(--ink);
+      transition: all 0.15s;
+    }
+
+    .btn-game-choice:hover {
+      background: var(--bg-subtle);
+      transform: translateY(-2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .btn-game-choice.correct {
+      background: var(--lime) !important;
+      border-color: var(--ink) !important;
+      color: var(--ink) !important;
+    }
+
+    .btn-game-choice.wrong {
+      background: #FEE2E2 !important;
+      border-color: var(--danger) !important;
+      color: var(--danger) !important;
+    }
+
+    .game-feedback-msg {
+      margin-top: 1rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-align: center;
+      min-height: 2rem;
+    }
+
+    /* =========================================================
+       INTERACTIVE WIDGET 3: CLINIC FAULT DIAGNOSTIC LAB
+       ========================================================= */
+    .fault-lab {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 0.85rem 0;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .fault-tabs {
+      display: flex;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-fault-tab {
+      flex: 1;
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      font-family: var(--font-ar);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+
+    .btn-fault-tab.active {
+      background: var(--lime);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+
+    .fault-display {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 1.1fr 1.9fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .fault-screen-mockup {
+      background: #1E293B;
+      color: #F8FAFC;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 1.15rem;
+      font-family: var(--font-mono);
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .fault-screen-error {
+      color: #F87171;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-top: 0.45rem;
+    }
+
+    .fault-analysis-box {
+      font-size: 1.1rem;
+      line-height: 1.55;
+    }
+
+    /* MODALS */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-window {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      width: 90%;
+      max-width: 1000px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 8px 8px 0 var(--ink);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 1.1rem 1.75rem;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .btn-close-modal {
+      background: transparent;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .modal-scroll {
+      padding: 1.75rem;
+      overflow-y: auto;
+    }
+
+    /* OVERVIEW GRID */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .overview-tile {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--gray-border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .overview-tile:hover {
+      border-color: var(--ink);
+      background: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    .overview-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .overview-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    /* LIGHTBOX */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 2rem;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    .lightbox-modal img {
+      max-width: 90vw;
+      max-height: 80vh;
+      border-radius: 12px;
+      border: 2px solid var(--lime);
+      box-shadow: 0 0 30px rgba(199, 243, 107, 0.3);
+    }
+
+    .lightbox-caption {
+      margin-top: 1rem;
+      color: #FFFFFF;
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      left: 2rem;
+      color: var(--lime);
+      font-size: 2.25rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body {
+        overflow: visible;
+        height: auto;
+      }
+      header.brand-nav, footer.deck-footer, .modal-overlay, .lightbox-modal, .btn-reveal {
+        display: none !important;
+      }
+      main.deck-stage {
+        padding: 0;
+      }
+      .slide {
+        display: flex !important;
+        position: static !important;
+        inset: auto !important;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        page-break-after: always;
+        height: 100vh;
+        margin-bottom: 2rem;
+      }
+      .reveal-answer {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TOP BRAND NAVIGATION BAR ================= -->
+  <header class="brand-nav">
+    <div class="brand-id">
+      <img src="assets/ahmed_avatar_new.png" alt="Eng. Ahmed Abdelmaged" class="brand-avatar" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <h1>م/ أحمد عبدالمجيد</h1>
+        <span>Less Noise. More Thinking. &bull; 01552136249</span>
+      </div>
+    </div>
+
+    <!-- Thinking Path 5-Step Journey -->
+    <div class="thinking-path-nav">
+      <span class="step" id="tp-question">QUESTION</span>
+      <span class="sep">&rsaquo;</span>
+      <span class="step" id="tp-think">THINK</span>
+      <span class="sep">&rsaquo;</span>
+      <span class="step" id="tp-explore">EXPLORE</span>
+      <span class="sep">&rsaquo;</span>
+      <span class="step" id="tp-solve">SOLVE</span>
+      <span class="sep">&rsaquo;</span>
+      <span class="step" id="tp-build">BUILD</span>
+    </div>
+
+    <!-- Right Actions: Language Switcher & Controls -->
+    <div class="top-actions">
+      <div class="lang-switcher">
+        <button class="btn-lang active" id="btnLangAr" onclick="setLanguage('ar')">عربي (عام)</button>
+        <button class="btn-lang" id="btnLangEn" onclick="setLanguage('en')">اللغات (Languages)</button>
+      </div>
+      <button class="btn-quiet" id="btnIndex" title="فهرس الشرائح (O)">📑 <span>الفهرس</span></button>
+      <button class="btn-quiet" id="btnTheater" onclick="openTheaterModal()" title="سينما الحصة والمحاكيات (V)">🎬 <span>المحاكاة</span></button>
+      <button class="btn-quiet" id="btnFull" title="ملء الشاشة (F)">⛶ <span>تكبير</span></button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN STAGE SLIDE CONTAINER ================= -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- ================= SLIDE 1: COVER & TITLE ================= -->
+    <section class="slide active" data-step="question">
+      <div class="slide-badge">
+        <span class="lang-ar-only">الوحدة الثالثة &bull; الدرس 3-1</span>
+        <span class="lang-en-only">Unit 3 &bull; Lesson 3-1</span>
+      </div>
+      <h1 class="slide-title">
+        <span class="lang-ar-only">البنية العامة لتطبيقات الويب <span class="lime-highlight">Three-Tier Architecture</span></span>
+        <span class="lang-en-only">The Overall Structure of Web Applications <span class="lime-highlight">Three Tiers</span></span>
+      </h1>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          رحلة استكشافية متقدمة داخل كواليس الإنترنت: كيف تتحول نقرة واحدة على شاشة هاتفك في القاهرة إلى استجابة فائقة السرعة من سيرفرات السحاب وخزائن البيانات؟
+        </span>
+        <span class="lang-en-only">
+          An interactive deep dive behind the scenes of the web: How a single user tap on a screen transforms into instant responses from server brains and database vaults.
+        </span>
+      </p>
+
+      <div class="media-card" onclick="openLightbox('assets/media/unit3_lesson1_hero_architecture.jpg', 'بنية الطبقات الثلاث لتطبيقات الويب: الواجهة الأمامية والخلفية وقاعدة البيانات')">
+        <img src="assets/media/unit3_lesson1_hero_architecture.jpg" alt="3-Tier Architecture">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 معمارية تطبيقات الويب ثلاثية الطبقات (Frontend + Backend + Database)</span>
+          <span class="lang-en-only">📸 Three-Tier Web Application Architecture (Client Screen + Server Engine + Data Vault)</span>
+          <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-muted);">[اضغط للتكبير 🔍]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 2: THE HOOK / EGYPTIAN REAL-WORLD STORY ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🎬 مدخل القصة الواقعية</span>
+        <span class="lang-en-only">🎬 The Real-World Scenario</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">سر النصف ثانية: تجربة «يوسف» في حجز القطار</span>
+        <span class="lang-en-only">The Half-Second Mystery: Booking the High-Speed Train</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">سيناريو من واقع حياتنا اليومية في مصر 🇪🇬</div>
+        <div class="story-body">
+          <div class="lang-ar-only">
+            <p>
+              جلس الطالب الثانوي <strong>«يوسف»</strong> في منزله ليلتحق بالمعسكر التكنولوجي للذكاء الاصطناعي بالإسكندرية. فتح هاتفه، ودخل على موقع حجز قطارات السكك الحديدية، وكتب في خانة البحث: <em>"القاهرة &larr; الإسكندرية، قطار تالجو السريع، الساعة 8 صباحاً"</em>، وضغط زر <strong>«بحث»</strong>.
+            </p>
+            <p style="margin-top:0.75rem;">
+              في أقل من <strong>نصف ثانية</strong>، ظهرت أمامه أرقام المقاعد المتاحة، وسعر التذكرة 225 جنيهاً! تعجب صديقه بجواره وقال له: <em>«هو متصفح الكروم اللي على موبايلك ده جواه مواعيد كل قطارات مصر ومقاعدها؟!»</em>.
+            </p>
+            <p style="margin-top:0.75rem; font-weight:700; color:var(--blue);">
+              ابتسم الباشمهندس أحمد عبدالمجيد وقال لهم: <strong>«لا يا شباب.. ما ترونه على الشاشة ليس سوى واجهة أنيقة تخفي خلفها خلية عمل هندسية من ثلاث طبقات متناغمة!»</strong>
+            </p>
+          </div>
+          <div class="lang-en-only">
+            <p>
+              Egyptian secondary student <strong>Youssef</strong> was booking a high-speed Talgo train ticket from Cairo to Alexandria to attend an AI Tech Camp. He typed: <em>"Cairo to Alexandria, 8:00 AM, Talgo Express"</em> and tapped <strong>Search</strong>.
+            </p>
+            <p style="margin-top:0.75rem;">
+              In less than <strong>half a second</strong>, available seats and the 225 EGP price appeared on his screen! His friend was amazed: <em>"Does your mobile browser store every single train schedule and seat in Egypt?!"</em>
+            </p>
+            <p style="margin-top:0.75rem; font-weight:700; color:var(--blue);">
+              Eng. Ahmed Abdelmaged smiled: <strong>"No! What you see is only the elegant surface. Behind the glass screen lies a 3-tier engineering team collaborating at light speed!"</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; font-size:1.15rem; line-height:1.6;">
+        💡 <strong>قاعدة الدرس الكبرى:</strong> الشاشة تجمع وتعرض، الخادم يفكر ويقرر، وخزينة البيانات تحفظ وتسترجع!
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 3: THE GUIDING QUESTION ================= -->
+    <section class="slide" data-step="question">
+      <div class="slide-badge">
+        <span class="lang-ar-only">❓ السؤال الرئيسي للكتاب المدرسي</span>
+        <span class="lang-en-only">❓ Textbook Guiding Question</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">السؤال الاسترشادي: كيف يُبنى تطبيق الويب؟</span>
+        <span class="lang-en-only">Guiding Question: How is a Web Application Structured?</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">GUIDING QUESTION</span>
+          <span class="q-points">الكتاب ص 51 / ص 56</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «كيف يُبنى تطبيق الويب، وكيف تعمل طبقاته الثلاث معًا للاستجابة لما يفعله المستخدم؟»
+          </div>
+          <div class="lang-en-only">
+            "How is a web application structured, and how do its three tiers work together to respond to what a user does?"
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-guiding')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-guiding">
+          <div class="lang-ar-only">
+            <strong>خلاصة الإجابة النموذجية:</strong> يُبنى تطبيق الويب بنموذج تعليمي ثلاثي الطبقات:
+            <br>1. <strong>واجهة أمامية <span class="term-en-tag">Frontend</span>:</strong> تعرض المحتوى وتستقبل مدخلات المستخدم على المتصفح.
+            <br>2. <strong>واجهة خلفية <span class="term-en-tag">Backend</span>:</strong> تعمل على الخادم لتعالج الطلبات وتطبق قواعد العمل والتحقق.
+            <br>3. <strong>قاعدة بيانات <span class="term-en-tag">Database</span>:</strong> تحفظ السجلات والبيانات وتوفرها عند الطلب.
+            <br>&bull; تتعاون هذه الطبقات الثلاث بتسلسل منضبط لنقل طلب المستخدم من الشاشة إلى الخادم ثم لقاعدة البيانات وإرجاع النتيجة خلال أجزاء من الثانية.
+          </div>
+          <div class="lang-en-only">
+            <strong>Model Summary:</strong> A web application is structured around a three-tier model:
+            <br>1. <strong>Frontend:</strong> Runs on the browser to display content and accept user input.
+            <br>2. <strong>Backend:</strong> Runs on the server to process requests and enforce application rules.
+            <br>3. <strong>Database:</strong> Organizes, stores, and supplies data upon demand.
+            <br>&bull; These three tiers cooperate seamlessly to turn a user's action into an instant result.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 4: STATION 1: WHAT IS A WEB APPLICATION? ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 1 &bull; مفهوم أساسي</span>
+        <span class="lang-en-only">Station 1 &bull; Key Concept</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">1. ماهية تطبيق الويب <span class="lime-highlight">Web Application</span></span>
+        <span class="lang-en-only">1. What is a Web Application?</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">النص الرسمي لكتاب الوزارة العربي واللغات:</span>
+        <span class="lang-en-only">Official Ministry Textbook Definition:</span>
+      </p>
+
+      <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem; margin-bottom:1rem;">
+        <div style="font-size:1.35rem; font-weight:700; color:var(--ink); margin-bottom:0.6rem;">
+          <span class="lang-ar-only">📌 تعريف تطبيق الويب (Web application):</span>
+          <span class="lang-en-only">📌 Definition of Web Application:</span>
+        </div>
+        <div style="font-size:1.2rem; line-height:1.65; color:var(--ink);">
+          <div class="lang-ar-only">
+            «تطبيق يُستخدم عادةً من خلال <strong>متصفح الويب (Web Browser)</strong>. وقد يكون بعضه قابلاً للتثبيت على الجهاز <span class="term-en-tag">PWA / Installable</span> دون الحاجة لتثبيت برمجيات مخصصة ضخمة.»
+          </div>
+          <div class="lang-en-only">
+            "An application used through a web browser. It can be used as long as you have a browser, without needing to install dedicated software."
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:1.15rem; font-weight:700; margin-bottom:0.65rem;">
+        <span class="lang-ar-only">🌐 أشهر الأمثلة المذكورة في الكتاب المدرسي:</span>
+        <span class="lang-en-only">🌐 Textbook Official Examples:</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:1rem;">
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; text-align:center; box-shadow:2.5px 2.5px 0 var(--ink);">
+          <div style="font-size:2rem; margin-bottom:0.25rem;">📺</div>
+          <div style="font-weight:700; font-size:1.1rem;">YouTube</div>
+          <div style="font-size:0.9rem; color:var(--ink-muted);">خدمات الفيديو</div>
+        </div>
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; text-align:center; box-shadow:2.5px 2.5px 0 var(--ink);">
+          <div style="font-size:2rem; margin-bottom:0.25rem;">🛒</div>
+          <div style="font-weight:700; font-size:1.1rem;">Amazon / Noon</div>
+          <div style="font-size:0.9rem; color:var(--ink-muted);">مواقع التسوق</div>
+        </div>
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; text-align:center; box-shadow:2.5px 2.5px 0 var(--ink);">
+          <div style="font-size:2rem; margin-bottom:0.25rem;">✉️</div>
+          <div style="font-weight:700; font-size:1.1rem;">Gmail / Outlook</div>
+          <div style="font-size:0.9rem; color:var(--ink-muted);">البريد الإلكتروني</div>
+        </div>
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; text-align:center; box-shadow:2.5px 2.5px 0 var(--ink);">
+          <div style="font-size:2rem; margin-bottom:0.25rem;">🗺️</div>
+          <div style="font-weight:700; font-size:1.1rem;">Google Maps</div>
+          <div style="font-size:0.9rem; color:var(--ink-muted);">الخرائط والملاحة</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 5: STATION 2: THE THREE TIERS ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 2 &bull; المعمارية ثلاثية الطبقات</span>
+        <span class="lang-en-only">Station 2 &bull; Three-Tier Architecture</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">الطبقات الثلاث لتطبيق الويب <span class="lime-highlight">The Three Tiers</span></span>
+        <span class="lang-en-only">The Three Tiers of a Web Application</span>
+      </h2>
+
+      <div class="tier-grid">
+        <!-- Frontend Card -->
+        <div class="tier-card">
+          <span class="tier-pill frontend">TIER 1 &bull; BROWSER</span>
+          <h3 class="tier-name">
+            <span class="lang-ar-only">الواجهة الأمامية</span>
+            <span class="lang-en-only">Frontend</span>
+          </h3>
+          <div class="tier-role">
+            <div class="lang-ar-only">
+              <strong>الدور:</strong> الجزء الذي يراه المستخدم ويتعامل معه مباشرة في المتصفح؛ يعرض المحتوى ويستقبل ما يكتبه المستخدم أو يختاره.
+            </div>
+            <div class="lang-en-only">
+              <strong>Role:</strong> The screen component that users see directly. It runs on the browser and accepts user input.
+            </div>
+          </div>
+          <div class="tier-examples">
+            <div class="lang-ar-only"><strong>أمثلة:</strong> شاشة البحث، صفحات عرض المنتجات، نماذج الإدخال.</div>
+            <div class="lang-en-only"><strong>Examples:</strong> Search screen, product listing pages, input forms.</div>
+          </div>
+        </div>
+
+        <!-- Backend Card -->
+        <div class="tier-card">
+          <span class="tier-pill backend">TIER 2 &bull; SERVER</span>
+          <h3 class="tier-name">
+            <span class="lang-ar-only">الواجهة الخلفية</span>
+            <span class="lang-en-only">Backend</span>
+          </h3>
+          <div class="tier-role">
+            <div class="lang-ar-only">
+              <strong>الدور:</strong> الجزء الذي يعمل على الخادم، ويعالج الطلبات، ويطبق قواعد العمل والتحقق التي لا يراها المستخدم.
+            </div>
+            <div class="lang-en-only">
+              <strong>Role:</strong> The server-side processing that users do not see. It processes data and makes decisions.
+            </div>
+          </div>
+          <div class="tier-examples">
+            <div class="lang-ar-only"><strong>أمثلة:</strong> مطابقة معايير البحث، التحقق من الدخول، معالجة الدفع.</div>
+            <div class="lang-en-only"><strong>Examples:</strong> Matching search criteria, login authentication, payment logic.</div>
+          </div>
+        </div>
+
+        <!-- Database Card -->
+        <div class="tier-card">
+          <span class="tier-pill database">TIER 3 &bull; STORAGE</span>
+          <h3 class="tier-name">
+            <span class="lang-ar-only">قاعدة البيانات</span>
+            <span class="lang-en-only">Database</span>
+          </h3>
+          <div class="tier-role">
+            <div class="lang-ar-only">
+              <strong>الدور:</strong> طبقة تنظم البيانات وتحفظها وتوفرها عند الحاجة؛ قد تشمل قواعد بيانات أو تخزين ملفات وكائنات أو ذاكرة مخبأة.
+            </div>
+            <div class="lang-en-only">
+              <strong>Role:</strong> A system that organizes, stores, and manages data. It retrieves data when needed and records new data.
+            </div>
+          </div>
+          <div class="tier-examples">
+            <div class="lang-ar-only"><strong>أمثلة:</strong> بيانات المنتجات، معلومات المستخدمين، سجل الطلبات.</div>
+            <div class="lang-en-only"><strong>Examples:</strong> Product info, user profiles, order history, cache.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--lime); border:2px solid var(--ink); border-radius:12px; padding:0.75rem 1.15rem; font-weight:700; font-size:1.1rem; color:var(--ink);">
+        💡 تنبيه تربوي من الكتاب المدرسي: هذا نموذج تعليمي مبسط لتنظيم الفهم، وقد تختلف البنية الفعلية من تطبيق إلى آخر!
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 6: REAL-WORLD METAPHOR (THE RESTAURANT) ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">💡 تشبيه واقعي لتبسيط الفكرة</span>
+        <span class="lang-en-only">💡 Real-World Metaphor</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مطعم الويب الذكي: من يطبخ ومن يقدم الطعام؟</span>
+        <span class="lang-en-only">The Digital Restaurant Metaphor</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">شرح مبسط يرسخ الفرق الحاسم بين الطبقات الثلاث في ذهن الطالب دون تعقيد:</span>
+        <span class="lang-en-only">A crystal-clear classroom metaphor connecting the three tiers:</span>
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1.15rem; margin:1rem 0;">
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.25rem; text-align:center;">
+          <div style="font-size:2.6rem; margin-bottom:0.4rem;">🤵📋</div>
+          <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.4rem;">1. ويتر الصالة وقائمة الطعام</h3>
+          <div style="font-family:var(--font-mono); font-size:0.85rem; font-weight:700; color:var(--blue); margin-bottom:0.6rem;">FRONTEND (الواجهة الأمامية)</div>
+          <p style="font-size:1.05rem; line-height:1.55; color:var(--ink-muted);">
+            الزبون في الصالة يرى الويتر والقائمة الأنيقة، يختار الوجبة، لكن الويتر <strong>لا يطبخ الطعام بنفسه</strong>، بل يدون الطلب وينقله!
+          </p>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.25rem; text-align:center;">
+          <div style="font-size:2.6rem; margin-bottom:0.4rem;">👨‍🍳🔥</div>
+          <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.4rem;">2. المطبخ والشيف التنفيذي</h3>
+          <div style="font-family:var(--font-mono); font-size:0.85rem; font-weight:700; color:#B45309; margin-bottom:0.6rem;">BACKEND (الواجهة الخلفية)</div>
+          <p style="font-size:1.05rem; line-height:1.55; color:var(--ink-muted);">
+            خلف الأبواب المغلقة! يراجع مقادير الوجبة، يطهوها حسب قواعد المطعم، ويتأكد من صلاحية المكونات، ثم يجهز الصحن النهائي.
+          </p>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.25rem; text-align:center;">
+          <div style="font-size:2.6rem; margin-bottom:0.4rem;">🧊📦</div>
+          <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.4rem;">3. مخزن وثلاجة المكونات</h3>
+          <div style="font-family:var(--font-mono); font-size:0.85rem; font-weight:700; color:#15803D; margin-bottom:0.6rem;">DATABASE (قاعدة البيانات)</div>
+          <p style="font-size:1.05rem; line-height:1.55; color:var(--ink-muted);">
+            المكان المنظم بدقة لحفظ اللحوم والخضروات والتوابل وسجلات المشتريات. الشيف يطلب منها المكونات عند الحاجة ليعيد ملئها.
+          </p>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; font-size:1.15rem;">
+        🤝 <strong>تأمل ذكي:</strong> هل يستطيع المطعم أن يخدم زبائنه بالويتر وحده دون مطبخ؟ مستحيل! كذلك تطبيق الويب لا يعمل بالواجهة الأمامية وحدها.
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 7: INTERACTIVE MOTION SIMULATOR (THE 6 STEPS) ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🎮 محاكاة تفاعلية للسبورة الذكية</span>
+        <span class="lang-en-only">🎮 Interactive Smartboard Simulator</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">محاكي تدفق الطلب: رحلة البحث في متجر إلكتروني</span>
+        <span class="lang-en-only">Interactive Request Flow: E-Commerce Search Simulator</span>
+      </h2>
+
+      <!-- Simulator Container -->
+      <div class="flow-sim-container" id="flowSimStage">
+        <div class="sim-header">
+          <span>SIMULATOR: 6-STEP THREE-TIER SEARCH CYCLE</span>
+          <span id="simFlowStatus" style="color:var(--lime); font-weight:700;">جاهز للانطلاق • اضغط الخطوة التالية</span>
+        </div>
+
+        <div class="sim-stages-row">
+          <div class="sim-tier-box" id="node-fe">
+            <div class="sim-tier-icon">💻</div>
+            <div class="sim-tier-title">الواجهة الأمامية</div>
+            <div class="sim-tier-sub">Frontend (Browser)</div>
+          </div>
+          <div class="sim-flow-arrow" id="arrow-fe-be">&larr; طلب &rarr;</div>
+          <div class="sim-tier-box" id="node-be">
+            <div class="sim-tier-icon">⚙️</div>
+            <div class="sim-tier-title">الواجهة الخلفية</div>
+            <div class="sim-tier-sub">Backend (Server)</div>
+          </div>
+          <div class="sim-flow-arrow" id="arrow-be-db">&larr; استعلام &rarr;</div>
+          <div class="sim-tier-box" id="node-db">
+            <div class="sim-tier-icon">🗄️</div>
+            <div class="sim-tier-title">قاعدة البيانات</div>
+            <div class="sim-tier-sub">Database (Storage)</div>
+          </div>
+        </div>
+
+        <div class="sim-step-detail">
+          <div class="sim-step-badge" id="simStepBadge">الخطوة 0 / 6</div>
+          <div class="sim-step-text" id="simStepText">
+            المستخدم كتب "سماعات بلوتوث" في المتجر الإلكتروني. اضغط زر [الخطوة التالية] لتتبع كيف يسافر الطلب عبر الطبقات الثلاث!
+          </div>
+        </div>
+
+        <div class="sim-controls-bar">
+          <button class="btn-sim" onclick="nextFlowStep()">
+            <span>▶️</span>
+            <span>الخطوة التالية (Next Step)</span>
+          </button>
+          <button class="btn-sim" onclick="autoPlayFlow()">
+            <span>⚡</span>
+            <span>تشغيل تلقائي (Auto Flow)</span>
+          </button>
+          <button class="btn-sim" onclick="resetFlowStep()">
+            <span>🔄</span>
+            <span>إعادة ضبط</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="font-size:1.05rem; color:var(--ink-muted); text-align:center;">
+        مطابق تماماً للشكل 3.1.2 في كتاب المدرسة ص 52 (كيف تعمل الطبقات الثلاث معاً).
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 8: 6 STEPS VERBATIM BREAKDOWN ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">الكتاب المدرسي ص 52 / 57</span>
+        <span class="lang-en-only">Textbook Page 52 / 57</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">الخطوات الست لتدفق تعاون الطبقات الثلاث</span>
+        <span class="lang-en-only">The 6 Steps of How the Three Tiers Cooperate</span>
+      </h2>
+
+      <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.85rem; margin-top:0.65rem;">
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.15rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.4rem;">
+            <span style="font-family:var(--font-mono); background:var(--ink); color:var(--lime); padding:0.2rem 0.6rem; border-radius:6px; font-weight:700;">1</span>
+            <strong style="font-size:1.1rem;">استقبال كلمات البحث:</strong>
+          </div>
+          <div class="lang-ar-only" style="font-size:1.05rem; line-height:1.5;">
+            تستقبل <strong>الواجهة الأمامية</strong> كلمات البحث التي أدخلها المستخدم.
+          </div>
+          <div class="lang-en-only" style="font-size:1.05rem; line-height:1.5;">
+            The frontend receives the search keywords entered by the user.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.15rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.4rem;">
+            <span style="font-family:var(--font-mono); background:var(--ink); color:var(--lime); padding:0.2rem 0.6rem; border-radius:6px; font-weight:700;">2</span>
+            <strong style="font-size:1.1rem;">إرسال الكلمات للخلفية:</strong>
+          </div>
+          <div class="lang-ar-only" style="font-size:1.05rem; line-height:1.5;">
+            ترسل <strong>الواجهة الأمامية</strong> كلمات البحث إلى الواجهة الخلفية.
+          </div>
+          <div class="lang-en-only" style="font-size:1.05rem; line-height:1.5;">
+            The frontend sends the search keywords to the backend.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.15rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.4rem;">
+            <span style="font-family:var(--font-mono); background:var(--ink); color:var(--lime); padding:0.2rem 0.6rem; border-radius:6px; font-weight:700;">3</span>
+            <strong style="font-size:1.1rem;">طلب المطابقة من البيانات:</strong>
+          </div>
+          <div class="lang-ar-only" style="font-size:1.05rem; line-height:1.5;">
+            تطلب <strong>الواجهة الخلفية</strong> من طبقة البيانات المنتجات التي تطابق عبارة البحث.
+          </div>
+          <div class="lang-en-only" style="font-size:1.05rem; line-height:1.5;">
+            The backend searches the database for products that match the criteria.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.15rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.4rem;">
+            <span style="font-family:var(--font-mono); background:var(--ink); color:var(--lime); padding:0.2rem 0.6rem; border-radius:6px; font-weight:700;">4</span>
+            <strong style="font-size:1.1rem;">إعادة النتائج للخلفية:</strong>
+          </div>
+          <div class="lang-ar-only" style="font-size:1.05rem; line-height:1.5;">
+            تعيد <strong>طبقة البيانات</strong> النتائج المطلوبة إلى الواجهة الخلفية.
+          </div>
+          <div class="lang-en-only" style="font-size:1.05rem; line-height:1.5;">
+            The database returns the data of matching products to the backend.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.15rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.4rem;">
+            <span style="font-family:var(--font-mono); background:var(--ink); color:var(--lime); padding:0.2rem 0.6rem; border-radius:6px; font-weight:700;">5</span>
+            <strong style="font-size:1.1rem;">تجهيز النتائج وتنسيقها:</strong>
+          </div>
+          <div class="lang-ar-only" style="font-size:1.05rem; line-height:1.5;">
+            تجهز <strong>الواجهة الخلفية</strong> النتائج لإرسالها إلى الواجهة الأمامية.
+          </div>
+          <div class="lang-en-only" style="font-size:1.05rem; line-height:1.5;">
+            The backend organizes the search results and returns them to the frontend.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.15rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.4rem;">
+            <span style="font-family:var(--font-mono); background:var(--ink); color:var(--lime); padding:0.2rem 0.6rem; border-radius:6px; font-weight:700;">6</span>
+            <strong style="font-size:1.1rem;">عرض النتائج على الشاشة:</strong>
+          </div>
+          <div class="lang-ar-only" style="font-size:1.05rem; line-height:1.5;">
+            تعرض <strong>الواجهة الأمامية</strong> نتائج البحث على شاشة المستخدم.
+          </div>
+          <div class="lang-en-only" style="font-size:1.05rem; line-height:1.5;">
+            The frontend displays the search results on the user's screen.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 9: PAUSE & THINK #1 ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">توقف وفكر 1 &bull; كتاب المدرسة ص 52</span>
+        <span class="lang-en-only">Pause & Think 1 &bull; Textbook Page 57</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تحدي الملاحظة: من جمع ومن وجد؟</span>
+        <span class="lang-en-only">Pause & Think: Who Collected and Who Found?</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">PAUSE & THINK #1</span>
+          <span class="q-points">نشاط تفكير صفي</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «عندما تكتب في مربع البحث وترى النتائج، أي طبقة جمعت المدخلات، وأي طبقة وجدت الإجابة؟»
+          </div>
+          <div class="lang-en-only">
+            "When you type in a search box and see results, which tier collected your input, and which tier found the answer?"
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('q-pause-1')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+
+        <div class="reveal-answer" id="q-pause-1">
+          <div class="lang-ar-only">
+            <p style="margin-bottom:0.65rem;">
+              <strong>1. الطبقة التي جمعت المدخلات:</strong> هي <strong>الواجهة الأمامية (Frontend)</strong>؛ لأنها مكوّن الشاشة والمتصفح الذي استقبل ضغطات المفاتيح وجمع حروف عبارة البحث من المستخدم.
+            </p>
+            <p>
+              <strong>2. الطبقة التي وجدت الإجابة:</strong> هي <strong>قاعدة البيانات (Database)</strong> بالتعاون الوثيق مع <strong>الواجهة الخلفية (Backend)</strong>؛ فالخلفية صاغت استعلام البحث، وقاعدة البيانات فتشت في ملايين السجلات المخزنة واستخرجت المنتجات المطابقة بالضبط!
+            </p>
+          </div>
+          <div class="lang-en-only">
+            <p style="margin-bottom:0.65rem;">
+              <strong>1. The tier that collected input:</strong> The <strong>Frontend</strong>, because it runs directly on the browser receiving user input.
+            </p>
+            <p>
+              <strong>2. The tier that found the answer:</strong> The <strong>Database</strong> (cooperating with the <strong>Backend</strong>), because it searches stored records to retrieve the matching product data.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 10: FAMILIAR CONFIGURATIONS TABLE ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 3 &bull; جدول الخدمات المألوفة</span>
+        <span class="lang-en-only">Station 3 &bull; Familiar Services Table</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">إعدادات تطبيقات الويب المألوفة <span class="lime-highlight">الكتاب ص 53</span></span>
+        <span class="lang-en-only">Familiar Web Application Configurations <span class="lime-highlight">Page 57</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">مقارنة شاملة بين أشهر ثلاثة أنماط لتطبيقات الويب وتوزيع المهام بين الطبقات الثلاث:</span>
+        <span class="lang-en-only">Task distribution across the 3 tiers for the 3 major web platforms:</span>
+      </p>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">الخدمة (Service)</th>
+              <th style="width:26%;">الواجهة الأمامية (العرض والتفاعل)</th>
+              <th style="width:28%;">الواجهة الخلفية (المعالجة والتحكم)</th>
+              <th style="width:26%;">قاعدة البيانات (التخزين والإدارة)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>موقع مشاركة الفيديو</strong><br>
+                <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-muted);">Video sharing site</span>
+              </td>
+              <td>عرض شاشات تشغيل الفيديو والبحث؛ استقبال إجراءات المستخدم.</td>
+              <td>اختيار الفيديوهات الموصى بها؛ تجميع عدد المشاهدات.</td>
+              <td>تخزين بيانات الفيديو، ومعلومات المستخدمين، وسجل المشاهدة.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>شبكة التواصل الاجتماعي</strong><br>
+                <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-muted);">SNS / Social Network</span>
+              </td>
+              <td>عرض الخط الزمني وشاشات النشر؛ إرسال المحتوى المُدخَل.</td>
+              <td>تحديد الجمهور المستهدف للمنشورات؛ التحكم في الإشعارات الفورية.</td>
+              <td>تخزين بيانات المنشورات، وعلاقات المتابعة، والرسائل.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>موقع تجارة إلكترونية</strong><br>
+                <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-muted);">E-commerce site</span>
+              </td>
+              <td>عرض قوائم المنتجات وشاشات سلة التسوق؛ استقبال عمليات الطلب.</td>
+              <td>التحقق من المخزون؛ إرسال طلبات الدفع والتعامل مع نتائجها.</td>
+              <td>تخزين معلومات المنتجات، وسجل الطلبات، ومعلومات العملاء.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 11: DEEP-DIVE: VIDEO & SOCIAL ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تحليل مفصل &bull; يوتيوب والتواصل</span>
+        <span class="lang-en-only">Deep Dive &bull; Video & Social Media</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">كواليس المنصات: يوتيوب وفيسبوك تحت المجهر</span>
+        <span class="lang-en-only">Behind the Scenes: Video Streaming & Social Networks</span>
+      </h2>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin:0.85rem 0;">
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:14px; padding:1.35rem; box-shadow:3px 3px 0 var(--ink);">
+          <div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:0.85rem;">
+            <span style="font-size:1.85rem;">🎬</span>
+            <h3 style="font-size:1.25rem; font-weight:700;">موقع مشاركة الفيديو (YouTube)</h3>
+          </div>
+          <ul style="list-style:none; line-height:1.75; font-size:1.1rem;">
+            <li>📺 <strong>الواجهة الأمامية:</strong> مشغل الفيديو، شريط التقديم، زر الإعجاب والتعليق، شريط البحث.</li>
+            <li>⚙️ <strong>الواجهة الخلفية:</strong> خوارزمية التوصيات الذكية لاختيار ما ستشاهده تالياً، وتحديث عداد المشاهدات.</li>
+            <li>🗄️ <strong>قاعدة البيانات:</strong> ملفات الفيديو، عناوينها، معلومات القناة، وتاريخ وسجل المشاهدة لكل طالب.</li>
+          </ul>
+        </div>
+
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:14px; padding:1.35rem; box-shadow:3px 3px 0 var(--ink);">
+          <div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:0.85rem;">
+            <span style="font-size:1.85rem;">💬</span>
+            <h3 style="font-size:1.25rem; font-weight:700;">شبكة التواصل الاجتماعي (SNS)</h3>
+          </div>
+          <ul style="list-style:none; line-height:1.75; font-size:1.1rem;">
+            <li>📱 <strong>الواجهة الأمامية:</strong> شاشة الـ Feed، مربع كتابة البوست، شاشة إرسال الرسائل الفورية.</li>
+            <li>⚙️ <strong>الواجهة الخلفية:</strong> فحص خصوصية المنشور (عام/أصدقاء)، إرسال الإشعار الفوري <span class="term-en-tag">Push Notification</span> لهواتف الأصدقاء.</li>
+            <li>🗄️ <strong>قاعدة البيانات:</strong> تخزين نصوص المنشورات، شبكة المتابعين ومن يتابع من، والرسائل المحفوظة.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:0.85rem 1.15rem; font-size:1.1rem;">
+        ⚡ <strong>سؤال ذكي لطلاب اللغات:</strong> <span style="font-family:var(--font-mono);">Why does backend determine the audience of posts?</span>
+        <br>لأن التحقق الأمني لا يجوز أن يترك للمتصفح؛ الخادم وحده هو الموثوق لفرض قواعد الخصوصية والأمان.
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 12: DEEP-DIVE: E-COMMERCE & THE DIAGRAM ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تحليل مفصل &bull; المتاجر الإلكترونية</span>
+        <span class="lang-en-only">Deep Dive &bull; E-Commerce Architecture</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">كواليس المتاجر الإلكترونية: من السلة إلى الدفع</span>
+        <span class="lang-en-only">E-Commerce in Action: From Cart to Payment Processing</span>
+      </h2>
+
+      <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:1.25rem; align-items:center;">
+        <div class="media-card" onclick="openLightbox('assets/media/unit3_lesson1_shopping_search.jpg', 'تدفق البحث والتحقق من المخزون والدفع في متجر إلكتروني')">
+          <img src="assets/media/unit3_lesson1_shopping_search.jpg" alt="E-Commerce Architecture Flow">
+          <div class="media-caption">
+            <span>🛒 مسار معالجة طلبات التجارة الإلكترونية عبر الطبقات الثلاث</span>
+          </div>
+        </div>
+
+        <div>
+          <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; margin-bottom:0.85rem; box-shadow:2.5px 2.5px 0 var(--ink);">
+            <h4 style="font-size:1.15rem; font-weight:700; color:#0369A1; margin-bottom:0.25rem;">1. الواجهة الأمامية (Frontend)</h4>
+            <p style="font-size:1.05rem; line-height:1.5;">تعرض صور المنتجات وأسعارها، وتتيح للمشتري إضافة سلعة لسلة التسوق <span class="term-en-tag">Cart</span> والضغط على إتمام الطلب.</p>
+          </div>
+
+          <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; margin-bottom:0.85rem; box-shadow:2.5px 2.5px 0 var(--ink);">
+            <h4 style="font-size:1.15rem; font-weight:700; color:#B45309; margin-bottom:0.25rem;">2. الواجهة الخلفية (Backend)</h4>
+            <p style="font-size:1.05rem; line-height:1.5;">تتحقق من توافر الكمية في المخزن <span class="term-en-tag">Stock Checking</span>، وتتصل ببوابة الدفع البنكي وتتعامل مع نتيجة المعاملة.</p>
+          </div>
+
+          <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; box-shadow:2.5px 2.5px 0 var(--ink);">
+            <h4 style="font-size:1.15rem; font-weight:700; color:#15803D; margin-bottom:0.25rem;">3. قاعدة البيانات (Database)</h4>
+            <p style="font-size:1.05rem; line-height:1.5;">تخزن أسعار وتفاصيل آلاف السلع، وسجل فواتير العملاء السابقة وعناوين الشحن المسجلة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 13: THE GOLDEN CORE IDEA ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">⭐ الفكرة الرئيسية للكتاب المدرسي</span>
+        <span class="lang-en-only">⭐ The Core Key Fact</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">القاعدة الذهبية: ثلاثية الأدوار الثابتة</span>
+        <span class="lang-en-only">The 3 Unbreakable Rules of Web Tiers</span>
+      </h2>
+
+      <div style="background:var(--lime); border:3px solid var(--ink); border-radius:16px; padding:1.75rem; box-shadow:5px 5px 0 var(--ink); margin:1.25rem 0;">
+        <div style="font-size:1.75rem; font-weight:700; color:var(--ink); line-height:1.6; text-align:center;">
+          <div class="lang-ar-only">
+            «الواجهة الأمامية <u>تعرض وتجمع</u>..
+            <br>والواجهة الخلفية <u>تقرر وتعالج</u>..
+            <br>وقاعدة البيانات <u>تخزن وتسترجع</u>!»
+          </div>
+          <div class="lang-en-only">
+            "Frontend displays and collects,
+            <br>Backend decides and processes,
+            <br>and Database stores and retrieves!"
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem;">
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; text-align:center;">
+          <div style="font-size:1.85rem;">👁️ 📥</div>
+          <h4 style="font-size:1.15rem; font-weight:700; margin:0.3rem 0;">عرض وتجميع</h4>
+          <p style="font-size:1rem; color:var(--ink-muted);">عرض الشاشات وقوائم الخيارات، وتجميع نقرات ومدخلات المستخدم.</p>
+        </div>
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; text-align:center;">
+          <div style="font-size:1.85rem;">🧠 ⚖️</div>
+          <h4 style="font-size:1.15rem; font-weight:700; margin:0.3rem 0;">قرار ومعالجة</h4>
+          <p style="font-size:1rem; color:var(--ink-muted);">تطبيق قواعد التطبيق، اتخاذ القرارات، التحقق من الصلاحيات والمدفوعات.</p>
+        </div>
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; text-align:center;">
+          <div style="font-size:1.85rem;">🗃️ 🔍</div>
+          <h4 style="font-size:1.15rem; font-weight:700; margin:0.3rem 0;">تخزين واسترجاع</h4>
+          <p style="font-size:1rem; color:var(--ink-muted);">الحفاظ على السجلات والملفات واستعادتها بسرعة هائلة عند الطلب.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 14: PAUSE & THINK #2 ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">توقف وفكر 2 &bull; كتاب المدرسة ص 53</span>
+        <span class="lang-en-only">Pause & Think 2 &bull; Textbook Page 57</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تحدي المقارنة: ما الذي يتغير وما الذي يثبت؟</span>
+        <span class="lang-en-only">Pause & Think: What Changes Across Services?</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">PAUSE & THINK #2</span>
+          <span class="q-points">الكتاب المدرسي ص 53 / 57</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «في الجدول، تستخدم كل خدمة نفس الطبقات الثلاث — فما الذي يتغيّر من خدمة إلى أخرى؟»
+          </div>
+          <div class="lang-en-only">
+            "In the table, every service uses the same three tiers — what changes from one service to the next?"
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('q-pause-2')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+
+        <div class="reveal-answer" id="q-pause-2">
+          <div class="lang-ar-only">
+            <p style="margin-bottom:0.65rem;">
+              <strong>ما الذي يتغير:</strong> يتغير <strong>المحتوى ونوع البيانات وقواعد العمل والشاشات المعروضة</strong>:
+              <br>&bull; في الفيديو: مقاطع ومصغرات وحساب المشاهدات.
+              <br>&bull; في التواصل: منشورات وعلاقات متابعين وخصوصية.
+              <br>&bull; في المتجر: سلع وأسعار وضرائب ومخزون.
+            </p>
+            <p>
+              <strong>ما الذي يظل ثابتاً (السر الهندسي):</strong> <strong>البنية المعمارية ثلاثية الطبقات</strong> ومسؤولية كل طبقة؛ تظل دائماً الواجهة الأمامية للعرض والتفاعل، والواجهة الخلفية للمعالجة واتخاذ القرارات، وقاعدة البيانات للتخزين والإدارة.
+            </p>
+          </div>
+          <div class="lang-en-only">
+            <p style="margin-bottom:0.65rem;">
+              <strong>What changes:</strong> The domain-specific <strong>data models, business rules, and UI displays</strong> change for each platform.
+            </p>
+            <p>
+              <strong>What remains constant:</strong> The <strong>overall 3-tier structure</strong> and the division of responsibilities among frontend, backend, and database.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 15: INTERACTIVE TIER CLASSIFIER MINI-GAME ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🎯 لعبة تفاعلية للسبورة الذكية</span>
+        <span class="lang-en-only">🎯 Interactive Smartboard Mini-Game</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تحدي التصنيف الذكي: أين تنتمي هذه المهمة؟</span>
+        <span class="lang-en-only">Interactive Challenge: Classify the Task!</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">شارك مع السبورة: اضغط على الطبقة المسؤولة عن المهمة المعروضة واجمع النقاط!</span>
+        <span class="lang-en-only">Tap the correct tier responsible for the given curriculum task:</span>
+      </p>
+
+      <div class="game-container">
+        <div class="game-header">
+          <span style="font-weight:700; font-size:1.1rem;">مستوى التحدي: مهام كتاب الوزارة الرسمية</span>
+          <div class="game-score-badge" id="gameScoreText">النقاط: 0 / 10</div>
+        </div>
+
+        <div class="game-task-card">
+          <div class="game-task-prompt" id="gameTaskCategory">موقع تجارة إلكترونية • E-Commerce</div>
+          <div class="game-task-title" id="gameTaskTitle">شاشة سلة التسوق (Cart Screen)</div>
+        </div>
+
+        <div class="game-options-row">
+          <button class="btn-game-choice" onclick="handleGameAnswer('frontend', this)">
+            <span style="font-size:1.85rem;">💻</span>
+            <span>الواجهة الأمامية</span>
+            <span style="font-family:var(--font-mono); font-size:0.82rem; color:var(--ink-muted);">Frontend</span>
+          </button>
+          <button class="btn-game-choice" onclick="handleGameAnswer('backend', this)">
+            <span style="font-size:1.85rem;">⚙️</span>
+            <span>الواجهة الخلفية</span>
+            <span style="font-family:var(--font-mono); font-size:0.82rem; color:var(--ink-muted);">Backend</span>
+          </button>
+          <button class="btn-game-choice" onclick="handleGameAnswer('database', this)">
+            <span style="font-size:1.85rem;">🗄️</span>
+            <span>قاعدة البيانات</span>
+            <span style="font-family:var(--font-mono); font-size:0.82rem; color:var(--ink-muted);">Database</span>
+          </button>
+        </div>
+
+        <div class="game-feedback-msg" id="gameFeedback"></div>
+
+        <div style="text-align:center; margin-top:0.85rem;">
+          <button class="btn-reveal" onclick="nextGameTask()" style="font-size:0.95rem; padding:0.4rem 1.1rem;">
+            <span>المهمة التالية ⏭️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 16: WORKED EXAMPLE 1 (TRUE / FALSE) ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">مثال محلول 1 &bull; صواب أم خطأ (كتاب المدرسة ص 53)</span>
+        <span class="lang-en-only">Worked Example 1 &bull; True or False (Page 57)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">المثال المحلول (1): فحص العبارات</span>
+        <span class="lang-en-only">Worked Example (1): True or False Statements</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">WORKED EXAMPLE (1)</span>
+          <span class="q-points">الكتاب ص 53 / 57</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            (1) ضع علامة (○) إذا كانت العبارة صحيحة أو (×) إذا كانت خاطئة:
+          </div>
+          <div class="lang-en-only">
+            (1) Mark each statement (A-D) with (○) if true or (×) if false:
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1.15rem;">
+          <div style="background:var(--bg-subtle); padding:0.9rem 1.15rem; border-radius:10px; font-size:1.15rem; display:flex; justify-content:space-between; align-items:center;">
+            <div class="lang-ar-only"><strong>أ:</strong> الواجهة الأمامية هي مكوّن الشاشة الذي يراه المستخدمون مباشرة.</div>
+            <div class="lang-en-only"><strong>A:</strong> The frontend is the screen component that users see directly.</div>
+            <span style="font-weight:700; font-family:var(--font-mono); color:var(--ink-muted);">[ ؟ ]</span>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.9rem 1.15rem; border-radius:10px; font-size:1.15rem; display:flex; justify-content:space-between; align-items:center;">
+            <div class="lang-ar-only"><strong>ب:</strong> الواجهة الخلفية هي الجزء الذي يعمل على المتصفح.</div>
+            <div class="lang-en-only"><strong>B:</strong> The backend is the part that runs on the browser.</div>
+            <span style="font-weight:700; font-family:var(--font-mono); color:var(--ink-muted);">[ ؟ ]</span>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.9rem 1.15rem; border-radius:10px; font-size:1.15rem; display:flex; justify-content:space-between; align-items:center;">
+            <div class="lang-ar-only"><strong>جـ:</strong> قاعدة البيانات هي نظام ينظم البيانات ويخزنها ويديرها.</div>
+            <div class="lang-en-only"><strong>C:</strong> A database is a system that organizes, stores, and manages data.</div>
+            <span style="font-weight:700; font-family:var(--font-mono); color:var(--ink-muted);">[ ؟ ]</span>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.9rem 1.15rem; border-radius:10px; font-size:1.15rem; display:flex; justify-content:space-between; align-items:center;">
+            <div class="lang-ar-only"><strong>د:</strong> يعمل تطبيق الويب بالواجهة الأمامية وحدها.</div>
+            <div class="lang-en-only"><strong>D:</strong> A web application operates with the frontend alone.</div>
+            <span style="font-weight:700; font-family:var(--font-mono); color:var(--ink-muted);">[ ؟ ]</span>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('q-worked-1')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+
+        <div class="reveal-answer" id="q-worked-1">
+          <div class="lang-ar-only">
+            <p><strong>أ: (○) صواب</strong> &bull; الواجهة الأمامية هي مكون الشاشة الذي يراه المستخدمون مباشرة ويتفاعلون معه على المتصفح.</p>
+            <p style="margin-top:0.4rem;"><strong>ب: (×) خطأ</strong> &bull; الواجهة الخلفية تعمل على الخادم (Server)، وليس على المتصفح.</p>
+            <p style="margin-top:0.4rem;"><strong>جـ: (○) صواب</strong> &bull; هذا هو التعريف الدقيق لقاعدة البيانات كمنظومة لتنظيم وحفظ وإدارة البيانات.</p>
+            <p style="margin-top:0.4rem;"><strong>د: (×) خطأ</strong> &bull; يعمل تطبيق الويب بثلاث طبقات متعاونة (الأمامية + الخلفية + قاعدة البيانات).</p>
+          </div>
+          <div class="lang-en-only">
+            <p><strong>A: (○) True</strong> &bull; The frontend is the screen component seen and operated by users directly.</p>
+            <p style="margin-top:0.4rem;"><strong>B: (×) False</strong> &bull; The backend runs on the server, not on the browser.</p>
+            <p style="margin-top:0.4rem;"><strong>C: (○) True</strong> &bull; Exact textbook definition of a database system.</p>
+            <p style="margin-top:0.4rem;"><strong>D: (×) False</strong> &bull; A web app operates through the collaboration of all three tiers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 17: WORKED EXAMPLE 2 (MATCHING) ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">مثال محلول 2 &bull; توصيل المصطلحات (كتاب المدرسة ص 53)</span>
+        <span class="lang-en-only">Worked Example 2 &bull; Matching Tiers (Page 57)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">المثال المحلول (2): ربط الوصف بالمصطلح</span>
+        <span class="lang-en-only">Worked Example (2): Matching Descriptions</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">WORKED EXAMPLE (2)</span>
+          <span class="q-points">الكتاب ص 53 / 57</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            (2) اربط كل وصف (1 – 3) بالمصطلح الأنسب من الخيارات التالية:
+            <br>[ أ الواجهة الأمامية &bull; ب الواجهة الخلفية &bull; جـ قاعدة البيانات ]
+          </div>
+          <div class="lang-en-only">
+            (2) Match each description (1-3) with the most appropriate term:
+            <br>[ A Frontend &bull; B Backend &bull; C Database ]
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1.15rem;">
+          <div style="background:var(--bg-subtle); padding:0.85rem 1.15rem; border-radius:10px; font-size:1.15rem;">
+            <div class="lang-ar-only"><strong>1:</strong> الجزء المسؤول عن المعالجة من جانب الخادم التي لا يراها المستخدمون.</div>
+            <div class="lang-en-only"><strong>1:</strong> The part responsible for server-side processing that users do not see.</div>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.85rem 1.15rem; border-radius:10px; font-size:1.15rem;">
+            <div class="lang-ar-only"><strong>2:</strong> مكوّن الشاشة الذي يتفاعل معه المستخدمون مباشرة.</div>
+            <div class="lang-en-only"><strong>2:</strong> The screen component that users interact with directly.</div>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.85rem 1.15rem; border-radius:10px; font-size:1.15rem;">
+            <div class="lang-ar-only"><strong>3:</strong> نظام ينظم البيانات ويخزنها ويديرها.</div>
+            <div class="lang-en-only"><strong>3:</strong> A system that organizes, stores, and manages data.</div>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('q-worked-2')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+
+        <div class="reveal-answer" id="q-worked-2">
+          <div class="lang-ar-only">
+            <p><strong>1: ب (الواجهة الخلفية / Backend)</strong> &bull; لأن المعالجة من جانب الخادم هي الواجهة الخلفية.</p>
+            <p style="margin-top:0.4rem;"><strong>2: أ (الواجهة الأمامية / Frontend)</strong> &bull; لأن الشاشة التي يتفاعل معها المستخدم هي الواجهة الأمامية.</p>
+            <p style="margin-top:0.4rem;"><strong>3: جـ (قاعدة البيانات / Database)</strong> &bull; لأن تخزين وإدارة البيانات هو دور قاعدة البيانات.</p>
+          </div>
+          <div class="lang-en-only">
+            <p><strong>1: B (Backend)</strong> &bull; Server-side processing is the backend.</p>
+            <p style="margin-top:0.4rem;"><strong>2: A (Frontend)</strong> &bull; Direct user screen component is the frontend.</p>
+            <p style="margin-top:0.4rem;"><strong>3: C (Database)</strong> &bull; System organizing and storing data is the database.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 18: EXAM-STYLE QUESTION [6 MARKS] ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">📝 سؤال على نمط الامتحان [6 درجات]</span>
+        <span class="lang-en-only">📝 Exam-Style Question [6 Marks]</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">سؤال الامتحان المقالي: نشر صورة على التواصل الاجتماعي</span>
+        <span class="lang-en-only">Exam Question: Posting a Photo on Social Media</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">EXAM STYLE QUESTION</span>
+          <span class="q-points">الكتاب المدرسي ص 54 &bull; [6 درجات كاملة]</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «اشرح كيف تتعاون الطبقات الثلاث لتطبيق الويب عندما ينشر المستخدم صورة على تطبيق تواصل اجتماعي. [6 درجات]»
+            <br><em style="font-size:1.1rem; color:var(--ink-muted);">أشر إلى: دور الواجهة الأمامية، والواجهة الخلفية، وقاعدة البيانات.</em>
+          </div>
+          <div class="lang-en-only">
+            "Explain how the three tiers of a web app cooperate when a user posts a photo on a social media app. [6 Marks]"
+            <br><em style="font-size:1.1rem; color:var(--ink-muted);">Refer to: the role of the frontend, backend, and database.</em>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('q-exam-6m')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+
+        <div class="reveal-answer" id="q-exam-6m">
+          <div class="lang-ar-only">
+            <div style="font-weight:700; margin-bottom:0.6rem; color:var(--blue);">
+              توزيع الدرجات النموذجي في تصحيح الثانوية العامة:
+            </div>
+            <div style="margin-bottom:0.65rem;">
+              <strong>1. دور الواجهة الأمامية (Frontend) [درجتان]:</strong>
+              <br>توفر شاشة النشر للمستخدم لاختيار الصورة وإدخال التعليق، ثم ترسل الملف والمحتوى المدخل إلى الخادم.
+            </div>
+            <div style="margin-bottom:0.65rem;">
+              <strong>2. دور الواجهة الخلفية (Backend) [درجتان]:</strong>
+              <br>تستقبل الصورة وتعالجها (ضغط الحجم أو التحقق من الأمان)، وتحدد الجمهور المستهدف للمنشور، وتتحكم في إرسال الإشعارات الفورية <span class="term-en-tag">Push Notifications</span>.
+            </div>
+            <div>
+              <strong>3. دور قاعدة البيانات (Database) [درجتان]:</strong>
+              <br>تخزن بيانات المنشور ومسار الصورة وتاريخ النشر، وتحدث علاقات المتابعين ليظهر المنشور في خطوطهم الزمنية.
+            </div>
+          </div>
+          <div class="lang-en-only">
+            <div style="margin-bottom:0.65rem;">
+              <strong>1. Frontend Role [2 Marks]:</strong> Provides the post screen, accepts the selected photo and caption, and sends the user input to the backend.
+            </div>
+            <div style="margin-bottom:0.65rem;">
+              <strong>2. Backend Role [2 Marks]:</strong> Processes the uploaded image, enforces business rules, determines post target audience, and controls push notifications.
+            </div>
+            <div>
+              <strong>3. Database Role [2 Marks]:</strong> Stores post data, image references, timestamps, and updates follow relationships to display in friends' timelines.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 19: TRY 1 (TERMS DEFINITIONS) ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تدرب 1 &bull; مصطلحات أساسية (كتاب المدرسة ص 54)</span>
+        <span class="lang-en-only">Try 1 &bull; Key Terms (Page 54)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تدرب (1): استرجع المصطلح العلمي</span>
+        <span class="lang-en-only">Try (1): Recall Key Terms</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">TRY 1 &bull; تدرب 1</span>
+          <span class="q-points">الكتاب المدرسي ص 54</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">1. أجب عن الأسئلة التالية بذكر المصطلح الدقيق:</div>
+          <div class="lang-en-only">1. Name the exact term for each description:</div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.65rem; margin-bottom:1.15rem;">
+          <div style="background:var(--bg-subtle); padding:0.75rem 1.15rem; border-radius:10px; font-size:1.1rem;">
+            <div class="lang-ar-only"><strong>1.</strong> ما هو المصطلح الذي يُطلق على تطبيق يُستخدم عبر متصفح الويب؟</div>
+            <div class="lang-en-only"><strong>1.</strong> What is the term for an application used through a web browser?</div>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.75rem 1.15rem; border-radius:10px; font-size:1.1rem;">
+            <div class="lang-ar-only"><strong>2.</strong> ما هو المصطلح الذي يُطلق على مكوّن الشاشة الذي يراه المستخدمون مباشرة؟</div>
+            <div class="lang-en-only"><strong>2.</strong> What is the term for the screen component that users see directly?</div>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.75rem 1.15rem; border-radius:10px; font-size:1.1rem;">
+            <div class="lang-ar-only"><strong>3.</strong> ما هو المصطلح الذي يُطلق على الجزء المسؤول عن المعالجة من جانب الخادم التي لا يراها المستخدمون؟</div>
+            <div class="lang-en-only"><strong>3.</strong> What is the term for the server-side processing part that users do not see?</div>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.75rem 1.15rem; border-radius:10px; font-size:1.1rem;">
+            <div class="lang-ar-only"><strong>4.</strong> ما هو المصطلح الذي يُطلق على نظام ينظم البيانات ويخزنها ويديرها؟</div>
+            <div class="lang-en-only"><strong>4.</strong> What is the term for the system that organizes, stores, and manages data?</div>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('q-try-1')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+
+        <div class="reveal-answer" id="q-try-1">
+          <p><strong>1. تطبيق الويب <span class="term-en-tag">Web application</span></strong></p>
+          <p style="margin-top:0.35rem;"><strong>2. الواجهة الأمامية <span class="term-en-tag">Frontend</span></strong></p>
+          <p style="margin-top:0.35rem;"><strong>3. الواجهة الخلفية <span class="term-en-tag">Backend</span></strong></p>
+          <p style="margin-top:0.35rem;"><strong>4. قاعدة البيانات <span class="term-en-tag">Database</span></strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 20: TRY 2 (SEARCH TIER + 6 E-COMMERCE ITEMS) ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تدرب 2 &bull; تصنيف مهام المتجر (كتاب المدرسة ص 54)</span>
+        <span class="lang-en-only">Try 2 &bull; E-Commerce Classification (Page 54)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تدرب (2): تصنيف مهام موقع التجارة الإلكترونية</span>
+        <span class="lang-en-only">Try (2): Classifying E-Commerce Operations</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">TRY 2 &bull; تدرب 2</span>
+          <span class="q-points">الكتاب المدرسي ص 54</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            (1) عند البحث عن منتج على موقع تسوق، أي مما يلي مسؤول عن البحث في البيانات عن المنتجات المطابقة:
+            <br><strong>أ الواجهة الأمامية &bull; ب الواجهة الخلفية &bull; جـ قاعدة البيانات؟</strong>
+            <br><br>
+            (2) لكل من 1 – 6، حدد إلى أي طبقة ينتمي (أ الواجهة الأمامية، ب الواجهة الخلفية، جـ قاعدة البيانات):
+          </div>
+          <div class="lang-en-only">
+            (1) When searching on shopping site, which is responsible for searching the data for matching products:
+            <br><strong>A Frontend &bull; B Backend &bull; C Database?</strong>
+            <br><br>
+            (2) For each of 1-6, classify into (A Frontend, B Backend, C Database):
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.65rem; margin-bottom:1.15rem;">
+          <div style="background:var(--bg-subtle); padding:0.7rem 0.85rem; border-radius:8px;">1. صفحة عرض المنتجات</div>
+          <div style="background:var(--bg-subtle); padding:0.7rem 0.85rem; border-radius:8px;">2. معالجة التحقق من المخزون</div>
+          <div style="background:var(--bg-subtle); padding:0.7rem 0.85rem; border-radius:8px;">3. تخزين معلومات العملاء</div>
+          <div style="background:var(--bg-subtle); padding:0.7rem 0.85rem; border-radius:8px;">4. شاشة سلة التسوق</div>
+          <div style="background:var(--bg-subtle); padding:0.7rem 0.85rem; border-radius:8px;">5. معالجة الدفع</div>
+          <div style="background:var(--bg-subtle); padding:0.7rem 0.85rem; border-radius:8px;">6. تخزين سجل الطلبات</div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('q-try-2')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+
+        <div class="reveal-answer" id="q-try-2">
+          <p style="margin-bottom:0.65rem;">
+            <strong>(1) الإجابة: ب (الواجهة الخلفية / Backend)</strong>
+            <br><em>الشرح:</em> الواجهة الخلفية هي المسؤولة عن معالجة استعلام البحث ومطابقة الشروط والبحث في البيانات بالاستعلام من قاعدة البيانات.
+          </p>
+          <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.4rem;">
+            <div><strong>1. صفحة عرض المنتجات:</strong> أ (الواجهة الأمامية)</div>
+            <div><strong>2. معالجة التحقق من المخزون:</strong> ب (الواجهة الخلفية)</div>
+            <div><strong>3. تخزين معلومات العملاء:</strong> جـ (قاعدة البيانات)</div>
+            <div><strong>4. شاشة سلة التسوق:</strong> أ (الواجهة الأمامية)</div>
+            <div><strong>5. معالجة الدفع:</strong> ب (الواجهة الخلفية)</div>
+            <div><strong>6. تخزين سجل الطلبات:</strong> جـ (قاعدة البيانات)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 21: THINK AS AN ENGINEER (CLINIC BOOKING) ================= -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge">
+        <span class="lang-ar-only">⚙️ فكر كمهندس: ابحث ثم قرر (الكتاب ص 54)</span>
+        <span class="lang-en-only">⚙️ Think as an Engineer: Clinic App (Page 54)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تطبيق حجز العيادة: توزيع المهام وتشخيص الأعطال</span>
+        <span class="lang-en-only">Clinic Web App: Architecture & Troubleshooting</span>
+      </h2>
+
+      <!-- Fault Interactive Lab -->
+      <div class="fault-lab">
+        <div style="font-weight:700; margin-bottom:0.65rem; font-size:1.15rem;">
+          معمل تشخيص الأعطال الهندسي &bull; اختر سيناريو العطل وشاهد أين الخلل:
+        </div>
+        <div class="fault-tabs">
+          <button class="btn-fault-tab active" id="tab-f1" onclick="selectFaultScenario(1)">
+            العطل 1: الشاشة لا تفتح أوقاتاً متاحة
+          </button>
+          <button class="btn-fault-tab" id="tab-f2" onclick="selectFaultScenario(2)">
+            العطل 2: زر الحجز لا يستجيب للنقر
+          </button>
+          <button class="btn-fault-tab" id="tab-f3" onclick="selectFaultScenario(3)">
+            العطل 3: خطأ خادم 500 في الدفع
+          </button>
+        </div>
+
+        <div class="fault-display" id="faultDisplay">
+          <div class="fault-screen-mockup">
+            <div style="font-size:0.8rem; color:#94A3B8;">شاشة هاتف المريض (Frontend)</div>
+            <div style="font-size:1.25rem; font-weight:700; margin:0.4rem 0;">🏥 عيادة الشفاء التخصصية</div>
+            <div class="fault-screen-error" id="mockupErrorText">⚠️ عذراً: لا توجد أوقات متاحة للحجز حالياً!</div>
+          </div>
+          <div class="fault-analysis-box" id="faultAnalysisText">
+            <strong>تحليل مهندس النظم:</strong>
+            <br>&bull; <strong>الأجزاء المحتملة:</strong> إما عطل في الواجهة الخلفية (فشل كود حساب الأوقات الشاغرة)، أو عطل في قاعدة البيانات (انقطاع الاتصال بجدول مواعيد الأطباء أو أن الجدول فارغ).
+            <br>&bull; <strong>المعلومة المطلوبة للتأكد:</strong> فحص سجلات الخادم (Server Logs) للاستجابة HTTP وفحص جدول المواعيد في قاعدة البيانات مباشرة.
+          </div>
+        </div>
+      </div>
+
+      <!-- Book Questions 1, 2, 3 Card -->
+      <div class="question-card" style="margin-top:0.85rem;">
+        <div class="question-header">
+          <span class="q-badge">ENGINEERING DECISIONS</span>
+          <span class="q-points">أسئلة الكتاب ص 54 كاملة</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            1. وزع المهام (نموذج الحجز، والتحقق من الأوقات المتاحة، وتخزين الزيارات السابقة).
+            <br>2. شخص العطل (تفتح صفحة الحجز، لكن لا تظهر أوقات متاحة. ما الأجزاء التي قد تكون السبب؟).
+            <br>3. قرر وأوصِ: خلط المسؤوليات أم تنظيمها في طبقات واضحة مع ذكر سببين؟
+          </div>
+          <div class="lang-en-only">
+            1. Distribute tasks (booking form, checking available times, storing previous visits).
+            <br>2. Diagnose fault (page opens but no available slots show up. Which tiers might be the cause?).
+            <br>3. Decide & recommend: Mix responsibilities vs Clear layered organization with 2 reasons?
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('q-engineer')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+
+        <div class="reveal-answer" id="q-engineer">
+          <p><strong>1. توزيع المهام:</strong>
+            <br>&bull; <strong>نموذج الحجز:</strong> الواجهة الأمامية (Frontend) لأنها شاشة إدخال يراها المريض ويتفاعل معها.
+            <br>&bull; <strong>التحقق من الأوقات المتاحة:</strong> الواجهة الخلفية (Backend) لأنها معالجة تتضمن قواعد عمل وحساب التعارض الزمني.
+            <br>&bull; <strong>تخزين الزيارات السابقة:</strong> قاعدة البيانات (Database) لأنها المسؤولة عن حفظ سجلات المرضى واسترجاعها.
+          </p>
+          <p style="margin-top:0.65rem;"><strong>2. تشخيص العطل:</strong>
+            <br>الأجزاء المحتملة هي: الواجهة الخلفية (Backend) أو قاعدة البيانات (Database). المعلومة المطلوبة للتأكد: فحص سجلات استجابة الخادم (Server Logs) والاستعلام المباشر من قاعدة البيانات للتأكد من وجود سجلات مواعيد للأطباء.
+          </p>
+          <p style="margin-top:0.65rem;"><strong>3. التوصية الهندسية وقرار التصميم:</strong>
+            <br><strong>نوصي قطعاً بـ: تنظيم مسؤوليات العرض والمعالجة والبيانات في طبقات واضحة (Clear Layered Architecture).</strong>
+            <br><em>السبب الأول:</em> <strong>سهولة الصيانة وتشخيص الأعطال؛</strong> فعند تعطل قاعدة البيانات لا تنهار شاشات الواجهة، ويمكن للمبرمجين فحص وإصلاح كل جزء بمفرده.
+            <br><em>السبب الثاني:</em> <strong>الأمان وقابلية التطوير؛</strong> حماية بيانات المرضى الحساسة على خادم مؤمن وقاعدة بيانات معزولة، وإمكانية ربط تطبيق موبايل لاحقاً بنفس الواجهة الخلفية وقاعدة البيانات.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 22: APPLY WHAT YOU LEARNED (WEATHER APP) ================= -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge">
+        <span class="lang-ar-only">طبق ما تعلمته &bull; الكتاب ص 55</span>
+        <span class="lang-en-only">In a New Context &bull; Weather App (Page 55)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تطبيق الطقس في سياق جديد <span class="lime-highlight">Weather App</span></span>
+        <span class="lang-en-only">Apply in a New Context: Weather Application</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">APPLY WHAT YOU LEARNED</span>
+          <span class="q-points">الكتاب المدرسي ص 55</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «يتيح تطبيق طقس للمستخدمين كتابة اسم مدينة ورؤية توقعات الطقس.
+            <br>باستخدام نموذج الطبقات الثلاث:
+            <br>1. سمّ أي طبقة تقوم بكل مهمة: (أخذ اسم المدينة &bull; البحث عن بيانات التوقعات &bull; تخزين التوقعات السابقة).
+            <br>2. حدد مهمة واحدة لا يمكن للواجهة الأمامية القيام بها وحدها.»
+          </div>
+          <div class="lang-en-only">
+            "A weather app lets users enter a city name and view weather forecasts.
+            <br>Using the three-tier model:
+            <br>1. Name which tier performs: taking city name, searching forecast data, storing previous forecasts.
+            <br>2. Identify one task the frontend cannot perform alone."
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('q-weather')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+
+        <div class="reveal-answer" id="q-weather">
+          <div class="lang-ar-only">
+            <p style="margin-bottom:0.65rem;">
+              <strong>1. تسمية الطبقات المسؤولة عن مهام تطبيق الطقس:</strong>
+              <br>&bull; <strong>أخذ اسم المدينة:</strong> <strong>الواجهة الأمامية (Frontend)</strong> عبر مربع النص في المتصفح.
+              <br>&bull; <strong>البحث عن بيانات التوقعات:</strong> <strong>الواجهة الخلفية (Backend)</strong> بمعالجة الطلب والتواصل مع محطات الرصد.
+              <br>&bull; <strong>تخزين التوقعات السابقة:</strong> <strong>قاعدة البيانات (Database)</strong> كطبقة لحفظ الأرشيف المناخي وسجلات الحرارة.
+            </p>
+            <p>
+              <strong>2. مهمة لا يمكن للواجهة الأمامية القيام بها وحدها:</strong>
+              <br><strong>البحث في بيانات الطقس واسترجاعها وتخزين التوقعات التاريخية؛</strong> لأن الواجهة الأمامية على المتصفح لا تملك قدرة تخزين مركزية دائمة، ولا تستطيع الاتصال مباشرة بخوادم الأرصاد العالمية وحفظ السجلات بشكل مستقل وآمن دون وسيط خلفي.
+            </p>
+          </div>
+          <div class="lang-en-only">
+            <p style="margin-bottom:0.65rem;">
+              <strong>1. Tier Assignments:</strong>
+              <br>&bull; Taking city name: <strong>Frontend</strong>
+              <br>&bull; Searching forecast data: <strong>Backend</strong>
+              <br>&bull; Storing previous forecasts: <strong>Database</strong>
+            </p>
+            <p>
+              <strong>2. Task frontend cannot do alone:</strong> Searching historical forecast databases and permanently storing forecast records.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 23: EXERCISES (FILL BLANKS + SNS + MCQ) ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تمارين الكتاب المدرسي &bull; ص 55</span>
+        <span class="lang-en-only">Textbook Exercises &bull; Page 55</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تمارين شاملة: الفراغات، شبكة التواصل، والاختيار من متعدد</span>
+        <span class="lang-en-only">Comprehensive Exercises: Blanks, SNS, and MCQ</span>
+      </h2>
+
+      <!-- Exercise 2: Fill blanks -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">EXERCISE 2 &bull; املأ الفراغات</span>
+          <span class="q-points">الكتاب المدرسي ص 55</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «يمكن شرح كثير من تطبيقات الويب بنموذج مبسط من ثلاث طبقات:
+            <br>تسمى الواجهة التي يراها المستخدم ويتعامل معها ( 1 )،
+            <br>ويسمى الجزء الذي يعمل على الخادم ويعالج الطلبات ( 2 )،
+            <br>وتسمى الطبقة التي تحفظ البيانات وتوفرها ( 3 ).»
+          </div>
+          <div class="lang-en-only">
+            "A web application can be explained by a simplified three-tier model:
+            <br>The interface that users see and interact with is called ( 1 ),
+            <br>The part that runs on the server and processes requests is called ( 2 ),
+            <br>and the tier that stores and provides data is called ( 3 )."
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-ex-blanks')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-ex-blanks">
+          <strong>( 1 ):</strong> الواجهة الأمامية <span class="term-en-tag">Frontend</span>
+          <br><strong>( 2 ):</strong> الواجهة الخلفية <span class="term-en-tag">Backend</span>
+          <br><strong>( 3 ):</strong> قاعدة البيانات <span class="term-en-tag">Database</span>
+        </div>
+      </div>
+
+      <!-- Exercise 3: SNS + MCQ -->
+      <div class="question-card" style="margin-top:0.85rem;">
+        <div class="question-header">
+          <span class="q-badge">EXERCISE 3 &bull; تصنيف التواصل + MCQ</span>
+          <span class="q-points">الكتاب المدرسي ص 55</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            <strong>(1) صنف مهام شبكة التواصل الاجتماعي (أ الأمامية، ب الخلفية، جـ قاعدة البيانات):</strong>
+            <br>1. شاشة الخط الزمني &bull; 2. معالجة تحديد الجمهور المستهدف &bull; 3. تخزين بيانات المنشورات
+            <br>4. شاشة النشر &bull; 5. معالجة الإشعارات &bull; 6. تخزين علاقات المتابعة.
+            <br><br>
+            <strong>(2) اختر الخيار الذي يصف بشكل أنسب بنية الطبقات الثلاث لتطبيق الويب:</strong>
+            <br>أ. الواجهة الأمامية لها دور تخزين البيانات وإدارتها.
+            <br>ب. الواجهة الخلفية هي الجزء الذي يتفاعل معه المستخدمون مباشرة على المتصفح.
+            <br>جـ. استجابةً لإجراءات المستخدم، تتعاون الواجهة الأمامية والواجهة الخلفية وقاعدة البيانات لتنفيذ المعالجة.
+            <br>د. قاعدة البيانات لها دور عرض الشاشات للمستخدمين.
+          </div>
+          <div class="lang-en-only">
+            <strong>(1) Classify SNS tasks into (A Frontend, B Backend, C Database):</strong>
+            <br>1. Timeline screen &bull; 2. Target audience processing &bull; 3. Storing post data
+            <br>4. Post screen &bull; 5. Push notification processing &bull; 6. Storing follow relations.
+            <br><br>
+            <strong>(2) Choose the option that best describes the 3-tier architecture:</strong>
+            <br>A. Frontend has the role of storing and managing data.
+            <br>B. Backend is the part users interact directly with on the browser.
+            <br>C. In response to user actions, frontend, backend, and database cooperate to execute processing.
+            <br>D. Database has the role of displaying screens to users.
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-ex-mcq')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-ex-mcq">
+          <p><strong>(1) تصنيف مهام شبكة التواصل الاجتماعي:</strong>
+            <br>1. شاشة الخط الزمني: <strong>أ (الواجهة الأمامية)</strong>
+            <br>2. معالجة تحديد الجمهور المستهدف: <strong>ب (الواجهة الخلفية)</strong>
+            <br>3. تخزين بيانات المنشورات: <strong>جـ (قاعدة البيانات)</strong>
+            <br>4. شاشة النشر: <strong>أ (الواجهة الأمامية)</strong>
+            <br>5. معالجة الإشعارات: <strong>ب (الواجهة الخلفية)</strong>
+            <br>6. تخزين علاقات المتابعة: <strong>جـ (قاعدة البيانات)</strong>
+          </p>
+          <p style="margin-top:0.65rem;">
+            <strong>(2) الاختيار الصحيح لـ MCQ:</strong>
+            <br><span style="font-size:1.25rem; color:var(--lime-dark); font-weight:700;">الخيار الصحيح هو: ( جـ / C )</span>
+            <br><em>التعليل:</em> لأن الخيار (جـ) يجسد جوهر الدرس وهو التعاون المتكامل بين الطبقات الثلاث لتحويل إجراء المستخدم إلى نتيجة، بينما الخيارات الأخرى نسبت أدواراً خاطئة لكل طبقة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 24: REFLECT, CHALLENGE & TEACHER WRAP-UP ================= -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge">
+        <span class="lang-ar-only">⭐ فكر وتحدّ نفسك + خلاصة الحصة</span>
+        <span class="lang-en-only">⭐ Reflect & Challenge + Golden Wrap-Up</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تأمل مهندس المستقبل: خلاصة مستر أحمد عبدالمجيد</span>
+        <span class="lang-en-only">Reflect, Challenge & Golden Takeaways</span>
+      </h2>
+
+      <!-- Reflect & Challenge -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">REFLECT & CHALLENGE</span>
+          <span class="q-points">الكتاب المدرسي ص 55</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            &bull; <strong>تأمل:</strong> أي طبقة تعتقد أن فشلها يكون أكثر وضوحاً للمستخدم عندما يحدث خطأ ما، ولماذا؟
+            <br>&bull; <strong>تحدّ:</strong> اذكر خدمة واحدة عبر الإنترنت تستخدمها وصف ما تقوم به واجهتها الأمامية وواجهتها الخلفية وقاعدة بياناتها.
+          </div>
+          <div class="lang-en-only">
+            &bull; <strong>Reflect:</strong> Which tier's failure do you think is most visible to the user when an error occurs, and why?
+            <br>&bull; <strong>Challenge:</strong> Name an online service you use and describe what its frontend, backend, and database do.
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-reflect')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-reflect">
+          <p>
+            <strong>إجابة التأمل:</strong> <strong>الواجهة الأمامية (Frontend)</strong>؛ لأنها هي التي يراها المستخدم مباشرة بعينيه؛ فإذا فشلت قد تظهر شاشة بيضاء بالكامل أو تتجمد الأزرار عن الاستجابة للنقر! (أما إذا فشلت الخلفية فستظهر الشاشة مع رسالة خطأ بالاتصال، وإذا فشلت قاعدة البيانات فستظهر الشاشات فارغة دون محتوى).
+          </p>
+          <p style="margin-top:0.65rem;">
+            <strong>إجابة التحدي (مثال واقعي): منصة حجز تذاكر السينما (Cinema Box Office):</strong>
+            <br>&bull; <strong>الأمامية:</strong> خريطة كراسي صالة العرض واختيار مقعد أخضر أو أحمر.
+            <br>&bull; <strong>الخلفية:</strong> فحص هل المقعد تم حجزه من شخص آخر في نفس اللحظة وتأكيد الدفع.
+            <br>&bull; <strong>قاعدة البيانات:</strong> جدول الحفلات والأفلام وقائمة التذاكر المباعة.
+          </p>
+        </div>
+      </div>
+
+      <!-- Golden Wrap-Up Card -->
+      <div style="background:var(--lime); border:2px solid var(--ink); border-radius:14px; padding:1.25rem; box-shadow:3px 3px 0 var(--ink); margin-top:0.85rem;">
+        <div style="font-size:1.25rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem;">
+          🎯 الوصايا الذهبية الثلاث للدرس (3-1):
+        </div>
+        <ol style="margin-right:1.5rem; font-size:1.1rem; line-height:1.65; color:var(--ink); font-weight:600;">
+          <li>الواجهة الأمامية هي سفير النظام أمام المستخدم (عرض وتفاعل وجمع مدخلات).</li>
+          <li>الواجهة الخلفية هي عقل النظام المحرك وحارس الأمان (معالجة وقرارات وقواعد عمل).</li>
+          <li>قاعدة البيانات هي ذاكرة وخزينة المنظومة الرقمية (تخزين واسترجاع وتنظيم مستمر).</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= BOTTOM DECK FOOTER ================= -->
+  <footer class="deck-footer">
+    <div class="footer-left">
+      <div class="slide-counter">
+        <span id="currentSlideNum">01</span>
+        <span>/</span>
+        <span id="totalSlidesNum">24</span>
+      </div>
+      <span style="font-size:0.88rem; color:var(--ink-muted);" id="slideCategoryLabel">COVER & INTRODUCTION</span>
+    </div>
+
+    <div class="footer-center">
+      <button class="btn-nav" id="btnPrev" title="الشريحة السابقة (السهم الأيمن)">
+        <span>السابق</span>
+        <span>&larr;</span>
+      </button>
+      <button class="btn-nav" id="btnNext" title="الشريحة التالية (السهم الأيسر / المسافة)">
+        <span>&rarr;</span>
+        <span>التالي</span>
+      </button>
+    </div>
+
+    <div class="footer-right">
+      <button class="btn-quiet" onclick="window.print()" title="طباعة أو تصدير PDF">
+        🖨️ <span>طباعة PDF</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ================= SLIDE OVERVIEW MODAL ================= -->
+  <div class="modal-overlay" id="overviewModal" onclick="closeOverviewModal()">
+    <div class="modal-window" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h2>📑 فهرس شرائح الدرس (Unit 3 - Lesson 1)</h2>
+        <button class="btn-close-modal" onclick="closeOverviewModal()">&times;</button>
+      </div>
+      <div class="modal-scroll">
+        <div class="overview-grid" id="overviewGrid">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= VIDEO THEATER & MOTION SIMULATORS MODAL ================= -->
+  <div class="modal-overlay" id="theaterModal" onclick="closeTheaterModal()">
+    <div class="modal-window" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h2>🎬 سينما الحصة والمحاكيات التفاعلية &bull; Video Theater</h2>
+        <button class="btn-close-modal" onclick="closeTheaterModal()">&times;</button>
+      </div>
+      <div class="modal-scroll" style="display:flex; flex-direction:column; gap:1.15rem;">
+        <div style="display:flex; gap:0.65rem; border-bottom:2px solid var(--gray-border); padding-bottom:0.65rem;">
+          <button class="btn-quiet" style="background:var(--lime); font-weight:700;" onclick="switchTheaterTab('flow')">محاكي تدفق البيانات (6 خطوات)</button>
+          <button class="btn-quiet" onclick="switchTheaterTab('restaurant')">تشبيه مطعم الويب (Restaurant)</button>
+          <button class="btn-quiet" onclick="switchTheaterTab('clinic')">معمل فحص العيادة (Clinic Lab)</button>
+        </div>
+
+        <div id="theaterPaneContent" style="padding:0.75rem 0;">
+          <div style="font-size:1.2rem; font-weight:700; margin-bottom:0.65rem;">
+            ⚡ محاكي رحلة الطلب عبر الطبقات الثلاث:
+          </div>
+          <p style="font-size:1.1rem; line-height:1.55; margin-bottom:0.85rem;">
+            يعمل هذا المحاكي بشكل تفاعلي مباشر داخل الشريحة رقم 7 من السبورة الذكية دون الحاجة إلى اتصال إنترنت أو انتظار تحميل فيديوهات. يمكنك النقر على الخطوة التالية لمعاينة الحزم الرقمية وهي تسافر بين المتصفح والخادم وقاعدة البيانات!
+          </p>
+          <button class="btn-reveal" onclick="closeTheaterModal(); goToSlide(7);">
+            <span>الانتقال فوراً لمحاكي الشريحة 7 🚀</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= IMAGE LIGHTBOX MODAL ================= -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox()">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <img id="lightboxImg" src="" alt="Enlarged view">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- ================= JAVASCRIPT CONTROLLER ================= -->
+  <script>
+    // State Variables
+    let currentSlide = 1;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let isLangEn = false;
+
+    // Slide Titles for Overview & Badges
+    const slideMeta = [
+      { num: 1, title: 'الغلاف والتقديم المعماري', en: 'Cover & Architecture', step: 'question', cat: 'OVERVIEW' },
+      { num: 2, title: 'القصة: يوسف وحجز القطار', en: 'Story: Train Booking', step: 'think', cat: 'SCENARIO' },
+      { num: 3, title: 'السؤال الرئيسي للدرس', en: 'Guiding Question', step: 'question', cat: 'GUIDE' },
+      { num: 4, title: '1. ماهية تطبيق الويب', en: 'What is a Web App?', step: 'explore', cat: 'STATION 1' },
+      { num: 5, title: '2. الطبقات الثلاث لتطبيق الويب', en: 'The Three Tiers', step: 'explore', cat: 'STATION 2' },
+      { num: 6, title: 'تشبيه مطعم الويب الذكي', en: 'The Restaurant Metaphor', step: 'think', cat: 'METAPHOR' },
+      { num: 7, title: 'محاكي تدفق الطلب الست خطوات', en: '6-Step Request Flow Simulator', step: 'explore', cat: 'SIMULATOR' },
+      { num: 8, title: 'شرح الخطوات الست بالتفصيل', en: 'Detailed 6-Step Breakdown', step: 'explore', cat: 'TEXTBOOK' },
+      { num: 9, title: 'توقف وفكر 1: من جمع ومن وجد؟', en: 'Pause & Think 1', step: 'think', cat: 'PAUSE & THINK' },
+      { num: 10, title: 'جدول التطبيقات المألوفة', en: 'Familiar Web Apps Table', step: 'explore', cat: 'STATION 3' },
+      { num: 11, title: 'تحليل: يوتيوب وشبكات التواصل', en: 'Deep Dive: Video & Social', step: 'explore', cat: 'ANALYSIS' },
+      { num: 12, title: 'تحليل: المتاجر الإلكترونية', en: 'Deep Dive: E-Commerce', step: 'explore', cat: 'ANALYSIS' },
+      { num: 13, title: 'القاعدة الذهبية: ثلاثية الأدوار', en: 'The Core Key Fact', step: 'think', cat: 'CORE RULE' },
+      { num: 14, title: 'توقف وفكر 2: ما الذي يتغير؟', en: 'Pause & Think 2', step: 'think', cat: 'PAUSE & THINK' },
+      { num: 15, title: 'لعبة تحدي التصنيف الذكي', en: 'Interactive Tier Classifier', step: 'solve', cat: 'MINI GAME' },
+      { num: 16, title: 'المثال المحلول (1): صواب وخطأ', en: 'Worked Example 1 (T/F)', step: 'solve', cat: 'WORKED EX 1' },
+      { num: 17, title: 'المثال المحلول (2): توصيل المصطلحات', en: 'Worked Example 2 (Match)', step: 'solve', cat: 'WORKED EX 2' },
+      { num: 18, title: 'سؤال نمط الامتحان [6 درجات]', en: 'Exam Style Question [6M]', step: 'solve', cat: 'EXAM QUESTION' },
+      { num: 19, title: 'تدرب (1): استرجع المصطلح', en: 'Try 1 (Definitions)', step: 'solve', cat: 'TRY 1' },
+      { num: 20, title: 'تدرب (2): تصنيف مهام المتجر', en: 'Try 2 (E-Commerce)', step: 'solve', cat: 'TRY 2' },
+      { num: 21, title: 'فكر كمهندس: تطبيق العيادة والأعطال', en: 'Think as Engineer: Clinic', step: 'build', cat: 'ENGINEERING' },
+      { num: 22, title: 'طبق ما تعلمته: تطبيق الطقس', en: 'In a New Context: Weather', step: 'build', cat: 'APPLY' },
+      { num: 23, title: 'تمارين: الفراغات، التواصل، MCQ', en: 'Exercises: Blanks, SNS, MCQ', step: 'solve', cat: 'EXERCISES' },
+      { num: 24, title: 'فكر وتحد نفسك وخلاصة الباشمهندس', en: 'Reflect & Golden Wrap-up', step: 'build', cat: 'CONCLUSION' }
+    ];
+
+    // Navigation logic
+    function updateSlide() {
+      slides.forEach((s, idx) => {
+        if (idx === currentSlide - 1) {
+          s.classList.add('active');
+        } else {
+          s.classList.remove('active');
+        }
+      });
+
+      // Update counters & labels
+      document.getElementById('currentSlideNum').textContent = String(currentSlide).padStart(2, '0');
+      document.getElementById('totalSlidesNum').textContent = String(totalSlides).padStart(2, '0');
+      
+      const meta = slideMeta[currentSlide - 1];
+      if (meta) {
+        document.getElementById('slideCategoryLabel').textContent = meta.cat;
+        updateThinkingPath(meta.step);
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(n) {
+      if (n >= 1 && n <= totalSlides) {
+        currentSlide = n;
+        updateSlide();
+      }
+    }
+
+    // Thinking Path State
+    function updateThinkingPath(stepName) {
+      const steps = ['question', 'think', 'explore', 'solve', 'build'];
+      steps.forEach(s => {
+        const el = document.getElementById(`tp-${s}`);
+        if (el) {
+          if (s === stepName) {
+            el.classList.add('active');
+          } else {
+            el.classList.remove('active');
+          }
+        }
+      });
+    }
+
+    // Language Toggle
+    function setLanguage(lang) {
+      if (lang === 'en') {
+        document.body.classList.add('is-lang-en');
+        document.getElementById('btnLangEn').classList.add('active');
+        document.getElementById('btnLangAr').classList.remove('active');
+        isLangEn = true;
+      } else {
+        document.body.classList.remove('is-lang-en');
+        document.getElementById('btnLangAr').classList.add('active');
+        document.getElementById('btnLangEn').classList.remove('active');
+        isLangEn = false;
+      }
+      renderGameTask();
+      applyFlowStepUI();
+    }
+
+    // Unanswered Reveal Toggle
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('revealed');
+      }
+    }
+
+    // Overview Modal
+    function buildOverview() {
+      const grid = document.getElementById('overviewGrid');
+      grid.innerHTML = '';
+      slideMeta.forEach(m => {
+        const tile = document.createElement('div');
+        tile.className = 'overview-tile';
+        tile.onclick = () => {
+          goToSlide(m.num);
+          closeOverviewModal();
+        };
+        tile.innerHTML = `
+          <div class="overview-num">SLIDE ${String(m.num).padStart(2, '0')} • ${m.cat}</div>
+          <div class="overview-title">${isLangEn ? m.en : m.title}</div>
+        `;
+        grid.appendChild(tile);
+      });
+    }
+
+    function toggleOverview() {
+      const m = document.getElementById('overviewModal');
+      if (m.classList.contains('open')) {
+        closeOverviewModal();
+      } else {
+        buildOverview();
+        m.classList.add('open');
+      }
+    }
+
+    function closeOverviewModal() {
+      document.getElementById('overviewModal').classList.remove('open');
+    }
+
+    // Lightbox
+    function openLightbox(src, cap) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = cap || '';
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+    }
+
+    // Video Theater
+    function openTheaterModal() {
+      document.getElementById('theaterModal').classList.add('open');
+    }
+    function closeTheaterModal() {
+      document.getElementById('theaterModal').classList.remove('open');
+    }
+    function switchTheaterTab(tab) {
+      const c = document.getElementById('theaterPaneContent');
+      if (tab === 'flow') {
+        c.innerHTML = `
+          <div style="font-size:1.2rem; font-weight:700; margin-bottom:0.65rem;">⚡ محاكي تدفق البيانات (6 خطوات):</div>
+          <p style="font-size:1.1rem; line-height:1.55; margin-bottom:0.85rem;">يتيح المحاكي للطلاب على السبورة تتبع حزمة بيانات البحث خطوة بخطوة من شاشة المتصفح إلى منطق السيرفر ثم لقاعدة البيانات.</p>
+          <button class="btn-reveal" onclick="closeTheaterModal(); goToSlide(7);">الانتقال لمحاكي الشريحة 7 🚀</button>
+        `;
+      } else if (tab === 'restaurant') {
+        c.innerHTML = `
+          <div style="font-size:1.2rem; font-weight:700; margin-bottom:0.65rem;">🍽️ تشبيه مطعم الويب (The Restaurant Metaphor):</div>
+          <p style="font-size:1.1rem; line-height:1.55; margin-bottom:0.85rem;">الويتر = Frontend، الشيف والمطبخ = Backend، وثلاجة المكونات = Database. تشبيه صفي يرسخ المفاهيم لدى الطلاب.</p>
+          <button class="btn-reveal" onclick="closeTheaterModal(); goToSlide(6);">الانتقال لشريحة التشبيه (الشريحة 6) 🚀</button>
+        `;
+      } else if (tab === 'clinic') {
+        c.innerHTML = `
+          <div style="font-size:1.2rem; font-weight:700; margin-bottom:0.65rem;">🏥 معمل فحص عيادة الحجز (فكر كمهندس):</div>
+          <p style="font-size:1.1rem; line-height:1.55; margin-bottom:0.85rem;">محاكي تشخيص الأعطال لتحديد هل المشكلة في الواجهة الأمامية أم الخلفية أم قاعدة البيانات عند حجز المواعيد.</p>
+          <button class="btn-reveal" onclick="closeTheaterModal(); goToSlide(21);">الانتقال لمعمل العيادة (الشريحة 21) 🚀</button>
+        `;
+      }
+    }
+
+    // =========================================================
+    // SIMULATOR 1: 6-STEP FLOW ENGINE
+    // =========================================================
+    let flowStep = 0;
+    const flowStepsDataAr = [
+      {
+        badge: 'الخطوة 0 / 6',
+        text: 'المستخدم كتب "سماعات بلوتوث" في المتجر الإلكتروني. اضغط زر [الخطوة التالية] لتتبع كيف يسافر الطلب عبر الطبقات الثلاث!',
+        node: null,
+        arrow: null
+      },
+      {
+        badge: 'الخطوة 1 / 6 • Frontend',
+        text: '1. تستقبل الواجهة الأمامية كلمات البحث "سماعات بلوتوث" التي أدخلها المستخدم عبر المتصفح.',
+        node: 'node-fe',
+        arrow: null
+      },
+      {
+        badge: 'الخطوة 2 / 6 • Request Travel',
+        text: '2. ترسل الواجهة الأمامية كلمات البحث كطلب رقمي (HTTP Request) إلى الواجهة الخلفية عبر السحابة.',
+        node: 'node-fe',
+        arrow: 'arrow-fe-be'
+      },
+      {
+        badge: 'الخطوة 3 / 6 • Backend Query',
+        text: '3. تستقبل الواجهة الخلفية الطلب وتفحصه، ثم تطلب من طبقة البيانات المنتجات المطابقة لمعايير البحث.',
+        node: 'node-be',
+        arrow: 'arrow-be-db'
+      },
+      {
+        badge: 'الخطوة 4 / 6 • Database Match',
+        text: '4. تفتش طبقة البيانات في جداولها، وتعيد السجلات والنتائج المطابقة للمنتجات إلى الواجهة الخلفية.',
+        node: 'node-db',
+        arrow: 'arrow-be-db'
+      },
+      {
+        badge: 'الخطوة 5 / 6 • Backend Organize',
+        text: '5. تجهز الواجهة الخلفية النتائج وتنظمها بصيغة جاهزة للعرض، وترسلها عائدة إلى الواجهة الأمامية.',
+        node: 'node-be',
+        arrow: 'arrow-fe-be'
+      },
+      {
+        badge: 'الخطوة 6 / 6 • Frontend Render',
+        text: '6. تعرض الواجهة الأمامية كروت نتائج البحث والأسعار والصور على شاشة المستخدم بنجاح! اكتملت الدورة في نصف ثانية ⚡',
+        node: 'node-fe',
+        arrow: null
+      }
+    ];
+
+    const flowStepsDataEn = [
+      {
+        badge: 'Step 0 / 6',
+        text: 'User enters "Bluetooth Headphones" in search box. Tap [Next Step] to trace request travel!',
+        node: null,
+        arrow: null
+      },
+      {
+        badge: 'Step 1 / 6 • Frontend',
+        text: '1. The frontend receives the search keywords entered by the user.',
+        node: 'node-fe',
+        arrow: null
+      },
+      {
+        badge: 'Step 2 / 6 • Send to Backend',
+        text: '2. The frontend sends the search keywords to the backend.',
+        node: 'node-fe',
+        arrow: 'arrow-fe-be'
+      },
+      {
+        badge: 'Step 3 / 6 • Query Database',
+        text: '3. The backend searches the database for products that match the criteria.',
+        node: 'node-be',
+        arrow: 'arrow-be-db'
+      },
+      {
+        badge: 'Step 4 / 6 • Database Return',
+        text: '4. The database returns the data of matching products to the backend.',
+        node: 'node-db',
+        arrow: 'arrow-be-db'
+      },
+      {
+        badge: 'Step 5 / 6 • Organize Results',
+        text: '5. The backend organizes the search results and returns them to the frontend.',
+        node: 'node-be',
+        arrow: 'arrow-fe-be'
+      },
+      {
+        badge: 'Step 6 / 6 • Screen Display',
+        text: "6. The frontend displays the search results on the user's screen in 0.5s!",
+        node: 'node-fe',
+        arrow: null
+      }
+    ];
+
+    function applyFlowStepUI() {
+      const data = isLangEn ? flowStepsDataEn[flowStep] : flowStepsDataAr[flowStep];
+      document.getElementById('simStepBadge').textContent = data.badge;
+      document.getElementById('simStepText').textContent = data.text;
+
+      // Clear nodes
+      ['node-fe', 'node-be', 'node-db'].forEach(id => {
+        document.getElementById(id).classList.remove('active-tier');
+      });
+      // Clear arrows
+      ['arrow-fe-be', 'arrow-be-db'].forEach(id => {
+        document.getElementById(id).classList.remove('pulse');
+      });
+
+      if (data.node) {
+        document.getElementById(data.node).classList.add('active-tier');
+      }
+      if (data.arrow) {
+        document.getElementById(data.arrow).classList.add('pulse');
+      }
+
+      const statusEl = document.getElementById('simFlowStatus');
+      if (flowStep === 0) {
+        statusEl.textContent = isLangEn ? 'Ready to launch • Tap Next Step' : 'جاهز للانطلاق • اضغط الخطوة التالية';
+      } else if (flowStep === 6) {
+        statusEl.textContent = isLangEn ? '✅ 6-Step search cycle completed successfully!' : '✅ اكتملت دورة الطلب بنجاح عبر الطبقات الثلاث!';
+      } else {
+        statusEl.textContent = isLangEn ? `Processing • Step ${flowStep} of 6` : `جاري المعالجة • الخطوة ${flowStep} من 6`;
+      }
+    }
+
+    function nextFlowStep() {
+      if (flowStep < 6) {
+        flowStep++;
+      } else {
+        flowStep = 0;
+      }
+      applyFlowStepUI();
+    }
+
+    function resetFlowStep() {
+      flowStep = 0;
+      applyFlowStepUI();
+    }
+
+    let autoTimer = null;
+    function autoPlayFlow() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        return;
+      }
+      flowStep = 0;
+      applyFlowStepUI();
+      autoTimer = setInterval(() => {
+        if (flowStep < 6) {
+          flowStep++;
+          applyFlowStepUI();
+        } else {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }, 1200);
+    }
+
+    // =========================================================
+    // MINI-GAME: TIER CLASSIFIER
+    // =========================================================
+    const gameTasks = [
+      { promptAr: 'شاشة سلة التسوق (Cart Screen)', promptEn: 'Shopping Cart Screen', tier: 'frontend', cat: 'موقع تجارة إلكترونية • E-Commerce', expAr: 'صحيح! شاشة سلة التسوق مكوّن مرئي يتفاعل معه المشتري مباشرة على المتصفح.', expEn: 'Correct! Cart screen is a visual component running directly in the browser.' },
+      { promptAr: 'معالجة التحقق من المخزون (Stock checking)', promptEn: 'Stock Checking Processing', tier: 'backend', cat: 'موقع تجارة إلكترونية • E-Commerce', expAr: 'أحسنت! التحقق من توافر الكمية وفحص المخزون معالجة خفية يقوم بها الخادم.', expEn: 'Great! Verifying available stock is server-side business logic.' },
+      { promptAr: 'تخزين معلومات العملاء وسجل الطلبات', promptEn: 'Storing Customer Information and Order History', tier: 'database', cat: 'موقع تجارة إلكترونية • E-Commerce', expAr: 'ممتاز! حفظ السجلات والملفات وتنظيمها هو دور قاعدة البيانات.', expEn: 'Excellent! Organizing and storing client records is the database role.' },
+      { promptAr: 'عرض شاشات تشغيل الفيديو والبحث', promptEn: 'Display of Video Playback and Search Screens', tier: 'frontend', cat: 'موقع مشاركة الفيديو • Video Sharing', expAr: 'إجابة دقيقة! شاشة المشغل والبحث هي واجهة العرض والتفاعل الأمامية.', expEn: 'Accurate! Playback and search UI is the frontend presentation layer.' },
+      { promptAr: 'اختيار الفيديوهات الموصى بها (Recommendations)', promptEn: 'Selecting Recommended Videos', tier: 'backend', cat: 'موقع مشاركة الفيديو • Video Sharing', expAr: 'رائع! خوارزمية التوصيات الذكية معالجة وتحكم يتولاه خادم الواجهة الخلفية.', expEn: 'Awesome! Recommendation algorithm is server-side control logic.' },
+      { promptAr: 'تخزين بيانات الفيديو وسجل المشاهدة', promptEn: 'Storage of Video Data and Viewing History', tier: 'database', cat: 'موقع مشاركة الفيديو • Video Sharing', expAr: 'صحيح 100%! الأرشيف وسجل المشاهدة يحفظ دائماً في قاعدة البيانات.', expEn: '100% True! Viewing history and files are managed by the database.' },
+      { promptAr: 'عرض الخط الزمني وشاشات النشر', promptEn: 'Display of Timelines and Post Screens', tier: 'frontend', cat: 'شبكة التواصل الاجتماعي • SNS', expAr: 'بطل! التايم لاين ومربع النشر مكوّن شاشة تفاعلي في الواجهة الأمامية.', expEn: 'Champion! Timeline and post forms are frontend screen elements.' },
+      { promptAr: 'التحكم في الإشعارات الفورية (Push Notifications)', promptEn: 'Control of Push Notifications', tier: 'backend', cat: 'شبكة التواصل الاجتماعي • SNS', expAr: 'إبداع! إرسال وتوجيه الإشعارات قرار وتحكم من جانب الواجهة الخلفية.', expEn: 'Creative! Dispatching push notifications is backend control logic.' },
+      { promptAr: 'تخزين علاقات المتابعة والرسائل', promptEn: 'Storage of Post Data, Follow Relations, and Messages', tier: 'database', cat: 'شبكة التواصل الاجتماعي • SNS', expAr: 'إجابة نموذجية! شبكة المتابعين والرسائل المحفوظة تستقر في قاعدة البيانات.', expEn: 'Model answer! Follow relations and messages reside in database storage.' },
+      { promptAr: 'معالجة الدفع والاتصال بالبنك', promptEn: 'Payment Processing and Bank Gateway Execution', tier: 'backend', cat: 'موقع تجارة إلكترونية • E-Commerce', expAr: 'ممتاز! إرسال طلبات الدفع وتطبيق قواعد الصلاحيات دور أصيل للواجهة الخلفية.', expEn: 'Excellent! Executing payment requests securely is the backend responsibility.' }
+    ];
+
+    let currentTaskIdx = 0;
+    let gameScore = 0;
+
+    function renderGameTask() {
+      const task = gameTasks[currentTaskIdx];
+      document.getElementById('gameTaskCategory').textContent = task.cat;
+      document.getElementById('gameTaskTitle').textContent = isLangEn ? task.promptEn : task.promptAr;
+      document.getElementById('gameFeedback').textContent = '';
+      document.getElementById('gameFeedback').style.color = 'var(--ink)';
+
+      // Clear button classes
+      document.querySelectorAll('.btn-game-choice').forEach(b => {
+        b.classList.remove('correct', 'wrong');
+        b.disabled = false;
+      });
+    }
+
+    function handleGameAnswer(chosenTier, btnEl) {
+      const task = gameTasks[currentTaskIdx];
+      const feedbackEl = document.getElementById('gameFeedback');
+
+      // Disable further clicks until next
+      document.querySelectorAll('.btn-game-choice').forEach(b => b.disabled = true);
+
+      const exp = isLangEn ? task.expEn : task.expAr;
+
+      if (chosenTier === task.tier) {
+        btnEl.classList.add('correct');
+        gameScore++;
+        feedbackEl.innerHTML = `🎉 <strong>${isLangEn ? 'Correct!' : 'رائع!'}</strong> ${exp}`;
+        feedbackEl.style.color = 'var(--lime-dark)';
+      } else {
+        btnEl.classList.add('wrong');
+        feedbackEl.innerHTML = `❌ <strong>${isLangEn ? 'Try Again!' : 'حاول ثانية!'}</strong> ${isLangEn ? 'Correct tier is: ' : 'الإجابة الصحيحة هي: '} <strong>${task.tier.toUpperCase()}</strong>. ${exp}`;
+        feedbackEl.style.color = 'var(--danger)';
+      }
+
+      document.getElementById('gameScoreText').textContent = isLangEn ? `Score: ${gameScore} / ${gameTasks.length}` : `النقاط: ${gameScore} / ${gameTasks.length}`;
+    }
+
+    function nextGameTask() {
+      currentTaskIdx = (currentTaskIdx + 1) % gameTasks.length;
+      renderGameTask();
+    }
+
+    // =========================================================
+    // CLINIC FAULT DIAGNOSTIC LAB
+    // =========================================================
+    function selectFaultScenario(num) {
+      document.querySelectorAll('.btn-fault-tab').forEach((t, i) => {
+        if (i === num - 1) t.classList.add('active');
+        else t.classList.remove('active');
+      });
+
+      const errText = document.getElementById('mockupErrorText');
+      const analysisText = document.getElementById('faultAnalysisText');
+
+      if (num === 1) {
+        errText.textContent = isLangEn ? '⚠️ Error: No available appointment slots found!' : '⚠️ عذراً: لا توجد أوقات متاحة للحجز حالياً!';
+        errText.style.color = '#F87171';
+        analysisText.innerHTML = `
+          <strong>${isLangEn ? 'Diagnostic Analysis (1) - Textbook Page 54:' : 'تشخيص العطل (1) - سؤال الكتاب المدرسي ص 54:'}</strong>
+          <br>&bull; <strong>${isLangEn ? 'Potential Tiers:' : 'الأجزاء المحتملة:'}</strong> ${isLangEn ? 'Backend or Database' : 'الواجهة الخلفية (Backend) أو قاعدة البيانات (Database)'}.
+          <br>&bull; <strong>${isLangEn ? 'Technical Reason:' : 'السبب الفني:'}</strong> ${isLangEn ? 'Backend failed to query or DB table is empty/unreachable.' : 'ربما حدث خطأ في استعلام الخادم أو أن الاتصال بجدول مواعيد الأطباء انقطع في قاعدة البيانات'}.
+          <br>&bull; <strong>${isLangEn ? 'Information Needed:' : 'المعلومة المطلوبة للتأكد:'}</strong> ${isLangEn ? 'Inspect Server Logs (HTTP response) and verify DB records directly.' : 'فحص سجلات الخادم (Server Logs) والتأكد من وجود مواعيد مدخلة في قاعدة البيانات'}.
+        `;
+      } else if (num === 2) {
+        errText.textContent = isLangEn ? '🖱️ Clicked "Confirm Booking".. but nothing happens!' : '🖱️ تم النقر على زر "تأكيد الحجز".. ولكن لا شيء يحدث إطلاقاً!';
+        errText.style.color = '#FBBF24';
+        analysisText.innerHTML = `
+          <strong>${isLangEn ? 'Diagnostic Analysis (2) - Frontend Crash:' : 'تشخيص العطل (2) - عطل الواجهة الأمامية:'}</strong>
+          <br>&bull; <strong>${isLangEn ? 'Responsible Tier:' : 'الجزء المتسبب:'}</strong> ${isLangEn ? 'Frontend (Browser)' : 'الواجهة الأمامية (Frontend) على المتصفح'}.
+          <br>&bull; <strong>${isLangEn ? 'Technical Reason:' : 'السبب الفني:'}</strong> ${isLangEn ? 'JavaScript event listener error preventing click dispatch.' : 'خطأ في كود جافاسكريبت يمنع معالجة نقرة زر الفأرة وإرسال الطلب'}.
+          <br>&bull; <strong>${isLangEn ? 'Information Needed:' : 'المعلومة المطلوبة للتأكد:'}</strong> ${isLangEn ? 'Check Browser Developer Console (F12).' : 'فحص نافذة الكونسول للمتصفح (Developer Console F12)'}.
+        `;
+      } else if (num === 3) {
+        errText.textContent = isLangEn ? '⛔ Server Error 500: Bank payment gateway timeout!' : '⛔ خطأ خادم 500: فشل الاتصال ببوابة الدفع البنكي!';
+        errText.style.color = '#EF4444';
+        analysisText.innerHTML = `
+          <strong>${isLangEn ? 'Diagnostic Analysis (3) - Backend Failure:' : 'تشخيص العطل (3) - عطل الواجهة الخلفية:'}</strong>
+          <br>&bull; <strong>${isLangEn ? 'Responsible Tier:' : 'الجزء المتسبب:'}</strong> ${isLangEn ? 'Backend (Server Logic)' : 'الواجهة الخلفية (Backend)'}.
+          <br>&bull; <strong>${isLangEn ? 'Technical Reason:' : 'السبب الفني:'}</strong> ${isLangEn ? 'Payment gateway function timed out or threw an exception.' : 'تعطل دالة الاتصال بالبنك أو انتهاء مهلة الاستجابة أثناء محاولة خصم الرسوم'}.
+          <br>&bull; <strong>${isLangEn ? 'Information Needed:' : 'المعلومة المطلوبة للتأكد:'}</strong> ${isLangEn ? 'Review Backend API error logs and payment status codes.' : 'فحص استجابة الـ API في سجلات السيرفر'}.
+        `;
+      }
+    }
+
+    // Keyboard Listeners
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowRight' || e.key === 'Backspace' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'Home') {
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        goToSlide(totalSlides);
+      } else if (e.key === 'o' || e.key === 'O' || e.key === 'خ') {
+        toggleOverview();
+      } else if (e.key === 'l' || e.key === 'L' || e.key === 'م') {
+        setLanguage(document.body.classList.contains('is-lang-en') ? 'ar' : 'en');
+      } else if (e.key === 'v' || e.key === 'V' || e.key === 'ر') {
+        openTheaterModal();
+      } else if (e.key === 'f' || e.key === 'F' || e.key === 'ب') {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+      } else if (e.key === 'Escape') {
+        closeLightbox();
+        closeOverviewModal();
+        closeTheaterModal();
+      }
+    });
+
+    // Button Click Listeners
+    document.getElementById('btnNext').addEventListener('click', nextSlide);
+    document.getElementById('btnPrev').addEventListener('click', prevSlide);
+    document.getElementById('btnIndex').addEventListener('click', toggleOverview);
+    document.getElementById('btnFull').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    // Initialize Deck
+    updateSlide();
+    renderGameTask();
+    applyFlowStepUI();
+  </script>
+</body>
+</html>

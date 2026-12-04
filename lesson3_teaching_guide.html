@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دليل شرح الدرس الثالث</title>
+<style>
+  @page { size: A4; margin: 10mm 13mm 11mm; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#eef4f8; color:#12233d; font-family:Tahoma, Arial, sans-serif; font-size:15px; line-height:1.62; }
+  .page { width:184mm; min-height:0; margin:0 auto; padding:6mm 6mm 10mm; background:#fff; position:relative; overflow:hidden; page-break-after:always; }
+  .page:last-child { page-break-after:auto; }
+  .topline { height:5px; background:linear-gradient(90deg,#086fbd,#12a0d8,#f5bd21); margin:-6mm -6mm 5mm; }
+  .eyebrow { color:#0875be; font-weight:700; letter-spacing:.4px; font-size:14px; }
+  h1 { font-size:33px; line-height:1.22; margin:5px 0 8px; color:#0a2342; }
+  h2 { font-size:24px; line-height:1.25; color:#086fbd; margin:6px 0 7px; border-right:6px solid #f2b819; padding-right:9px; }
+  h3 { font-size:19px; line-height:1.3; color:#0c7890; margin:8px 0 4px; }
+  h4 { font-size:17px; margin:6px 0 3px; color:#142b4b; }
+  p { margin:3px 0 6px; }
+  .cover { display:flex; flex-direction:column; justify-content:center; min-height:241mm; background:linear-gradient(145deg,#092b50 0%,#0d6da8 62%,#f4bd18 150%); color:#fff; border-radius:14px; padding:20mm 15mm; position:relative; overflow:hidden; }
+  .cover:after { content:'AI  •  DATA  •  PEOPLE'; position:absolute; left:18mm; bottom:15mm; font-size:14px; letter-spacing:2px; color:#d6efff; }
+  .cover .eyebrow { color:#ffd145; font-size:18px; }
+  .cover h1 { color:#fff; font-size:41px; max-width:145mm; margin:8px 0 14px; }
+  .cover h2 { border-color:#ffd145; color:#fff; font-size:25px; }
+  .cover p { font-size:20px; max-width:135mm; color:#eaf7ff; }
+  .pill { display:inline-block; background:#ffd145; color:#102642; font-weight:700; padding:5px 13px; border-radius:20px; margin:4px 4px 0 0; }
+  .intro { background:#eaf5fb; border:1px solid #b9dced; border-radius:12px; padding:12px 15px; margin:10px 0; }
+  .core { background:#fff6d9; border-right:6px solid #f2b819; border-radius:10px; padding:12px 15px; font-weight:700; margin:10px 0; }
+  .teacher { background:#eaf7f3; border-right:6px solid #129482; border-radius:10px; padding:10px 14px; margin:9px 0; }
+  .teacher:before { content:'قول للطلاب: '; color:#087d70; font-weight:700; }
+  .ask { background:#edf5ff; border-right:6px solid #1485c3; border-radius:10px; padding:10px 14px; margin:9px 0; }
+  .ask strong { color:#0875be; }
+  .warn { background:#fff0f0; border-right:6px solid #cf3636; border-radius:10px; padding:10px 14px; margin:9px 0; }
+  .warn strong { color:#bf2020; }
+  .mini { font-size:14px; color:#50677f; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+  .card { border:1px solid #c5d9e6; border-radius:10px; padding:10px 12px; background:#fff; }
+  .card.blue { border-top:5px solid #1189c8; }
+  .card.gold { border-top:5px solid #efb313; }
+  .card.green { border-top:5px solid #129482; }
+  .card h3 { font-size:18px; margin-top:0; }
+  table { width:100%; border-collapse:collapse; margin:6px 0 9px; font-size:13px; }
+  th { background:#dfeaf2; color:#102944; font-weight:700; }
+  th, td { border:1px solid #a9c3d2; padding:5px 6px; vertical-align:top; }
+  ul, ol { margin:4px 0 8px; padding-right:24px; }
+  li { margin:2px 0; }
+  .arrow { display:flex; align-items:center; justify-content:center; gap:7px; direction:ltr; margin:13px 0; font-weight:700; color:#0b6da9; font-size:17px; }
+  .node { background:#eaf5fb; border:2px solid #168dcc; border-radius:9px; padding:7px 10px; text-align:center; min-width:30mm; }
+  .arrow .arr { font-size:26px; color:#efb313; }
+  .map { border:2px dashed #9dc4d7; border-radius:12px; padding:10px; background:#fbfdff; }
+  .quote { font-size:19px; font-weight:700; color:#0b385c; text-align:center; padding:10px 15px; }
+  .page-no { position:absolute; bottom:4mm; left:7mm; color:#6a8193; font-size:11px; direction:ltr; }
+  .footer { position:absolute; bottom:3mm; right:6mm; color:#6a8193; font-size:11px; }
+  .answer { background:#f4f8fb; border:1px solid #c9dbe6; border-radius:8px; padding:8px 11px; margin:6px 0; }
+  .answer strong { color:#0b719b; }
+  .smallcaps { color:#0875be; font-weight:700; }
+  .darkband { background:#092b50; color:#fff; border-radius:10px; padding:10px 14px; margin:8px 0; }
+  .darkband h3 { color:#ffd145; }
+  .darkband .quote { color:#fff; }
+  @media print { body { background:#fff; } .page { margin:0; } }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="cover">
+    <div class="eyebrow">دليل شرح المعلم • Programming & Artificial Intelligence</div>
+    <h1>الذكاء الاصطناعي<br>في الحياة اليومية والصناعة</h1>
+    <h2>الدرس 1-3</h2>
+    <p>شرح مبسّط، ربط بالدرس السابق، وأسئلة تساعد الطالب على الفهم والتحليل.</p>
+    <div><span class="pill">Daily Life</span><span class="pill">Industry</span><span class="pill">Responsible AI</span></div>
+  </div>
+  <div class="page-no">1</div><div class="footer">دليل شرح الدرس الثالث</div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <div class="eyebrow">الفكرة المحورية</div>
+  <h1>ما الذي نريد أن يفهمه الطالب؟</h1>
+  <div class="core quote">الذكاء الاصطناعي بارع في إيجاد الأنماط في البيانات، لكن الحكم البشري لا يزال ضروريًا عندما يتعلق الأمر بالأخلاق والخصوصية والمسؤولية.</div>
+  <h2>الربط بالدرس السابق</h2>
+  <div class="arrow"><div class="node">AI<br><span class="mini">المجال الأوسع</span></div><span class="arr">→</span><div class="node">ML / DL<br><span class="mini">التعلم من البيانات</span></div><span class="arr">→</span><div class="node">تطبيقات<br><span class="mini">حياة وصناعة</span></div></div>
+  <div class="teacher">في الدرس السابق عرفنا ما هو AI وMachine Learning وDeep Learning. اليوم سنرى أين تستخدم هذه التقنيات، ومتى نحتاج إلى التحقق من نتائجها.</div>
+  <h3>ابدأ بسؤالين</h3>
+  <div class="grid2">
+    <div class="ask"><strong>سؤال 1:</strong> أين صادفتم الذكاء الاصطناعي في حياتكم؟</div>
+    <div class="ask"><strong>سؤال 2:</strong> هل كل نتيجة ينتجها النظام تكون صحيحة؟ لماذا؟</div>
+  </div>
+  <h2>مراجعة سريعة قبل البدء</h2>
+  <ol>
+    <li>ما الفرق بين AI وMachine Learning؟</li>
+    <li>ما معنى أن يتعلم النظام من البيانات؟</li>
+    <li>ما المشكلة إذا كانت بيانات التدريب متحيزة؟</li>
+    <li>ما المقصود بـ Hallucination؟</li>
+  </ol>
+  <div class="teacher">اجعل المراجعة قصيرة؛ الهدف هو نقل الطلاب من سؤال «كيف يعمل؟» إلى سؤال «أين نستخدمه؟ وهل نثق فيه؟»</div>
+  <div class="page-no">2</div><div class="footer">الدرس 1-3 • دليل المعلم</div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <div class="eyebrow">1 • الحياة اليومية</div>
+  <h1>أين نستخدم AI كل يوم؟</h1>
+  <p class="intro">الذكاء الاصطناعي أصبح جزءًا من خدمات كثيرة حولنا، وقد نستخدمه دون أن نشعر.</p>
+  <h2>Recommendation Systems</h2>
+  <div class="grid2">
+    <div class="card blue"><h3>الفكرة</h3><p>تستخدم أنظمة التوصية بيانات السلوك السابق لتتنبأ بما قد يهتم به المستخدم، ثم تعرض توصيات مناسبة.</p></div>
+    <div class="card gold"><h3>أمثلة الكتاب</h3><p>YouTube • Amazon • Spotify</p><p class="mini">مشاهدة فيديوهات أو شراء منتجات أو الاستماع إلى محتوى.</p></div>
+  </div>
+  <div class="arrow"><div class="node">سلوك سابق</div><span class="arr">→</span><div class="node">اكتشاف نمط</div><span class="arr">→</span><div class="node">توصية</div></div>
+  <div class="teacher">هذا مثال واضح على Machine Learning؛ النظام يتعلم من بيانات السلوك السابق ويحاول التنبؤ بما قد يعجب المستخدم.</div>
+  <div class="ask"><strong>اسأل:</strong> هل التوصية تعني أن النظام يعرف بالتأكيد ما نريده؟<br><strong>الإجابة:</strong> لا، هو يتوقع بناءً على بيانات سابقة وقد يخطئ.</div>
+  <h2>Voice Assistants</h2>
+  <div class="grid3">
+    <div class="card green"><h3>يتعرف</h3><p>على الصوت.</p></div>
+    <div class="card blue"><h3>يفهم</h3><p>الأوامر.</p></div>
+    <div class="card gold"><h3>ينفذ</h3><p>المهمة المطلوبة.</p></div>
+  </div>
+  <p><span class="smallcaps">Examples:</span> Siri • Google Assistant</p>
+  <div class="ask"><strong>سؤال فهم:</strong> ما الفرق بين تسجيل الصوت والتعرف على الصوت؟<br>التسجيل يحفظ الصوت، أما التعرف فيحاول فهم الكلام أو الأمر.</div>
+  <div class="page-no">3</div><div class="footer">الدرس 1-3 • دليل المعلم</div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <div class="eyebrow">الحياة اليومية • تكملة</div>
+  <h1>الترجمة والتعرف على الوجه</h1>
+  <h2>Machine Translation</h2>
+  <div class="arrow"><div class="node">نص بلغة</div><span class="arr">→</span><div class="node">Machine Translation</div><span class="arr">→</span><div class="node">نص بلغة أخرى</div></div>
+  <div class="grid2">
+    <div class="card blue"><h3>أمثلة</h3><p>Google Translate • DeepL</p></div>
+    <div class="card gold"><h3>المعنى</h3><p>تحويل النص تلقائيًا إلى لغة مختلفة.</p></div>
+  </div>
+  <div class="teacher">الترجمة الآلية لا تعني أن الإنسان يترجم الجملة بنفسه؛ النظام يعالج النص ويحاول إنتاجه باللغة الأخرى.</div>
+  <div class="ask"><strong>سؤال:</strong> لماذا قد لا تكون الترجمة الآلية مناسبة في كل موقف؟<br>لأنها قد تخطئ في معنى بعض الكلمات أو العبارات حسب السياق.</div>
+  <h2>Face Recognition</h2>
+  <div class="grid2">
+    <div class="card green"><h3>ما الذي يحدث؟</h3><p>يكتشف النظام وجوه الأشخاص في الصور ويتعرف عليها تلقائيًا.</p></div>
+    <div class="card blue"><h3>مثال</h3><p>فتح الهاتف الذكي باستخدام وجه المستخدم.</p></div>
+  </div>
+  <div class="arrow"><div class="node">صورة</div><span class="arr">→</span><div class="node">تحليل نمط</div><span class="arr">→</span><div class="node">التعرف على الوجه</div></div>
+  <div class="warn"><strong>تمهيد مهم:</strong> صورة الوجه معلومة شخصية؛ لذلك يجب التفكير في كيفية استخدامها وحمايتها.</div>
+  <h2>الخدمات الأربع في صورة واحدة</h2>
+  <table><tr><th>الخدمة</th><th>دور الذكاء الاصطناعي</th><th>مثال</th></tr><tr><td>نظام التوصية</td><td>التنبؤ بالتفضيلات وعرض التوصيات</td><td>YouTube</td></tr><tr><td>المساعد الصوتي</td><td>التعرف على الصوت وفهم الأوامر وتنفيذها</td><td>Siri</td></tr><tr><td>الترجمة الآلية</td><td>ترجمة النص تلقائيًا</td><td>Google Translate</td></tr><tr><td>التعرف على الوجه</td><td>اكتشاف الوجوه والتعرف عليها</td><td>الهاتف الذكي</td></tr></table>
+  <div class="page-no">4</div><div class="footer">الدرس 1-3 • دليل المعلم</div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <div class="eyebrow">2 • الصناعة</div>
+  <h1>من الخدمة اليومية إلى الصناعة</h1>
+  <p class="intro">تُستخدم تقنيات الذكاء الاصطناعي أيضًا في قطاعات مختلفة من الصناعة.</p>
+  <h2>الرعاية الصحية Healthcare</h2>
+  <div class="grid2"><div class="card blue"><h3>الاستخدام</h3><p>تحليل صور الأشعة السينية والتصوير المقطعي للكشف عن الأمراض والآفات، ودعم اكتشاف الأدوية.</p></div><div class="card gold"><h3>النقطة المهمة</h3><p>يجب أن يؤكد طبيب بشري التشخيص النهائي بدلًا من تركه للذكاء الاصطناعي وحده.</p></div></div>
+  <div class="teacher">الذكاء الاصطناعي هنا يساعد الطبيب، لكنه لا يتحمل وحده مسؤولية التشخيص النهائي.</div>
+  <div class="ask"><strong>سؤال تحليلي:</strong> لماذا لا نترك التشخيص للذكاء الاصطناعي وحده؟<br>لأن النتيجة قد تكون خاطئة، ولأن القرار الطبي مؤثر، فنحتاج إلى مراجعة الطبيب.</div>
+  <h2>الزراعة Agriculture</h2>
+  <div class="grid2"><div class="card green"><h3>الاستخدامات</h3><ul><li>التنبؤ بموعد الحصاد.</li><li>اكتشاف الآفات والأمراض.</li></ul></div><div class="card blue"><h3>الفكرة</h3><p>تحليل البيانات أو الصور للمساعدة في اكتشاف المرض أو توقع وقت الحصاد.</p></div></div>
+  <div class="ask"><strong>اسأل:</strong> ما فائدة اكتشاف المرض مبكرًا؟<br>يساعد المزارع على اتخاذ إجراء مناسب قبل انتشار المشكلة.</div>
+  <h2>الصناعتان في مقارنة سريعة</h2>
+  <table><tr><th>القطاع</th><th>مثال استخدام الذكاء الاصطناعي</th></tr><tr><td>الرعاية الصحية</td><td>الكشف عن الأمراض من صور الأشعة ودعم اكتشاف الأدوية.</td></tr><tr><td>الزراعة</td><td>التنبؤ بموعد الحصاد والكشف عن الآفات والأمراض.</td></tr></table>
+  <div class="page-no">5</div><div class="footer">الدرس 1-3 • دليل المعلم</div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <div class="eyebrow">الصناعة • تكملة</div>
+  <h1>التصنيع والخدمات اللوجستية</h1>
+  <h2>Manufacturing</h2>
+  <div class="grid2"><div class="card blue"><h3>فحص جودة المنتج</h3><p>استخدام الذكاء الاصطناعي لفحص المنتجات واكتشاف المشكلات.</p></div><div class="card gold"><h3>الصيانة التنبؤية</h3><p>استخدام البيانات للتنبؤ بأعطال الآلات قبل وقوعها.</p></div></div>
+  <div class="arrow"><div class="node">بيانات الآلة</div><span class="arr">→</span><div class="node">اكتشاف نمط</div><span class="arr">→</span><div class="node">توقع عطل</div></div>
+  <div class="teacher">بدلًا من انتظار تعطل الآلة، يحاول النظام استخدام البيانات للتنبؤ بوجود مشكلة قبل حدوث العطل.</div>
+  <div class="ask"><strong>سؤال:</strong> ما الفرق بين الصيانة العادية والصيانة التنبؤية؟<br>الصيانة التنبؤية تستخدم البيانات للتنبؤ بالعطل قبل حدوثه.</div>
+  <h2>Logistics</h2>
+  <div class="card green"><h3>تحسين مسارات التوصيل</h3><p>يستخدم النظام البيانات للمساعدة في اختيار مسار أفضل لخدمات التوصيل.</p></div>
+  <h2>الصناعات الأربع</h2>
+  <div class="grid2"><div class="card"><h3>Healthcare</h3><p>تحليل الصور واكتشاف الأمراض.</p></div><div class="card"><h3>Agriculture</h3><p>الحصاد والآفات والأمراض.</p></div><div class="card"><h3>Manufacturing</h3><p>الجودة والصيانة التنبؤية.</p></div><div class="card"><h3>Logistics</h3><p>تحسين مسارات التوصيل.</p></div></div>
+  <div class="core">الفكرة المشتركة: الذكاء الاصطناعي يستخدم البيانات لاكتشاف أنماط أو عمل تنبؤات أو تحليل صور.</div>
+  <div class="page-no">6</div><div class="footer">الدرس 1-3 • دليل المعلم</div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <div class="eyebrow">3 • قدرات الذكاء الاصطناعي</div>
+  <h1>ما الذي يبرع فيه AI؟</h1>
+  <div class="darkband"><h3>الفكرة ببساطة</h3><p>الذكاء الاصطناعي قوي في التعامل مع كميات كبيرة من البيانات واكتشاف الأنماط المتكررة فيها.</p></div>
+  <div class="grid2">
+    <div class="card blue"><h3>إيجاد وتصنيف الأنماط</h3><p>في بيانات معقدة مثل الصور والنصوص والأصوات.</p></div>
+    <div class="card green"><h3>التعرف</h3><p>على الصور والأصوات والنصوص.</p></div>
+    <div class="card gold"><h3>توليد المحتوى</h3><p>بعض أنواع الصور والأصوات والنصوص.</p></div>
+    <div class="card blue"><h3>التنبؤ</h3><p>استنادًا إلى البيانات والاحتمال.</p></div>
+  </div>
+  <div class="arrow"><div class="node">بيانات</div><span class="arr">→</span><div class="node">Patterns</div><span class="arr">→</span><div class="node">Recognition / Prediction</div></div>
+  <h2>أمثلة نربطها بما سبق</h2>
+  <table><tr><th>القدرة</th><th>مثال من الدرس</th><th>الرابط بالدرس السابق</th></tr><tr><td>التعرف على الصور</td><td>التعرف على الوجه أو تحليل الأشعة</td><td>تعلم الأنماط في الصور</td></tr><tr><td>التعرف على الصوت</td><td>المساعد الصوتي</td><td>تحليل الصوت وفهم الأمر</td></tr><tr><td>التنبؤ</td><td>التوصيات أو الصيانة التنبؤية</td><td>ML يتعلم من بيانات سابقة</td></tr><tr><td>توليد المحتوى</td><td>النصوص أو الصور أو الأصوات</td><td>Generative AI</td></tr></table>
+  <div class="teacher">الذكاء الاصطناعي لا يفكر مثل الإنسان في كل شيء؛ قوته هنا في اكتشاف الأنماط والتنبؤ من البيانات.</div>
+  <div class="page-no">7</div><div class="footer">الدرس 1-3 • دليل المعلم</div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <div class="eyebrow">4 • الاستخدام المسؤول</div>
+  <h1>متى نحتاج إلى الحذر؟</h1>
+  <p class="intro">سرعة اكتشاف الأنماط لا تضمن صحة النتيجة أو عدالتها.</p>
+  <div class="grid2">
+    <div class="card blue"><h3>الخصوصية</h3><p>كيف تُستخدم المعلومات الشخصية والبيانات الحساسة؟ ومن يقرر ذلك؟</p></div>
+    <div class="card gold"><h3>القرارات المؤثرة</h3><p>كلما زاد أثر القرار، زادت الحاجة إلى مراجعة بشرية واضحة.</p></div>
+    <div class="card green"><h3>الأخلاق والتحيز</h3><p>قد تؤدي البيانات المتحيزة إلى تمييز أو أحكام غير عادلة.</p></div>
+    <div class="card blue"><h3>المسؤولية</h3><p>يجب تحديد من يتحمل المسؤولية عن نتيجة النظام.</p></div>
+  </div>
+  <h2>البيانات غير الكافية أو المتحيزة</h2>
+  <div class="arrow"><div class="node">بيانات تدريب ناقصة أو متحيزة</div><span class="arr">→</span><div class="node">تعلم غير دقيق</div><span class="arr">→</span><div class="node">نتيجة غير عادلة أو خاطئة</div></div>
+  <div class="teacher">النظام يتعلم من البيانات التي ندربه عليها؛ إذا كانت البيانات لا تمثل الحالات الحقيقية، فقد يفشل أمام حالة جديدة.</div>
+  <div class="ask"><strong>سؤال للفهم:</strong> هل كثرة البيانات وحدها تكفي؟<br>لا، يجب أن تكون البيانات كافية وممثلة وغير متحيزة.</div>
+  <h2>القرار ذو الأثر المرتفع</h2>
+  <p>في التشخيص الطبي أو القرارات التي تتعلق بحقوق الأشخاص، لا يكفي أن نقول إن النظام سريع؛ نحتاج إلى تحقق وحكم بشري.</p>
+  <div class="warn"><strong>تذكّر:</strong> كلما ارتفع أثر الخطأ أو خطورة القرار، زادت الحاجة إلى الإشراف البشري.</div>
+  <div class="page-no">8</div><div class="footer">الدرس 1-3 • دليل المعلم</div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <div class="eyebrow">مشكلات يجب فهمها</div>
+  <h1>Hallucination وBlack Box</h1>
+  <h2>Hallucination — الهلوسة</h2>
+  <div class="grid2"><div class="card blue"><h3>ما معناها؟</h3><p>توليد معلومات غير صحيحة أو غير مدعومة، لكنها تبدو مقنعة.</p></div><div class="card gold"><h3>ماذا نفعل؟</h3><p>نتحقق من النتيجة من مصدر موثوق أو من المصدر الأصلي.</p></div></div>
+  <div class="arrow"><div class="node">إجابة تبدو صحيحة</div><span class="arr">≠</span><div class="node">إجابة صحيحة بالضرورة</div></div>
+  <div class="teacher">شكل الإجابة الجيد لا يعني أنها صحيحة. اسألوا: ما المصدر؟ وكيف نتحقق؟</div>
+  <h2>Black Box Problem — مشكلة الصندوق الأسود</h2>
+  <div class="arrow"><div class="node">Input<br>البيانات</div><span class="arr">→</span><div class="node">AI System<br>النظام</div><span class="arr">→</span><div class="node">Output<br>النتيجة</div></div>
+  <div class="core">أحيانًا نرى البيانات الداخلة والنتيجة الخارجة، لكن لا يكون واضحًا كيف وصل النظام إلى هذا الحكم.</div>
+  <div class="teacher">في الدرس السابق عرفنا أن الشبكات العصبية تستخدم طبقات وأوزانًا أثناء التدريب. هنا نسأل: هل نستطيع دائمًا تفسير سبب وصول النظام إلى النتيجة؟</div>
+  <h2>الفكرة الرئيسية</h2>
+  <div class="quote">AI يجد الأنماط بسرعة، لكن الإنسان يظل ضروريًا عندما يتعلق الأمر بالأخلاق والخصوصية والمسؤولية.</div>
+  <div class="warn"><strong>غلط شائع:</strong> لا تقل «الذكاء الاصطناعي يعرف الحقيقة دائمًا». قل: «ينتج نتيجة استنادًا إلى البيانات والأنماط، وقد يخطئ».</div>
+  <div class="page-no">9</div><div class="footer">الدرس 1-3 • دليل المعلم</div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <div class="eyebrow">تطبيق • حل المثال</div>
+  <h1>من الفكرة إلى الإجابة</h1>
+  <h2>طابق الخدمة بالتقنية المناسبة</h2>
+  <table><tr><th>الموقف</th><th>الإجابة</th><th>لماذا؟</th></tr><tr><td>YouTube يقترح فيديوهات تناسب التفضيلات</td><td>نظام التوصية</td><td>يتنبأ بالتفضيلات من بيانات السلوك السابق.</td></tr><tr><td>التحدث إلى الهاتف للتحقق من الطقس</td><td>المساعد الصوتي</td><td>يتعرف على الصوت ويفهم الأمر وينفذه.</td></tr><tr><td>ترجمة موقع إلى اللغة الأم</td><td>الترجمة الآلية</td><td>تحول النص تلقائيًا إلى لغة مختلفة.</td></tr><tr><td>كاميرا الهاتف تكشف وجه الشخص</td><td>التعرف على الوجه</td><td>تكتشف الوجه وتتعرف عليه في الصورة.</td></tr></table>
+  <h2>صواب أم خطأ؟</h2>
+  <div class="answer"><strong>أ.</strong> الذكاء الاصطناعي بارع في الاستدلال الاحتمالي والتنبؤ استنادًا إلى البيانات. <b>صواب</b></div>
+  <div class="answer"><strong>ب.</strong> الذكاء الاصطناعي بارع في التعرف على الصور والصوت والنص. <b>صواب</b></div>
+  <div class="answer"><strong>ج.</strong> لا بأس بترك الأحكام الأخلاقية بالكامل للذكاء الاصطناعي. <b>خطأ</b></div>
+  <div class="answer"><strong>د.</strong> قد تصبح الأحكام غير دقيقة عندما تكون بيانات التدريب متحيزة. <b>صواب</b></div>
+  <h2>أسئلة قصيرة أثناء الشرح</h2>
+  <div class="grid2"><div class="ask"><strong>سؤال:</strong> لماذا قد يخطئ نظام التوصية؟<br>لأن توقعه مبني على بيانات سابقة وقد لا تمثل اهتمام المستخدم الحالي.</div><div class="ask"><strong>سؤال:</strong> لماذا نحتاج الطبيب في التشخيص؟<br>لأن القرار مؤثر والنتيجة قد تكون خاطئة وتحتاج إلى تحقق بشري.</div></div>
+  <div class="teacher">اطلب من طالب أن يشرح كل إجابة بسببها، لا أن يذكر الاختيار فقط.</div>
+  <div class="page-no">10</div><div class="footer">الدرس 1-3 • دليل المعلم</div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <div class="eyebrow">Exam-style Question</div>
+  <h1>السؤال الامتحاني</h1>
+  <div class="darkband"><h3>حلّل</h3><p>حلّل لماذا يبرع الذكاء الاصطناعي في بعض المهام، بينما يتطلب الحذر في مهام أخرى. [6 درجات]</p></div>
+  <h2>كيف يفهم الطالب المطلوب؟</h2>
+  <p>السؤال لا يريد تعريف الذكاء الاصطناعي فقط، بل يطلب مقارنة بين جانبين:</p>
+  <div class="grid2"><div class="card blue"><h3>الجانب الأول</h3><p>المهام التي يبرع فيها الذكاء الاصطناعي.</p></div><div class="card gold"><h3>الجانب الثاني</h3><p>المهام أو القرارات التي تحتاج إلى حذر ومراجعة بشرية.</p></div></div>
+  <h2>عناصر الإجابة</h2>
+  <ol><li>قدرته على إيجاد الأنماط.</li><li>التعرف على الصور والأصوات والنصوص.</li><li>التنبؤ بناءً على البيانات.</li><li>مشكلات الخصوصية.</li><li>احتمال التحيز أو التمييز.</li><li>أهمية القرار البشري عندما يكون القرار مؤثرًا.</li></ol>
+  <h2>توزيع الدرجات المقترح</h2>
+  <table><tr><th>الجزء</th><th>الدرجات</th></tr><tr><td>ذكر قدرات الذكاء الاصطناعي</td><td>درجتان</td></tr><tr><td>ذكر أسباب الحذر</td><td>درجتان</td></tr><tr><td>توضيح أهمية التحقق البشري</td><td>درجة</td></tr><tr><td>الربط بين جودة البيانات وصحة النتيجة</td><td>درجة</td></tr></table>
+  <div class="teacher">درّب الطالب على استخدام «لأن» و«لذلك»؛ فالإجابة التحليلية لا تكتفي بذكر النقطة، بل تشرح العلاقة بينها وبين النتيجة.</div>
+  <div class="page-no">11</div><div class="footer">الدرس 1-3 • دليل المعلم</div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <div class="eyebrow">Think like an engineer</div>
+  <h1>فكّر كمهندس</h1>
+  <h2>استقصِ • وازن • قرّر</h2>
+  <div class="grid3"><div class="card blue"><h3>استقصِ</h3><p>اختر صناعة: الرعاية الصحية أو التصنيع أو الخدمات اللوجستية، وابحث عن مثال موثق لاستخدام AI فيها.</p></div><div class="card gold"><h3>وازِن</h3><p>اكتب فائدة واحدة واحتياطًا واحدًا لاستخدام AI في هذه الصناعة.</p></div><div class="card green"><h3>قرّر</h3><p>هل نعتمد على النظام وحده أم نحتاج إلى مراجعة بشرية؟ اذكر سببين.</p></div></div>
+  <div class="core">كلما ارتفع أثر الخطأ أو خطورة القرار، زادت الحاجة إلى إشراف بشري.</div>
+  <h2>تطبيق: مكتبة المدرسة</h2>
+  <div class="arrow"><div class="node">بيانات الكتب التي قرأها الطالب</div><span class="arr">→</span><div class="node">نظام التوصية</div><span class="arr">→</span><div class="node">كتب مقترحة</div></div>
+  <div class="grid2"><div class="card blue"><h3>كيف يعمل؟</h3><p>يعتمد على بيانات الاختيارات أو السلوك السابق ليقترح كتبًا مناسبة لاهتمامات الطالب.</p></div><div class="card gold"><h3>الاحتياط</h3><p>مراعاة خصوصية بيانات الطلاب وعدم اعتبار التوصية قرارًا نهائيًا.</p></div></div>
+  <div class="ask"><strong>اطلب من الطلاب:</strong> اشرحوا كيف سيعمل النظام، وحددوا احتياطًا واحدًا يجب أن تراعيه المدرسة.</div>
+  <h2>سؤال ختامي</h2>
+  <div class="quote">هل استخدام الذكاء الاصطناعي مفيد دائمًا لمجرد أنه سريع؟</div>
+  <p><strong>الإجابة:</strong> لا؛ فائدته تعتمد على جودة البيانات، وطريقة استخدامه، ومراجعة نتائجه، خصوصًا في القرارات المتعلقة بالخصوصية والأخلاق وحقوق الأشخاص.</p>
+  <div class="page-no">12</div><div class="footer">الدرس 1-3 • دليل المعلم</div>
+</section>
+
+<section class="page">
+  <div class="topline"></div>
+  <div class="eyebrow">الخاتمة</div>
+  <h1>خريطة الدرس في دقيقة</h1>
+  <div class="map">
+    <div class="arrow"><div class="node">بيانات</div><span class="arr">→</span><div class="node">اكتشاف أنماط</div><span class="arr">→</span><div class="node">تعرف / تنبؤ / توصية</div><span class="arr">→</span><div class="node">تحقق بشري</div></div>
+  </div>
+  <h2>ما الذي يجب أن يتذكره الطالب؟</h2>
+  <ol><li>يستخدم الذكاء الاصطناعي في خدمات يومية مثل التوصيات والمساعدات الصوتية والترجمة والتعرف على الوجه.</li><li>يستخدم في الرعاية الصحية والزراعة والتصنيع والخدمات اللوجستية.</li><li>يبرع في اكتشاف الأنماط والتعرف والتنبؤ استنادًا إلى البيانات.</li><li>قد يخطئ إذا كانت البيانات غير كافية أو غير ممثلة أو متحيزة.</li><li>قد تظهر مشكلة الهلوسة أو مشكلة الصندوق الأسود.</li><li>تظل الخصوصية والأخلاق والمسؤولية والحكم البشري أمورًا ضرورية.</li></ol>
+  <h2>الجملة الجامعة</h2>
+  <div class="darkband"><p class="quote">AI assists — Humans verify and remain responsible.</p><p class="quote">الذكاء الاصطناعي يساعد، والإنسان يتحقق ويظل مسؤولًا.</p></div>
+  <h2>آخر سؤال للطلاب</h2>
+  <div class="ask"><strong>اذكر استخدامًا واحدًا للذكاء الاصطناعي فاجأك، ثم وضّح: ما البيانات التي يحتاجها؟ وما الخطر إذا أخطأ؟</strong></div>
+  <div class="teacher">اختم بأن الدرس ليس عن حفظ أسماء الخدمات فقط، بل عن فهم العلاقة بين البيانات والنتيجة والمسؤولية.</div>
+  <div class="page-no">13</div><div class="footer">الدرس 1-3 • دليل شرح المعلم</div>
+</section>
+
+</body>
+</html>

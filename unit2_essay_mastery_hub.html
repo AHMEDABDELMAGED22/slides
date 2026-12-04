@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استوديو مراجعة الـ 60 دقيقة وهندسة الإجابة المقالية — الوحدة الثانية | م/ أحمد عبدالمجيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #F5F1E8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFEAE0;
+      --ink: #111318;
+      --ink-muted: #575D68;
+      --gray-border: #DCD5C8;
+      --lime: #C7F36B;
+      --lime-dark: #8DB82C;
+      --danger: #D9383A;
+      --danger-bg: #FDEDED;
+      --success: #00875A;
+      --success-bg: #E3FCEF;
+      --blue: #1A64DB;
+      --blue-bg: #EBF3F8;
+      --purple: #6554C0;
+      --purple-bg: #EAE6FF;
+      --navy: #102A43;
+      --warning-bg: #FFFBE6;
+      --warning-border: #FFE58F;
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--bg-base);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 5rem;
+    }
+
+    /* STICKY NAV */
+    header.sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(245, 241, 232, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--ink);
+      padding: 0.65rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(17, 19, 24, 0.06);
+    }
+
+    .brand-section { display: flex; align-items: center; gap: 0.85rem; }
+    .avatar-box {
+      width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--ink);
+      background: var(--navy); color: var(--lime); display: flex; align-items: center;
+      justify-content: center; font-weight: 700; font-size: 1.1rem; box-shadow: 2px 2px 0 var(--ink);
+    }
+    .brand-titles h1 { font-size: 1.15rem; font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .brand-titles p { font-size: 0.8rem; color: var(--ink-muted); font-weight: 500; }
+
+    .timer-container {
+      display: flex; align-items: center; gap: 0.65rem; background: var(--bg-surface);
+      border: 2px solid var(--ink); padding: 0.35rem 0.85rem; border-radius: 40px; box-shadow: 2px 2px 0 var(--ink);
+    }
+    .timer-badge { font-size: 0.75rem; font-weight: 700; background: var(--lime); padding: 0.15rem 0.5rem; border-radius: 12px; border: 1px solid var(--ink); }
+    .timer-digits { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; color: var(--navy); }
+    .btn-timer {
+      background: var(--bg-subtle); border: 1.5px solid var(--ink); border-radius: 6px;
+      cursor: pointer; padding: 0.2rem 0.45rem; font-size: 0.8rem; font-weight: 700;
+    }
+    .btn-timer:hover { background: var(--lime); }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .btn-nav {
+      background: var(--bg-surface); border: 2px solid var(--ink); padding: 0.4rem 0.85rem;
+      border-radius: 8px; font-family: inherit; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; gap: 0.4rem; box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+    .btn-nav:hover { background: var(--lime); transform: translateY(-2px); }
+
+    .container { max-width: 1280px; margin: 1.5rem auto; padding: 0 1.25rem; }
+
+    /* HERO CARD */
+    .hero-card {
+      background: var(--bg-surface); border: 2.5px solid var(--ink); border-radius: 16px;
+      padding: 1.85rem; box-shadow: 4px 4px 0 var(--ink); margin-bottom: 2rem;
+    }
+    .hero-tag {
+      display: inline-block; background: var(--blue-bg); color: var(--blue);
+      border: 1px solid var(--blue); padding: 0.2rem 0.7rem; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 700; margin-bottom: 0.65rem;
+    }
+    .hero-title { font-size: 1.85rem; font-weight: 700; color: var(--navy); margin-bottom: 0.65rem; line-height: 1.3; }
+    .hero-subtitle { font-size: 0.98rem; color: var(--ink-muted); margin-bottom: 1.25rem; }
+
+    /* PACING STRIP */
+    .pacing-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+      margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1.5px dashed var(--gray-border);
+    }
+    .pacing-step {
+      background: var(--bg-subtle); border: 1.5px solid var(--ink); padding: 0.85rem;
+      border-radius: 10px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .pacing-step:hover { transform: translateY(-2px); }
+    .pacing-step.active { background: var(--lime); box-shadow: 3px 3px 0 var(--ink); }
+    .pacing-time { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--ink); }
+    .pacing-title { font-size: 0.92rem; font-weight: 700; color: var(--ink); margin: 0.2rem 0; }
+    .pacing-desc { font-size: 0.78rem; color: var(--ink-muted); }
+
+    /* QUICK FILTER TABS */
+    .tabs-bar {
+      display: flex; gap: 0.65rem; margin-bottom: 2rem; overflow-x: auto; padding-bottom: 0.5rem;
+    }
+    .tab-btn {
+      background: var(--bg-surface); border: 2px solid var(--ink); padding: 0.6rem 1.25rem;
+      border-radius: 30px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink); transition: all 0.15s ease; text-decoration: none; color: var(--ink);
+    }
+    .tab-btn:hover, .tab-btn.active {
+      background: var(--navy); color: var(--lime); transform: translateY(-2px);
+    }
+
+    /* FORMULA BANNER */
+    .formula-section {
+      background: var(--navy); color: #FFF; border: 2.5px solid var(--ink);
+      border-radius: 14px; padding: 1.5rem 1.75rem; margin-bottom: 2.5rem; box-shadow: 5px 5px 0 var(--ink);
+    }
+    .formula-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .formula-header h2 { font-size: 1.25rem; color: var(--lime); }
+    .formula-equation {
+      display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1.2fr;
+      align-items: center; gap: 0.6rem; text-align: center;
+    }
+    .formula-box {
+      background: rgba(255,255,255,0.08); border: 1.5px solid rgba(199,243,107,0.4);
+      padding: 0.85rem 0.65rem; border-radius: 8px;
+    }
+    .formula-box .f-badge { font-size: 0.7rem; font-family: var(--font-mono); color: var(--lime); display: block; margin-bottom: 0.2rem; font-weight: 700; }
+    .formula-box .f-title { font-size: 0.9rem; font-weight: 700; color: #FFF; }
+    .formula-box .f-desc { font-size: 0.75rem; color: #DCD5C8; }
+    .formula-op { font-size: 1.4rem; font-weight: 700; color: var(--lime); }
+
+    /* LESSON STATIONS */
+    .lesson-station {
+      background: var(--bg-surface); border: 2.5px solid var(--ink); border-radius: 16px;
+      padding: 2.2rem; margin-bottom: 3.5rem; box-shadow: 6px 6px 0 var(--ink);
+    }
+    .station-header {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 2.5px solid var(--ink); padding-bottom: 1.2rem; margin-bottom: 1.8rem; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .station-title-group h2 { font-size: 1.6rem; font-weight: 700; color: var(--navy); }
+    .station-title-group p { font-size: 0.95rem; color: var(--ink-muted); margin-top: 0.3rem; }
+    .station-badge {
+      background: var(--lime); border: 2px solid var(--ink); padding: 0.4rem 1rem;
+      border-radius: 30px; font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700;
+    }
+
+    /* CRASH BRIEFING */
+    .crash-box {
+      background: #FDFCF9; border: 2px solid var(--blue); border-radius: 14px;
+      padding: 1.5rem; margin-bottom: 2.5rem; box-shadow: 4px 4px 0 var(--blue);
+    }
+    .crash-header {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 1.25rem; font-weight: 700; color: var(--blue); margin-bottom: 1.25rem;
+      border-bottom: 1.5px dashed #B8D5F5; padding-bottom: 0.65rem;
+    }
+    .concepts-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+    }
+    .concept-card {
+      background: #FFF; border: 2px solid var(--gray-border); border-radius: 12px;
+      padding: 1.2rem; display: flex; flex-direction: column; justify-content: space-between;
+      border-top: 5px solid var(--blue); box-shadow: 2px 2px 0 rgba(0,0,0,0.04);
+    }
+    .concept-title-box { display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.85rem; }
+    .concept-title-box .icon { font-size: 1.3rem; }
+    .concept-title-box h4 { font-size: 1.02rem; font-weight: 700; color: var(--navy); line-height: 1.35; }
+    .concept-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; background: var(--blue-bg);
+      color: var(--blue); padding: 0.15rem 0.5rem; border-radius: 4px; margin-bottom: 0.75rem;
+    }
+    .concept-items { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .concept-subitem { font-size: 0.88rem; color: var(--ink); line-height: 1.55; }
+    .concept-subitem strong { color: var(--navy); }
+    .concept-trap {
+      margin-top: 1rem; padding: 0.75rem; background: var(--warning-bg);
+      border: 1.5px solid var(--warning-border); border-radius: 8px; font-size: 0.82rem;
+      color: #7A5900; line-height: 1.45;
+    }
+
+    /* SUB-SECTION HEADINGS */
+    .part-divider {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 2.2rem 0 1.25rem; padding-bottom: 0.65rem; border-bottom: 2px dashed var(--gray-border);
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .part-divider h3 { font-size: 1.25rem; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 0.5rem; }
+    .part-divider .meta { font-size: 0.85rem; color: var(--ink-muted); font-weight: 600; }
+
+    /* MCQS ACCORDION */
+    .mcqs-accordion {
+      display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 2.5rem;
+    }
+    .mcq-item {
+      background: #FAF8F4; border: 2px solid var(--gray-border); border-radius: 12px;
+      padding: 1.25rem; transition: border-color 0.15s ease;
+    }
+    .mcq-item:hover { border-color: var(--ink); }
+    .mcq-q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.85rem; }
+    .mcq-q-text { font-size: 0.96rem; font-weight: 700; color: var(--navy); line-height: 1.55; flex: 1; }
+    .mcq-num-badge { background: var(--navy); color: #FFF; font-size: 0.8rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 6px; white-space: nowrap; }
+    
+    /* TABS BAR */
+    .tabs-bar {
+      display: flex; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--bg-surface); border: 2px solid var(--ink); padding: 0.55rem 1.15rem;
+      border-radius: 30px; font-weight: 700; font-size: 0.88rem; color: var(--navy);
+      text-decoration: none; box-shadow: 2px 2px 0 var(--ink); transition: all 0.15s ease;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .tab-btn:hover {
+      background: var(--lime); transform: translateY(-2px); box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .mcq-options-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 1rem;
+    }
+    .mcq-option-box {
+      background: #FFF; border: 1.5px solid var(--gray-border); border-radius: 10px;
+      padding: 0.75rem 1rem; font-size: 0.92rem; color: var(--ink); transition: all 0.15s ease;
+      cursor: pointer; display: flex; align-items: flex-start; gap: 0.75rem; user-select: none;
+    }
+    .mcq-option-box:hover {
+      border-color: var(--navy); background: #F8FAF5; transform: translateY(-1px); box-shadow: 2px 2px 0 var(--ink);
+    }
+    .mcq-option-box.selected {
+      border-color: var(--blue); background: var(--blue-bg); font-weight: 600; box-shadow: 2px 2px 0 var(--blue);
+    }
+    .mcq-option-box.is-correct {
+      background: var(--success-bg) !important; border: 2px solid var(--success) !important;
+      font-weight: 700; color: #004D30 !important; box-shadow: 2px 2px 0 var(--success) !important;
+    }
+    .mcq-option-box.is-wrong {
+      background: var(--danger-bg) !important; border: 2px solid var(--danger) !important;
+      color: #7D1212 !important; box-shadow: 2px 2px 0 var(--danger) !important;
+    }
+
+    .opt-letter {
+      display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px;
+      background: var(--bg-subtle); border: 1.5px solid var(--ink); border-radius: 6px;
+      font-weight: 700; font-size: 0.92rem; color: var(--navy); flex-shrink: 0; box-shadow: 1px 1px 0 var(--ink);
+      transition: all 0.15s ease; margin-top: 0.1rem;
+    }
+    .mcq-option-box:hover .opt-letter { background: var(--lime); }
+    .mcq-option-box.selected .opt-letter { background: var(--blue); color: #FFF; border-color: var(--blue); }
+    .mcq-option-box.is-correct .opt-letter { background: var(--success); color: #FFF; border-color: var(--success); }
+    .mcq-option-box.is-wrong .opt-letter { background: var(--danger); color: #FFF; border-color: var(--danger); }
+
+    .opt-text { flex: 1; line-height: 1.5; }
+
+    .btn-mcq-reveal {
+      background: var(--bg-surface); border: 1.5px solid var(--ink); padding: 0.45rem 1rem;
+      border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+    .btn-mcq-reveal:hover { background: var(--lime); transform: translateY(-1px); }
+    .mcq-answer-box {
+      display: none; margin-top: 0.85rem; padding: 1rem 1.15rem; background: var(--success-bg);
+      border: 1.5px solid var(--success); border-radius: 8px; font-size: 0.9rem; color: #004D30; line-height: 1.55;
+    }
+    .mcq-answer-box.visible { display: block; }
+
+    /* ESSAY CARDS */
+    .essays-list { display: flex; flex-direction: column; gap: 1.75rem; }
+    .essay-card {
+      background: #FFF; border: 2.5px solid var(--ink); border-radius: 14px;
+      padding: 1.6rem; box-shadow: 4px 4px 0 var(--ink);
+    }
+    .essay-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; flex-wrap: wrap; gap: 0.5rem; }
+    .essay-num-badge { background: var(--navy); color: var(--lime); font-size: 0.85rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 6px; }
+    .essay-ref-text { font-size: 0.82rem; color: var(--ink-muted); font-weight: 600; }
+    .essay-card h4 { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 0.75rem; line-height: 1.4; }
+    .essay-scenario {
+      background: var(--bg-subtle); border-right: 5px solid var(--navy); padding: 0.85rem 1.15rem;
+      border-radius: 0 10px 10px 0; font-size: 0.95rem; color: var(--ink); margin-bottom: 1.25rem; line-height: 1.6;
+    }
+
+    .sub-prompt-block {
+      background: #FAF8F4; border: 1.5px solid var(--gray-border); border-radius: 10px;
+      padding: 1.15rem; margin-bottom: 1rem;
+    }
+    .sub-prompt-title { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.65rem; line-height: 1.4; }
+    .btn-reveal-essay {
+      background: var(--navy); color: var(--lime); border: 1.5px solid var(--ink);
+      padding: 0.45rem 1.1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; box-shadow: 2px 2px 0 var(--ink);
+    }
+    .btn-reveal-essay:hover { background: var(--blue); color: #FFF; }
+    .essay-reveal-panel {
+      display: none; margin-top: 1rem; background: #FFF; border: 2px solid var(--success);
+      border-radius: 10px; padding: 1.25rem; box-shadow: 3px 3px 0 var(--success);
+    }
+    .essay-reveal-panel.visible { display: block; }
+    .model-badge { font-size: 0.9rem; font-weight: 700; color: var(--success); margin-bottom: 0.5rem; }
+    .model-text { font-size: 0.92rem; color: var(--ink); line-height: 1.65; white-space: pre-line; }
+    .model-ref-badge {
+      display: inline-block; margin-top: 0.85rem; background: var(--blue-bg); color: var(--blue);
+      font-size: 0.8rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 6px;
+    }
+
+    footer.app-footer {
+      margin-top: 4.5rem; background: var(--bg-surface); border-top: 2.5px solid var(--ink);
+      padding: 3rem 1.5rem; text-align: center;
+    }
+    .btn-download {
+      background: var(--lime); border: 2px solid var(--ink); color: var(--ink);
+      padding: 0.65rem 1.5rem; border-radius: 8px; font-weight: 700; text-decoration: none;
+      font-size: 0.9rem; box-shadow: 3px 3px 0 var(--ink); display: inline-block; margin: 0.5rem;
+      transition: all 0.15s ease;
+    }
+    .btn-download:hover { background: var(--navy); color: #FFF; transform: translateY(-2px); }
+
+    @media (max-width: 992px) {
+      .formula-equation { grid-template-columns: 1fr; gap: 0.75rem; }
+      .formula-op { display: none; }
+      .pacing-strip { grid-template-columns: 1fr; }
+      .concepts-grid { grid-template-columns: 1fr; }
+      .mcq-options-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP NAV -->
+  <header class="sticky-nav">
+    <div class="brand-section">
+      <div class="avatar-box">م.أ</div>
+      <div class="brand-titles">
+        <h1>استوديو مراجعة الـ 60 دقيقة وهندسة الإجابة المقالية — الوحدة الثانية</h1>
+        <p>م/ أحمد عبدالمجيد • Less Noise. More Thinking. • 01552136249</p>
+      </div>
+    </div>
+
+    <!-- 60-MIN TIMER -->
+    <div class="timer-container">
+      <span class="timer-badge">⏱️ حصة الـ 60 دقيقة</span>
+      <span class="timer-digits" id="timerDisplay">60:00</span>
+      <button class="btn-timer" id="btnTimerStart" onclick="toggleTimer()">▶ ابدأ</button>
+      <button class="btn-timer" onclick="resetTimer()">↺ تصفير</button>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="nav-actions">
+      <button class="btn-nav" onclick="revealAll()">👁️ كشف كافة الإجابات</button>
+      <button class="btn-nav" onclick="hideAll()">🔒 إخفاء الإجابات</button>
+      <button class="btn-nav" onclick="window.print()">🖨️ طباعة</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero-card">
+      <span class="hero-tag">🎯 نظام إدارة الحصة الذكية على الشاشة التفاعلية</span>
+      <h2 class="hero-title">مراجعة الوحدة الثانية: الأمن السيبراني (شرح مركز + حل بنك الأسئلة المعتمد)</h2>
+      <p class="hero-subtitle">
+        الطلاب يحملون ملف بنك الأسئلة مطبوعاً في أيديهم، وأنت تقود الحصة عبر 3 محطات متتالية؛ تبدأ كل محطة بـ <strong>«شرح مكثف لأهم الأفكار والمفاهيم»</strong>، ثم تنتقل مباشرة لـ <strong>«حل أسئلة الاختيار من متعدد وتدريب الطلاب على صياغة الإجابة المقالية 5/5»</strong>.
+      </p>
+
+      <div class="pacing-strip">
+        <a href="#station-2-1" style="text-decoration:none; color:inherit;">
+          <div class="pacing-step active" id="step1">
+            <span class="pacing-time">00:00 - 18:00 (18 دقيقة)</span>
+            <div class="pacing-title">الدرس 2-1: التشفير والمصادقة</div>
+            <div class="pacing-desc">شرح المفتاح العام والمتماثل و2FA + حل (10 MCQs + 7 مقالي).</div>
+          </div>
+        </a>
+        <a href="#station-2-2" style="text-decoration:none; color:inherit;">
+          <div class="pacing-step" id="step2">
+            <span class="pacing-time">18:00 - 36:00 (18 دقيقة)</span>
+            <div class="pacing-title">الدرس 2-2: تصميم أمان الشبكات</div>
+            <div class="pacing-desc">شرح الـ DMZ والدفاع في العمق وZero Trust + حل (10 MCQs + 7 مقالي).</div>
+          </div>
+        </a>
+        <a href="#station-2-3" style="text-decoration:none; color:inherit;">
+          <div class="pacing-step" id="step3">
+            <span class="pacing-time">36:00 - 54:00 (18 دقيقة)</span>
+            <div class="pacing-title">الدرس 2-3: الاستجابة للحوادث وإدارة المخاطر</div>
+            <div class="pacing-desc">شرح مراحل الاستجابة الست والمصفوفة + حل (10 MCQs + 6 مقالي).</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- QUICK TABS -->
+    <div class="tabs-bar">
+      <a href="#station-2-1" class="tab-btn">⚡ الدرس 2-1: التشفير والمصادقة (س 1 - 10 MCQs + مقالي 1 - 7)</a>
+      <a href="#station-2-2" class="tab-btn">⚡ الدرس 2-2: أمان الشبكات (س 11 - 20 MCQs + مقالي 8 - 14)</a>
+      <a href="#station-2-3" class="tab-btn">⚡ الدرس 2-3: الاستجابة للحوادث والمخاطر (س 21 - 30 MCQs + مقالي 15 - 20)</a>
+    </div>
+
+    <!-- FORMULA -->
+    <section class="formula-section">
+      <div class="formula-header">
+        <h2>⚡ قاعدة م/ أحمد عبدالمجيد لهندسة الإجابة المقالية (The 5/5 Formula)</h2>
+        <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--lime);">معايير نموذج التصحيح الرسمي</span>
+      </div>
+      <div class="formula-equation">
+        <div class="formula-box">
+          <span class="f-badge">الركن 1 [1.5 - 2 درجة]</span>
+          <div class="f-title">المصطلح / القرار الحاسم</div>
+          <div class="f-desc">تسمية التقنية بدقة كتاب الوزارة (المصادقة الثنائية 2FA، الاحتواء، DMZ).</div>
+        </div>
+        <div class="formula-op">+</div>
+        <div class="formula-box">
+          <span class="f-badge">الركن 2 [1.5 - 2 درجة]</span>
+          <div class="f-title">الربط بالفئة والطبقة</div>
+          <div class="f-desc">تصنيف العامل (معرفة / حيازة) أو طبقة الدفاع أو رقم المرحلة أو ركن CIA.</div>
+        </div>
+        <div class="formula-op">+</div>
+        <div class="formula-box">
+          <span class="f-badge">الركن 3 [1.5 - 2 درجة]</span>
+          <div class="f-title">التعليل وسند كتاب الوزارة</div>
+          <div class="f-desc">شرح السبب التقني (ماذا يمنع؟ وماذا لا يضمنه أصلاً؟).</div>
+        </div>
+        <div class="formula-op">=</div>
+        <div class="formula-box" style="background: rgba(199,243,107,0.2); border-color:var(--lime);">
+          <span class="f-badge" style="color:var(--lime);">النتيجة الحتمية</span>
+          <div class="f-title" style="color:var(--lime);">5 / 5 الدرجة الكاملة</div>
+          <div class="f-desc" style="color:#FFF;">إجابة احترافية مقفلة تضمن الدرجة النهائية.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATION: الدرس 2-1: تقنيات التشفير والمصادقة -->
+    <section class="lesson-station" id="station-2-1">
+      <div class="station-header">
+        <div class="station-title-group">
+          <h2>الدرس 2-1: تقنيات التشفير والمصادقة</h2>
+          <p>تأمين الاتصال لا يأتي من أداة واحدة، بل من تكامل التشفير الهجين (المفتاح العام والمتماثل) والشهادات الرقمية والتوقيع الرقمي والمصادقة متعددة العوامل.</p>
+        </div>
+        <span class="station-badge">⏱️ 18 دقيقة (00:00 - 18:00)</span>
+      </div>
+
+      <!-- CRASH BRIEFING -->
+      <div class="crash-box">
+        <div class="crash-header">
+          <span>🧠 كبسولة الشرح المركز — أهم نقاط وأفكار الدرس 2-1: تقنيات التشفير والمصادقة</span>
+          <span style="font-size:0.8rem; font-weight:600; color:var(--ink-muted);">اشرح هذه النقاط أولاً قبل الانتقال للأسئلة</span>
+        </div>
+        <div class="concepts-grid">
+    
+          <div class="concept-card">
+            <div>
+              <div class="concept-title-box">
+                <span class="icon">🔐</span>
+                <h4>1. مصافحة TLS والحل التشفيري الهجين (الأمان + السرعة)</h4>
+              </div>
+              <span class="concept-badge">📖 كتاب المدرسة ص 32 و 33 و 35</span>
+              <div class="concept-items">
+        
+                <div class="concept-subitem">
+                  <strong>مرحلة المصافحة (Handshake) — التشفير غير المتماثل (المفتاح العام):</strong><br>
+                  يُستخدم زوج من المفاتيح (عام متاح للجميع، وخاص سري للغاية لدى الخادم لا يُرسل أبداً عبر الشبكة). وظيفته الأساسية: <strong>مصادقة هوية الخادم والتفاوض على أسرار مشتركة وتبادل معاملات الجلسة بأمان تام دون إرسال المفتاح السري عبر وسيط غير موثوق</strong>. عيبه: بطيء حسابياً ولا يناسب نقل البيانات الضخمة.
+                </div>
+            
+                <div class="concept-subitem">
+                  <strong>مرحلة تبادل البيانات (Data Transfer) — التشفير المتماثل (مفتاح الجلسة):</strong><br>
+                  بعد انتهاء المصافحة، يشتق الطرفان محلياً مفتاحاً سرياً مشتركاً واحداً (Session Key). وظيفته: <strong>تشفير وفك تشفير كافة محتويات وصفحات الجلسة الفعلية</strong>. ميزته: فائق السرعة وخفيف حسابياً ويتحمل تبادل كميات البيانات الضخمة بكفاءة عالية.
+                </div>
+            
+                <div class="concept-subitem">
+                  <strong>الفحوصات الثلاثة الحتمية للشهادة الرقمية في المتصفح (ص 32):</strong><br>
+                  1. <strong>سريان الصلاحية زمنياً:</strong> أن تكون الشهادة سارية المفعول وغير منتهية التاريخ.<br>2. <strong>سلسلة الثقة (Trust Chain):</strong> اتصال الشهادة بسلطة شهادات معتمدة (CA) يثق بها المتصفح.<br>3. <strong>ملاءمة النطاق:</strong> تطابق اسم النطاق المسجل في الشهادة مع الموقع المطلوب.
+                </div>
+            
+              </div>
+            </div>
+            <div class="concept-trap">
+              ⚠️ <strong>فخ الامتحان المتكرر:</strong> علامة القفل وشهادة الـ HTTPS تثبت هوية الخادم تقنياً وتوفر تشفير الاتصال؛ ولكن كتاب المدرسة ينص صراحة (ص 32) على أنها <em>«لا تعني أن محتوى الموقع موثوق أو أن الحماية مطلقة»</em>؛ فالشهادة لا تضمن نزاهة صاحب الموقع ولا شرعية تجارته!
+            </div>
+          </div>
+        
+          <div class="concept-card">
+            <div>
+              <div class="concept-title-box">
+                <span class="icon">🛡️</span>
+                <h4>2. فئات المصادقة الثلاث وقواعد المصادقة الثنائية (2FA)</h4>
+              </div>
+              <span class="concept-badge">📖 كتاب المدرسة ص 33 و 35</span>
+              <div class="concept-items">
+        
+                <div class="concept-subitem">
+                  <strong>الفئات الثلاث المعتمدة رسمياً:</strong><br>
+                  • <strong>المعرفة (Knowledge):</strong> شيء تعرفه (كلمة المرور، رقم PIN، الإجابة عن سؤال الأمان).<br>• <strong>الحيازة (Possession):** شيء تملكه (الهاتف الذكي، رمز SMS لمرة واحدة، تطبيق مصادقة Authenticator، بطاقة IC الذكية).<br>• <strong>السمات الحيوية (Biometrics):</strong> شيء أنت عليه أو في جسمك (بصمة الإصبع، التعرف على الوجه، بصمة الصوت).
+                </div>
+            
+                <div class="concept-subitem">
+                  <strong>القاعدة الذهبية للمصادقة الثنائية (2FA):</strong><br>
+                  المصادقة الثنائية تتطلب حتماً <strong>عاملين مستقلين من فئتين مختلفتين</strong> (مثل: معرفة + حيازة). دمج عاملين من نفس الفئة (مثل كلمة مرور + PIN) هو <em>تحقق متعدد الخطوات بنفس الفئة</em> وليس 2FA حقيقية!
+                </div>
+            
+              </div>
+            </div>
+            <div class="concept-trap">
+              ⚠️ <strong>فخ الامتحان المتكرر:</strong> إذا طلب النظام كلمة مرور ثم سألك عن رقم PIN؛ فهذه ليست 2FA لأن كلاهما ينتمي لفئة «المعرفة». المصادقة الثنائية الحقيقية تستلزم الجمع بين فئتين مختلفتين (كالمعرفة والحيازة).
+            </div>
+          </div>
+        
+          <div class="concept-card">
+            <div>
+              <div class="concept-title-box">
+                <span class="icon">⚖️</span>
+                <h4>3. مصفوفة تقنيات الأمان الأربعة ووظائفها وحدودها</h4>
+              </div>
+              <span class="concept-badge">📖 كتاب المدرسة ص 34</span>
+              <div class="concept-items">
+        
+                <div class="concept-subitem">
+                  <strong>مقارنة الوظيفة وما لا تضمنه كل تقنية (ص 34):</strong><br>
+                  • <strong>التشفير (Encryption):</strong> يحافظ على خصوصية وسرية المحتوى ويمنع التنصت؛ لكنه لا يثبت سلامة المحتوى إذا تلاعب به وسيط.<br>• <strong>الشهادة الرقمية:</strong> تؤكد هوية الخادم تقنياً؛ لكنها لا تثبت أمانة التاجر أو نزاهة البضاعة.<br>• <strong>التوقيع الرقمي (Digital Signature):</strong> يكتشف التلاعب بالبيانات ويدعم <em>عدم التنصل (Non-repudiation)</em> لمنع المرسل من إنكار إرسال المعاملة؛ ولكنه <em>لا يوفر السرية بمفرده</em> إلا إذا شُفر المستند.<br>• <strong>المصادقة الثنائية (2FA):</strong> تؤمن تسجيل الدخول وتقلل خطر سرقة كلمات المرور؛ لكنها لا تشفر قناة النقل الشبكي.
+                </div>
+            
+              </div>
+            </div>
+            <div class="concept-trap">
+              ⚠️ <strong>فخ الامتحان المتكرر:</strong> التوقيع الرقمي يضمن السلامة وعدم التنصل، ولكنه لا يوفر السرية! إذا أردت حماية المستند من أن يقرأه طرف ثالث، يجب دمجه مع التشفير.
+            </div>
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="part-divider">
+        <h3><span>📝 الجزء الأول: أسئلة الاختيار من متعدد في بنك الأسئلة المعتمد (10 أسئلة)</span></h3>
+        <span class="meta">ناقش الخيارات مع الطلاب ثم اكشف الإجابة والتعليل</span>
+      </div>
+      <div class="mcqs-accordion">
+    
+        <div class="mcq-item" id="mcq_card_1">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">في اتصال HTTPS، حلّل صحة العبارات الآتية: (1) يُستخدم التشفير غير المتماثل (المفتاح العام) في مرحلة المصافحة لتبادل المفاتيح بأمان. (2) يُستخدم التشفير المتماثل بعد اكتمال المصافحة لنقل كميات البيانات بسرعة. (3) يرسل المتصفح مفتاحه الخاص إلى الخادم لفك تشفير الجلسة. (4) يشتق الطرفان مفاتيح الجلسة محلياً استناداً لمعلومات مشتركة. أي العبارات صحيحة تماماً؟</span>
+            <span class="mcq-num-badge">سؤال 1</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_1_a" onclick="selectOption('1', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">(1) و(2) و(4) فقط.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_1_b" onclick="selectOption('1', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">(1) و(2) و(3) فقط.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_1_c" onclick="selectOption('1', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">(1) و(3) و(4) فقط.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_1_d" onclick="selectOption('1', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">(2) و(3) فقط.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('1', 'أ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_1">
+            <strong>✅ الخيار الصحيح: [أ]</strong> — (1) و(2) و(4) فقط.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 32 والشكل 2.1.1: العبارات (1 و2 و4) صحيحة تماماً؛ حيث يجمع HTTPS بين غير المتماثل لتبادل المفاتيح بأمان والمتماثل لنقل البيانات بسرعة، ويشتق الطرفان مفاتيح الجلسة محلياً. والعبارة (3) خاطئة لأن المفتاح الخاص لا يُرسل عبر الشبكة نهائياً بل يظل سرياً لدى صاحبه.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_2">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">ثبّت مسؤول شبكة شهادة رقمية موقعة ذاتياً (Self-signed) على خادم مدرسي، فظهر للمتصفح تحذير أمني ينبه إلى أن الاتصال غير آمن؛ ما الشرط الجوهري للشهادات الرقمية الذي افتقده هذا الاتصال وفق كتاب المدرسة؟</span>
+            <span class="mcq-num-badge">سؤال 2</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_2_a" onclick="selectOption('2', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">تشفير بيانات الجلسة بخوارزمية متماثلة بدلاً من غير المتماثلة.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_2_b" onclick="selectOption('2', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">استناد الشهادة إلى سلسلة ثقة تنتهي لسلطة شهادات معتمدة (CA).</span>
+            </div>
+            <div class="mcq-option-box" id="opt_2_c" onclick="selectOption('2', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">دمج آلية المصادقة متعددة العوامل داخل الشهادة الرقمية.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_2_d" onclick="selectOption('2', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">وضع خادم الويب خلف جدار حماية شخصي يفحص حزم الشبكة.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('2', 'ب', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_2">
+            <strong>✅ الخيار الصحيح: [ب]</strong> — استناد الشهادة إلى سلسلة ثقة تنتهي لسلطة شهادات معتمدة (CA).<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 32: يتحقق المتصفح من سريان الشهادة، ومطابقة اسم النطاق، وأنها تستند إلى سلسلة ثقة تنتهي لدى سلطة شهادات معتمدة (Certificate Authority - CA)؛ والشهادة الموقعة ذاتياً تفتقر لسلسلة الثقة المعتمدة.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_3">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">فحصت لجنة أمنية أربع آليات لتسجيل الدخول: (1) كلمة مرور + رمز سري PIN. (2) كلمة مرور + رمز لمرة واحدة من تطبيق مصادقة. (3) بطاقة ذكية + بصمة إصبع. (4) كلمة مرور + إشعار موافقة على الهاتف الذكي. أي الآليات السابقة تمثل مصادقة ثنائية (2FA) صحيحة وفق فئات العوامل؟</span>
+            <span class="mcq-num-badge">سؤال 3</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_3_a" onclick="selectOption('3', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">(1) و(2) و(4) فقط.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_3_b" onclick="selectOption('3', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">(1) و(3) فقط.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_3_c" onclick="selectOption('3', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">(2) و(3) و(4) فقط.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_3_d" onclick="selectOption('3', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">الآليات الأربع جميعها.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('3', 'جـ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_3">
+            <strong>✅ الخيار الصحيح: [جـ]</strong> — (2) و(3) و(4) فقط.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 33: الآلية (1) تجمع بين عاملين من نفس فئة المعرفة (شيء تعرفه)، فهي تحقق خطوتين لنفس العامل وليست 2FA. أما (2 و4) فتجمعان بين المعرفة والحيازة، و(3) تجمع بين الحيازة والسمات الحيوية، لذا (2 و3 و4) تمثل 2FA حقيقية لدمجها فئات مستقلة.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_4">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">تعتمد منصة تجارة إلكترونية على بروتوكول HTTPS لتأمين الاتصال، ومع ذلك أنكر تاجر إرساله موافقة رسمية على شحنة بضائع محددة؛ أي تقنية أمنية كان يجب تطبيقها لإلزام التاجر ومنعه قانونياً وتقنياً من التنصل وفق الكتاب؟</span>
+            <span class="mcq-num-badge">سؤال 4</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_4_a" onclick="selectOption('4', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">الشهادة الرقمية للخادم.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_4_b" onclick="selectOption('4', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">الشبكة الافتراضية الخاصة (VPN).</span>
+            </div>
+            <div class="mcq-option-box" id="opt_4_c" onclick="selectOption('4', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">جدار الحماية الشخصي.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_4_d" onclick="selectOption('4', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">التوقيع الرقمي (Digital Signature).</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('4', 'د', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_4">
+            <strong>✅ الخيار الصحيح: [د]</strong> — التوقيع الرقمي (Digital Signature).<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 34: جدول تقنيات الأمان: التوقيع الرقمي «يكشف تعديل البيانات أو انتحال المرسل، ويوفر دليلاً يدعم عدم التنصل (Non-repudiation) عندما يتطلب النظام ذلك»، بينما HTTPS يؤمن سرية مسار نقل الجلسة فقط.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_5">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">عند المقارنة بين تشفير الرسائل وإنشاء التوقيع الرقمي باستخدام أزواج المفاتيح (المفتاح العام والمفتاح الخاص)؛ أي العبارات الآتية تصف الاتجاه الدقيق لعمل المفاتيح في الحالتين وفق كتاب المدرسة؟</span>
+            <span class="mcq-num-badge">سؤال 5</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_5_a" onclick="selectOption('5', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">في التشفير يغلق المفتاح العام ويفتح المفتاح الخاص، وفي التوقيع يوقّع المفتاح الخاص ويتحقق المفتاح العام.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_5_b" onclick="selectOption('5', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">في التشفير يغلق المفتاح الخاص ويفتح المفتاح العام، وفي التوقيع يوقّع المفتاح العام ويتحقق المفتاح الخاص.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_5_c" onclick="selectOption('5', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">في التشفير والتوقيع يُستخدم المفتاح العام للإغلاق والإنشاء، والمفتاح الخاص للفتح والتحقق دائماً.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_5_d" onclick="selectOption('5', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">في التشفير والتوقيع يُستخدم المفتاح الخاص حصراً لكافة العمليات لضمان سرية المفتاح العام.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('5', 'أ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_5">
+            <strong>✅ الخيار الصحيح: [أ]</strong> — في التشفير يغلق المفتاح العام ويفتح المفتاح الخاص، وفي التوقيع يوقّع المفتاح الخاص ويتحقق المفتاح العام.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 32 وص 34 (الرسم التوضيحي): «المفتاح العام يُغلق، والمفتاح الخاص يفتح. وفي التوقيع الرقمي ينعكس الاتجاه: المفتاح الخاص يوقّع، والمفتاح العام يتحقق».</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_6">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">في منصة مصرفية، وُضعت التدابير الآتية لمواجهة التهديدات: (س) منع اعتراض وقراءة بيانات الجلسة. (ص) التحقق من أن الخادم المتصل به هو الموقع المصرفي الحقيقي. (ع) كشف أي تعديل على بيانات التحويل المالي وإثبات مسؤولية العميل عنها. ما الترتيب الصحيح للتقنيات المعالجة لهذه التهديدات؟</span>
+            <span class="mcq-num-badge">سؤال 6</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_6_a" onclick="selectOption('6', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">(س: التوقيع الرقمي)، (ص: التشفير المتماثل)، (ع: الشهادة الرقمية).</span>
+            </div>
+            <div class="mcq-option-box" id="opt_6_b" onclick="selectOption('6', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">(س: التشفير)، (ص: الشهادة الرقمية)، (ع: التوقيع الرقمي).</span>
+            </div>
+            <div class="mcq-option-box" id="opt_6_c" onclick="selectOption('6', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">(س: الشهادة الرقمية)، (ص: المصادقة الثنائية)، (ع: التشفير).</span>
+            </div>
+            <div class="mcq-option-box" id="opt_6_d" onclick="selectOption('6', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">(س: جدار الحماية)، (ص: التوقيع الرقمي)، (ع: المصادقة الثنائية).</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('6', 'ب', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_6">
+            <strong>✅ الخيار الصحيح: [ب]</strong> — (س: التشفير)، (ص: الشهادة الرقمية)، (ع: التوقيع الرقمي).<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 34 (جدول التقنيات وأثرها): التشفير يمنع قراءة المحتوى من طرف ثالث، والشهادة الرقمية تتحقق من صحة الطرف المتصل، والتوقيع الرقمي يكشف التعديل ويوفر دليلاً لعدم التنصل.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_7">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">سجّل محتال نطاقاً مشابهاً لنك تجاري (`paypa1.com`) واستخرج له شهادة رقمية صالحة من سلطة شهادات رسمية؛ كيف يتصرف متصفح المستخدم عند زيارة هذا الموقع الاحتيالي وما التفسير الفني الدقيق؟</span>
+            <span class="mcq-num-badge">سؤال 7</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_7_a" onclick="selectOption('7', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">يرفض المتصفح الاتصال فوراً لأن الشهادة الرقمية تكشف سلوك الاحتيال والنوايا الخبيثة.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_7_b" onclick="selectOption('7', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">يفشل فحص الشهادة لعدم إمكانية إصدار شهادات للمواقع التي تحتوي أرقاماً في أسمائها.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_7_c" onclick="selectOption('7', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">ينجح فحص الشهادة تقنياً، لأن الشهادة تثبت ارتباط الخادم بنطاقه المسجل ولا تضمن نزاهة صاحبه.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_7_d" onclick="selectOption('7', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">يُعطل المتصفح تشفير الاتصال تلقائياً لعدم وجود سلسلة ثقة معتمدة للنطاقات المستحدثة.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('7', 'جـ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_7">
+            <strong>✅ الخيار الصحيح: [جـ]</strong> — ينجح فحص الشهادة تقنياً، لأن الشهادة تثبت ارتباط الخادم بنطاقه المسجل ولا تضمن نزاهة صاحبه.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 32 وص 36: الشهادة الرقمية تثبت هوية الخادم وارتباطه بالنطاق المطلوب تقنياً، ولكنها لا تضمن نزاهة أو موثوقية صاحب الموقع التجاري؛ لذا يلزم انتباه المستخدم لاسم النطاق.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_8">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">يطلب متجر إلكتروني عند الشراء إدخال كلمة مرور الحساب، يتبعها رمز تحقق مؤقت مرسل عبر بروتوكول 3-D Secure على الهاتف؛ لماذا يُعد هذا الإجراء مصادقة متعددة العوامل (MFA) بينما لا تُعد كتابة رقم البطاقة والرمز المطبوع خلفها (CVV) كذلك؟</span>
+            <span class="mcq-num-badge">سؤال 8</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_8_a" onclick="selectOption('8', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">لأن 3-D Secure خدمة مجانية بينما البطاقة تتطلب رسوماً مصرفية دورية.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_8_b" onclick="selectOption('8', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">لأن الرمز السري للبطاقة يتغير يومياً بينما رمز 3-D Secure ثابت دائماً.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_8_c" onclick="selectOption('8', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">لأن الشراء عبر الإنترنت يتطلب نفق VPN مشفر لا توفره البطاقات البنكية المادية.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_8_d" onclick="selectOption('8', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">لأن 3-D Secure يجمع بين المعرفة والحيازة، بينما بيانات البطاقة المطبوعة تمثل عامل معرفة واحد.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('8', 'د', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_8">
+            <strong>✅ الخيار الصحيح: [د]</strong> — لأن 3-D Secure يجمع بين المعرفة والحيازة، بينما بيانات البطاقة المطبوعة تمثل عامل معرفة واحد.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 33: دمج كلمة المرور مع رمز 3-D Secure يجمع بين عامل المعرفة وعامل الحيازة للهاتف؛ أما كتابة البيانات المطبوعة على البطاقة فهي مجرد معلومات يعرفها من يرى البطاقة (عامل معرفة واحد).</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_9">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">لماذا يُجمع في بروتوكول HTTPS بين التشفير بالمفتاح العام والتشفير المتماثل بدلاً من الاعتماد على التشفير بالمفتاح العام وحده لكامل جلسة الاتصال؟</span>
+            <span class="mcq-num-badge">سؤال 9</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_9_a" onclick="selectOption('9', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">لأن التشفير بالمفتاح العام بطيء ويستهلك المعالجة، فيُستخدم لتبادل المفاتيح بينما المتماثل لنقل البيانات بسرعة.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_9_b" onclick="selectOption('9', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">لأن التشفير المتماثل يتميز بمفتاحين منفصلين مما يجعله أكثر ملاءمة للتفاوض الأولي عبر الإنترنت.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_9_c" onclick="selectOption('9', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">لأن التشفير بالمفتاح العام لا يوفر حماية كافية ضد التنصت أثناء نقل كميات البيانات الكبيرة.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_9_d" onclick="selectOption('9', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">لأن سلطات الشهادات (CA) تحظر استخدام المفتاح العام إلا في فحص البريد الإلكتروني الشخصي.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('9', 'أ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_9">
+            <strong>✅ الخيار الصحيح: [أ]</strong> — لأن التشفير بالمفتاح العام بطيء ويستهلك المعالجة، فيُستخدم لتبادل المفاتيح بينما المتماثل لنقل البيانات بسرعة.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 32 وص 35 (سؤال على نمط الامتحان): التشفير بالمفتاح العام يشارك المفاتيح بأمان، بينما التشفير المتماثل يتبادل كميات البيانات الضخمة بسرعة وكفاءة دون إجهاد المعالجة.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_10">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">تطبق مؤسسة التشفير المتماثل لحماية البيانات وشهادة HTTPS للتحقق من خادمها؛ أي خطرين من الأخطار الآتية يظلان قائمين ولا تعالجهما هاتان التقنيتان بمفردهما وفق كتاب المدرسة؟</span>
+            <span class="mcq-num-badge">سؤال 10</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_10_a" onclick="selectOption('10', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">قراءة رسائل البريد أثناء النقل، واعتراض كلمات المرور المشفرة.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_10_b" onclick="selectOption('10', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">تسجيل الدخول بكلمات مرور مسروقة، وإنكار المستخدم مسؤوليته عن إرسال طلب محدد.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_10_c" onclick="selectOption('10', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">توجيه المتصفح لموقع بديل، وتوقف الموقع نتيجة انقطاع التيار الكهربائي المباشر.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_10_d" onclick="selectOption('10', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">تلف الأجهزة الطرفية للمؤسسة، وبطء استجابة الشبكة أثناء التحديثات الرسمية المجدولة.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('10', 'ب', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_10">
+            <strong>✅ الخيار الصحيح: [ب]</strong> — تسجيل الدخول بكلمات مرور مسروقة، وإنكار المستخدم مسؤوليته عن إرسال طلب محدد.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 34: حماية تسجيل الدخول بالكلمات المسروقة تتطلب «المصادقة متعددة العوامل 2FA/MFA»، وإثبات عدم التنصل على رسالة محددة يتطلب «التوقيع الرقمي».</span>
+          </div>
+        </div>
+        
+      </div>
+    
+      <div class="part-divider">
+        <h3><span>✍️ الجزء الثاني: الأسئلة المقالية التطبيقية وهندسة الصياغة (7 أسئلة)</span></h3>
+        <span class="meta">سلم 10 درجات (5 للفرع أ + 5 للفرع ب)</span>
+      </div>
+      <div class="essays-list">
+    
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 1</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 33 (جدول فئات العوامل) وص 35 (مثال محلول وتدرب) وص 36 (نشاط فكر كمهندس)</span>
+          </div>
+          <h4>السؤال المقالي 1: تصميم سياسة المصادقة لتطبيق مصرفي ذكي</h4>
+          <div class="essay-scenario">الموقف الهندسي: يطور بنك تطبيقاً هاتفياً للمعاملات المالية، واقترح فريق التطوير ثلاث آليات لتسجيل الدخول وإجراء التحويلات: (الخيار 1: كلمة مرور + سؤال سري)، (الخيار 2: كلمة مرور + رمز لمرة واحدة عبر SMS)، (الخيار 3: بصمة الإصبع + رمز من تطبيق مصادقة على الهاتف). أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• تصنيف العوامل (3 درجات)<br>• تحديد الـ 2FA والتعليل (درجتان)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_1', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_1">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• تصنيف العوامل وفق فئات المصادقة الثلاث:
+  1. الخيار 1: كلمة المرور (فئة المعرفة) + السؤال السري (فئة المعرفة) = عاملان من الفئة نفسها.
+  2. الخيار 2: كلمة المرور (فئة المعرفة) + رمز SMS لمرة واحدة (فئة الحيازة - حيازة الهاتف/الشريحة) = عاملان مستقلان من فئتين مختلفتين.
+  3. الخيار 3: بصمة الإصبع (فئة السمات الحيوية) + رمز تطبيق المصادقة (فئة الحيازة - حيازة الهاتف المثبت عليه التطبيق) = عاملان مستقلان من فئتين مختلفتين.
+
+• تحديد الخيارات التي تمثل مصادقة ثنائية (2FA) صحيحة والتعليل:
+  - الخياران (2 و 3) فقط يمثلان مصادقة ثنائية صحيحة.
+  - التعليل: لأن كتاب المدرسة (ص 33) يعرّف المصادقة الثنائية (2FA) بأنها «استخدام عاملين مستقلين من فئتين مختلفتين لإثبات الهوية»، بينما الخيار 1 يكرر عاملين من نفس فئة المعرفة (وهو مصادقة متعددة الخطوات بنفس العامل وليس مصادقة ثنائية حقيقية وفق ص 35).</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 33 (بند 2: استخدام المصادقة في الخدمات الفعلية)
+وص 35 (الحل بند د)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• المقارنة من حيث فئات العوامل (درجتان)<br>• ملاءمة من لا يملكون هواتف ذكية (درجة ونصف)<br>• التوصية والتعليل (درجة ونصف)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_1', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_1">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• المقارنة بين الخيارين 2 و 3:
+  - من حيث فئات العوامل: الخيار 2 يجمع بين (المعرفة + الحيازة)، بينما الخيار 3 يجمع بين (السمات الحيوية + الحيازة).
+  - مدى ملاءمة العملاء الذين لا يملكون هواتف ذكية:
+    * الخيار 2 (SMS): ملائم تماماً لجميع العملاء؛ لأن الرسائل القصيرة SMS تعمل وتصل على كافة الهواتف الخلوية البسيطة والتقليدية دون الحاجة لهاتف ذكي أو اتصال بيانات إنترنت أو قارئ بصمة (ص 36).
+    * الخيار 3 (بصمة + تطبيق): غير ملائم إطلاقاً لمن لا يملك هاتفاً ذكياً؛ لأنه يشترط وجود مستشعر بصمة وتطبيق مصادقة برمجياً يعمل على نظام تشغيل ذكي.
+
+• التوصية للتطبيق المصرفي مع التعليل:
+  - التوصية: يُوصى باعتماد «الخيار 2» لعموم عملاء البنك لضمان الشمولية وعدم حرمان أصحاب الهواتف البسيطة (أو إتاحة الخيار 3 لمستخدمي التطبيق الذكي مع جعل الخيار 2 خياراً أساسياً شاملاً).
+  - التعليل: تحقيق التوازن بين الأمان والشمولية لضمان قدرة كافة شرائح المجتمع على إجراء معاملاتهم المصرفية بأمان وسهولة.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 33 (جدول أمثلة المصادقة)
+وص 36 (نشاط فكر كمهندس: أصحاب المصلحة)</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 2</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 32 (جدول مراحل HTTPS) وص 33 (الشكل 2.1.1) وص 35 (سؤال نمط الامتحان)</span>
+          </div>
+          <h4>السؤال المقالي 2: مصافحة TLS ودور آليات المفتاح العام والتشفير المتماثل</h4>
+          <div class="essay-scenario">الموقف الهندسي: لاحظ مسؤول نظم أن اتصال خادم المتجر بالعملاء عبر HTTPS يمر بعدة خطوات تدمج نوعين مختلفين من التشفير. أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• الفحوص الثلاثة للشهادة (3 درجات)<br>• الأثر المترتب على الفشل (درجتان)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_2', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_2">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• الفحوص الثلاثة التي يجريها المتصفح على الشهادة الرقمية أثناء المصافحة:
+  1. التحقق من صلاحية الشهادة زمنياً (أنها سارية المفعول وغير منتهية التاريخ).
+  2. التحقق من وجود سلسلة الثقة (Trust Chain) واتصالها بجهة/سلطة شهادات معتمدة يعتمدها المتصفح.
+  3. التحقق من ملاءمة الشهادة لاسم الموقع والنطاق المطلوب الاتصال به.
+
+• ماذا يترتب إن فشل أحدها (مثل غياب سلسلة الثقة):
+  - يفشل المتصفح في تأكيد هوية الخادم، ويظهر للمستخدم تحذيراً أمنياً فورياً وصريحاً بأن الموقع مشبوه أو غير آمن، ويوقف المتصفح استكمال الاتصال وحظر تبادل البيانات لحماية المستخدم من انتحال الهوية، ما لم يتجاوز المستخدم ذلك على مسؤوليته.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 32 (جدول مراحل HTTPS - مرحلة 1)
+وص 33 (الشكل 2.1.1)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• آلية الاتفاق دون إرسال المفتاح (2.5 درجة)<br>• سبب وجوب إتمام الاتفاق قبل التشفير المتماثل (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_2', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_2">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• كيف يتفق المتصفح والخادم على مفتاح الجلسة دون إرسال المفتاح نفسه عبر الشبكة:
+  - أثناء مصافحة TLS، يتبادل الطرفان معاملات تبادل المفاتيح ويتفاوضان على أسرار مشتركة باستخدام آليات التشفير بالمفتاح العام، فيقوم كل طرف بـ «اشتقاق مفتاح الجلسة لديه داخلياً» دون الحاجة إلى إرسال المفتاح نفسه عبر الشبكة (مما يمنع المتصنتين من التقاطه).
+
+• لماذا يجب أن يتم هذا الاتفاق قبل بدء استخدام التشفير المتماثل:
+  - لأن التشفير المتماثل يعتمد جوهرياً على وجود «مفتاح سري مشترك ومطابق» لدى الطرفين لتشفير البيانات وفك تشفيرها؛ فإذا لم يتم الاتفاق الآمن على هذا المفتاح واشتقاقه أولاً، فلن يتمكن الطرفان من فك تشفير الرسائل المتبادلة أو حماية خصوصية وسرعة البيانات عند بدء تبادل المحتوى الفعلي.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 32 (مرحلة 2 و 3)
+وص 33 وص 35 (سؤال على نمط الامتحان)</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 3</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 32 (فقرة البداية وجدول المراحل) وص 34 وص 36 (تلميحات الأمان)</span>
+          </div>
+          <h4>السؤال المقالي 3: فحص الشهادات الرقمية والمواقع المنتحلة</h4>
+          <div class="essay-scenario">الموقف الهندسي: أبلغ مستخدم عن موقع تسوق إلكتروني مشبوه يقدم عروضاً وهمية، وعند فحص الموقع وُجد أن شريط العنوان يظهر علامة القفل ويحمل شهادة HTTPS صالحة صادرة لنطاق الموقع المشبوه نفسه. أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• تحليل سبب النجاح التقني (2.5 درجة)<br>• ما تثبته الشهادة وما لا تضمنه (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_3', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_3">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• سبب نجاح فحص الشهادة الرقمية تقنياً في المتصفح:
+  - لأن المحتال اشترى النطاق المشبوه وسجل له شهادة رقمية صالحة ومطابقة لنطاقه المسجل من جهة إصدار شهادات معتمدة، فالمتصفح وجد الشروط التقنية مستوفاة بالكامل (شهادة سارية، تطابق النطاق، وسلسلة ثقة سليمة).
+
+• ما تثبته الشهادة وما لا تضمنه وفق كتاب المدرسة:
+  - ما تثبته: تثبت فقط هوية الخادم تقنياً وارتباطه باسم النطاق الذي يتصل به المتصفح، وتضمن تشفير الاتصال.
+  - ما لا تضمنه: ينص كتاب المدرسة (ص 32) حرفياً على أنها: «لا تعني أن محتوى الموقع موثوق أو أن الحماية مطلقة»؛ فالشهادة لا تضمن نزاهة صاحب الموقع، ولا تضمن شرعية تجارته، ولا تكشف نوايا الاحتيال.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 32 (الفقرة التمهيدية الأولى)
+وص 34 (جدول تركيبات تقنيات الأمان)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• فحوص المتصفح التي نجحت (درجتان)<br>• ما لا يستطيع المتصفح التحقق منه أصلاً (درجة ونصف)<br>• تقنية تقلل أثر سرقة كلمة المرور (درجة ونصف)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_3', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_3">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• فحوص المتصفح التي نجحت في هذه الحالة:
+  - نجحت كافة الفحوص الآلية الثلاثة: (1) صلاحية الشهادة زمنياً، (2) اتصال الشهادة بسلسلة ثقة معتمدة، (3) مطابقة الشهادة لاسم النطاق المكتوب في المتصفح.
+
+• ما لا يستطيع المتصفح التحقق منه أصلاً:
+  - لا يستطيع المتصفح التحقق من مصداقية النشاط التجاري، أو نزاهة البائع، أو كونه موقعاً احتيالياً يهدف لسرقة أموال المشترين بصفقات وهمية.
+
+• تقنية من تقنيات الوحدة تقلل أثر إدخال كلمة المرور في موقع كهذا:
+  - تقنية «المصادقة الثنائية (2FA)» على الحساب الأصلي؛ فحتى لو سرق المحتال كلمة المرور، فلن يتمكن من الدخول إلى حساب العميل الحقيقي لأنه يفتقر إلى العامل الثاني المستقل (رمز SMS أو تطبيق المصادقة أو البصمة).</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 32 وص 33 وص 34</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 4</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 34 (جدول تقنيات الأمان والمصطلحات الأساسية) وص 37 (المصطلحات وتمارين الفهم)</span>
+          </div>
+          <h4>السؤال المقالي 4: التوقيع الرقمي ومبدأ عدم التنصل في المعاملات المالية</h4>
+          <div class="essay-scenario">الموقف الهندسي: ترسل شركة تحويلات مالية ضخمة عبر الإنترنت، وطلب المستشار القانوني تطبيق تقنية تمنع المدير المالي من إنكار توقيعه على أوامر التحويل، كما تكشف أي تلاعب يطرأ على المبالغ أثناء النقل. أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• تحديد التقنية (درجة)<br>• ما تحققه: كشف التلاعب وعدم التنصل (درجتان)<br>• ما لا توفره: سرية المحتوى (درجتان)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_4', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_4">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• تحديد التقنية المطلوبة:
+  - تقنية «التوقيع الرقمي (Digital Signature)».
+
+• ما تحققه التقنية وفق كتاب المدرسة:
+  1. كشف التلاعب (سلامة البيانات): يكتشف التوقيع أي تغيير أو تعديل يطرأ على محتوى المعاملة المالية أثناء النقل.
+  2. دعم عدم التنصل: يوفر دليلاً قاطعاً يدعم عدم التنصل (Non-repudiation)؛ فلا يمكن للمدير المالي إنكار توقيعه أو إنكار صدور أمر التحويل المالي عنه.
+
+• ما لا توفره التقنية:
+  - لا يوفر التوقيع الرقمي «سرية أو خصوصية المحتوى»؛ فإذا أُرسلت الوثيقة موقعة فقط دون تشفير، يستطيع أي طرف ثالث اعتراضها وقراءة محتواها وأرقام الحسابات بحرية، ولتحقيق السرية يجب دمج التشفير مع التوقيع.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 34 (بند التوقيع الرقمي)
+وص 37 (مصطلحات أساسية: التوقيع الرقمي)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• حماية الاتصال ببروتوكول TLS (2.5 درجة)<br>• حماية الوثيقة بالتوقيع الرقمي وإثبات عدم التنصل (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_4', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_4">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• الفرق الجوهري في مسألة إثبات «عدم التنصل»:
+  1. حماية الاتصال ببروتوكول TLS: يؤمن «قناة الاتصال وجلسة النقل فقط» بين المتصفح والخادم، ويمنع التنصت والتعديل اللحظي أثناء السريان عبر الشبكة؛ لكنها حماية مؤقتة تنتهي فور إغلاق الجلسة، ولا تثبت هوية الشخص المحدد داخل الشركة الذي صاغ المعاملة ولا توفر دليلاً يدعم عدم التنصل للوثيقة المنفصلة.
+  2. حماية الوثيقة بالتوقيع الرقمي: يرتبط التوقيع «بالوثيقة والبيانات ذاتها بشكل دائم» بمفتاح خاص لا يملكه إلا المدير المالي، مما يوفر دليلاً غير قابل للإنكار أمام القضاء والمدققين يثبت أن المدير المالي هو من وقّع الوثيقة بعينها حتى بعد انتهاء الاتصال ونقل الملف وتخزينه.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 32 وص 34 وص 37</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 5</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 33 (مصطلحات أساسية وبند 2) وص 35 (سؤال تدرب والحل بند د)</span>
+          </div>
+          <h4>السؤال المقالي 5: تحليل الفرق بين المصادقة بخطوتين والمصادقة متعددة العوامل</h4>
+          <div class="essay-scenario">الموقف الهندسي: في نظام تسجيل دخول موظفي إحدى الشركات، يُطلب من الموظف إدخال كلمة المرور، ثم يُطلب منه في شاشة تالية الإجابة عن سؤال الأمان السري (مثل اسم المدينة المفضلة). زعم مدير تكنولوجيا المعلومات أن هذا النظام يطبق «مصادقة متعددة العوامل (MFA)». أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• نقد زعم المدير وفق فئات العوامل (3 درجات)<br>• التصنيف الدقيق للنظام (درجتان)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_5', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_5">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• نقد زعم مدير تكنولوجيا المعلومات تقنياً استناداً لكتاب المدرسة:
+  - زعم المدير خاطئ تماماً؛ لأن كتاب المدرسة (ص 33) يفرّق بدقة بين تكرار الخطوات وتعدد العوامل؛ فالمصادقة متعددة العوامل (MFA) تشترط نصياً: «استخدام عاملين أو أكثر من فئات مختلفة، مثل المعرفة والحيازة والسمات الحيوية».
+  - في هذا النظام: كلمة المرور هي (شيء تعرفه = فئة المعرفة)، والسؤال السري هو أيضاً (شيء تعرفه = فئة المعرفة)؛ وبالتالي لم تُستخدم فئات مختلفة.
+
+• التصنيف الدقيق لهذا النظام:
+  - يُصنف وفق نص كتاب المدرسة (ص 35 حل بند د) بأنه: «مصادقة متعددة الخطوات باستخدام العامل نفسه (عامل المعرفة)»، أو مصادقة أحادية العامل بخطوتين، ولا يُعد مصادقة ثنائية (2FA) ولا متعددة العوامل (MFA).</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 33 (مصطلحات أساسية: المصادقة الثنائية والمتعددة)
+وص 35 (الحل بند د)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• الأثر عند تسرب قاعدة البيانات (2.5 درجة)<br>• التعديل البسيط لتحويله لـ 2FA حقيقية (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_5', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_5">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• ماذا يحدث لو تسربت قاعدة بيانات كلمات المرور والأسئلة السرية:
+  - تنهار الحماية بالكامل؛ حيث يستطيع المهاجم الدخول فوراً وانتحال شخصية أي موظف؛ لأن كلا العاملين من فئة المعرفة ومخزنان معاً في نفس قاعدة البيانات المتسربة، فلا يمنع المهاجم أي عائق مستقل.
+
+• اقتراح تعديل بسيط يحول النظام لمصادقة ثنائية (2FA) حقيقية:
+  - استبدال السؤال السري بعامل مستقل ينتمي لفئة أخرى، مثل:
+    1. فئة «الحيازة»: طلب رمز لمرة واحدة (OTP) يُرسل عبر SMS لهاتف الموظف، أو يُولَّد عبر تطبيق مصادقة على جهازه، أو استخدام بطاقة ذكية.
+    2. فئة «السمات الحيوية»: طلب بصمة إصبع أو التعرف على الوجه.
+  - وبذلك يتحقق شرط الجمع بين فئتين مختلفتين (المعرفة + الحيازة أو المعرفة + السمات الحيوية).</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 33 و 35</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 6</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 32 وص 34 (بند 3: تركيبات تقنيات الأمان وتكاملها في رحلة الشراء) وص 36</span>
+          </div>
+          <h4>السؤال المقالي 6: تكامل تقنيات الأمان في رحلة الشراء الإلكتروني ومحدوديتها</h4>
+          <div class="essay-scenario">الموقف الهندسي: دخل عميل متجراً إلكترونياً عبر HTTPS، وتحقق متصفحه من الشهادة، ثم سجّل دخوله بكلمة مرور ورمز لمرة واحدة، وأرسل طلب الشراء. وفي الوقت نفسه أنشأ محتال موقعاً مزيفاً يشبه اسم المتجر ويحمل شهادة صالحة لنطاقه. أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• الخطوات الأربع: التقنية والتهديد المقابل لكل خطوة (1.25 درجة لكل خطوة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_6', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_6">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• التقنية الأمنية المسؤولة والتهديد الذي تقلله في خطوات العميل الأربع (وفق ص 34):
+  1. بدء الاتصال (HTTPS): التقنية هي «التشفير (Encryption)»؛ التهديد: يمنع قراءة واعتراض محتوى الاتصال من قبل أطراف ثالثة (التنصت).
+  2. التحقق من الخادم: التقنية هي «الشهادة الرقمية (Digital Certificate)»؛ التهديد: التحقق من هوية الخادم واسم النطاق لتقليل مخاطر الاتصال بخوادم غير موثوقة.
+  3. تسجيل الدخول: التقنية هي «المصادقة الثنائية (2FA)»؛ التهديد: يقلل احتمال الدخول غير المصرح به باستخدام كلمات المرور المسروقة.
+  4. إرسال طلب الشراء: التقنية هي «بروتوكول TLS / والتوقيع الرقمي (عندما يتطلب النظام ذلك)»؛ التهديد: حماية سرية وسلامة البيانات أثناء النقل ومنع التلاعب وإثبات صدور الطلب (عدم التنصل).</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 34 (بند 2: رحلة الشراء عبر التسوق الإلكتروني)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• خطوات الأمان التي تنجح تقنياً (درجة ونصف)<br>• التهديد الذي سيبقى قائماً (درجة ونصف)<br>• لماذا لا يعد القفل ضماناً مطلقاً (درجتان)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_6', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_6">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• لو دخل عميل آخر إلى موقع المحتال:
+  - خطوات الأمان التي ستنجح تقنياً: سينجح اتصال HTTPS وتنجح مصافحة TLS، وسيقبل المتصفح الشهادة الرقمية الصادرة لنطاق المحتال، وسيظهر رمز القفل الأخضر في المتصفح، وسيُشفَّر الاتصال بنجاح!
+  - التهديد الذي سيبقى قائماً: تهديد «الاحتيال والنصب وسرقة الأموال والبيانات»؛ فالعميل يرسل بياناته وأمواله لمحتال ينتحل هوية المتجر الأصلي.
+  - لماذا لا يُعد وجود القفل ضماناً مطلقاً للأمان: لأن كتاب المدرسة ينص صراحة (ص 32) على أن: «هذه الوسائل تقلل المخاطر، لكنها لا تعني أن محتوى الموقع موثوق أو أن الحماية مطلقة»؛ فالقفل يثبت فقط أن الاتصال مشفر وأن الشهادة تخص النطاق المكتوب، ولا يقيس نزاهة البائع أو أمانته التجارية.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 32 و 34 و 36</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 7</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 32 (مراحل HTTPS) وص 33 (الشكل 2.1.1) وص 35 (سؤال على نمط الامتحان)</span>
+          </div>
+          <h4>السؤال المقالي 7: المفاضلة الحسابية بين خوارزميات التشفير لنقل البيانات الضخمة</h4>
+          <div class="essay-scenario">الموقف الهندسي: اقترحت شركة نسخ احتياطي سحابي استخدام خوارزميات المفتاح العام لتشفير مئات الجيجابايت من بيانات النسخ الاحتياطي ونقلها عبر الشبكة، مبررة ذلك بأن المفتاح العام يوفر أماناً أعلى لمفاتيحه المنفصلة. أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• التقييم التقني للاقتراح (2.5 درجة)<br>• الأثر الحسابي والتشغيلي (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_7', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_7">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• التقييم التقني للاقتراح:
+  - الاقتراح غير عملي وغير ملائم هندسياً لنقل البيانات الضخمة، ويسبب فشلاً تشغيلياً ذريعاً للنظام السحابي.
+
+• الأثر الحسابي والتشغيلي المترتب على استخدام المفتاح العام وحده:
+  - خوارزميات التشفير بالمفتاح العام (غير المتماثل) تعتمد على معادلات رياضية معقدة للغاية وتستهلك طاقة معالجة هائلة (CPU-intensive)، مما يجعل تشفير ونقل مئات الجيجابايت بهذه الطريقة «بطيئاً جداً» وفق نص كتاب المدرسة (ص 35: «تبادل جميع البيانات باستخدام التشفير بالمفتاح العام سيكون بطيئاً»)، فيؤدي إلى بطء الاتصال وتأخير النسخ الاحتياطي واستهلاك مفرط لموارد الخوادم والشبكة.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 32 و 33
+وص 35 (سؤال على نمط الامتحان: الأمان والكفاءة)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• مرحلة المصافحة والتفاوض (2.5 درجة)<br>• مرحلة تبادل البيانات الضخمة (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_7', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_7">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• الحل المعماري الهجين المعتمد في أنظمة التشفير الحديثة (مثل TLS):
+  - يدمج الحل الهجين بين مزايا النوعين في مرحلتين متتاليتين تحققان الأمان والكفاءة معاً (وفق ص 32 و 33 و 35):
+  1. مرحلة المصافحة (Handshake): يُستخدم «التشفير بالمفتاح العام (غير المتماثل)» في البداية فقط للمصادقة بالشهادات والاتفاق الآمن على أسرار مشتركة تُشتق منها مفاتيح الجلسة (لتحقيق الأمان ومشاركة المفتاح بأمان دون إرساله).
+  2. مرحلة تبادل البيانات (Data Transfer): بمجرد إنشاء مفاتيح الجلسة، ينتقل النظام فوراً لاستخدام «التشفير المتماثل» لتشفير كميات البيانات الضخمة (لأنه سريع جداً وخفيف حسابياً ويحمي البيانات بكفاءة وسرعة فائقة).</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 32 وص 33 وص 35</span>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <!-- STATION: الدرس 2-2: تصميم أمان الشبكات -->
+    <section class="lesson-station" id="station-2-2">
+      <div class="station-header">
+        <div class="station-title-group">
+          <h2>الدرس 2-2: تصميم أمان الشبكات</h2>
+          <p>قوة أمان الشبكات تأتي من تكديس الإجراءات في طبقات متعددة (الدفاع في العمق) وتطبيق نهج انعدام الثقة (Zero Trust) بدلاً من الاعتماد على جدار خارجي وحيد.</p>
+        </div>
+        <span class="station-badge">⏱️ 18 دقيقة (18:00 - 36:00)</span>
+      </div>
+
+      <!-- CRASH BRIEFING -->
+      <div class="crash-box">
+        <div class="crash-header">
+          <span>🧠 كبسولة الشرح المركز — أهم نقاط وأفكار الدرس 2-2: تصميم أمان الشبكات</span>
+          <span style="font-size:0.8rem; font-weight:600; color:var(--ink-muted);">اشرح هذه النقاط أولاً قبل الانتقال للأسئلة</span>
+        </div>
+        <div class="concepts-grid">
+    
+          <div class="concept-card">
+            <div>
+              <div class="concept-title-box">
+                <span class="icon">🧱</span>
+                <h4>1. جدران الحماية (Firewalls) ومواضعها الثلاثة الحتمية</h4>
+              </div>
+              <span class="concept-badge">📖 كتاب المدرسة ص 39</span>
+              <div class="concept-items">
+        
+                <div class="concept-subitem">
+                  <strong>تعريف جدار الحماية:</strong><br>
+                  نظام أمني أو برنامج يراقب حركة مرور الشبكة ويسمح بها أو يحظرها وفقاً لقواعد أمنية محددة سلفاً.
+                </div>
+            
+                <div class="concept-subitem">
+                  <strong>المواضع الثلاثة المعتمدة في تصميم الشبكة:</strong><br>
+                  1. <strong>عند حدود الشبكة (Network Perimeter):</strong> يوضع بين الشبكة الداخلية الموثوقة والإنترنت الخارجي لصد هجمات المتسللين وتصفية حزم البيانات الواردة.<br>2. <strong>بين أجزاء الشبكة الداخلية (Internal Segmentation):</strong> يوضع بين أقسام المؤسسة (مثل بين قسم المبيعات وقسم المالية وقواعد البيانات) لعزل الأقسام ومنع الحركة العرضية للهجوم عند اختراق جهاز داخلي.<br>3. <strong>على جهاز مضيف / جدار حماية شخصي (Host-based):</strong> برنامج يُثبت على أجهزة المستخدمين لحمايتها أثناء الاتصال بشبكات خارجية غير موثوقة (كالمقاهي والمطارات).
+                </div>
+            
+              </div>
+            </div>
+            <div class="concept-trap">
+              ⚠️ <strong>فخ الامتحان المتكرر:</strong> جدار الحماية الخارجي لا يكفي بمفرده؛ لأنه لا يمنع التهديدات القادمة من الداخل (كالموظف الفضولي أو فلاشة ملغومة)، ولذلك نحتاج جدراناً داخلية بين الأقسام وجدراناً شخصية على الأجهزة.
+            </div>
+          </div>
+        
+          <div class="concept-card">
+            <div>
+              <div class="concept-title-box">
+                <span class="icon">🌐</span>
+                <h4>2. الشبكة الافتراضية الخاصة (VPN) والمنطقة المعزولة (DMZ)</h4>
+              </div>
+              <span class="concept-badge">📖 كتاب المدرسة ص 39 و 40 و 42</span>
+              <div class="concept-items">
+        
+                <div class="concept-subitem">
+                  <strong>الشبكة الافتراضية الخاصة (VPN) ووظائفها وحدودها:</strong><br>
+                  اتصال منطقي مشفر (نفق آمن) عبر شبكة عامة غير موثوقة (الإنترنت). استخداماها: (1) عمل الموظفين عن بُعد بأمان، (2) ربط فروع المؤسسة المتباعدة جغرافياً.<br><em>حدود الـ VPN:</em> تحمي <strong>مسار الاتصال فقط</strong> من التنصت، ولكنها <strong>لا تحمي الجهاز الطرفي من الفيروسات</strong> إذا قام المستخدم بتنزيل ملف ضار بنفسه!
+                </div>
+            
+                <div class="concept-subitem">
+                  <strong>المنطقة المعزولة (DMZ - Demilitarized Zone):</strong><br>
+                  منطقة شبكية شبه موثوقة تقع بين الإنترنت والشبكة الداخلية، تُوضع فيها الخوادم الموجهة للجمهور (مثل خادم الويب وخادم البريد).<br><em>القاعدة التصميمية:</em> خادم الويب في الـ DMZ، بينما خادم قاعدة البيانات في الشبكة الداخلية المحمية. إذا اختُرق خادم الويب، يظل الهجوم محصوراً بالـ DMZ ويُمنع الوصول المباشر لقاعدة البيانات.
+                </div>
+            
+              </div>
+            </div>
+            <div class="concept-trap">
+              ⚠️ <strong>فخ الامتحان المتكرر:</strong> لا يجوز وضع خادم قاعدة البيانات الحساس داخل منطقة الـ DMZ إطلاقاً! قاعدة البيانات يجب أن تبقى في الشبكة الداخلية العميقة، وخادم الويب هو فقط الذي يستعلم منها.
+            </div>
+          </div>
+        
+          <div class="concept-card">
+            <div>
+              <div class="concept-title-box">
+                <span class="icon">🏰</span>
+                <h4>3. الدفاع في العمق (Defense in Depth) ونهج انعدام الثقة (Zero Trust)</h4>
+              </div>
+              <span class="concept-badge">📖 كتاب المدرسة ص 40 و 41</span>
+              <div class="concept-items">
+        
+                <div class="concept-subitem">
+                  <strong>استراتيجية الدفاع في العمق (ص 40):</strong><br>
+                  تكديس عدة طبقات حماية مستقلة ومتكاملة؛ إذا تعطلت طبقة أو تم اختراقها، استمرت الطبقات الأخرى في حماية النظام.<br>• <strong>طبقاتها الأربعة:</strong> (1) مدخل الشبكة: جدار الحماية الخارجي، (2) مسار الاتصال: الـ VPN، (3) تموضع الخوادم العامة: الـ DMZ، (4) الأجهزة الطرفية: برامج مكافحة الفيروسات، الجدار الشخصي، والتحديث الدوري.
+                </div>
+            
+                <div class="concept-subitem">
+                  <strong>سقوط المحيط التقليدي ونهج انعدام الثقة (Zero Trust) (ص 41):</strong><br>
+                  الافتراض القديم بأن 'الداخل آمن والخارج خطر' سقط بسبب السحابة والعمل عن بُعد والتهديدات الداخلية.<br><strong>مبدأ انعدام الثقة:</strong> «لا تثق بأحد تلقائياً، وتحقق باستمرار». لا تُمنح الثقة لأي جهاز أو مستخدم لمجرد اتصاله بالشبكة، بل يُفحص <em>الهوية والصلاحيات وسياق الطلب (الجهاز، الموقع، الوقت)</em> عند كل طلب وصول فردي.
+                </div>
+            
+              </div>
+            </div>
+            <div class="concept-trap">
+              ⚠️ <strong>فخ الامتحان المتكرر:</strong> الاتصال عبر VPN لا يعني منح المستخدم ثقة مطلقة داخل الشبكة وفق مبدأ Zero Trust؛ بل يجب فحص صلاحياته وسياق كل ملف يطلبه بشكل مستقل ومستمر.
+            </div>
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="part-divider">
+        <h3><span>📝 الجزء الأول: أسئلة الاختيار من متعدد في بنك الأسئلة المعتمد (10 أسئلة)</span></h3>
+        <span class="meta">ناقش الخيارات مع الطلاب ثم اكشف الإجابة والتعليل</span>
+      </div>
+      <div class="mcqs-accordion">
+    
+        <div class="mcq-item" id="mcq_card_11">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">في جدول قواعد جدار حماية لمؤسسة: (القاعدة 1: السماح بحركة الويب من الإنترنت للخادم العام). (القاعدة 2: السماح بالوصول المباشر من الإنترنت لقاعدة البيانات الداخلية). (القاعدة 3: السماح لخادم الويب بطلب بيانات محددة من قاعدة البيانات). أي قاعدة تشكل ثغرة أمنية فادحة تناقض مبادئ أمان الشبكات بالكتاب؟</span>
+            <span class="mcq-num-badge">سؤال 11</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_11_a" onclick="selectOption('11', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">القاعدة (1) لأنها تسمح بدخول مستخدمي الإنترنت.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_11_b" onclick="selectOption('11', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">القاعدة (3) لأن خادم الويب لا يحتاج لقاعدة البيانات.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_11_c" onclick="selectOption('11', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">القاعدة (2) لأنها تعرض قاعدة البيانات الحساسة للاتصال الخارجي المباشر.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_11_d" onclick="selectOption('11', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">جميع القواعد متوافقة تماماً مع معايير الأمان ولا ثغرة بها.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('11', 'جـ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_11">
+            <strong>✅ الخيار الصحيح: [جـ]</strong> — القاعدة (2) لأنها تعرض قاعدة البيانات الحساسة للاتصال الخارجي المباشر.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 39: مثال جدار الحماية: «السماح بالوصول لخادم الويب، لكن رفض الوصول الخارجي المباشر لخادم قاعدة البيانات»؛ فالقاعدة 2 ثغرة خطيرة تهدد البيانات مباشرة.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_12">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">وضعت شركة خوادم البريد وخوادم الويب في «منطقة معزولة» (DMZ) مفصولة عن شبكتها المحلية؛ ما الفائدة الأمنية المباشرة لهذا التوزيع المعماري وفق كتاب المدرسة؟</span>
+            <span class="mcq-num-badge">سؤال 12</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_12_a" onclick="selectOption('12', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">زيادة سرعة تدفق البيانات بين أجهزة الموظفين وخوادم الإنترنت العامة.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_12_b" onclick="selectOption('12', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">منع الموظفين من تصفح المواقع الإخبارية والترفيهية أثناء ساعات العمل الرسمية.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_12_c" onclick="selectOption('12', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">إلغاء الحاجة لتثبيت برامج مكافحة الفيروسات على الأجهزة الطرفية للشبكة.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_12_d" onclick="selectOption('12', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">منع امتداد الضرر للشبكة المحلية الداخلية وقواعد البيانات في حال اختراق الخوادم العامة.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('12', 'د', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_12">
+            <strong>✅ الخيار الصحيح: [د]</strong> — منع امتداد الضرر للشبكة المحلية الداخلية وقواعد البيانات في حال اختراق الخوادم العامة.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 39 (بند 3: DMZ): «بتوفير منطقة معزولة، حتى إذا تعرض خادم عام لهجوم، يمكن منع وقوع الضرر بالشبكة الداخلية».</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_13">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">اتصل باحث بشبكة جامعته عبر شبكة افتراضية خاصة (VPN) أثناء تواجده في فندق، ثم حاول متصنت على شبكة الفندق التقاط حزم البيانات؛ كيف تحمي الـ VPN الباحث في هذا الموقف، وما الذي لا تستطيع منعه؟</span>
+            <span class="mcq-num-badge">سؤال 13</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_13_a" onclick="selectOption('13', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">تشفر مسار الاتصال بنفق يمنع التنصت، ولكنها لا تمنع إصابة جهازه بملف ضار قد يحمله بنفسه.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_13_b" onclick="selectOption('13', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">تفحص وتحذف الفيروسات تلقائياً من جهازه، ولكنها لا تستطيع إخفاء عنوانه المادي.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_13_c" onclick="selectOption('13', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">تمنع موقع الفندق من معرفة هويته، ولكنها تلغي صلاحيات دخوله على خوادم الجامعة.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_13_d" onclick="selectOption('13', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">تشفر حزم البيانات، وتمنع تلقائياً تحميل أي برمجيات أو تشغيل وسائط التخزين.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('13', 'أ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_13">
+            <strong>✅ الخيار الصحيح: [أ]</strong> — تشفر مسار الاتصال بنفق يمنع التنصت، ولكنها لا تمنع إصابة جهازه بملف ضار قد يحمله بنفسه.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 39 وص 40: الـ VPN تنشئ خطاً افتراضياً مشفراً (نفقاً) يقلل خطر التنصت على الشبكات العامة (الطبقة 2)، ولكنها لا تفحص محتوى الملفات ولا تحمي الأجهزة الطرفية من الفيروسات.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_14">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">نجح مهاجم في تجاوز جدار الحماية الخارجي لمؤسسة عبر استغلال ثغرة في تطبيق ويب؛ أي الطبقات التالية في نموذج «الدفاع في العمق» تشكل خطوط الدفاع اللاحقة التي تحد من أثر هذا الاختراق بالترتيب؟</span>
+            <span class="mcq-num-badge">سؤال 14</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_14_a" onclick="selectOption('14', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">طبقة مدخل الشبكة أولاً، تليها طبقة التوقيع الرقمي.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_14_b" onclick="selectOption('14', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">طبقة موضع الخوادم (عزل الـ DMZ) ثم طبقة الأجهزة الطرفية (مكافحة الفيروسات).</span>
+            </div>
+            <div class="mcq-option-box" id="opt_14_c" onclick="selectOption('14', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">طبقة جدار الحماية الشخصي أولاً، تليها طبقة كابلات التوصيل المادي.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_14_d" onclick="selectOption('14', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">طبقة مسار الاتصال (VPN) فقط لكونها تغني عن باقي طبقات الأمان الداخلية.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('14', 'ب', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_14">
+            <strong>✅ الخيار الصحيح: [ب]</strong> — طبقة موضع الخوادم (عزل الـ DMZ) ثم طبقة الأجهزة الطرفية (مكافحة الفيروسات).<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 40 (جدول طبقات الدفاع في العمق): الطبقات الأربع هي: 1. مدخل الشبكة، 2. مسار الاتصال، 3. موضع الخوادم (DMZ لمنع انتقال الهجوم للداخل)، 4. الأجهزة الطرفية (مكافحة الفيروسات وتحديث النظام).</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_15">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">لماذا أصبح مفهوم «المحيط الأمني التقليدي» (القائم على فرضية: الداخل آمن والخارج خطر) غير كافٍ لتأمين الشبكات الحديثة وفق نص كتاب المدرسة؟</span>
+            <span class="mcq-num-badge">سؤال 15</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_15_a" onclick="selectOption('15', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">لأن جدران الحماية الخارجية أصبحت غير قادرة على فحص حركة مرور حزم البيانات.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_15_b" onclick="selectOption('15', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">لأن تكلفة تركيب الألياف الضوئية أصبحت أعلى من تكلفة الخوادم السحابية.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_15_c" onclick="selectOption('15', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">لانتشار الخدمات السحابية والعمل عن بعد مما طمس الحدود الفاصلة بين الداخل والخارج.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_15_d" onclick="selectOption('15', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">لأن كافة أنظمة التشغيل الحديثة ألغت فكرة الشبكات المحلية والمنافذ السلكية.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('15', 'جـ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_15">
+            <strong>✅ الخيار الصحيح: [جـ]</strong> — لانتشار الخدمات السحابية والعمل عن بعد مما طمس الحدود الفاصلة بين الداخل والخارج.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 40-41 (بند 5): مع انتشار الخدمات السحابية والعمل عن بُعد، أصبحت الحدود بين «الداخل» و«الخارج» مطموسة، وأصبحت التصميمات التي تكتفي بحماية المحيط فقط غير كافية.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_16">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">موظف يجلس داخل مقر شركته ويستخدم حاسوباً مكتبياً متصلاً بالشبكة المحلية، وطلب فتح قاعدة بيانات العملاء؛ كيف يتعامل «نهج انعدام الثقة» (Zero Trust) مع طلبه مقارنة بالأمان التقليدي؟</span>
+            <span class="mcq-num-badge">سؤال 16</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_16_a" onclick="selectOption('16', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">يرفض طلبه نهائياً لأن نهج انعدام الثقة يحظر استخدام الحواسيب المكتبية بالمقر.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_16_b" onclick="selectOption('16', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">يمنحه صلاحية كاملة فورية دون فحص لأن تواجده المادي داخل المقر يثبت أمانه التام.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_16_c" onclick="selectOption('16', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">يكتفي بالتحقق من سلامة كابل الشبكة دون فحص حساب الموظف أو بيانات اعتماده.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_16_d" onclick="selectOption('16', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">لا يثق بالاتصال لكونه داخلياً، بل يتحقق من الهوية والصلاحيات وسياق الطلب عند كل وصول.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('16', 'د', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_16">
+            <strong>✅ الخيار الصحيح: [د]</strong> — لا يثق بالاتصال لكونه داخلياً، بل يتحقق من الهوية والصلاحيات وسياق الطلب عند كل وصول.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 40 (بند 5): مفهوم انعدام الثقة (Zero Trust): «مفهوم أمني يعني أن النظام لا يثق بأي اتصال، بما في ذلك الاتصالات القادمة من داخل شبكة المؤسسة، ويتحقق منها دائماً».</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_17">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">أرادت مؤسسة منع انتشار البرمجيات الضارة داخلياً بين أجهزة الموظفين في نفس الطابق إذا أصيب حاسوب أحدهم؛ ما التقنية الأنسب لتطبيقها على مستوى الحواسيب نفسها وفق الدفاع في العمق؟</span>
+            <span class="mcq-num-badge">سؤال 17</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_17_a" onclick="selectOption('17', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">جدار الحماية الشخصي / جدار حماية الجهاز المضيف وتحديث برامج مكافحة الفيروسات.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_17_b" onclick="selectOption('17', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">وضع المنطقة المعزولة (DMZ) على الحواسيب المحمولة لجميع الموظفين.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_17_c" onclick="selectOption('17', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">ربط كافة الحواسيب بشبكة افتراضية خاصة (VPN) متصلة بالإنترنت الخارجي فقط.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_17_d" onclick="selectOption('17', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">إلغاء جدار الحماية الخارجي لتسريع فحص الحزم داخل الشبكة المحلية.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('17', 'أ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_17">
+            <strong>✅ الخيار الصحيح: [أ]</strong> — جدار الحماية الشخصي / جدار حماية الجهاز المضيف وتحديث برامج مكافحة الفيروسات.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 39 وص 40: جدار الحماية قد يوجد على «جهاز مضيف» لحمايته، والطبقة الرابعة في الدفاع في العمق (الأجهزة الطرفية) تعتمد على برامج مكافحة الفيروسات وتحديث النظام على الأجهزة لمنع انتشار الضرر.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_18">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">بنك تجاري يمتلك مقراً رئيساً في القاهرة و10 فروع في محافظات مختلفة، ويريد ربط كافة الفروع لتبادل المعاملات اليومية بأمان عبر الإنترنت؛ ما التقنية المحددة بالكتاب لهذا الاستخدام؟</span>
+            <span class="mcq-num-badge">سؤال 18</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_18_a" onclick="selectOption('18', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">المنطقة المعزولة (DMZ) لحفظ فروع البنك داخل خوادم الويب العامة.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_18_b" onclick="selectOption('18', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">الشبكة الافتراضية الخاصة (VPN) تحت بند «ربط الفروع» عبر نفق مشفر بالإنترنت.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_18_c" onclick="selectOption('18', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">جدار الحماية الشخصي لمنع الموظفين من فتح أجهزة المقر الرئيسي.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_18_d" onclick="selectOption('18', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">التوقيع الرقمي لنقل البيانات بالسرعة القصوى وإلغاء التشفير.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('18', 'ب', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_18">
+            <strong>✅ الخيار الصحيح: [ب]</strong> — الشبكة الافتراضية الخاصة (VPN) تحت بند «ربط الفروع» عبر نفق مشفر بالإنترنت.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 39 (بند 2: استخدامات VPN): «2. ربط الفروع: ربط المكاتب في مواقع مختلفة بأمان عبر شبكة عامة مثل الإنترنت».</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_19">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">أدخل موظف ذاكرة فلاشية (USB) مصابة ببرمجية تجسس في حاسوبه المتصل بشبكة المؤسسة، فتمكنت البرمجية من العمل محلياً؛ لماذا عجزت جدران حماية الشبكة ونفق الـ VPN عن منع هذا الاختراق؟</span>
+            <span class="mcq-num-badge">سؤال 19</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_19_a" onclick="selectOption('19', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">لأن الـ VPN مخصصة فقط لتأمين شبكات الواي فاي الترفيهية خارج المقر.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_19_b" onclick="selectOption('19', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">لأن جدار الحماية الخارجي لا يعمل إلا في أوقات انقطاع الإنترنت عن المؤسسة.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_19_c" onclick="selectOption('19', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">لأن جدار الحماية والـ VPN يؤمنان مدخل ومسار الشبكة، بينما هذا التهديد استهدف الأجهزة الطرفية مباشرة.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_19_d" onclick="selectOption('19', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">لأن الذاكرة الفلاشية تستخدم تشفيراً غير متماثل يعطل بروتوكولات جدار الحماية.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('19', 'جـ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_19">
+            <strong>✅ الخيار الصحيح: [جـ]</strong> — لأن جدار الحماية والـ VPN يؤمنان مدخل ومسار الشبكة، بينما هذا التهديد استهدف الأجهزة الطرفية مباشرة.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 40 (جدول الدفاع في العمق): جدار الحماية يختص بمدخل الشبكة والـ VPN بمسار الاتصال؛ أما التهديدات المحلية من وسائط التخزين فتختص بها الطبقة 4 (الأجهزة الطرفية: مكافحة الفيروسات وتحديث النظام).</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_20">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">يطبق نهج انعدام الثقة (Zero Trust) مبدأ «الحد الأدنى من الصلاحيات» (Least Privilege)؛ كيف يقلل هذا المبدأ من الخطر السيبراني إذا تم اختراق حساب أحد موظفي خدمة العملاء؟</span>
+            <span class="mcq-num-badge">سؤال 20</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_20_a" onclick="selectOption('20', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">يتيح للمخترق الوصول لكافة خوادم الشبكة وقواعد بيانات الرواتب لكونه داخل المقر.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_20_b" onclick="selectOption('20', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">يحظر على الموظف المخترق استخدام لوحة المفاتيح والشاشة طوال فترة دوامه.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_20_c" onclick="selectOption('20', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">يحول الحساب المخترق تلقائياً إلى خادم ويب عام داخل المنطقة المعزولة DMZ.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_20_d" onclick="selectOption('20', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">يقيد حركة المهاجم ويمنعه من الوصول للأنظمة الحساسة الأخرى لعدم امتلاك الحساب صلاحية لها.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('20', 'د', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_20">
+            <strong>✅ الخيار الصحيح: [د]</strong> — يقيد حركة المهاجم ويمنعه من الوصول للأنظمة الحساسة الأخرى لعدم امتلاك الحساب صلاحية لها.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 40 و41: في نهج انعدام الثقة يتم فحص إذن الوصول لكل طلب، وتُمنح الصلاحيات بالحد الأدنى اللازم للعمل، مما يمنع المهاجم من التسلل لبقية الموارد الحساسة حال اختراق حساب محدد.</span>
+          </div>
+        </div>
+        
+      </div>
+    
+      <div class="part-divider">
+        <h3><span>✍️ الجزء الثاني: الأسئلة المقالية التطبيقية وهندسة الصياغة (7 أسئلة)</span></h3>
+        <span class="meta">سلم 10 درجات (5 للفرع أ + 5 للفرع ب)</span>
+      </div>
+      <div class="essays-list">
+    
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 8</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 39 (بند 3: المنطقة المعزولة DMZ) وص 40 (الشكل 2.2.1) وص 43 (تلميح)</span>
+          </div>
+          <h4>السؤال المقالي 8: إعادة هيكلة شبكة المؤسسة وتوزيع خوادم الـ DMZ</h4>
+          <div class="essay-scenario">الموقف الهندسي: قامت مؤسسة بتوصيل شبكتها بالإنترنت واضعة خادم الويب العام، وخادم البريد، وخادم قواعد البيانات المصرفية السرية في نفس الموزع (Switch) خلف جدار حماية خارجي وحيد. أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• تحديد الخطر الأمني الجوهري (2.5 درجة)<br>• الحل المعماري القياسي (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_8', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_8">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• الخطر الأمني الجوهري لهذا التصميم:
+  - عند تعرض خادم الويب العام للاختراق، يحصل المهاجم فوراً على وصول مباشر وغير معزول إلى الشبكة الداخلية وإلى خادم قواعد البيانات المصرفية السرية وخادم البريد؛ لأنها جميعاً في النطاق نفسه؛ مما يؤدي إلى انهيار أمان المؤسسة وسرقة البيانات المصرفية فور سقوط أول دفاع (ص 39 وص 40).
+
+• الحل المعماري القياسي وفق كتاب المدرسة:
+  - تطبيق هيكلية «المنطقة المعزولة (DMZ – Demilitarized Zone)» بفصل الخوادم المواجهة للجمهور والمعرضة للإنترنت عن الشبكة الداخلية (ص 39 بند 3).</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 39 (بند 3: المنطقة المعزولة)
+وص 40 (الشكل 2.2.1 تكوين شبكة DMZ)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• الخوادم داخل الـ DMZ (درجتان)<br>• الخوادم داخل الشبكة الداخلية (درجتان)<br>• الترتيب الأمني والفصل (درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_8', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_8">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• توزيع الخوادم بعد إعادة الهيكلة الصحيحة:
+  1. داخل المنطقة المعزولة (DMZ): توضع الخوادم المواجهة للجمهور والمعرضة للإنترنت، وهي: (خادم الويب + خادم البريد الإلكتروني).
+  2. داخل الشبكة الداخلية المحمية: يوضع (خادم قواعد البيانات المصرفية السرية) وأجهزة حواسيب الموظفين.
+  3. الترتيب الأمني لجدران الحماية: يفصل جدار حماية بين الإنترنت ومنطقة DMZ، ويفصل جدار حماية آخر بين منطقة DMZ والشبكة الداخلية؛ بحيث إذا اخترق خادم الويب، تظل الشبكة الداخلية وقاعدة البيانات المصرفية محمية ومعزولة ولا يصل المهاجم إليها مباشرة (ص 40 الشكل 2.2.1).</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 39 وص 40 (الشكل 2.2.1)</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 9</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 39 (بند 2: الشبكة الافتراضية الخاصة VPN) وص 40 (جدول الدفاع في العمق) وص 42</span>
+          </div>
+          <h4>السؤال المقالي 9: تأمين العمل عن بعد عبر شبكات الواي فاي العامة بنفق VPN</h4>
+          <div class="essay-scenario">الموقف الهندسي: يسافر مستشار مالي للشركة ويعمل بشكل متكرر من مقاهٍ ومطارات مستخدماً شبكات Wi-Fi عامة ومفتوحة للاتصال بالملفات السرية للشركة. أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• شرح آلية الحماية عبر الواي فاي (2.5 درجة)<br>• تقنية العمل المستخدمة (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_9', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_9">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• كيف تحمي الشبكة الافتراضية الخاصة (VPN) بيانات المستشار أثناء اتصاله بالواي فاي العام:
+  - تنشئ شبكة منطقية خاصة عبر الشبكة العامة المفتوحة؛ ونظراً لأن محتوى الاتصال يُشفَّر بالكامل، فإنها تمنع المتصنتين والمهاجمين على شبكة Wi-Fi العامة من التقاط حزم البيانات أو قراءة الملفات السرية، مما يقلل مخاطر التنصت حتى عند استخدام شبكات Wi-Fi عامة وغير موثوقة (ص 39).
+
+• تقنية العمل المستخدمة:
+  - تعتمد على «التشفير (Encryption) وتقنيات النفق (Tunneling)» لحماية البيانات وتأمين مسار الاتصال بين جهاز المستشار وشبكة الشركة (ص 39 بند 2(1)).</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 39 (بند 2: VPN والاستخدامات الرئيسية)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• الحكم على المقولة (درجة)<br>• المناقشة في ضوء الدفاع في العمق وتحديد وظيفة كل طبقة (4 درجات)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_9', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_9">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• الحكم على المقولة: المقولة خاطئة وغير صحيحة هندسياً.
+
+• المناقشة في ضوء نموذج «الدفاع في العمق (Defense in Depth)»:
+  - يوضح كتاب المدرسة (ص 40) أن الدفاع في العمق يتطلب الجمع بين طبقات متعددة؛ فالشبكة الافتراضية الخاصة (VPN) تحمي فقط الطبقة 2: «مسار الاتصال» بتشفير البيانات المنقولة.
+  - لكن الـ VPN لا تحمي الطبقة 4: «الأجهزة الطرفية»؛ فإذا قام الموظف بتنزيل ملف مصاب بفيروس، أو زار رابطاً ضاراً، أو اتصل بوحدة تخزين ملوثة، فإن نفق الـ VPN سينقل الملف دون أن يفحصه من الفيروسات.
+  - لذلك لا تغني وسيلة حماية عن أخرى، ويظل تثبيت برنامج مكافحة الفيروسات وتحديث نظام التشغيل أمراً إلزامياً لحماية الجهاز نفسه من البرمجيات الخبيثة.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 40 (جدول الدفاع في العمق)
+وص 42 (تدرب 2(1))</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 10</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 40 (بند 4: الدفاع في العمق Defense in Depth وجدول الطبقات) وص 42 (سؤال نمط الامتحان)</span>
+          </div>
+          <h4>السؤال المقالي 10: مراجعة طبقات نموذج الدفاع في العمق الأربعة بمستشفى</h4>
+          <div class="essay-scenario">الموقف الهندسي: أجرى فريق تدقيق أمني مراجعة لشبكة مستشفى رقمي، فوجد أن المستشفى يعتمد على جدار حماية خارجي قوي جداً، لكنه أهمل عزل الخوادم، ولم يوفر وسيلة اتصال مشفرة للأطباء المتصلين من منازلهم، ولم يثبت مضادات فيروسات على محطات التمريض. أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• توزيع الإجراءات الأربعة على الطبقات وتحديد أهدافها (1.25 درجة لكل طبقة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_10', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_10">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• توزيع الإجراءات على طبقات الدفاع في العمق الأربعة وأهدافها (ص 40):
+  1. الطبقة 1 (مدخل الشبكة): استخدام «جدار الحماية (Firewall)»؛ والهدف: منع الاتصال غير المصرح به عند حدود الشبكة ومراقبة حركة المرور وفق قواعد أمنية.
+  2. الطبقة 2 (مسار الاتصال): استخدام «الشبكة الافتراضية الخاصة (VPN)»؛ والهدف: تشفير الاتصال وحماية سرية البيانات المنقولة للأطباء عن بُعد.
+  3. الطبقة 3 (وضع الخوادم): استخدام «المنطقة المعزولة (DMZ)»؛ والهدف: فصل الخوادم المواجهة للجمهور عن الشبكة الداخلية للحد من وصول الهجوم للملفات الحساسة.
+  4. الطبقة 4 (الأجهزة الطرفية): استخدام «برنامج مكافحة الفيروسات وتحديث النظام»؛ والهدف: حماية محطات التمريض والأجهزة من البرمجيات الخبيثة وسد الثغرات.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 40 (جدول طبقات الدفاع في العمق)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• سبب عدم كفاية الجدار الخارجي عند الإصابة بملف خارجي USB (3 درجات)<br>• مبدأ تكديس الإجراءات عند فشل دفاع واحد (درجتان)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_10', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_10">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• لماذا يُعد الاعتماد على جدار الحماية الخارجي وحده غير كافٍ:
+  - لأن جدار الحماية الخارجي يحمي فقط «حدود الشبكة الخارجية» ضد التهديدات الواردة عبر كابلات الإنترنت، بينما الملف الضار المنقول بوسيط تخزين خارجي (USB) دخل فيزيائياً من «داخل المؤسسة» وتجاوز مدخل الشبكة وجدار الحماية الخارجي تماماً دون المرور به!
+  - عند غياب حماية الأجهزة الطرفية (مكافحة الفيروسات) وغياب العزل الداخلي، سينتشر الفيروس في شبكة المستشفى بالكامل دون أدنى مقاومة، مما يؤكد المبدأ الجوهري في كتاب المدرسة (ص 39 وص 40): «لا تكفي وسيلة حماية واحدة؛ فإذا فشلت، قد تتعرض موارد أخرى للخطر، ولذلك يُستخدم تكديس الإجراءات (الدفاع في العمق) لتقليل احتمال الاختراق والحد من أثره».</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 39 و 40
+وص 42 (سؤال على نمط الامتحان)</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 11</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 40 (بند 5: مفهوم نهج انعدام الثقة) وص 41 (الشكل 2.2.2 المقارنة بين النماذج) وص 43</span>
+          </div>
+          <h4>السؤال المقالي 11: الانتقال من الأمان المحيطي التقليدي إلى نهج انعدام الثقة (Zero Trust)</h4>
+          <div class="essay-scenario">الموقف الهندسي: صممت شركة تأمين شبكتها قبل عشر سنوات وفق مفهوم المحيط الأمني التقليدي، ومع تحول الشركة لاستخدام خوادم سحابية وسماحها بالعمل الهجين للموظفين، قررت الانتقال لتطبيق «نهج انعدام الثقة». أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• فرضية الأمان المحيطي التقليدي (2.5 درجة)<br>• مبدأ نهج انعدام الثقة Zero Trust (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_11', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_11">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• المقارنة بين الفرضية الأساسية للأمان التقليدي ومبدأ نهج انعدام الثقة (وفق ص 40 وص 41):
+  1. الأمان المحيطي التقليدي: صُمم حول حماية المحيط الأمني، بناءً على فرضية أن: «داخل شبكة المؤسسة آمن، وخارجها خطر»؛ حيث تُمنح الثقة تلقائياً لأي مستخدم أو جهاز بمجرد وجوده داخل الشبكة المادية خلف جدار الحماية.
+  2. نهج انعدام الثقة (Zero Trust): نهج أمني حديث ينص على: «عدم منح الثقة تلقائياً لمستخدم أو جهاز لمجرد وجوده داخل الشبكة أو ملكيته للمؤسسة»، بل يشترط التحقق الصارم من كل عملية وصول وفحص الهوية والصلاحيات والسياق عند كل طلب.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 40 (بند 5) وص 41 (الشكل 2.2.2 والمصطلحات الأساسية)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• تعامل الأمان التقليدي مع الطلب (درجة ونصف)<br>• تعامل نهج انعدام الثقة مع الطلب (درجة ونصف)<br>• أيهما يتوافق مع واقع السحابة والعمل عن بعد ولماذا (درجتان)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_11', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_11">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• كيف يتعامل مع طلب موظف العمل الهجين كل من النموذجين:
+  - الأمان التقليدي: يعتبر الموظف بعد نجاح دخوله الأولي شخصاً موثوقاً في «الداخل» فيمنحه وصولاً واسعاً، أو يعجز عن التحكم به لأن الخادم أصبح سحابياً خارج مقر الشركة.
+  - نهج انعدام الثقة: لا يمنحه ثقة تلقائية؛ بل يخضع «هذا الطلب بالذات» للفحص الفوري: يتحقق من هويته، وصلاحياته للوصول لهذا الملف الحساس تحديداً، وسياق الطلب (موقعه، حالة جهازه، وقت الطلب).
+
+• أيهما يتوافق مع واقع السحابة والعمل عن بُعد ولماذا:
+  - يتوافق «نهج انعدام الثقة»؛ لأن كتاب المدرسة ينص حرفياً (ص 41) على أنه: «مع انتشار الخدمات السحابية والعمل عن بُعد، أصبحت الحدود بين 'الداخل' و'الخارج' غير واضحة، وأصبح موقع المستخدم داخل الشبكة دليلاً أقل فاعلية على الثقة، فأصبحت التصاميم التي تحمي المحيط الأمني فقط غير كافية».</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 41 وص 43 (إجابة السؤال الرئيسي)</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 12</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 39 (بند 1: دور جدران الحماية ومواضع وجودها) وص 40</span>
+          </div>
+          <h4>السؤال المقالي 12: مواضع وضع جدار الحماية والفصل بين أقسام المؤسسة</h4>
+          <div class="essay-scenario">الموقف الهندسي: تمتلك شركة مقراً إدارياً كبيراً يضم أقسام التسويق والمبيعات والشؤون القانونية والموارد البشرية. اشتكى مدير الموارد البشرية من محاولات فضولية من موظفي المبيعات لفتح ملفات رواتب الموظفين الحساسة عبر الشبكة الداخلية. أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• الموضع المناسب والتعليل للحالة 1 (1.5 درجة)<br>• الموضع المناسب والتعليل للحالة 2 (1.75 درجة)<br>• الموضع المناسب والتعليل للحالة 3 (1.75 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_12', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_12">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• تحديد موضع جدار الحماية المناسب لكل حالة والتعليل (وفق ص 39):
+  1. الحالة (1) [منع الإنترنت من الوصول للشبكة الداخلية]: الموضع: «عند حدود الشبكة»؛ التعليل: ليعمل كحاجز محيطي يراقب حركة المرور الواردة من الإنترنت ويمنع الوصول الخارجي غير المصرح به.
+  2. الحالة (2) [منع موظفي المبيعات من الوصول لخوادم الموارد البشرية]: الموضع: «بين أجزاء الشبكة (الفصل الشبكي الداخلي)»؛ التعليل: لعزل الأقسام الحساسة داخلياً عن باقي الشبكة المحلية ومنع التحرك الفضولي بين الأقسام.
+  3. الحالة (3) [حماية حاسوب موظف يتنقل بين شبكات مختلفة]: الموضع: «على الجهاز المضيف (Host-based)»؛ التعليل: لحماية الجهاز وتأمينه ذاتياً وفق قواعد خاصة أينما تنقل واتصل بشبكات خارجية غير موثوقة.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 39 (بند 1: دور جدران الحماية)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• قاعدة المنع (2.5 درجة)<br>• قاعدة السماح (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_12', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_12">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• كتابة قاعدتي جدار الحماية لتحقيق الفصل المطلوب في الحالة (2):
+  1. قاعدة المنع (Deny Rule):
+     «منع (Deny / Block) كافة حزم البيانات وحركة المرور الصادرة من نطاق شبكة قسم المبيعات المتجهة إلى خوادم شبكة قسم الموارد البشرية (خادم الرواتب)».
+  2. قاعدة السماح (Allow Rule):
+     «السماح (Allow) بحركة المرور الصادرة من أجهزة موظفي قسم الموارد البشرية المصرح لهم فقط للوصول إلى خوادم الموارد البشرية».
+  - وبذلك يُمنع موظفو المبيعات تماماً بينما يستمر عمل قسم الموارد البشرية دون أي تعطيل.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 39 (مثال جدار الحماية وقواعده)</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 13</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 39 (بند 2: VPN وبند 3: DMZ) وص 40</span>
+          </div>
+          <h4>السؤال المقالي 13: الربط الآمن للمكاتب الإقليمية المتباعدة للشركات</h4>
+          <div class="essay-scenario">الموقف الهندسي: شركة شحن ولوجستيات لديها مركز رئيسي بمدينة الإسكندرية وفروع في مدن القناة والصعيد، وتحتاج الفروع لتسجيل شحنات الطرود لحظياً على الخادم المركزي عبر شبكة الإنترنت العامة مع الحفاظ على سرية البيانات. أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• المقارنة وتحديد التقنية الحاملة لربط الفروع (2.5 درجة)<br>• دور الـ DMZ وماذا تحمي (درجة ونصف)<br>• الاستخدامان الرئيسيان للـ VPN (درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_13', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_13">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• المقارنة بين VPN و DMZ:
+  - التقنية التي تحل مشكلة ربط الفروع هي: «الشبكة الافتراضية الخاصة (VPN)»؛ لأنها اتصال منطقي خاص لنقل البيانات بأمان بين أطراف متباعدة عبر شبكة عامة غير موثوقة.
+  - ماذا تحمي الأخرى (DMZ): تحمي الخوادم المواجهة للجمهور (كالويب والبريد) وتفصلها عن الشبكة الداخلية لمنع وصول الاختراق إليها، لكنها ليست أداة لربط مكاتب جغرافية ببعضها.
+
+• الاستخدامان الرئيسيان للشبكة الافتراضية الخاصة (ص 39):
+  1. العمل عن بُعد: الاتصال بأمان بشبكة المؤسسة من المنزل أو أثناء التنقل.
+  2. ربط الفروع: ربط المكاتب في مواقع مختلفة بأمان.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 39 (بند 2 و بند 3)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• إنشاء النفق المشفر عبر البنية التحتية العامة (2.5 درجة)<br>• توفير تكلفة الخطوط الفيزيائية مع الحفاظ على الأمان (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_13', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_13">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• كيف تضمن تقنية VPN أمان البيانات دون خطوط فيزيائية باهظة:
+  - تنشئ الـ VPN «نفقاً افتراضياً مشفراً (Tunnel)» يمر عبر أسلاك وبنية الإنترنت التحتية العامة المتاحة.
+  - تُشفَّر حزم البيانات قبل خروجها من فرع الشركة وتُنقل داخل هذا النفق، ولا تُفك إلا عند وصولها للخادم المركزي بالطرف الآخر؛ مما يحمي محتوى الاتصال من التنصت والاعتراض والتلاعب من قِبل أي متسلل على الإنترنت.
+  - بذلك تحصل الشركة على سرية وأمان يماثلان الخطوط الفيزيائية المستأجرة الباهظة، ولكن بتكلفة منخفضة ومرونة عالية باستخدام الإنترنت العام (ص 39).</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 39 (بند 2(1) و (3))</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 14</span>
+            <span class="essay-ref-text">📖 السند: ك كتاب المدرسة ص 40 (بند 4: الدفاع في العمق وبند 5: نهج انعدام الثقة) وص 42 وص 43</span>
+          </div>
+          <h4>السؤال المقالي 14: محاكاة أمنية لاختراق داخلي وتقييم فاعلية نموذج الدفاع في العمق</h4>
+          <div class="essay-scenario">الموقف الهندسي: في تمرين محاكاة سيبرانية (Red Team)، تمكن مهاجم من خداع موظف عبر اتصال هاتفي والحصول على كلمة مرور حسابه للدخول على الشبكة الداخلية. أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• سبب عجز مدخل الشبكة عن إيقاف المهاجم (2.5 درجة)<br>• إجراءات الطبقات اللاحقة للحد من الأثر (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_14', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_14">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• لماذا لا توقف طبقة «مدخل الشبكة» هذا المهاجم:
+  - لأن جدار الحماية عند مدخل الشبكة يتحقق من قواعد الاتصال وصحة بيانات الاعتماد؛ وبما أن المهاجم حصل على اسم المستخدم وكلمة المرور الصحيحتين للموظف، فإن الجدار يمرره قانونياً معتبراً إياه اتصالاً مصرحاً به، فيتجاوز الطبقة الأولى دون أن يُكتشف الخداع.
+
+• الإجراءات التي تحد من أثر الاختراق في الطبقات اللاحقة (الدفاع في العمق):
+  1. طبقة وضع الخوادم (DMZ): عزل الخوادم الحساسة عن الشبكة الداخلية العادية بحيث لا يستطيع الحساب العادي الوصول المباشر إليها.
+  2. طبقة مسار الاتصال: تطبيق تشفير ومصادقة ثنائية إضافية عند كل اتصال حساس.
+  3. طبقة الأجهزة الطرفية: برامج مكافحة الفيروسات وجدار حماية المضيف لمنع تشغيل أي أدوات تجسس أو اختراق جانبي يحاول المهاجم تشغيلها.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 40 (جدول الدفاع في العمق)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• عدم منح الثقة التلقائية عند محاولة فتح القاعدة (2.5 درجة)<br>• فحص الصلاحيات والسياق ورفض الوصول (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_14', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_14">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• كيف يحمي «نهج انعدام الثقة (Zero Trust)» الشبكة في هذه الحالة:
+  - ينص نهج انعدام الثقة (ص 40) على «عدم منح الثقة تلقائياً لأي مستخدم أو جهاز لمجرد وجوده داخل الشبكة أو امتلاكه حساباً صحيحاً».
+  - عند محاولة المهاجم استخدام الحساب للدخول على قواعد البيانات المالية، لا يعتمد النظام على تسجيل الدخول السابق، بل يُخضع الطلب لفحص فوري صارم:
+    1. فحص الصلاحيات: يكتشف النظام أن صلاحيات هذا الموظف لا تخول له فتح قواعد البيانات المالية، فيُرفض الطلب فوراً.
+    2. فحص السياق: يدقق في سياق الطلب (توقيت غير معتاد، جهاز غير مسجل، أو موقع مختلف) مما يؤدي إلى إطلاق تنبيه أمني وتجميد الحساب، فتحمى البيانات المالية تماماً.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 40 (بند 5(1)) وص 43</span>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <!-- STATION: الدرس 2-3: الاستجابة للحوادث وإدارة المخاطر -->
+    <section class="lesson-station" id="station-2-3">
+      <div class="station-header">
+        <div class="station-title-group">
+          <h2>الدرس 2-3: الاستجابة للحوادث وإدارة المخاطر</h2>
+          <p>حتى أفضل الأنظمة قد تُخترق؛ لذلك يجب امتلاك تدفق منظم للاستجابة للحوادث من ست مراحل، وتحديد أولويات المعالجة بمصفوفة المخاطر وحسم التساوي بالسياق والضوابط.</p>
+        </div>
+        <span class="station-badge">⏱️ 18 دقيقة (36:00 - 54:00)</span>
+      </div>
+
+      <!-- CRASH BRIEFING -->
+      <div class="crash-box">
+        <div class="crash-header">
+          <span>🧠 كبسولة الشرح المركز — أهم نقاط وأفكار الدرس 2-3: الاستجابة للحوادث وإدارة المخاطر</span>
+          <span style="font-size:0.8rem; font-weight:600; color:var(--ink-muted);">اشرح هذه النقاط أولاً قبل الانتقال للأسئلة</span>
+        </div>
+        <div class="concepts-grid">
+    
+          <div class="concept-card">
+            <div>
+              <div class="concept-title-box">
+                <span class="icon">🚨</span>
+                <h4>1. الحادث الأمني وعلاقته بأركان الثالوث الأمني CIA</h4>
+              </div>
+              <span class="concept-badge">📖 كتاب المدرسة ص 45</span>
+              <div class="concept-items">
+        
+                <div class="concept-subitem">
+                  <strong>تعريف الحادث الأمني (Security Incident):</strong><br>
+                  حدث سلبي يؤثر في سرية المعلومات أو سلامتها أو توافرها، أو يهددها بجدية، أو ينتهك سياسة أمنية تنظيمية محددة.
+                </div>
+            
+                <div class="concept-subitem">
+                  <strong>ربط الحوادث بأركان الثالوث CIA:</strong><br>
+                  • <strong>تسرب بيانات العملاء وسرقة أرقام الهوية:</strong> يمس ركن <strong>السرية (Confidentiality)</strong>.<br>• <strong>التلاعب بسجلات الدرجات أو أرصدة الحسابات:</strong> يمس ركن <strong>السلامة (Integrity)</strong>.<br>• <strong>هجمات حجب الخدمة (DDoS) وتوقف الموقع:</strong> يمس ركن <strong>التوافر (Availability)</strong>.
+                </div>
+            
+              </div>
+            </div>
+            <div class="concept-trap">
+              ⚠️ <strong>فخ الامتحان المتكرر:</strong> أي مخالفة للسياسة الأمنية (مثل قيام موظف بنسخ بيانات داخلية على فلاشة غير مصرح بها) يعتبر حادثاً أمنياً حتى لو لم يحدث ضرر فوري بعد!
+            </div>
+          </div>
+        
+          <div class="concept-card">
+            <div>
+              <div class="concept-title-box">
+                <span class="icon">🔄</span>
+                <h4>2. نموذج الاستجابة للحوادث (6 مراحل وقواعد الحتمية)</h4>
+              </div>
+              <span class="concept-badge">📖 كتاب المدرسة ص 45 و 46 و 48</span>
+              <div class="concept-items">
+        
+                <div class="concept-subitem">
+                  <strong>المراحل الست بالترتيب الحتمي المعتمد (ص 45):</strong><br>
+                  1. <strong>التحضير (Preparation):</strong> تدريب الفريق وصياغة السياسات وتجهيز الأدوات.<br>2. <strong>الاكتشاف والتحليل (Detection & Analysis):</strong> رصد الشذوذ والتحقق من وقوع الحادث وتحديد نطاقه.<br>3. <strong>الاحتواء (Containment):</strong> عزل الأجهزة المصابة وفصلها فوراً لحصر انتشار الهجوم.<br>4. <strong>إزالة التهديد / الاستئصال (Eradication):</strong> حذف البرمجيات الخبيثة وسد الثغرات وتغيير كلمات المرور.<br>5. <strong>الاستعادة (Recovery):</strong> استعادة الأنظمة تدريجياً من النسخ الاحتياطية النظيفة ومراقبتها.<br>6. <strong>الدروس المستفادة (Lessons Learned):</strong> توثيق الحادث وتحديث السياسات لمنع تكراره مستقبلاً.
+                </div>
+            
+                <div class="concept-subitem">
+                  <strong>القواعد الهندسية الحتمية في الامتحان (ص 46 و 48):</strong><br>
+                  • <strong>لماذا يسبق الاحتواء الاستئصال؟</strong> لأن إزالة التهديد تستغرق وقتاً طويلاً وجهداً تحليلياً؛ وإذا لم يتم احتواء الأجهزة المصابة وعزلها أولاً، فسينتشر الضرر إلى بقية الشبكة أثناء محاولة العلاج!<br>• <strong>لماذا تحظر الاستعادة قبل إزالة التهديد؟</strong> لأن استعادة النسخ الاحتياطية قبل تطهير الشبكة وسد الثغرة يؤدي إلى قيام البرمجية الخبيثة النشطة بإعادة إصابة وتشفير النسخ الاحتياطية ذاتها!<br>• <strong>المرونة والتكرار:</strong> النموذج تسلسل عام مرن، ويسمح بالتداخل والتكرار والعودة لمراحل سابقة إذا كشفت الاستعادة عن بقايا تهديد.
+                </div>
+            
+              </div>
+            </div>
+            <div class="concept-trap">
+              ⚠️ <strong>فخ الامتحان المتكرر:</strong> لا تبدأ بحذف الفيروس قبل عزل الجهاز المصاب عن الشبكة (الاحتواء أولاً)، ولا تسترجع النسخ الاحتياطية قبل سد الثغرة المسببة للاختراق!
+            </div>
+          </div>
+        
+          <div class="concept-card">
+            <div>
+              <div class="concept-title-box">
+                <span class="icon">📊</span>
+                <h4>3. معادلة الخطر ومصفوفة تقييم المخاطر وقاعدة حسم التساوي</h4>
+              </div>
+              <span class="concept-badge">📖 كتاب المدرسة ص 46 و 47</span>
+              <div class="concept-items">
+        
+                <div class="concept-subitem">
+                  <strong>معادلة الخطر ومصفوفة التقييم:</strong><br>
+                  <strong>درجة الخطر = درجة التأثير × درجة الاحتمالية</strong>.<br>• أعلى أولوية: <em>تأثير مرتفع × احتمالية مرتفعة = مرتفع جداً</em> (يعالج فوراً في الأولوية القصوى).
+                </div>
+            
+                <div class="concept-subitem">
+                  <strong>قاعدة حسم التساوي عند تعادل مستوى الخطر (ص 47 بند 3(3)):</strong><br>
+                  إذا تساوى خطران في نفس خانة التصنيف (مثلاً كلاهما خطر مرتفع)، يُحسم ترتيب الأولوية في المعالجة بالاعتماد على ثلاثة معايير نص عليها كتاب المدرسة حرفياً:<br>1. <strong>سياق المؤسسة وبيئة العمل (Business Context):</strong> الأثر التشغيلي، المالي، أو القانوني.<br>2. <strong>الضوابط الأمنية المتاحة حالياً:</strong> مدى توفر حلول سريعة وتكلفتها وجاهزيتها.<br>3. <strong>درجات المصفوفة التفصيلية:</strong> الأرقام الرياضية الدقيقة للتأثير والاحتمالية داخل الخانة.
+                </div>
+            
+              </div>
+            </div>
+            <div class="concept-trap">
+              ⚠️ <strong>فخ الامتحان المتكرر:</strong> عند تساوي مستويين من المخاطر، الترتيب لا يكون عشوائياً، بل يُلزم الطالب بذكر المعايير الثلاثة (السياق، الضوابط المتاحة، الدرجات التفصيلية) لنيل الدرجة الكاملة.
+            </div>
+          </div>
+        
+        </div>
+      </div>
+    
+      <div class="part-divider">
+        <h3><span>📝 الجزء الأول: أسئلة الاختيار من متعدد في بنك الأسئلة المعتمد (10 أسئلة)</span></h3>
+        <span class="meta">ناقش الخيارات مع الطلاب ثم اكشف الإجابة والتعليل</span>
+      </div>
+      <div class="mcqs-accordion">
+    
+        <div class="mcq-item" id="mcq_card_21">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">أي الحالات الآتية يُعد «حادثاً أمنياً» وفق التعريف الدقيق المعتمد في كتاب المدرسة؟ (1) تعطل خادم المدرسة نتيجة هجوم حجب خدمة. (2) تثبيت تحديثات أمنية مجدولة معتمدة من مدير النظام. (3) تسريب ملف درجات الطلاب لجهة خارجية عبر بريد إلكتروني غير مصرح به. (4) استعادة ملف محذوف خطأ من النسخة الاحتياطية الرسمية.</span>
+            <span class="mcq-num-badge">سؤال 21</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_21_a" onclick="selectOption('21', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">(1) و(3) فقط.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_21_b" onclick="selectOption('21', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">(1) و(2) و(3).</span>
+            </div>
+            <div class="mcq-option-box" id="opt_21_c" onclick="selectOption('21', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">(2) و(4) فقط.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_21_d" onclick="selectOption('21', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">(1) و(3) و(4).</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('21', 'أ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_21">
+            <strong>✅ الخيار الصحيح: [أ]</strong> — (1) و(3) فقط.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 45: تعريف الحادث الأمني: «حدث يؤثر سلباً في سرية المعلومات أو سلامتها أو توافرها، أو يخالف سياسة أمنية». الحالة 1 تمس التوافر، و3 تمس السرية والسياسة. أما (2 و4) فأعمال صيانة وإدارة مصرح بها.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_22">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">ما الأهمية الجوهرية لمرحلة «التحضير (Preparation)» في نموذج الاستجابة للحوادث ذي المراحل الست رغم أنها تسبق وقوع الحادث أصلاً؟</span>
+            <span class="mcq-num-badge">سؤال 22</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_22_a" onclick="selectOption('22', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">لأنها المرحلة التي يتم فيها إزالة البرمجيات الخبيثة وتغيير كافة كلمات المرور.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_22_b" onclick="selectOption('22', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">لإنشاء إجراءات وهياكل استجابة مسبقاً وتدريب الفريق مما يسرع التعامل ويقلل الارتباك عند وقوع الحادث.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_22_c" onclick="selectOption('22', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">لأنها تغني المؤسسة تماماً عن مرحلتي الاحتواء والاستعادة إذا نُفذت بدقة.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_22_d" onclick="selectOption('22', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">لأنها المرحلة المسؤولة حصراً عن توثيق الدروس المستفادة بعد انتهاء الأزمة.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('22', 'ب', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_22">
+            <strong>✅ الخيار الصحيح: [ب]</strong> — لإنشاء إجراءات وهياكل استجابة مسبقاً وتدريب الفريق مما يسرع التعامل ويقلل الارتباك عند وقوع الحادث.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 45 و46: مرحلة التحضير: «إنشاء إجراءات وهياكل الاستجابة مسبقاً استعداداً للحوادث»، وتوفر خططاً مسبقة تمنع التخبط وسوء التصرف عند وقوع الطوارئ.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_23">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">في حادث إصابة خوادم بفيروس فدية مشفِّر؛ لماذا يفرض الدليل الإجرائي تنفيذ مرحلة «الاحتواء» (عزل الأجهزة) قبل مرحلة «إزالة التهديد» (حذف البرمجية ومعالجة الثغرة)؟</span>
+            <span class="mcq-num-badge">سؤال 23</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_23_a" onclick="selectOption('23', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">لأن إزالة التهديد تتطلب استعادة النسخ الاحتياطية فوراً على الشبكة النشطة.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_23_b" onclick="selectOption('23', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">لأن الاحتواء يزيل الفيروس تلقائياً دون الحاجة لأي أدوات فحص إضافية.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_23_c" onclick="selectOption('23', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">لأن إزالة السبب تستغرق وقتاً، والاحتواء يعزل المصاب لمنع انتشار الضرر لبقية الخوادم أثناء المعالجة.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_23_d" onclick="selectOption('23', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">لأن نموذج المراحل الست ينص على تنفيذ مرحلة واحدة فقط وإلغاء المراحل الأخرى.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('23', 'جـ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_23">
+            <strong>✅ الخيار الصحيح: [جـ]</strong> — لأن إزالة السبب تستغرق وقتاً، والاحتواء يعزل المصاب لمنع انتشار الضرر لبقية الخوادم أثناء المعالجة.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 45 وص 47 (سؤال توقف وفكر): إزالة السبب تستغرق وقتاً؛ لذا يجب تقييد نطاق التأثير وعزل الأنظمة فوراً في مرحلة الاحتواء لمنع تفشي الضرر لبقية الأجهزة أثناء العمل على حذف البرمجية.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_24">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">قامت شركة تعرضت لهجوم سيبراني باستعادة بياناتها من النسخ الاحتياطي فور اكتشاف الحادث (قبل إزالة البرمجية الخبيثة وسد الثغرة)؛ ما النتيجة الكارثية المؤكدة لهذا الإجراء وفق كتاب المدرسة؟</span>
+            <span class="mcq-num-badge">سؤال 24</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_24_a" onclick="selectOption('24', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">عودة البرمجية الخبيثة النشطة لإصابة وتشفير البيانات المستعادة مجدداً.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_24_b" onclick="selectOption('24', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">تحول النسخ الاحتياطية تلقائياً إلى خوادم منطقة معزولة (DMZ).</span>
+            </div>
+            <div class="mcq-option-box" id="opt_24_c" onclick="selectOption('24', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">انتهاء الحادث الأمني بنجاح تام وسرعة استئناف العمل دون أي مخاطر.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_24_d" onclick="selectOption('24', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">بطء طفيف في سرعة الإنترنت دون أي مساس بسلامة البيانات المسترجعة.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('24', 'أ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_24">
+            <strong>✅ الخيار الصحيح: [أ]</strong> — عودة البرمجية الخبيثة النشطة لإصابة وتشفير البيانات المستعادة مجدداً.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 46 وص 50 (تنبيه الاستعادة): «إذا نُفذ الاسترداد دون إزالة السبب، فقد يقع الحادث نفسه مرة أخرى وتصاب البيانات المسترجعة فوراً».</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_25">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">ما الإجراءات الجوهرية التي تميز المرحلة السادسة «الدروس المستفادة والتحسين» في نموذج الاستجابة للحوادث وفق ما ورد بكتاب المدرسة؟</span>
+            <span class="mcq-num-badge">سؤال 25</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_25_a" onclick="selectOption('25', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">تحليل ما حدث، وتوثيق الدروس المستفادة، وتحديث السياسات والضوابط لتقليل احتمال التكرار وأثره.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_25_b" onclick="selectOption('25', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">فصل الأجهزة المصابة عن الشبكة وسحب كابلات الإنترنت لمنع خروج الحزم.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_25_c" onclick="selectOption('25', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">حذف الملفات التنفيذية المشبوهة واستعادة نظام التشغيل لحالته الأولية.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_25_d" onclick="selectOption('25', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">فحص سجلات الخوادم للتأكد من حدوث اختراق ومطابقة تنبيهات الأمان.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('25', 'أ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_25">
+            <strong>✅ الخيار الصحيح: [أ]</strong> — تحليل ما حدث، وتوثيق الدروس المستفادة، وتحديث السياسات والضوابط لتقليل احتمال التكرار وأثره.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 46 (بند 6: الدروس المستفادة والتحسين): تتضمن مراجعة الحادث وتحليل أسبابه، وتوثيق الدروس المستفادة، وتعديل السياسات وتحسين الضوابط الأمنية لمنع تكراره.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_26">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">أثناء تنفيذ مرحلة «الاستعادة (Recovery)» وإعادة تشغيل أحد الخوادم، اكتشف الفريق وجود ملفات تجسس خفية لم تُحذف بالكامل؛ كيف يتعامل الفريق مع هذا الموقف وفق طبيعة نموذج الاستجابة؟</span>
+            <span class="mcq-num-badge">سؤال 26</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_26_a" onclick="selectOption('26', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">يستمر في الاستعادة ويتجاهل الملفات لأن نموذج المراحل الست يمنع العودة للخلف نهائياً.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_26_b" onclick="selectOption('26', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">يعود فوراً إلى مرحلتي «الاحتواء» و«إزالة التهديد» لعزل الخادم واستئصال بقايا التهديد تماماً.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_26_c" onclick="selectOption('26', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">يقفز مباشرة إلى مرحلة الدروس المستفادة والتحسين لإغلاق البلاغ رسمياً.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_26_d" onclick="selectOption('26', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">يعيد تشغيل جدار الحماية الخارجي فقط مع إبقاء الخادم المصاب يعمل بشكل طبيعي.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('26', 'ب', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_26">
+            <strong>✅ الخيار الصحيح: [ب]</strong> — يعود فوراً إلى مرحلتي «الاحتواء» و«إزالة التهديد» لعزل الخادم واستئصال بقايا التهديد تماماً.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 46 (بند 5: الاستعادة): «قد يكشف الاسترداد عن بقايا للتهديد، مما يستدعي العودة إلى مرحلة الاحتواء أو الإزالة»؛ فالنموذج تسلسل منظم يتضمن تكرار وتداخل الأنشطة عند الحاجة.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_27">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">استناداً إلى معادلة تحديد حجم الخطر: [حجم الخطر = التأثير × الاحتمالية]؛ أي الخطرين الآتيين يمثل خطراً أكبر: الخطر (أ) تأثيره مرتفع (3) واحتماليته مرتفعة (3)، أم الخطر (ب) تأثيره مرتفع (3) واحتماليته منخفضة (1)؟</span>
+            <span class="mcq-num-badge">سؤال 27</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_27_a" onclick="selectOption('27', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">الخطران متساويان تماماً لكون عامل التأثير فيهما متطابقاً بقيمة (3).</span>
+            </div>
+            <div class="mcq-option-box" id="opt_27_b" onclick="selectOption('27', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">الخطر (ب) هو الأكبر لأن الاحتمالية المنخفضة تجعله غير متوقع الحدوث.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_27_c" onclick="selectOption('27', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">الخطر (أ) هو الأكبر (حجمه 9) مقارنة بالخطر (ب) (حجمه 3)، ويجب البدء بمعالجته أولاً.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_27_d" onclick="selectOption('27', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">لا يمكن المقارنة بينهما إلا بعد معرفة اسم نظام التشغيل المستخدم في الخادم.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('27', 'جـ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_27">
+            <strong>✅ الخيار الصحيح: [جـ]</strong> — الخطر (أ) هو الأكبر (حجمه 9) مقارنة بالخطر (ب) (حجمه 3)، ويجب البدء بمعالجته أولاً.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 46 وص 50: حجم الخطر يتحدد بحاصل ضرب التأثير × الاحتمالية؛ لذا فالخطر ذو التأثير المرتفع والاحتمالية المرتفعة يكون حجمه كبيراً جداً وتكون له أولوية المعالجة القصوى.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_28">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">بالرجوع إلى مصفوفة تقييم المخاطر (الشكل 2.3.2) بكتاب المدرسة؛ أي تصنيف يُعطى لخطر يتصف بـ [تأثير مرتفع × احتمالية مرتفعة]، وكيف تتعامل المؤسسة معه؟</span>
+            <span class="mcq-num-badge">سؤال 28</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_28_a" onclick="selectOption('28', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">مستوى «منخفض جداً»، ويمكن تجاهله أو تأجيله لعدم خطورته.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_28_b" onclick="selectOption('28', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">مستوى «متوسط»، ويُعالج فقط بعد انتهاء كافة المخاطر التشغيلية الأخرى.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_28_c" onclick="selectOption('28', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">مستوى «حرج / مرتفع جداً»، ويجب إعطاؤه الأولوية القصوى والبدء بالتعامل معه أولاً.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_28_d" onclick="selectOption('28', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">مستوى «غير مصنف»، لأن المصفوفة لا تتعامل مع القيم المرتفعة معاً.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('28', 'جـ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_28">
+            <strong>✅ الخيار الصحيح: [جـ]</strong> — مستوى «حرج / مرتفع جداً»، ويجب إعطاؤه الأولوية القصوى والبدء بالتعامل معه أولاً.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 47 (الشكل 2.3.2): تقاطع التأثير المرتفع مع الاحتمالية المرتفعة يمثل أعلى خانة في المصفوفة (حرج / مرتفع جداً)، وتنص القاعدة: «المخاطر ذات التأثير المرتفع والاحتمالية المرتفعة يجب التعامل معها أولاً».</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_29">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">قيّم فريق المخاطر خطريْن: الخطر (1) [تأثير مرتفع × احتمالية متوسطة]، والخطر (2) [تأثير متوسط × احتمالية مرتفعة]؛ كلاهما يقع في خانة «مرتفع» بالمصفوفة؛ كيف يتم حسم الأولوية والترتيب بينهما وفق كتاب المدرسة؟</span>
+            <span class="mcq-num-badge">سؤال 29</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_29_a" onclick="selectOption('29', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">بالاستناد إلى سياق المؤسسة وطبيعة عملها والضوابط الأمنية القائمة وجدوى المعالجة.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_29_b" onclick="selectOption('29', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">باختيار الخطر ذي الاحتمالية الأقل دائماً بغض النظر عن أي اعتبارات أخرى.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_29_c" onclick="selectOption('29', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">بإلغاء الخطرين معاً والتركيز فقط على المخاطر ذات الاحتمالية المنخفضة جداً.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_29_d" onclick="selectOption('29', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">بالقرعة العشوائية لأن المصفوفة الرياضية لا تسمح بالمفاضلة بين القيم المتساوية.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('29', 'أ', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_29">
+            <strong>✅ الخيار الصحيح: [أ]</strong> — بالاستناد إلى سياق المؤسسة وطبيعة عملها والضوابط الأمنية القائمة وجدوى المعالجة.<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 47: عند تساوي درجات تقييم المخاطر في المصفوفة، يعتمد حسم الترتيب بينها على سياق المؤسسة، وأهمية الأصول المهددة، والضوابط القائمة بالفعل، وتأثير انقطاع الخدمة على الأعمال.</span>
+          </div>
+        </div>
+        
+        <div class="mcq-item" id="mcq_card_30">
+          <div class="mcq-q-header">
+            <span class="mcq-q-text">تعطل خادم الدفع الإلكتروني في متجر نتيجة هجوم سيبراني مكثف استهلك كافة موارده؛ أي نوع من أنواع الحوادث الأمنية يمثله هذا الحدث، وأي ركن من أركان أمان المعلومات تأثر به مباشرة وفق كتاب المدرسة؟</span>
+            <span class="mcq-num-badge">سؤال 30</span>
+          </div>
+          <div class="mcq-options-grid">
+            <div class="mcq-option-box" id="opt_30_a" onclick="selectOption('30', 'a')">
+              <span class="opt-letter">أ</span>
+              <span class="opt-text">تسرب معلومات (Information Leak) — تأثر ركن السرية فقط.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_30_b" onclick="selectOption('30', 'b')">
+              <span class="opt-letter">ب</span>
+              <span class="opt-text">انقطاع الخدمة (Service Outage) — تأثر ركن توافر المعلومات والخدمات (Availability).</span>
+            </div>
+            <div class="mcq-option-box" id="opt_30_c" onclick="selectOption('30', 'c')">
+              <span class="opt-letter">جـ</span>
+              <span class="opt-text">تعديل بيانات (Data Tampering) — تأثر ركن سلامة المعلومات فقط.</span>
+            </div>
+            <div class="mcq-option-box" id="opt_30_d" onclick="selectOption('30', 'd')">
+              <span class="opt-letter">د</span>
+              <span class="opt-text">حادث غير أمني — لعدم وجود سرقة فيزيائية للأجهزة أو الكابلات.</span>
+            </div>
+          </div>
+          <button class="btn-mcq-reveal" onclick="toggleMcqWithOpts('30', 'ب', this)">👁️ كشف الإجابة الصحيحة والتعليل المعتمد</button>
+          <div class="mcq-answer-box" id="mcq_30">
+            <strong>✅ الخيار الصحيح: [ب]</strong> — انقطاع الخدمة (Service Outage) — تأثر ركن توافر المعلومات والخدمات (Availability).<br>
+            <span style="font-size:0.85rem; color:#0A3B28; display:block; margin-top:0.4rem; line-height:1.5;">كتاب المدرسة ص 45 (جدول أمثلة الحوادث الأمنية): «انقطاع الخدمة: توقف الخدمة عن العمل نتيجة هجمات على الخادم، مما يؤثر مباشرة في ركن التوافر (Availability)».</span>
+          </div>
+        </div>
+        
+      </div>
+    
+      <div class="part-divider">
+        <h3><span>✍️ الجزء الثاني: الأسئلة المقالية التطبيقية وهندسة الصياغة (6 أسئلة)</span></h3>
+        <span class="meta">سلم 10 درجات (5 للفرع أ + 5 للفرع ب)</span>
+      </div>
+      <div class="essays-list">
+    
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 15</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 45 (بند 2: جدول المراحل) وص 46 (توقف وفكر) وص 48 (هل تواجه صعوبة؟ وسؤال نمط الامتحان)</span>
+          </div>
+          <h4>السؤال المقالي 15: الاستجابة الطارئة لهجوم برمجية الفدية بالمستشفيات</h4>
+          <div class="essay-scenario">الموقف الهندسي: لاحظ مسؤول النظم في مستشفى عام شاشة حمراء تطلب فدية مالية لفك تشفير ملفات المرضى، مع بدء تشفير المجلدات المشتركة على شبكة المستشفى في قسم الطوارئ. أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• تحديد المرحلة الفورية (درجتان)<br>• إجراءان عمليان لعزل الإصابة وتطويقها (3 درجات)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_15', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_15">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• المرحلة الفورية التي يجب تنفيذها في هذه اللحظة:
+  - مرحلة «الاحتواء (Containment)» (المرحلة 3 من نموذج الاستجابة)؛ والهدف منها: «تحديد نطاق التأثير بحيث لا ينتشر الضرر أكثر» (ص 45).
+
+• إجراءان عمليان محددان لعزل الإصابة وتطويقها:
+  1. فصل الأجهزة المصابة في قسم الطوارئ عن شبكة المستشفى فوراً (فصل كابلات الإيثرنت وفصل الواي فاي والإنترنت) لمنع انتقال التشفير لباقي أجهزة المستشفى.
+  2. عزل وحظر الوصول إلى المجلدات المشتركة وقطع مسارات الاتصال بالخوادم المركزية وقواعد بيانات المرضى فوراً لمنع انتشار برمجية الفدية إليها.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 45 (بند 2: تدفق الاستجابة للحوادث)
+وص 47 (مثال محلول 2 ب: فصل الحاسوب المصاب)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• التفسير الهندسي لمنع الاستعادة قبل الاحتواء والإزالة (3 درجات)<br>• الاستشهاد بنص كتاب المدرسة ص 48 (درجتان)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_15', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_15">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• التفسير الهندسي لسبب منع البدء بالاستعادة قبل إتمام الاحتواء وإزالة التهديد:
+  - ينص كتاب المدرسة ص 48 (قسم هل تواجه صعوبة؟) حرفياً على أنه: «إذا بدأت الاستعادة قبل إزالة التهديد، فقد تبقى البرمجية الخبيثة أو الثغرة المستغلة، وقد يلزم الرجوع إلى الاحتواء وإزالة التهديد».
+  - هندسياً: إذا قامت إدارة المستشفى باستعادة النسخ الاحتياطية السليمة فوراً بينما برمجية الفدية لا تزال نشطة أو الثغرة غير مسدودة، فستقوم برمجية الفدية بإعادة تشفير وتدمير النسخ الاحتياطية المستعادة نفسها في الحال! مما يؤدي إلى فقدان النسخ الاحتياطية نهائياً وتفاقم الكارثة وضياع ملفات المرضى.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 46 (توقف وفكر) وص 48 (هل تواجه صعوبة؟)</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 16</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 45 و 46 (جدول مراحل الاستجابة الست) وص 49 (نشاط التحدي)</span>
+          </div>
+          <h4>السؤال المقالي 16: التدفق الإجرائي الكامل للاستجابة لحادث تسرب بيانات العملاء</h4>
+          <div class="essay-scenario">الموقف الهندسي: اكتشف بنك تجاري تسرب أرقام هواتف وعناوين 5000 عميل على منتدى قرصنة على الإنترنت. أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• ترتيب الإجراءات الستة على المراحل (3.5 درجة)<br>• تحديد المرحلة التي تجعل الاكتشاف أسرع (1.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_16', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_16">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• ترتيب الإجراءات الستة على مراحل النموذج الست بالترتيب الصحيح:
+  1. المرحلة 1 (التحضير): الإجراء (4) إنشاء خطة استجابة مكتوبة وفريق مسؤول.
+  2. المرحلة 2 (الاكتشاف): الإجراء (6) رصد التسرب وتأكيد وقوعه.
+  3. المرحلة 3 (الاحتواء): الإجراء (2) فصل الخادم المتسرب عن الشبكة.
+  4. المرحلة 4 (إزالة التهديد / الاستئصال): الإجراء (1) سد الثغرة التي حدث التسرب عبرها.
+  5. المرحلة 5 (الاستعادة): الإجراء (5) إعادة الخدمات إلى وضعها الطبيعي.
+  6. المرحلة 6 (الدروس المستفادة والتحسين): الإجراء (3) مراجعة الحادث وتحسين الضوابط.
+
+• المرحلة التي لو أُنجزت جيداً لجعلت اكتشاف التسرب أسرع:
+  - مرحلة «التحضير (Preparation)» (المرحلة الأولى)؛ لأن كتاب المدرسة ص 49 (سؤال التحدي) يوضح أن إعداد إجراءات وهياكل الاستجابة مسبقاً من شأنه أن يجعل تنفيذ سائر المراحل واكتشاف الحوادث أسرع وأكثر فاعلية.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 45 و 46 (جدول المراحل الست)
+وص 49 (نشاط التحدي)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• إجراء مرحلة إزالة التهديد / الاستئصال (2.5 درجة)<br>• إجراء مرحلة الدروس المستفادة والتحسين (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_16', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_16">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• وصف الإجراء المطلوب تنفيذه في هذا الحادث تحديداً:
+  1. في مرحلة «إزالة التهديد (الاستئصال)»:
+     - الفحص الجنائي لسجلات الخادم لتحديد الثغرة البرمجية أو نقطة الضعف التي استغلها القراصنة وتسريب البيانات من خلالها، وسد الثغرة ومعالجتها فوراً، مع مسح الخادم وتطهيره من أي برمجيات خبيثة أو حسابات غير مصرح بها زرعها المهاجمون (ص 46).
+  2. في مرحلة «الدروس المستفادة والتحسين»:
+     - عقد اجتماع تقييمي موسع لتحليل كيف حدث التسرب، وتوثيق الدروس المستفادة كتابياً، وتحديث ضوابط تشفير قواعد البيانات وسياسات الصلاحيات للحد من احتمال تكرار التسرب مستقبلاً وتقليل أثره (ص 46).</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 46 (وصف مرحلة 4 ومرحلة 6)</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 17</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 46 (بند 3: مفهوم تقييم المخاطر) وص 47 (الشكل 2.3.2 مصفوفة تقييم المخاطر والمثال المحلول)</span>
+          </div>
+          <h4>السؤال المقالي 17: تقييم المخاطر السيبرانية وحساب حجم الخطر بمدرسة</h4>
+          <div class="essay-scenario">الموقف الهندسي: وضعت مدرسة خطة لإدارة المخاطر التقنية، وحصرت أربعة مخاطر محتملة: (الخطر س: تسريب قاعدة بيانات نتائج الامتحانات) [تأثيره: مرتفع، احتماليته: مرتفعة]. (الخطر ص: انقطاع مؤقت لخدمة الإنترنت لمدة 10 دقائق) [تأثيره: منخفض، احتماليته: مرتفعة]. (الخطر ع: تعطل حاسوب معمل الحاسب الآلي القديم) [تأثيره: منخفض، احتماليته: منخفضة]. (الخطر ل: إصابة شبكة الإدارة ببرمجية خبيثة) [تأثيره: مرتفع، احتماليته: متوسطة]. أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• معادلة حساب حجم الخطر (درجة)<br>• تصنيف المخاطر الأربعة بمصفوفة التقييم (4 درجات)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_17', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_17">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• معادلة حساب درجة المخاطرة وفق كتاب المدرسة (ص 46):
+  «درجة الخطر = درجة التأثير × درجة الاحتمالية»
+
+• تصنيف المخاطر الأربعة وفق مصفوفة تقييم المخاطر (الشكل 2.3.2 ص 47):
+  1. الخطر س (تأثير مرتفع × احتمالية مرتفعة): تصنيفه = «مرتفع جداً» (أعلى خانة في المصفوفة والأعلى أولوية مطلقاً).
+  2. الخطر ل (تأثير مرتفع × احتمالية متوسطة): تصنيفه = «مرتفع».
+  3. الخطر ص (تأثير منخفض × احتمالية مرتفعة): تصنيفه = «متوسط».
+  4. الخطر ع (تأثير منخفض × احتمالية منخفضة): تصنيفه = «منخفض جداً».</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 46 (بند 3(2))
+وص 47 (الشكل 2.3.2 مصفوفة تقييم المخاطر)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• تحديد الخطر الواجب البدء به فوراً والتعليل (2.5 درجة)<br>• تعليل عدم كفاية النظر لعامل التأثير وحده (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_17', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_17">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• الخطر الذي يجب البدء بالتعامل معه فوراً والتعليل:
+  - هو «الخطر س» (تسريب قاعدة بيانات نتائج الامتحانات).
+  - التعليل: ينص كتاب المدرسة (ص 47 بند 3(3)) صراحة على أن: «المخاطر ذات التأثير العالي والاحتمالية العالية تُعد من أعلى الأولويات ويجب معالجتها أولاً»؛ ولأن تصنيفه في المصفوفة هو (مرتفع جداً).
+
+• تعليل سبب عدم كفاية النظر إلى عامل التأثير وحده عند تقدير المخاطر:
+  - لأن كتاب المدرسة (ص 46 و 47 مثال محلول 1 جـ) يوضح أن الخطر يُحسب بـ «عاملين معاً: التأثير × الاحتمالية»؛ فالنظر للتأثير وحده يؤدي لتضليل المؤسسة وإهدار مواردها المحدودة على مخاطر كارثية التأثير لكن احتمالية حدوثها تكاد تكون منعدمة (شبه مستحيلة)، بينما تتجاهل مخاطر متوسطة تتكرر باستمرار وتحدث خسائر تراكمية جسيمة؛ لذا فإن دمج الاحتمالية مع التأثير هو السبيل الوحيد لتحديد الأولوية الهندسية الصحيحة.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 46 وص 47 (الحل بند 1 جـ)</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 18</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 45 (الفكرة الأساسية وبند 2) وص 46 (بند 2(2) وتوقف وفكر) وص 48</span>
+          </div>
+          <h4>السؤال المقالي 18: الطبيعة غير الخطية لنموذج الاستجابة وحالات الرجوع والتداخل</h4>
+          <div class="essay-scenario">الموقف الهندسي: ذكر أحد مهندسي الأمان المبتدئين أن نموذج الاستجابة للحوادث ذي المراحل الست هو نموذج صارم يجب إتمام كل مرحلة فيه لمرة واحدة فقط وبشكل خطي نهائي دون تكرار أو رجوع. أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• نقد رأي المهندس مستشهداً بنصوص الكتاب (3 درجات)<br>• توضيح التداخل والتكرار بين الأنشطة (درجتان)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_18', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_18">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• مناقشة ونقد هذا الرأي مستشهداً بنصوص كتاب المدرسة:
+  - رأي المهندس خاطئ وغير دقيق علمياً وعملياً.
+  - استشهاداً بنصوص كتاب المدرسة:
+    1. ينص كتاب المدرسة ص 45 صراحة على: «تمثل مراحل الاستجابة الست تسلسلاً عاماً يساعد على تنظيم الاستجابة، مع إمكانية تداخل بعض الأنشطة أو العودة إلى مراحل سابقة بحسب الحادث».
+    2. وينص ص 46 بند 2(2) على: «يساعد ترتيب المراحل على فهم التسلسل العام، لكن الاستجابة الفعلية قد تتضمن تدخلاً أو تكراراً بين بعض الأنشطة بحسب طبيعة الحادث»؛ فالنموذج إطار مرن وتوجيهي وليس مساراً خطياً صارماً.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 45 (الفكرة الأساسية وخريطة الدرس)
+وص 46 (بند 2(2) أسفل الشكل 2.3.1)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• تحديد المرحلة التي يعود إليها الفريق (2.5 درجة)<br>• معنى وصف النموذج بأنه «تسلسل عام» (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_18', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_18">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• تحديد المرحلة التي يعود إليها الفريق:
+  - يعود الفريق فوراً إلى مرحلة «الاحتواء (Containment)» لعزل الخادم مجدداً لمنع انتشار الضرر، ثم مرحلة «إزالة التهديد / الاستئصال (Eradication)» لحذف بقايا البرمجيات الخبيثة وسد الثغرة قبل استئناف الاستعادة (وفق ص 46 و 48: «قد يكشف الاسترداد عن بقايا للتهديد تستلزم العودة إلى الاحتواء أو إزالة التهديد»).
+
+• ما معنى وصف النموذج بأنه «تسلسل عام» وفق كتاب المدرسة:
+  - معناه أن المراحل الست مرتبة منطقياً لتقديم فهم إرشادي شامل لتدفق إدارة الحادث من البداية للنهاية؛ ولكن في أرض الواقع السيبراني، الاستجابة عملية تفاعلية تتطلب تغذية راجعة وتكراراً ومراجعة مستمرة بحسب معطيات الميدان، ولا يُشترط إغلاق كل مرحلة بصورة جامدة ونهائية.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 46 (بند 2(2))
+وص 48 (هل تواجه صعوبة؟)</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 19</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 47 (بند 3(3) والفقرة أسفل الشكل 2.3.2) وص 49 (تمرين 3(1))</span>
+          </div>
+          <h4>السؤال المقالي 19: حل معضلة تساوي المخاطر في مصفوفة التقييم وترتيب الأولويات</h4>
+          <div class="essay-scenario">الموقف الهندسي: بعد تطبيق مصفوفة المخاطر، وجد مدير أمن المعلومات خطرين متساويين في نفس خانة التصنيف [مرتفع]: الخطر (1) احتماليته متوسطة لكن تأثيره مرتفع جداً على السمعة. والخطر (2) تأثيره متوسط لكن احتمالية وقوعه مرتفعة (تتكرر شبه أسبوعياً). أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• نص قاعدة كتاب المدرسة لحسم الترتيب (درجتان)<br>• تطبيق المعايير الثلاثة: السياق، الضوابط، درجات المصفوفة (3 درجات)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_19', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_19">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• كيف تحسم إدارة المؤسسة الترتيب بين المخاطر المتساوية في خانات المصفوفة:
+  - ينص كتاب المدرسة ص 47 (بند 3(3)) صراحة على القاعدة المعتمدة: «أما ترتيب الحالات الأخرى فيعتمد على درجات المصفوفة والسياق والضوابط المتاحة».
+
+• تطبيق المعايير لحسم الأولوية بين الخطرين 1 و 2:
+  1. السياق (Context): تقييم طبيعة عمل المؤسسة؛ فإذا كانت مؤسسة مالية أو خدمية، فإن أثر السمعة وتدمير الثقة والمساءلة القانونية في الخطر (1) يكون كارثياً لا يمكن تعويضه، فيُقدَّم في المعالجة، بينما في بيئات تشغيلية أخرى قد يُقدَّم الخطر (2) لوقف الاستنزاف الأسبوعي للعمليات.
+  2. الضوابط المتاحة (Available Controls): تقييم الحلول الأمنية المتوفرة وتكلفتها وسرعة تطبيقها لمعالجة كل خطر.
+  3. درجات المصفوفة الدقيقة: مراجعة التقديرات التفصيلية لترجيح الخطر الأسبق.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 47 (بند 3(3) أسفل مصفوفة تقييم المخاطر)
+وص 49 (تمرين 3(1))</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• ضابط وقائي للخطر 1 (2.5 درجة)<br>• ضابط وقائي للخطر 2 (2.5 درجة)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_19', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_19">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• اقتراح ضابط أمني وقائي من تقنيات الوحدة لكل من الخطرين لتخفيض درجته لاحقاً:
+  1. للخطر (1) [تأثير مرتفع جداً على السمعة بسبب اختراق البيانات]:
+     - الضابط المقترح: تطبيق «نهج انعدام الثقة (Zero Trust) مع المصادقة الثنائية (2FA)» لتقييد الوصول لقواعد البيانات والتحقق الصارم من كل طلب، أو «تشفير البيانات الحساسة ببروتوكولات التشفير القوية»، مما يقلل احتمالية حدوث التسرب ويخفض درجة الخطر في المصفوفة.
+  2. للخطر (2) [أثر متوسط واحتمالية وقوع متكررة أسبوعياً كالهجمات على الخوادم]:
+     - الضابط المقترح: وضع الخوادم في «منطقة معزولة (DMZ)» مع ضبط وتحديث قواعد «جدار الحماية (Firewall)» وتثبيت التحديثات الدورية للأجهزة الطرفية؛ مما يصد الهجمات المتكررة تلقائياً عند الحدود ويخفض احتمالية وقوع الخطر من مرتفعة إلى منخفضة.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 34 وص 39 وص 40</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="essay-card">
+          <div class="essay-card-header">
+            <span class="essay-num-badge">سؤال مقالي 20</span>
+            <span class="essay-ref-text">📖 السند: كتاب المدرسة ص 45 (بند 1: جدول أمثلة نموذجية على الحوادث الأمنية وتعريف الحادث) وص 47 (المصفوفة)</span>
+          </div>
+          <h4>السؤال المقالي 20: تصنيف الحوادث الأمنية وتأثيرها على أركان الأمان الأساسية</h4>
+          <div class="essay-scenario">الموقف الهندسي: واجهت منصة خدمات حكومية ثلاثة أحداث خلال شهر واحد: (الحدث الأول: قيام موظف بنقل سجلات الرقم القومي للمواطنين على ذاكرة فلاشية دون إذن). (الحدث الثاني: قيام متسلل بتعديل نتائج قرعة الإسكان على قاعدة البيانات). (الحدث الثالث: تعطل خوادم البوابة الإلكترونية وتوقفها عن العمل بسبب سيل جارف من الطلبات الوهمية). أجب عما يأتي:</div>
+
+          <!-- PART A -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (أ) [5 درجات]:<br>• تصنيف الأحداث الثلاثة وتحديد الركن المتضرر مباشرة (1.66 درجة لكل حدث)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_a_20', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_a_20">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع أ) — [5 درجات]</div>
+              <div class="model-text">• تصنيف الأحداث الثلاثة وفق جدول أمثلة كتاب المدرسة وتحديد الركن المتضرر مباشرة (ص 45):
+  1. الحدث الأول (نقل سجلات الرقم القومي على فلاشة دون إذن):
+     - تصنيفه: «تسرب المعلومات (Information Leak)» (أو مخالفة سياسة أمنية).
+     - الركن المتضرر مباشرة: ركن «السرية (Confidentiality)»؛ لوصول بيانات شخصية وسرية إلى وسيط خارجي غير مصرح به.
+  2. الحدث الثاني (تعديل نتائج قرعة الإسكان على قاعدة البيانات):
+     - تصنيفه: «التلاعب بالبيانات (Data Tampering)».
+     - الركن المتضرر مباشرة: ركن «السلامة / التكامل (Integrity)»؛ لتعديل البيانات داخل النظام دون تصريح والإخلال بصحتها.
+  3. الحدث الثالث (تعطل خوادم البوابة الإلكترونية وتوقفها بسبب سيل طلبات):
+     - تصنيفه: «انقطاع الخدمة (Service Outage)».
+     - الركن المتضرر مباشرة: ركن «التوافر (Availability)»؛ لأن الخدمة أصبحت غير متاحة للمواطنين بسبب هجوم على الخادم.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 45 (بند 1(2): جدول أمثلة نموذجية على الحوادث الأمنية)</span>
+            </div>
+          </div>
+
+          <!-- PART B -->
+          <div class="sub-prompt-block">
+            <div class="sub-prompt-title">الفرع (ب) [5 درجات]:<br>• تقدير التأثير والاحتمالية للأحداث الثلاثة (3 درجات)<br>• تحديد الحدث الواجب معالجته أولاً مع التعليل (درجتان)</div>
+            <button class="btn-reveal-essay" onclick="toggleEssay('e_ans_b_20', this)">👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات</button>
+            <div class="essay-reveal-panel" id="e_ans_b_20">
+              <div class="model-badge">✅ الصياغة الهندسية المعتمدة (الفرع ب) — [5 درجات]</div>
+              <div class="model-text">• تقدير التأثير والاحتمالية لكل حدث بالمصفوفة (ص 47):
+  - الحدث الأول (تسرب الرقم القومي): التأثير: مرتفع (مساس بخصوصية ملايين المواطنين)، الاحتمالية: متوسطة -> تصنيفه في المصفوفة: «مرتفع».
+  - الحدث الثاني (التلاعب بنتائج القرعة): التأثير: مرتفع جداً (يمس العدالة الاجتماعية ونزاهة الدولة ومصداقيتها)، الاحتمالية: متوسطة أو منخفضة -> تصنيفه في المصفوفة: «مرتفع جداً أو مرتفع».
+  - الحدث الثالث (تعطل البوابة): التأثير: متوسط أو مرتفع (تعطيل مؤقت للخدمات)، الاحتمالية: مرتفعة (هجمات حجب خدمة متكررة) -> تصنيفه في المصفوفة: «مرتفع».
+
+• تحديد الحدث الذي تعالج المؤسسة أسبابه أولاً والتعليل:
+  - تعالج المؤسسة أسباب «الحدث الثاني» (التلاعب بنتائج القرعة) أولاً (أو الحدثين الثاني والأول بالتوازي).
+  - التعليل: لأن تزوير وتعديل البيانات يضرب ركن «السلامة والنزاهة» في مقتل، ويترتب عليه أثر حقوقي ومجتمعي كارثي لا يمكن تداركه ويفقد المواطنين الثقة في مؤسسات الدولة بالكامل؛ وعند تساوي المخاطر في خانة مرتفع ينص كتاب المدرسة (ص 47) على الاحتكام للسياق، والسياق الحكومي يضع سلامة الحقوق والعدالة في قمة الأولويات القصوى.</div>
+              <span class="model-ref-badge">📍 السند الوزاري: كتاب المدرسة ص 45 وص 47 (بند 3: مصفوفة تقييم المخاطر)</span>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="app-footer">
+    <div style="max-width:800px; margin:0 auto;">
+      <h3 style="font-size:1.3rem; font-weight:700; color:var(--navy); margin-bottom:0.4rem;">م/ أحمد عبدالمجيد — معلم خبير الحاسب الآلي وتكنولوجيا المعلومات</h3>
+      <p style="font-size:0.9rem; color:var(--ink-muted); margin-bottom:1.5rem;">
+        منصة مراجعة الوحدة الثانية الذكية (60 دقيقة) — مجهزة للشاشات التفاعلية وتأهيل الطلاب للتقفيل التام لبنك الأسئلة المعتمد.
+      </p>
+      <div>
+        <a href="بنك_أسئلة_الوحدة_الثانية_بعد_التعديل.docx" class="btn-download" download>📥 تحميل بنك الأسئلة المعتمد (.docx)</a>
+        <a href="نموذج_إجابة_بنك_أسئلة_الوحدة_الثانية_بعد_التعديل.docx" class="btn-download" download>📥 تحميل نموذج الإجابة الرسمي (.docx)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function selectOption(num, optCode) {
+      const parentCard = document.getElementById('mcq_card_' + num);
+      if (!parentCard) return;
+      const box = document.getElementById('mcq_' + num);
+      if (box && box.classList.contains('visible')) return; // locked after reveal
+
+      const optBoxes = parentCard.querySelectorAll('.mcq-option-box');
+      optBoxes.forEach(b => b.classList.remove('selected'));
+      const target = document.getElementById('opt_' + num + '_' + optCode);
+      if (target) target.classList.add('selected');
+    }
+
+    function toggleMcqWithOpts(num, key, btn) {
+      const box = document.getElementById('mcq_' + num);
+      const parentCard = document.getElementById('mcq_card_' + num);
+      const optMap = { 'أ': 'a', 'ب': 'b', 'جـ': 'c', 'د': 'd' };
+      const correctLetter = optMap[key] || 'a';
+      const targetOptBox = document.getElementById('opt_' + num + '_' + correctLetter);
+
+      if (box.classList.contains('visible')) {
+        box.classList.remove('visible');
+        btn.innerText = '👁️ كشف الإجابة الصحيحة والتعليل المعتمد';
+        if (parentCard) {
+          parentCard.querySelectorAll('.mcq-option-box').forEach(b => {
+            b.classList.remove('is-correct');
+            b.classList.remove('is-wrong');
+          });
+        }
+      } else {
+        box.classList.add('visible');
+        btn.innerText = '🔒 إخفاء الإجابة';
+        if (parentCard) {
+          const selectedBox = parentCard.querySelector('.mcq-option-box.selected');
+          if (selectedBox && selectedBox.id !== 'opt_' + num + '_' + correctLetter) {
+            selectedBox.classList.add('is-wrong');
+          }
+        }
+        if (targetOptBox) targetOptBox.classList.add('is-correct');
+      }
+    }
+
+    function toggleEssay(id, btn) {
+      const el = document.getElementById(id);
+      if (el.classList.contains('visible')) {
+        el.classList.remove('visible');
+        btn.innerText = '👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات';
+      } else {
+        el.classList.add('visible');
+        btn.innerText = '🔒 إخفاء الصياغة';
+      }
+    }
+
+    function revealAll() {
+      document.querySelectorAll('.mcq-answer-box').forEach(b => b.classList.add('visible'));
+      document.querySelectorAll('.btn-mcq-reveal').forEach(b => b.innerText = '🔒 إخفاء الإجابة');
+      document.querySelectorAll('.mcq-item').forEach(card => {
+        const btn = card.querySelector('.btn-mcq-reveal');
+        if (btn) {
+          const onclickAttr = btn.getAttribute('onclick');
+          const m = onclickAttr.match(/toggleMcqWithOpts\('(\d+)',\s*'([^']+)'/);
+          if (m) {
+            const num = m[1];
+            const key = m[2];
+            const optMap = { 'أ': 'a', 'ب': 'b', 'جـ': 'c', 'د': 'd' };
+            const optBox = document.getElementById('opt_' + num + '_' + (optMap[key] || 'a'));
+            if (optBox) optBox.classList.add('is-correct');
+          }
+        }
+      });
+      document.querySelectorAll('.essay-reveal-panel').forEach(b => b.classList.add('visible'));
+      document.querySelectorAll('.btn-reveal-essay').forEach(b => b.innerText = '🔒 إخفاء الصياغة');
+    }
+
+    function hideAll() {
+      document.querySelectorAll('.mcq-answer-box').forEach(b => b.classList.remove('visible'));
+      document.querySelectorAll('.btn-mcq-reveal').forEach(b => b.innerText = '👁️ كشف الإجابة الصحيحة والتعليل المعتمد');
+      document.querySelectorAll('.mcq-option-box').forEach(opt => {
+        opt.classList.remove('is-correct');
+        opt.classList.remove('is-wrong');
+        opt.classList.remove('selected');
+      });
+      document.querySelectorAll('.essay-reveal-panel').forEach(b => b.classList.remove('visible'));
+      document.querySelectorAll('.btn-reveal-essay').forEach(b => b.innerText = '👁️ كشف الصياغة الهندسية 5/5 وسلم الدرجات');
+    }
+
+    // 60-MIN PACING TIMER
+    let timerSeconds = 3600;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById('timerDisplay').innerText = formatTime(timerSeconds);
+      const elapsed = 3600 - timerSeconds;
+      document.querySelectorAll('.pacing-step').forEach(s => s.classList.remove('active'));
+      if (elapsed < 18 * 60) {
+        document.getElementById('step1').classList.add('active');
+      } else if (elapsed < 36 * 60) {
+        document.getElementById('step2').classList.add('active');
+      } else {
+        document.getElementById('step3').classList.add('active');
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('btnTimerStart');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.innerText = '▶ استئناف';
+      } else {
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.innerText = 'انتهى الوقت';
+            alert('انتهت الـ 60 دقيقة المخصصة لمراجعة الوحدة الثانية!');
+          }
+        }, 1000);
+        btn.innerText = '⏸ إيقاف';
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 3600;
+      document.getElementById('btnTimerStart').innerText = '▶ ابدأ';
+      updateTimerUI();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,3936 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدرس 4-1: أنواع الوسائط وخصائصها | Types and Characteristics of Media | م/ أحمد عبدالمجيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+
+    /* =========================================================
+       AHMED ABDELMAGED BRAND IDENTITY SYSTEM (OFFICIAL GUIDELINES)
+       Theme: Minimal Modern Tech + Human Mentor (70% Quiet Tech / 30% Human Mentor)
+       Palette: Warm Off-White (#F5F1E8) | Ink Black (#111318) | Electric Lime (#C7F36B) | Neutral Gray (#8F939A)
+       Typography: IBM Plex Sans Arabic + JetBrains Mono
+       ========================================================= */
+    :root {
+      --bg-base: #F5F1E8;          /* Warm Off-White */
+      --bg-surface: #FFFFFF;       /* Pure clean card surface */
+      --bg-subtle: #EFEAE0;        /* Layered warm surface */
+      --ink: #111318;              /* Deep technical ink */
+      --ink-muted: #575D68;        /* Readable secondary text */
+      --gray-border: #DCD5C8;      /* Precise minimal border */
+      --lime: #C7F36B;              /* Signature Electric Lime */
+      --lime-dark: #8DB82C;        /* Contrast lime for borders/text */
+      --danger: #D9383A;           /* Alert red */
+      --blue: #1A64DB;             /* Technical blue accent */
+      --purple: #8B5CF6;           /* Accent purple */
+      --teal: #0D9488;             /* Accent teal */
+      --orange: #EA580C;           /* Accent warm orange */
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--bg-base);
+      color: var(--ink);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s;
+    }
+
+    /* LTR Support for Languages Mode */
+    body.is-lang-en {
+      direction: ltr;
+      text-align: left;
+    }
+
+    body.is-lang-en .slide {
+      text-align: left;
+    }
+
+    body.is-lang-en table.data-table {
+      text-align: left;
+    }
+
+    body.is-lang-en table.data-table th,
+    body.is-lang-en table.data-table td {
+      border-left: none;
+      border-right: 1px solid var(--gray-border);
+    }
+
+    body.is-lang-en table.data-table th:last-child,
+    body.is-lang-en table.data-table td:last-child {
+      border-right: none;
+    }
+
+    body.is-lang-en .reveal-answer {
+      border-right: none;
+      border-left: 5px solid var(--lime-dark);
+    }
+
+    body.is-lang-en .story-character-tag {
+      right: auto;
+      left: 2rem;
+    }
+
+    /* TOP BRAND NAVIGATION BAR */
+    header.brand-nav {
+      height: 64px;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #000;
+      object-fit: cover;
+    }
+
+    .brand-text h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Language Switcher Component */
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-lang {
+      font-family: var(--font-ar);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-lang.active {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1.5px var(--ink);
+    }
+
+    /* Thinking Path Header Indicator */
+    .thinking-path-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--gray-border);
+    }
+
+    .thinking-path-nav span.step {
+      color: var(--ink-muted);
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .thinking-path-nav span.step.active {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: 0 0 0 1px var(--ink);
+    }
+
+    .thinking-path-nav span.sep {
+      color: var(--gray-border);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-quiet {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--gray-border);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-quiet:hover {
+      background: var(--lime);
+      border-color: var(--ink);
+    }
+
+    /* MAIN STAGE SLIDE CONTAINER */
+    main.deck-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 2rem 1.5rem;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 1rem 2rem 1.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 1.75rem 2.75rem;
+      display: none;
+      flex-direction: column;
+      box-shadow: 5px 5px 0px var(--ink);
+      animation: slideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TYPOGRAPHY */
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.25rem 1rem;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      margin-bottom: 0.75rem;
+      width: fit-content;
+    }
+
+    .slide-badge.bridge {
+      background: #E0F2FE;
+      color: #0369A1;
+      border-color: #0284C7;
+    }
+
+    .slide-badge.metaphor {
+      background: #FEF3C7;
+      color: #B45309;
+      border-color: #F59E0B;
+    }
+
+    .slide-title {
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.5px;
+    }
+
+    .slide-title .lime-highlight {
+      background: var(--lime);
+      padding: 0 0.4rem;
+      border-radius: 4px;
+    }
+
+    .slide-desc {
+      font-size: 1.18rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 1rem;
+      max-width: 95%;
+    }
+
+    /* Languages (English Key Terms Tags) */
+    .term-en-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      margin: 0 0.3rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Real-World Egyptian Badge */
+    .eg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #FFFBEB;
+      color: #B45309;
+      border: 1px solid #FCD34D;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-right: 0.5rem;
+    }
+
+    /* Language conditional display */
+    .lang-en-only {
+      display: none !important;
+    }
+    body.is-lang-en .lang-en-only {
+      display: block !important;
+    }
+    body.is-lang-en .lang-ar-only {
+      display: none !important;
+    }
+    body.is-lang-en .lang-en-inline {
+      display: inline-block !important;
+    }
+    .lang-en-inline {
+      display: none !important;
+    }
+
+    /* NARRATIVE DRAMA BOXES */
+    .story-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .story-character-tag {
+      position: absolute;
+      top: -12px;
+      right: 2rem;
+      background: var(--ink);
+      color: var(--lime);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.2rem 0.85rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+    }
+
+    .story-body {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    /* COMPARISON CARDS & CALLOUTS */
+    .bridge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .bridge-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .bridge-header {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1.5px dashed var(--gray-border);
+    }
+
+    /* SMARTBOARD INTERACTIVE QUESTION CARDS (UNANSWERED RULE) */
+    .question-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1rem;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed var(--gray-border);
+    }
+
+    .q-badge {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.2rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .q-points {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .q-text {
+      font-size: 1.28rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .btn-reveal {
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: var(--font-ar);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.5rem 1.3rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .btn-reveal:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+      background: #bbf055;
+    }
+
+    .reveal-answer {
+      display: none;
+      margin-top: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-subtle);
+      border-right: 5px solid var(--lime-dark);
+      border-radius: 10px;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: var(--ink);
+      animation: fadeIn 0.2s ease forwards;
+    }
+
+    .reveal-answer.revealed {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FULL TABLE DESIGN */
+    .table-container {
+      overflow-x: auto;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+      margin: 0.85rem 0;
+      background: var(--bg-surface);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    table.data-table th, table.data-table td {
+      padding: 0.95rem 1.25rem;
+      border-bottom: 1px solid var(--gray-border);
+      border-left: 1px solid var(--gray-border);
+      font-size: 1.08rem;
+      line-height: 1.5;
+    }
+
+    table.data-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 1.15rem;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table td:last-child, table.data-table th:last-child {
+      border-left: none;
+    }
+
+    /* SMARTBOARD IMAGE PREVIEW WITH LIGHTBOX */
+    .media-card {
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      box-shadow: 3px 3px 0 var(--ink);
+      margin: 0.85rem 0;
+      cursor: zoom-in;
+    }
+
+    .media-card img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .media-card:hover img {
+      transform: scale(1.015);
+    }
+
+    .media-caption {
+      padding: 0.75rem 1.25rem;
+      background: var(--bg-subtle);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--gray-border);
+    }
+
+    /* BOTTOM CONTROLS BAR */
+    footer.deck-footer {
+      height: 60px;
+      background: var(--bg-base);
+      border-top: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .slide-counter {
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .footer-center {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-nav {
+      background: var(--bg-surface);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: var(--font-ar);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.4rem 1.4rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--lime);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* =========================================================
+       INTERACTIVE WIDGET 1: THE PACKET INSPECTOR SIMULATOR
+       ========================================================= */
+    .sim-container {
+      background: #111318;
+      color: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin: 0.85rem 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #333a48;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .sim-scenarios-row {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-sim-preset {
+      background: #1E232D;
+      color: #E2E8F0;
+      border: 1.5px solid #3B4252;
+      border-radius: 8px;
+      padding: 0.4rem 0.85rem;
+      font-family: var(--font-ar);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-sim-preset.active {
+      background: var(--lime);
+      color: var(--ink);
+      border-color: var(--lime);
+      box-shadow: 0 0 12px rgba(199, 243, 107, 0.4);
+    }
+
+    .sim-visual-track {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      position: relative;
+      padding: 1rem 0.5rem;
+      border: 1px dashed #3B4252;
+      border-radius: 12px;
+      background: #151921;
+      margin-bottom: 1rem;
+    }
+
+    .sim-endpoint {
+      background: #1E232D;
+      border: 2px solid #4C566A;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      text-align: center;
+      width: 160px;
+      transition: all 0.3s;
+    }
+
+    .sim-endpoint.highlight {
+      border-color: var(--lime);
+      box-shadow: 0 0 15px rgba(199, 243, 107, 0.3);
+    }
+
+    .sim-channel {
+      flex: 1;
+      position: relative;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0D1017;
+      border-radius: 8px;
+      border: 1px solid #2D3748;
+      overflow: hidden;
+    }
+
+    .sim-flying-packet {
+      position: absolute;
+      background: var(--lime);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      box-shadow: 0 0 15px rgba(199, 243, 107, 0.7);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      display: none;
+      z-index: 5;
+    }
+
+    .sim-code-preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+    }
+
+    .sim-box-panel {
+      background: #1A1F29;
+      border: 1px solid #2E3440;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+
+    .sim-box-title {
+      color: #94A3B8;
+      font-size: 0.75rem;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* =========================================================
+       INTERACTIVE WIDGET 2: API & JSON LIVE SANDBOX
+       ========================================================= */
+    .api-sandbox {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 0.85rem 0;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .api-control-bar {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.5rem 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .api-method-badge {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: #0284C7;
+      color: #FFFFFF;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    .api-method-badge.post {
+      background: #16A34A;
+    }
+
+    .api-url-input {
+      flex: 1;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      outline: none;
+      font-weight: 600;
+    }
+
+    .btn-api-send {
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.4rem 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-api-send:hover {
+      background: #bbf055;
+      transform: translateY(-1px);
+    }
+
+    .api-json-display {
+      background: #0E131F;
+      color: #E2E8F0;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      border: 1.5px solid var(--ink);
+      line-height: 1.6;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    /* =========================================================
+       INTERACTIVE WIDGET 3: SMARTBOARD CLASSROOM QUIZ
+       ========================================================= */
+    .quiz-container {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 0.85rem 0;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed var(--gray-border);
+    }
+
+    .quiz-score-badge {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .quiz-task-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .quiz-task-prompt {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    .quiz-task-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .quiz-choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-quiz-choice {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.85rem 1.25rem;
+      font-family: var(--font-ar);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 2px 2px 0 var(--ink);
+      text-align: center;
+    }
+
+    .btn-quiz-choice:hover:not(:disabled) {
+      background: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    .btn-quiz-choice.correct {
+      background: #DCFCE7 !important;
+      border-color: #16A34A !important;
+      color: #15803D !important;
+    }
+
+    .btn-quiz-choice.wrong {
+      background: #FEE2E2 !important;
+      border-color: #DC2626 !important;
+      color: #B91C1C !important;
+    }
+
+    .quiz-feedback {
+      font-size: 1.15rem;
+      line-height: 1.55;
+      font-weight: 600;
+      min-height: 2.5rem;
+      text-align: center;
+    }
+
+    /* MODAL OVERLAYS (OVERVIEW & THEATER) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.15s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      width: 90%;
+      max-width: 1050px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 8px 8px 0 var(--ink);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 1.1rem 1.75rem;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .btn-close-modal {
+      background: transparent;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .modal-scroll {
+      padding: 1.75rem;
+      overflow-y: auto;
+    }
+
+    /* OVERVIEW GRID */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .overview-tile {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--gray-border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .overview-tile:hover {
+      border-color: var(--ink);
+      background: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    .overview-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .overview-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    /* LIGHTBOX */
+    /* LIGHTBOX MODAL (FULLSCREEN EXPANSION + BOTTOM COMPACT CAPTION) */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 13, 18, 0.94);
+      z-index: 2000;
+      display: none;
+      flex-direction: column !important;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox-modal.open {
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    .lightbox-modal img {
+      max-width: 95vw;
+      max-height: 86vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 3px solid var(--lime);
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+      background: #111318;
+    }
+
+    .lightbox-caption {
+      color: #F5F1E8;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-top: 0.65rem;
+      text-align: center;
+      max-width: 90vw;
+      line-height: 1.4;
+      background: rgba(17, 19, 24, 0.75);
+      padding: 0.35rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      letter-spacing: 0.2px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      color: #FFF;
+      font-size: 2.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 2010;
+      line-height: 1;
+      background: rgba(0, 0, 0, 0.6);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: var(--lime);
+      color: var(--ink);
+      transform: scale(1.08);
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body {
+        overflow: visible;
+        height: auto;
+      }
+      header.brand-nav, footer.deck-footer, .modal-overlay, .lightbox-modal, .btn-reveal {
+        display: none !important;
+      }
+      main.deck-stage {
+        padding: 0;
+      }
+      .slide {
+        display: flex !important;
+        position: static !important;
+        inset: auto !important;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        page-break-after: always;
+        height: 100vh;
+        margin-bottom: 2rem;
+      }
+      .reveal-answer {
+        display: block !important;
+      }
+    }
+  
+    /* BILINGUAL DISPLAY ENGINE */
+    .lang-en-only {
+      display: none !important;
+    }
+    .lang-ar-only {
+      display: block !important;
+    }
+    span.lang-ar-only, strong.lang-ar-only, b.lang-ar-only, em.lang-ar-only {
+      display: inline-block !important;
+    }
+    body.is-lang-en .lang-ar-only {
+      display: none !important;
+    }
+    body.is-lang-en .lang-en-only {
+      display: block !important;
+    }
+    body.is-lang-en span.lang-en-only,
+    body.is-lang-en strong.lang-en-only,
+    body.is-lang-en b.lang-en-only,
+    body.is-lang-en em.lang-en-only,
+    body.is-lang-en .lang-en-inline {
+      display: inline-block !important;
+    }
+
+    /* SIMULATOR ENHANCEMENTS */
+    .sim-panel {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1rem;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .sim-btn-group {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .sim-pill-btn {
+      background: var(--bg-subtle);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.45rem 1.1rem;
+      font-family: var(--font-ar);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+    .sim-pill-btn:hover {
+      background: var(--lime);
+      transform: translateY(-1px);
+    }
+    .sim-pill-btn.active {
+      background: var(--lime);
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: translateY(-2px);
+    }
+    .sim-display-box {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--gray-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .sim-status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      width: fit-content;
+      margin-bottom: 0.6rem;
+    }
+    .sim-status-tag.one-way {
+      background: #FEE2E2;
+      color: var(--danger);
+      border: 1px solid #FCA5A5;
+    }
+    .sim-status-tag.two-way {
+      background: #DCFCE7;
+      color: #15803D;
+      border: 1px solid #86EFAC;
+    }
+
+    /* CARD GRID UTILITIES */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-top: 0.85rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+      margin-top: 0.85rem;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+      margin-top: 0.85rem;
+    }
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.8rem;
+      margin-top: 0.85rem;
+    }
+    @media (max-width: 900px) {
+      .grid-3, .grid-4, .grid-5, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-card {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--gray-border);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      transition: all 0.15s ease;
+    }
+    .feature-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+    .feature-card.card-lime {
+      background: #F4FCE3;
+      border-color: var(--lime-dark);
+    }
+    .feature-card.card-coral {
+      background: #FFF1F2;
+      border-color: #FDA4AF;
+    }
+    .feature-card.card-blue {
+      background: #EFF6FF;
+      border-color: #93C5FD;
+    }
+    .feature-card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .feature-card-desc {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    /* STORY BOX */
+    .story-box {
+      background: #FEF3C7;
+      border: 2px solid #D97706;
+      border-radius: 14px;
+      padding: 1.25rem 1.6rem;
+      margin-bottom: 1.25rem;
+      position: relative;
+    }
+    .story-character-tag {
+      position: absolute;
+      top: -12px;
+      right: 1.5rem;
+      background: #D97706;
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.15rem 0.75rem;
+      border-radius: 999px;
+    }
+    body.is-lang-en .story-character-tag {
+      right: auto;
+      left: 1.5rem;
+    }
+
+    /* EXERCISE BOX */
+    .exercise-box {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1rem;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .exercise-title {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .exercise-question {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    /* BTN REVEAL & ANSWER */
+    .btn-reveal {
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: var(--font-ar);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.55rem 1.4rem;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .btn-reveal:hover {
+      transform: translateY(-2px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .reveal-answer {
+      display: none;
+      margin-top: 1.25rem;
+      background: var(--bg-subtle);
+      border-right: 5px solid var(--lime-dark);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    body.is-lang-en .reveal-answer {
+      border-right: none;
+      border-left: 5px solid var(--lime-dark);
+    }
+    .reveal-answer.revealed {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    /* DATA TABLE */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 1.05rem;
+      background: var(--bg-surface);
+    }
+    body.is-lang-en table.data-table {
+      text-align: left;
+    }
+    table.data-table th {
+      background: var(--bg-subtle);
+      padding: 0.85rem 1.15rem;
+      font-weight: 700;
+      border-bottom: 2px solid var(--ink);
+      color: var(--ink);
+    }
+    table.data-table td {
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid var(--gray-border);
+      vertical-align: middle;
+      color: var(--ink);
+    }
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+    .table-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+    }
+    .badge-one-way {
+      background: #FEE2E2;
+      color: #B91C1C;
+    }
+    .badge-two-way {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- ==========================================
+       BRAND HEADER & 5-STEP THINKING PATH
+       ========================================== -->
+  <header class="brand-nav">
+    <div class="brand-id">
+      <img src="assets/ahmed_avatar_new.png" alt="Eng. Ahmed Abdelmaged" class="brand-avatar" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <h1>م/ أحمد عبدالمجيد</h1>
+        <span>Less Noise. More Thinking. &bull; 01552136249</span>
+      </div>
+    </div>
+
+    <!-- Thinking Path 5-Step Journey -->
+    <div class="thinking-path-nav">
+      <span class="step" id="tp-question">QUESTION</span>
+      <span class="sep">&rarr;</span>
+      <span class="step" id="tp-think">THINK</span>
+      <span class="sep">&rarr;</span>
+      <span class="step" id="tp-explore">EXPLORE</span>
+      <span class="sep">&rarr;</span>
+      <span class="step" id="tp-solve">SOLVE</span>
+      <span class="sep">&rarr;</span>
+      <span class="step" id="tp-build">BUILD</span>
+    </div>
+
+    <!-- Dual Language Switch & Tools -->
+    <div class="header-tools">
+      <button class="btn-lang" id="btnToggleLang" onclick="toggleLanguage()" title="تبديل لغة العرض والشرائح (L)">
+        <span id="langLabel">English / لغات</span>
+      </button>
+      <button class="btn-quiet" id="btnOverview" onclick="toggleOverview()" title="فهرس جميع الشرائح (O)">
+        <span class="lang-ar-only">📑 الفهرس</span><span class="lang-en-only">📑 Index</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       MAIN STAGE: NEO-BRUTALIST TACTILE SLIDES
+       ========================================== -->
+  <main class="deck-stage" id="deckStage">
+<!-- ==========================================
+         SLIDE 1: COVER
+         ========================================== -->
+    <section class="slide active" data-step="question">
+      <div class="slide-badge">
+        <span class="lang-ar-only">الوحدة الرابعة &bull; الدرس 4-1</span>
+        <span class="lang-en-only">Unit 4 &bull; Lesson 4-1</span>
+      </div>
+      <h1 class="slide-title">
+        <span class="lang-ar-only">أنواع الوسائط وخصائصها <span class="lime-highlight">Types and Characteristics of Media</span></span>
+        <span class="lang-en-only">Types and Characteristics of Media <span class="lime-highlight">Web Design & Strategy</span></span>
+      </h1>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          قبل أن تبدأ بكتابة سطر كود واحد لبناء موقع إلكتروني، يجب أن تخلع طاقية المبرمج وتلبس طاقية «المخطط والمصمم الذكي»! في هذا الدرس، نستكشف الوسائط الإعلامية الخمسة، ونشرح أسرار اتجاهية الاتصال، ونكشف نقاط القوة الـ 5 والقيود الـ 3 للموقع، لنتعلم كيف ندمج الوسائط بعبقرية لتحقيق أقصى وصول وتفاعل.
+        </span>
+        <span class="lang-en-only">
+          Before writing a single line of code, step into the shoes of a smart digital architect! In this lesson, we explore the 5 core media channels, uncover communication directionality, examine the 5 website strengths and 3 operational constraints, and engineer an integrated media mix for maximum reach.
+        </span>
+      </p>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson1_five_media_channels.jpg" alt="Five Media Channels Overview">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 معمارية قنوات الوسائط الخمسة: التلفزيون &bull; الراديو &bull; الصحيفة &bull; الموقع الإلكتروني &bull; وسائل التواصل الاجتماعي</span>
+          <span class="lang-en-only">📸 The 5 Core Media Channels: Television &bull; Radio &bull; Newspaper &bull; Website &bull; Social Media (SNS)</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 2: THE HOOK & STORY SCENARIO
+         ========================================== -->
+    <section class="slide" data-step="question">
+      <div class="slide-badge metaphor">
+        <span class="lang-ar-only">👨‍🍳 قصة الدرس الواقعية</span>
+        <span class="lang-en-only">👨‍🍳 Real-World Hook Scenario</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">ورطة صاحب المطعم: «يا باشمهندس، عاوز موقع يكسر الدنيا!»</span>
+        <span class="lang-en-only">Chef Sherif's Web Dilemma: "I Need a Website to Save My Business!"</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          افتتح الحاج شريف مطعماً جديداً، وجاء إليك بلهفة يطلب بناء موقع فوراً. لو بدأت بكتابة الكود مباشرة، فقد ترتكب خطأً تسويقياً فادحاً!
+        </span>
+        <span class="lang-en-only">
+          Chef Sherif opened a new restaurant and rushed to hire you for a website. If you dive straight into coding without strategy, his launch will fail!
+        </span>
+      </p>
+
+      <div class="story-box">
+        <span class="story-character-tag">
+          <span class="lang-ar-only">💡 سيناريو الحصة التفاعلي</span>
+          <span class="lang-en-only">💡 Interactive Classroom Scenario</span>
+        </span>
+        <div style="font-size: 1.15rem; line-height: 1.7; color: var(--ink);">
+          <div class="lang-ar-only">
+            <strong>الحاج شريف:</strong> «يا باشمهندس، أنا حطيت تحويشة عمري في المطعم وعاوزك تعمله موقع إلكتروني جامد جداً عشان الناس تعرفني وتشتري مني فوراً!»<br>
+            <strong>أنت (المهندس الذكي):</strong> «على مهلك يا حاج شريف! الموقع أداة جبارة، بس لوحده زي محل مبني في الصحراء لو محدش يعرف عنوانه! أول سؤال لازم نجاوبه هو: <em>لماذا نختار هذه الوسيلة أصلاً؟ وهل الموقع لوحده يكفي؟</em>»
+          </div>
+          <div class="lang-en-only">
+            <strong>Chef Sherif:</strong> "Engineer, I poured my life savings into this restaurant! Build me a killer website so thousands will discover me today!"<br>
+            <strong>You (The Smart Architect):</strong> "Patience, Chef! A website in isolation is like an oasis hidden in the deep desert. Our first question must be: <em>Why choose this medium in the first place? And is a website ever sufficient on its own?</em>"
+          </div>
+        </div>
+      </div>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson1_hero_restaurant.jpg" alt="Chef Sherif and Engineer Consulting">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 جلسة التخطيط الاستراتيجي: صاحب المطعم والمهندس يحللان قنوات التواصل قبل كتابة الكود</span>
+          <span class="lang-en-only">📸 Strategic Consulting: Analyzing communication channels with Chef Sherif before writing code</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 3: CORE GUIDING QUESTION
+         ========================================== -->
+    <section class="slide" data-step="question">
+      <div class="slide-badge">
+        <span class="lang-ar-only">سؤال الدرس التوجيهي &bull; ص 69 / 76</span>
+        <span class="lang-en-only">Core Lesson Guiding Question &bull; p. 69 / 76</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">السؤال الجوهري: لماذا نختار وسيلة معينة لبناء موقع؟ وهل الموقع لوحده يكفي؟</span>
+        <span class="lang-en-only">Core Guiding Question: Why Choose a Website Medium, and Is It Sufficient Alone?</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          هذا السؤال الافتتاحي من كتاب الوزارة يمثل بوصلة تفكير مهندس الويب في الوحدة الرابعة:
+        </span>
+        <span class="lang-en-only">
+          This textbook opening question forms the strategic compass for web engineers throughout Unit 4:
+        </span>
+      </p>
+
+      <div class="grid-2">
+        <div class="feature-card card-lime">
+          <div class="feature-card-title">
+            <span>🎯</span>
+            <span class="lang-ar-only">السؤال الأول: لماذا نختار هذه الوسيلة أصلاً؟</span>
+            <span class="lang-en-only">Part 1: Why Choose This Specific Medium?</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">
+              ما هي الخصائص الحصرية التي يقدمها الموقع الإلكتروني ولا تتوفر في التلفزيون أو الراديو أو الصحيفة؟ وكيف نحدد متى يكون الموقع هو الحل الأمثل ومتى تكون وسيلة أخرى أولى منه؟
+            </span>
+            <span class="lang-en-only">
+              What unique capabilities does a website offer that TV, radio, or newspapers cannot provide? When is a website the optimal choice, and when is an alternate medium superior?
+            </span>
+          </div>
+        </div>
+
+        <div class="feature-card card-coral">
+          <div class="feature-card-title">
+            <span>🧩</span>
+            <span class="lang-ar-only">السؤال الثاني: هل الموقع الإلكتروني لوحده يكفي؟</span>
+            <span class="lang-en-only">Part 2: Is a Website Ever Sufficient on Its Own?</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">
+              الموقع الإلكتروني وسيلة «سحب» صامتة (Pull Medium) تتطلب أن يزوره المستخدم بنفسه. إذا لم تدمجه مع قنوات بث عريض لجلب الزوار، وتواصل مباشر للاحتفاظ بهم، فستفشل المنظومة بأكملها!
+            </span>
+            <span class="lang-en-only">
+              A website is a passive pull medium requiring visitors to navigate directly to it. Without broadcast promotion to drive discovery and direct retention, the site remains an isolated silo!
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 4: STATION 1: THE 5 CONTENDERS
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 1: أبطال القصة &bull; ص 69 / 76</span>
+        <span class="lang-en-only">Station 1: The 5 Media Contenders &bull; p. 69 / 76</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">أدوات إيصال المعلومة الخمسة أمام صاحب المطعم</span>
+        <span class="lang-en-only">The Five Media Contenders Side by Side</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          صاحب المطعم أمامه 5 خيارات رئيسية لنشر رسالته للجمهور. إليك ما تحمله كل وسيلة وطبيعة تواصلها:
+        </span>
+        <span class="lang-en-only">
+          Chef Sherif has 5 distinct channels available. Here is the sensory content and communication mode of each:
+        </span>
+      </p>
+
+      <div class="grid-5">
+        <div class="feature-card">
+          <div class="feature-card-title">📺 <span class="lang-ar-only">التلفزيون</span><span class="lang-en-only">Television</span></div>
+          <div style="font-size:0.95rem; font-weight:700; color:var(--blue); margin-bottom:0.35rem;">
+            <span class="lang-ar-only">فيديو + صوت</span>
+            <span class="lang-en-only">Video + Audio</span>
+          </div>
+          <span class="sim-status-tag one-way">
+            <span class="lang-ar-only">اتجاه واحد فقط ➔</span>
+            <span class="lang-en-only">One-Way Only ➔</span>
+          </span>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">جمهور كبير في وقت واحد، صوت وصورة، لكن لا يمكن للمشاهد الرد على المذيع.</span>
+            <span class="lang-en-only">Reaches vast crowds simultaneously with rich audio/video, but viewers cannot reply back.</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card-title">📻 <span class="lang-ar-only">الراديو</span><span class="lang-en-only">Radio</span></div>
+          <div style="font-size:0.95rem; font-weight:700; color:var(--orange); margin-bottom:0.35rem;">
+            <span class="lang-ar-only">صوت فقط</span>
+            <span class="lang-en-only">Audio Only</span>
+          </div>
+          <span class="sim-status-tag one-way">
+            <span class="lang-ar-only">اتجاه واحد فقط ➔</span>
+            <span class="lang-en-only">One-Way Only ➔</span>
+          </span>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">سماعي بحت، ممتاز أثناء القيادة وتأدية الأنشطة الأخرى، بلا رد مباشر.</span>
+            <span class="lang-en-only">Pure auditory medium, ideal while driving or multitasking, with no direct return channel.</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card-title">📰 <span class="lang-ar-only">الصحيفة</span><span class="lang-en-only">Newspaper</span></div>
+          <div style="font-size:0.95rem; font-weight:700; color:var(--ink-muted); margin-bottom:0.35rem;">
+            <span class="lang-ar-only">نص + صور</span>
+            <span class="lang-en-only">Text + Images</span>
+          </div>
+          <span class="sim-status-tag one-way">
+            <span class="lang-ar-only">اتجاه واحد فقط ➔</span>
+            <span class="lang-en-only">One-Way Only ➔</span>
+          </span>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">ورقية ملموسة، تُقرأ في أي مكان دون إنترنت، اتصال بالاتجاه الواحد تماماً.</span>
+            <span class="lang-en-only">Tangible physical print, read offline anywhere without internet, purely one-way.</span>
+          </div>
+        </div>
+
+        <div class="feature-card card-lime">
+          <div class="feature-card-title">💻 <span class="lang-ar-only">الموقع الإلكتروني</span><span class="lang-en-only">Website</span></div>
+          <div style="font-size:0.95rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem;">
+            <span class="lang-ar-only">كوكتيل وسائط كامل</span>
+            <span class="lang-en-only">Multimedia Mix</span>
+          </div>
+          <span class="sim-status-tag two-way">
+            <span class="lang-ar-only">أحادي ➔ ثنائي بالنماذج ⇄</span>
+            <span class="lang-en-only">One-Way ➔ Two-Way via Forms ⇄</span>
+          </span>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">نص وصور وفيديو وصوت، متاح 24/7، ويتحول لثنائي الاتجاه عبر النماذج والطلبات.</span>
+            <span class="lang-en-only">Combines all media, available 24/7, elevates to two-way via input forms and booking.</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card-title">📱 <span class="lang-ar-only">السوشيال ميديا</span><span class="lang-en-only">Social Media</span></div>
+          <div style="font-size:0.95rem; font-weight:700; color:var(--teal); margin-bottom:0.35rem;">
+            <span class="lang-ar-only">كل الوسائط</span>
+            <span class="lang-en-only">All Media Types</span>
+          </div>
+          <span class="sim-status-tag two-way">
+            <span class="lang-ar-only">ثنائي الاتجاه بالكامل ⇄</span>
+            <span class="lang-en-only">Fully Two-Way Interactive ⇄</span>
+          </span>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">الأسرع في الانتشار، المستخدمون ينشرون ويشاركون ويتفاعلون بحرية كاملة.</span>
+            <span class="lang-en-only">Fastest viral dissemination; users actively post, share, and interact frictionlessly.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="media-card" style="margin-top:1rem;" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson1_five_media_channels.jpg" alt="Five Media Channels Diagram">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 مخطط المقارنة المعماري للوسائط الإعلامية الخمسة وطرق إيصال المحتوى</span>
+          <span class="lang-en-only">📸 Architectural comparison infographic of the 5 media channels and delivery modes</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 5: FULL TEXTBOOK COMPARISON TABLE
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">جدول 1 المعتمد &bull; كتاب الوزارة ص 69 / 76</span>
+        <span class="lang-en-only">Official Table 1 &bull; Textbook p. 69 / 76</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">جدول مقارنة خصائص الوسائط المختلفة (جدول الحفظ والمقارنة الرسمي)</span>
+        <span class="lang-en-only">Master Comparison Table: Characteristics of Different Media</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          هذا الجدول هو المرجع الرسمي لأسئلة الامتحانات في التمييز بين أنواع الوسائط من حيث المحتوى والاتجاه والوصول:
+        </span>
+        <span class="lang-en-only">
+          This table is the official blueprint for all exam questions regarding media content, directionality, and reach:
+        </span>
+      </p>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;"><span class="lang-ar-only">الوسيلة الإعلامية</span><span class="lang-en-only">Media Channel</span></th>
+              <th style="width: 28%;"><span class="lang-ar-only">المحتويات المنقولة</span><span class="lang-en-only">Information Content</span></th>
+              <th style="width: 50%;"><span class="lang-ar-only">الخصائص الرئيسية وفق كتاب الوزارة</span><span class="lang-en-only">Key Characteristics (Official Textbook)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>📺 <span class="lang-ar-only">التلفزيون (TV)</span><span class="lang-en-only">Television</span></strong></td>
+              <td><span class="lang-ar-only">فيديو + صوت</span><span class="lang-en-only">Video + Audio</span></td>
+              <td>
+                <span class="lang-ar-only">يصل إلى عدد كبير من الأشخاص في وقت واحد. <strong>اتصال بالاتجاه الواحد فقط</strong> من المرسل للمستقبل.</span>
+                <span class="lang-en-only">Transmitted to a large number of people at the same time. <strong>One-way communication only</strong> from broadcaster to audience.</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>📻 <span class="lang-ar-only">الراديو (Radio)</span><span class="lang-en-only">Radio</span></strong></td>
+              <td><span class="lang-ar-only">صوت فقط</span><span class="lang-en-only">Audio only</span></td>
+              <td>
+                <span class="lang-ar-only">محتوى صوتي فقط، يُسمع أثناء القيادة أو الأنشطة الأخرى بحسب التغطية. <strong>غالباً باتجاه واحد</strong>.</span>
+                <span class="lang-en-only">Auditory content only, listened to while driving or doing other activities depending on reception. <strong>One-way</strong>.</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>📰 <span class="lang-ar-only">الصحيفة (Newspaper)</span><span class="lang-en-only">Newspaper</span></strong></td>
+              <td><span class="lang-ar-only">نص + صور</span><span class="lang-en-only">Text + Images</span></td>
+              <td>
+                <span class="lang-ar-only">مطبوعة ورقية مادية يمكن قراءتها في أي مكان دون إنترنت. <strong>اتصال بالاتجاه الواحد</strong>.</span>
+                <span class="lang-en-only">Physical paper that can be read anywhere without the Internet. <strong>One-way communication</strong>.</span>
+              </td>
+            </tr>
+            <tr style="background: #F4FCE3;">
+              <td><strong>💻 <span class="lang-ar-only">الموقع الإلكتروني (Website)</span><span class="lang-en-only">Website</span></strong></td>
+              <td><span class="lang-ar-only">نص + صور + فيديو + صوت</span><span class="lang-en-only">Text + Images + Video + Audio</span></td>
+              <td>
+                <span class="lang-ar-only">يجمع وسائط متنوعة ويمكن تحديثه في أي وقت. <strong>هو بالأساس باتجاه واحد، لكن يمكن أن يصبح ثنائي الاتجاه</strong> باستخدام النماذج.</span>
+                <span class="lang-en-only">Combines diverse media and can be updated at any time. <strong>Basically one-way, but can be two-way</strong> via forms and comments.</span>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>📱 <span class="lang-ar-only">وسائل التواصل (SNS)</span><span class="lang-en-only">Social Media (SNS)</span></strong></td>
+              <td><span class="lang-ar-only">نص + صور + فيديو + صوت</span><span class="lang-en-only">Text + Images + Video + Audio</span></td>
+              <td>
+                <span class="lang-ar-only">فعالة للغاية في نشر المعلومات بسرعة فائقة. تتيح للمستخدمين النشر والمشاركة والتفاعل. <strong>ثنائية الاتجاه (Two-way)</strong>.</span>
+                <span class="lang-en-only">Highly effective at spreading information rapidly. Users can post, share, and interact. <strong>Two-way</strong>.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 6: INTERACTIVE DIRECTIONALITY LAB
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge metaphor">
+        <span class="lang-ar-only">🧪 معمل المحاكاة التفاعلي للسبورة الذكية</span>
+        <span class="lang-en-only">🧪 Interactive Smartboard Lab</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مختبر اتجاهية الاتصال: اتجاه واحد ➔ أم ثنائي الاتجاه ⇄؟</span>
+        <span class="lang-en-only">Directionality Lab: One-Way ➔ vs Two-Way ⇄ Communication</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          اختبر بنفسك كيف تتدفق حزم البيانات بين المرسل والمستقبل عند اختيار كل وسيلة إعلامية:
+        </span>
+        <span class="lang-en-only">
+          Test how information packets flow between sender and receiver across each media channel:
+        </span>
+      </p>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson1_directionality_diagram.jpg" alt="Communication Directionality Comparison">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 انفوجرافيك اتجاهية الاتصال: البث بالاتجاه الواحد (يسار) مقابل الحلقة التفاعلية ثنائية الاتجاه (يمين)</span>
+          <span class="lang-en-only">📸 Directionality Infographic: One-Way Broadcast (left) vs Bidirectional Interactive Feedback (right)</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+
+      <!-- Live Simulator Component -->
+      <div class="sim-panel">
+        <div style="font-weight:700; font-size:1.1rem; margin-bottom:0.6rem; color:var(--ink);">
+          <span class="lang-ar-only">🎛️ اختر الوسيلة لاختبار تدفق الإرسال والرد الحي:</span>
+          <span class="lang-en-only">🎛️ Select Medium to Test Live Transmission & Return Loop:</span>
+        </div>
+        <div class="sim-btn-group">
+          <button class="sim-pill-btn active" id="sbtn-tv" onclick="testSimChannel('tv')">
+            <span class="lang-ar-only">📺 التلفزيون</span><span class="lang-en-only">📺 Television</span>
+          </button>
+          <button class="sim-pill-btn" id="sbtn-radio" onclick="testSimChannel('radio')">
+            <span class="lang-ar-only">📻 الراديو</span><span class="lang-en-only">📻 Radio</span>
+          </button>
+          <button class="sim-pill-btn" id="sbtn-newspaper" onclick="testSimChannel('newspaper')">
+            <span class="lang-ar-only">📰 الصحيفة</span><span class="lang-en-only">📰 Newspaper</span>
+          </button>
+          <button class="sim-pill-btn" id="sbtn-website" onclick="testSimChannel('website')">
+            <span class="lang-ar-only">💻 الموقع الإلكتروني</span><span class="lang-en-only">💻 Website</span>
+          </button>
+          <button class="sim-pill-btn" id="sbtn-sns" onclick="testSimChannel('sns')">
+            <span class="lang-ar-only">📱 وسائل التواصل</span><span class="lang-en-only">📱 Social Media</span>
+          </button>
+        </div>
+
+        <div class="sim-display-box" id="simDisplayBox">
+          <!-- Dynamic JS Output handled bilaterally in script -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 7: PAUSE & THINK 1
+         ========================================== -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">قف وفكر (1) &bull; كتاب الوزارة ص 70 / 77</span>
+        <span class="lang-en-only">Pause & Think (1) &bull; Textbook p. 70 / 77</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">توقف وفكر (1): ما الفرق الجوهري بين وسيلة الاتجاه الواحد وثنائية الاتجاه؟</span>
+        <span class="lang-en-only">Pause & Think (1): The Crucial Difference in Directionality</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          نشاط تفكير تفاعلي يطرحه كتاب المدرسة لتثبيت مفهوم الاتجاهية قبل الانتقال لتشريح الموقع الإلكتروني:
+        </span>
+        <span class="lang-en-only">
+          Classroom critical discussion from the official textbook before dissecting website architecture:
+        </span>
+      </p>
+
+      <div class="exercise-box">
+        <div class="exercise-title">
+          <span>🤔</span>
+          <span class="lang-ar-only">تحدي المناقشة الصفية:</span>
+          <span class="lang-en-only">Classroom Challenge Question:</span>
+        </div>
+        <div class="exercise-question">
+          <div class="lang-ar-only">
+            «ناقش مع زملائك: ما الفرق بين وسيلة تواصل بالاتجاه الواحد وأخرى ثنائية الاتجاه؟ واذكر مثالاً واقعياً يوضح متى يكون الاتجاه الواحد ميزة، ومتى يكون عيباً خطيراً!»
+          </div>
+          <div class="lang-en-only">
+            "Discuss with your peers: What is the fundamental difference between one-way and two-way communication? Provide a real-world scenario where one-way is an advantage, and where it is a severe liability!"
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-pt1')">
+          👁️ <span class="lang-ar-only">إظهار الإجابة والتحليل الهندسي</span><span class="lang-en-only">Reveal Engineering Model Answer</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-pt1">
+          <div class="grid-2">
+            <div style="border-right:3px solid var(--danger); padding-right:0.75rem;">
+              <strong style="color:var(--danger); font-size:1.15rem; display:block; margin-bottom:0.4rem;">
+                <span class="lang-ar-only">➔ وسيلة الاتجاه الواحد (One-Way):</span>
+                <span class="lang-en-only">➔ One-Way Medium:</span>
+              </strong>
+              <div class="lang-ar-only">
+                <p style="margin-bottom:0.5rem;">
+                  <strong>التعريف:</strong> الرسالة تتدفق في خط مستقيم من المرسل إلى المستقبل فقط دون قناة رجعية للرد اللحظي.
+                </p>
+                <p>
+                  <strong>متى تكون ميزة؟</strong> في البيانات الطارئة والقرارات الإدارية الرسمية للسيطرة على الشائعات ومنع التشتت.<br>
+                  <strong>متى تكون عيباً؟</strong> في المبيعات والدعم الفني حيث يحتاج العميل للاستفسار والطلب فوراً.
+                </p>
+              </div>
+              <div class="lang-en-only">
+                <p style="margin-bottom:0.5rem;">
+                  <strong>Definition:</strong> Information strictly flows from sender to receiver with zero direct return loop.
+                </p>
+                <p>
+                  <strong>When advantageous?</strong> In emergency broadcasts and official decrees to prevent rumor distortion.<br>
+                  <strong>When a liability?</strong> In e-commerce and customer support where users must inquire and purchase.
+                </p>
+              </div>
+            </div>
+
+            <div style="border-right:3px solid var(--teal); padding-right:0.75rem;">
+              <strong style="color:var(--teal); font-size:1.15rem; display:block; margin-bottom:0.4rem;">
+                <span class="lang-ar-only">⇄ وسيلة ثنائية الاتجاه (Two-Way):</span>
+                <span class="lang-en-only">⇄ Two-Way Medium:</span>
+              </strong>
+              <div class="lang-ar-only">
+                <p style="margin-bottom:0.5rem;">
+                  <strong>التعريف:</strong> يتحدث الطرفان ويتبادلان الأدوار (المستقبل يستطيع الرد، إرسال بيانات، حجز، وإبداء الرأي).
+                </p>
+                <p>
+                  <strong>متى تكون ميزة؟</strong> في التجارة الإلكترونية، حجز التذاكر، واستطلاعات الرأي لتحسين الخدمة.<br>
+                  <strong>متى تتطلب حذراً؟</strong> تتطلب مراقبة أمنية وإدارة تعليقات مستمرة لمنع المحتوى غير اللائق أو السبام.
+                </p>
+              </div>
+              <div class="lang-en-only">
+                <p style="margin-bottom:0.5rem;">
+                  <strong>Definition:</strong> Both parties interact and exchange roles (receiver can submit feedback, book, and order).
+                </p>
+                <p>
+                  <strong>When advantageous?</strong> In interactive bookings, checkouts, and customer satisfaction surveys.<br>
+                  <strong>When cautious?</strong> Requires active moderation and data security to handle spam and feedback.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 8: STATION 3: WEBSITE 5 SUPERPOWERS
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 3: بطاقة البطل الخارق &bull; ص 70 / 77</span>
+        <span class="lang-en-only">Station 3: Superhero Profile &bull; p. 70 / 77</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">نقاط قوة الموقع الإلكتروني: 5 مزايا خارقة تجعله بطل المنظومة</span>
+        <span class="lang-en-only">Website Strengths: 5 Architectural Superpowers</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          لماذا يظل الموقع الإلكتروني هو الوجهة المركزية لكل مشروع رقمي؟ إليك نقاط القوة الـ 5 المعتمدة في كتاب المدرسة:
+        </span>
+        <span class="lang-en-only">
+          Why does a website remain the central anchor of every digital project? Here are the 5 official strengths:
+        </span>
+      </p>
+
+      <div class="grid-3">
+        <div class="feature-card card-lime">
+          <div class="feature-card-title">
+            <span>🍹</span>
+            <span class="lang-ar-only">1. كوكتيل وسائط متنوع</span>
+            <span class="lang-en-only">1. Diverse Multimedia Cocktail</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">يجمع النص والصور الثابتة والفيديو ومقاطع الصوت في صفحة واحدة منسقة، مما يخاطب جميع حواس الزائر في آن واحد.</span>
+            <span class="lang-en-only">Seamlessly combines text, high-res photos, video, and audio into structured layouts engaging all user senses simultaneously.</span>
+          </div>
+        </div>
+
+        <div class="feature-card card-lime">
+          <div class="feature-card-title">
+            <span>⚡</span>
+            <span class="lang-ar-only">2. مرونة التحديث اللحظي</span>
+            <span class="lang-en-only">2. Instant Live Updates</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">يمكن تعديل الأسعار، وإضافة وجبات جديدة، وتغيير العروض في ثانية واحدة، بخلاف المطبوعات الورقية التي تتطلب إعادة طباعة مكلفة.</span>
+            <span class="lang-en-only">Prices, new products, and flash promotions can be updated instantaneously, avoiding costly and slow physical reprinting.</span>
+          </div>
+        </div>
+
+        <div class="feature-card card-lime">
+          <div class="feature-card-title">
+            <span>🌍</span>
+            <span class="lang-ar-only">3. وصول عالمي 24/7</span>
+            <span class="lang-en-only">3. Global 24/7 Universal Reach</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">الموقع مفتوح على مدار 24 ساعة يومياً، 365 يوماً في السنة، ويمكن لأي شخص حول العالم دخوله بمجرد امتلاك إنترنت.</span>
+            <span class="lang-en-only">Accessible 24 hours a day, 365 days a year globally from any location with an active internet connection.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:0.85rem;">
+        <div class="feature-card card-lime">
+          <div class="feature-card-title">
+            <span>📝</span>
+            <span class="lang-ar-only">4. تفاعل ثنائي الاتجاه بالنماذج</span>
+            <span class="lang-en-only">4. Two-Way Form Interactivity</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">باستخدام وسوم النماذج <code>&lt;form&gt;</code> وسلات الشراء وخانات التعليق، يستطيع العميل إرسال بياناته وطلب وجبته وحجز طاولته مباشرة.</span>
+            <span class="lang-en-only">Through form elements, shopping carts, and comment boxes, users submit inquiries, place orders, and book tables directly.</span>
+          </div>
+        </div>
+
+        <div class="feature-card card-lime">
+          <div class="feature-card-title">
+            <span>🌐</span>
+            <span class="lang-ar-only">5. سهولة الوصول بلا تثبيت إجباري</span>
+            <span class="lang-en-only">5. Zero-Install Universal Access</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">يعمل مباشرة عبر أي متصفح ويب قياسي، دون إجبار العميل على تحميل تطبيق مخصص يستهلك ذاكرة هاتفه وباقته.</span>
+            <span class="lang-en-only">Functions universally across standard web browsers on any OS without forcing users to install dedicated heavy apps.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="media-card" style="margin-top:1rem;" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson1_website_strengths_constraints.jpg" alt="Website Strengths and Constraints">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 الإنفوجرافيك المزدوج المعتمد: نقاط القوة الـ 5 (يسار) في مواجهة القيود الـ 3 (يمين)</span>
+          <span class="lang-en-only">📸 Official Dual Infographic: The 5 Strengths (left) vs The 3 Operational Constraints (right)</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 9: STATION 3: WEBSITE 3 LIMITATIONS
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 3: القيود والمطبات &bull; ص 70 / 77</span>
+        <span class="lang-en-only">Station 3: Operational Constraints &bull; p. 70 / 77</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">قيود الموقع الإلكتروني: 3 مطبات هندسية يجب على المبرمج إدراكها</span>
+        <span class="lang-en-only">Website Limitations: 3 Critical Engineering Constraints</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          الموقع الإلكتروني ليس أداة سحرية بلا عيوب! يحدد كتاب الوزارة 3 قيود تشغيلية صريحة لا غنى عن فهمها:
+        </span>
+        <span class="lang-en-only">
+          Websites are not magical silver bullets! The official textbook defines 3 strict operational limitations:
+        </span>
+      </p>
+
+      <div class="grid-3">
+        <div class="feature-card card-coral">
+          <div class="feature-card-title">
+            <span>📡</span>
+            <span class="lang-ar-only">1. الارتهان بالشبكة (الإنترنت)</span>
+            <span class="lang-en-only">1. Internet Dependency</span>
+          </div>
+          <div class="feature-card-desc">
+            <div class="lang-ar-only">
+              <strong>القيد:</strong> معظم وظائف الموقع تتطلب اتصالاً فعالاً بالإنترنت، بخلاف الصحيفة الورقية الملموسة التي تُقرأ في أي مكان بلا شبكة.<br>
+              <span style="color:var(--danger); font-weight:700; display:block; margin-top:0.4rem;">💡 استثناء هندسي: يمكن لبعض تطبيقات الويب الحديثة تقديم وظائف محدودة دون اتصال (PWA).</span>
+            </div>
+            <div class="lang-en-only">
+              <strong>Constraint:</strong> Most website features strictly require an active internet connection, unlike physical newspapers read offline.<br>
+              <span style="color:var(--danger); font-weight:700; display:block; margin-top:0.4rem;">💡 Modern Solution: Progressive Web Apps (PWA) provide limited cached offline browsing.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card card-coral">
+          <div class="feature-card-title">
+            <span>🧲</span>
+            <span class="lang-ar-only">2. وسيلة سحب وليست دفع (Pull vs Push)</span>
+            <span class="lang-en-only">2. Passive Access (Pull vs Push)</span>
+          </div>
+          <div class="feature-card-desc">
+            <div class="lang-ar-only">
+              <strong>القيد:</strong> لا بد للمستخدم أن يزور الموقع بنفسه للاطلاع على المحتوى. الموقع لا يقتحم شاشة المستخدم تلقائياً كإعلانات التلفزيون أو إشعارات الموبايل.<br>
+              <span style="color:var(--danger); font-weight:700; display:block; margin-top:0.4rem;">⚠️ حقيقة تسويقية: بناء موقع في زاوية مهجورة من الإنترنت لا يجلب أي عميل دون ترويج!</span>
+            </div>
+            <div class="lang-en-only">
+              <strong>Constraint:</strong> Users must actively seek out and visit the site. It does not push into user screens like TV broadcasts or phone alerts.<br>
+              <span style="color:var(--danger); font-weight:700; display:block; margin-top:0.4rem;">⚠️ Reality: Building a site in isolation attracts zero visitors without driving external traffic!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card card-coral">
+          <div class="feature-card-title">
+            <span>⚡</span>
+            <span class="lang-ar-only">3. التباين بحسب جهاز وسرعة المستخدم</span>
+            <span class="lang-en-only">3. Device & Network Variance</span>
+          </div>
+          <div class="feature-card-desc">
+            <div class="lang-ar-only">
+              <strong>القيد:</strong> تختلف سرعة التحميل وجودة العرض باختلاف إمكانيات جهاز المستخدم وسرعة شبكته، وقد يؤدي كبر حجم الصور والوسائط لبطء شديد وتطفيش الزبائن.<br>
+              <span style="color:var(--danger); font-weight:700; display:block; margin-top:0.4rem;">📐 مسؤولية المطور: ضغط الصور واعتماد التصميم المتجاوب الخفيف (Responsive).</span>
+            </div>
+            <div class="lang-en-only">
+              <strong>Constraint:</strong> Loading speed and rendering vary based on device hardware, screen size, and network bandwidth.<br>
+              <span style="color:var(--danger); font-weight:700; display:block; margin-top:0.4rem;">📐 Developer Duty: Asset optimization, image compression, and lightweight responsive design.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-box" style="margin-top:1.25rem;">
+        <span class="story-character-tag">
+          <span class="lang-ar-only">💡 درس هندسي من الواقع</span>
+          <span class="lang-en-only">💡 Practical Engineering Takeaway</span>
+        </span>
+        <div style="font-size: 1.15rem; line-height: 1.6; color: var(--ink);">
+          <div class="lang-ar-only">
+            <strong>الحاج شريف يستوعب الحقيقة:</strong> «يعني لو عملت أجمد موقع في العالم، ومحدش يعرف عنوانه، أو العميل معندوش نت، محدش هيشوف مطعمي؟»<br>
+            <strong>المهندس:</strong> «بالضبط! عشان كده مينفعش نعتمد على الموقع لوحده أبداً، ولازم نربطه بقنوات تانية زي ما هنتعلم في المحطة الجاية!»
+          </div>
+          <div class="lang-en-only">
+            <strong>Chef Sherif:</strong> "So even if I build the best website in the world, if no one knows the link or has poor connectivity, no one sees my food?"<br>
+            <strong>Engineer:</strong> "Precisely! That is why we must never rely on a website alone — we must integrate it with broadcast and direct channels!"
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 10: STATION 4: MATCHING MEDIA TO PURPOSE
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 4: استراتيجية الاختيار &bull; ص 70-71</span>
+        <span class="lang-en-only">Station 4: Media Selection &bull; p. 70-71</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">قاعدة الاختيار الذهبية: اختيار الوسيلة المناسبة بحسب الغرض</span>
+        <span class="lang-en-only">The Golden Rule: Matching Media to Strategic Purpose</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          المبدأ الأساسي لكتاب الوزارة: <strong>«لا توجد وسيلة واحدة هي الأفضل على الإطلاق»</strong>، بل نختار بحسب الهدف وطبيعة الجمهور المستهدف:
+        </span>
+        <span class="lang-en-only">
+          Core textbook principle: <strong>"No single medium is universally superior"</strong>. Selection strictly depends on purpose and target audience:
+        </span>
+      </p>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson1_purpose_matching_matrix.jpg" alt="Purpose Matching Matrix">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 مصفوفة الأهداف الأربعة: 1) إعلام جمعي عريض &bull; 2) تفاصيل وافية بالموقع &bull; 3) تواصل مباشر &bull; 4) تناقل شفهي بالسوشيال</span>
+          <span class="lang-en-only">📸 The 4 Purpose Matrix: 1) Mass Reach &bull; 2) Deep Structured Info &bull; 3) 1-to-1 Direct &bull; 4) Viral Word of Mouth</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 32%;"><span class="lang-ar-only">الغرض المستهدف من الرسالة</span><span class="lang-en-only">Target Purpose</span></th>
+              <th style="width: 32%;"><span class="lang-ar-only">الوسيلة الأنسب (كتاب الوزارة)</span><span class="lang-en-only">Recommended Medium</span></th>
+              <th style="width: 36%;"><span class="lang-ar-only">التعليل الفني والهندسي</span><span class="lang-en-only">Technical Rationale</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="lang-ar-only"><strong>📢 إعلام عدد كبير في وقت واحد</strong></span>
+                <span class="lang-en-only"><strong>📢 Informing a large number of people at the same time</strong></span>
+              </td>
+              <td>
+                <span class="table-badge badge-one-way">
+                  <span class="lang-ar-only">التلفزيون / إعلانات السوشيال</span>
+                  <span class="lang-en-only">Television or Social Media Ads</span>
+                </span>
+              </td>
+              <td>
+                <span class="lang-ar-only">انتشار لحظي واسع للجمهور العريض في لحظة واحدة.</span>
+                <span class="lang-en-only">Maximum instantaneous broadcast reach across broad demographics.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="lang-ar-only"><strong>📑 تقديم معلومات تفصيلية متكاملة</strong></span>
+                <span class="lang-en-only"><strong>📑 Providing detailed information</strong></span>
+              </td>
+              <td>
+                <span class="table-badge badge-two-way">
+                  <span class="lang-ar-only">الموقع الإلكتروني (Website)</span>
+                  <span class="lang-en-only">Websites</span>
+                </span>
+              </td>
+              <td>
+                <span class="lang-ar-only">لا قيود على حجم المحتوى، منظم في أقسام، ومتاح 24/7.</span>
+                <span class="lang-en-only">No space limitations, structured page hierarchy, accessible 24/7.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="lang-ar-only"><strong>🎯 إيصال معلومات مباشرة لأشخاص محددين</strong></span>
+                <span class="lang-en-only"><strong>🎯 Delivering direct information to specific individuals</strong></span>
+              </td>
+              <td>
+                <span class="table-badge badge-two-way">
+                  <span class="lang-ar-only">البريد الإلكتروني / الرسائل المباشرة</span>
+                  <span class="lang-en-only">Email or Direct Messaging (DM)</span>
+                </span>
+              </td>
+              <td>
+                <span class="lang-ar-only">وصول فردي 1-to-1، خصوصية تامة، وتخصيص الرسالة بدقة.</span>
+                <span class="lang-en-only">Confidential 1-to-1 channel, complete privacy, tailored message delivery.</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="lang-ar-only"><strong>🗣️ الانتشار عبر التناقل الشفهي</strong></span>
+                <span class="lang-en-only"><strong>🗣️ Spreading information by word of mouth</strong></span>
+              </td>
+              <td>
+                <span class="table-badge badge-two-way">
+                  <span class="lang-ar-only">وسائل التواصل الاجتماعي (SNS)</span>
+                  <span class="lang-en-only">Social Media (SNS)</span>
+                </span>
+              </td>
+              <td>
+                <span class="lang-ar-only">ميزات إعادة النشر (Share) والتوصيات الطوعية بين الأصدقاء.</span>
+                <span class="lang-en-only">Voluntary peer sharing, social proof, and viral word-of-mouth loops.</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 11: MASTER STRATEGY: COMBINING MEDIA
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge metaphor">
+        <span class="lang-ar-only">🚀 الاستراتيجية الكبرى &bull; ص 71 / 77</span>
+        <span class="lang-en-only">🚀 Master Strategy &bull; p. 71 / 77</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">قمع دمج الوسائط عملياً (Media Mix Funnel): رحلة العميل المتكاملة</span>
+        <span class="lang-en-only">Master Strategy: Combining Multiple Media in Practice</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          حل معضلة الحاج شريف: بدلاً من الاعتماد على وسيلة واحدة، ندمج الوسائل في منظومة متناغمة تعزز كل منها الأخرى!
+        </span>
+        <span class="lang-en-only">
+          Solving Chef Sherif's dilemma: Rather than choosing one isolated channel, combine them into an integrated funnel!
+        </span>
+      </p>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson1_media_mix_funnel.jpg" alt="Integrated Media Mix Funnel">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 مخطط قمع دمج الوسائط: إعلان التلفزيون/سوشيال ➔ توجيه للموقع للحجز ➔ مشاركة شفهية ➔ عروض بريد مباشرة</span>
+          <span class="lang-en-only">📸 Media Mix Funnel: Broadcast Ad ➔ Website Deep Booking ➔ Viral Sharing ➔ Direct Retention</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="feature-card">
+          <div class="feature-card-title">
+            <span class="lang-ar-only">1. جذب الانتباه</span>
+            <span class="lang-en-only">1. Broad Awareness</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">إعلان فيديو تلفزيوني أو سوشيال ميديا ممول يشاهده 100,000 عميل في لحظة واحدة.</span>
+            <span class="lang-en-only">Engaging TV or social video ad viewed by 100,000 potential customers simultaneously.</span>
+          </div>
+        </div>
+        <div class="feature-card card-lime">
+          <div class="feature-card-title">
+            <span class="lang-ar-only">2. تفاصيل وحجز</span>
+            <span class="lang-en-only">2. Detailed Information</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">الإعلان يضع رابط الموقع الرسمي حيث يجد الزائر قائمة الطعام والأسعار ونموذج الحجز.</span>
+            <span class="lang-en-only">Ad contains direct site link where users explore full menus, prices, and online booking.</span>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-title">
+            <span class="lang-ar-only">3. تناقل شفهي</span>
+            <span class="lang-en-only">3. Word of Mouth</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">أزرار مشاركة بالموقع تحفز العميل لمشاركة الوجبة مع أصدقائه طوعاً على السوشيال ميديا.</span>
+            <span class="lang-en-only">On-site social share buttons incentivize customers to recommend the venue to friends.</span>
+          </div>
+        </div>
+        <div class="feature-card card-blue">
+          <div class="feature-card-title">
+            <span class="lang-ar-only">4. ولاء مباشر</span>
+            <span class="lang-en-only">4. Direct Retention</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">إرسال كود خصم خاص وبريد إلكتروني فردي مباشر للعميل الدائم لضمان تكرار الزيارة.</span>
+            <span class="lang-en-only">Personalized birthday discounts and direct email vouchers to maximize lifelong loyalty.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 12: INTERACTIVE MEDIA MIX SIMULATOR
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge metaphor">
+        <span class="lang-ar-only">🧪 معمل المحاكاة التفاعلي الثاني</span>
+        <span class="lang-en-only">🧪 Interactive Funnel Simulator</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">محاكي قمع التسويق المتكامل: اختبر تدفق الجمهور خطوة بخطوة</span>
+        <span class="lang-en-only">Media Mix Funnel Simulator: Test Customer Flow Step by Step</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          انقر على مراحل القمع التسويقي لتشاهد بالأرقام الهندسية كيف يتحول الجمهور العام إلى عملاء دائمين:
+        </span>
+        <span class="lang-en-only">
+          Click the funnel stages to simulate how broad awareness converts into retained VIP customers:
+        </span>
+      </p>
+
+      <div class="sim-panel">
+        <div class="sim-btn-group">
+          <button class="sim-pill-btn active" id="fbtn-1" onclick="testFunnelStage(1)">
+            <span class="lang-ar-only">المرحلة 1: البث العريض (100K)</span>
+            <span class="lang-en-only">Stage 1: Broadcast (100K)</span>
+          </button>
+          <button class="sim-pill-btn" id="fbtn-2" onclick="testFunnelStage(2)">
+            <span class="lang-ar-only">المرحلة 2: زيارة الموقع (20K)</span>
+            <span class="lang-en-only">Stage 2: Website (20K)</span>
+          </button>
+          <button class="sim-pill-btn" id="fbtn-3" onclick="testFunnelStage(3)">
+            <span class="lang-ar-only">المرحلة 3: التناقل الشفهي (5K)</span>
+            <span class="lang-en-only">Stage 3: Word of Mouth (5K)</span>
+          </button>
+          <button class="sim-pill-btn" id="fbtn-4" onclick="testFunnelStage(4)">
+            <span class="lang-ar-only">المرحلة 4: الولاء المباشر (1.5K)</span>
+            <span class="lang-en-only">Stage 4: Direct Loyalty (1.5K)</span>
+          </button>
+        </div>
+
+        <div class="sim-display-box" id="funnelDisplayBox">
+          <!-- Dynamic JS Funnel Output handled in script -->
+        </div>
+      </div>
+    </section>
+<!-- ==========================================
+         SLIDE 13: WORKED EXAMPLE PART 1 (TRUE / FALSE)
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">مثال محلول (1) &bull; كتاب الوزارة ص 71 / 78</span>
+        <span class="lang-en-only">Worked Example (1) &bull; Textbook p. 71 / 78</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">التطبيق الأول: تحديد صحة العبارات وتصويب الخطأ مع التعليل العلمي</span>
+        <span class="lang-en-only">Worked Example (1): True or False with Scientific Justification</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          ضع علامة (✓) أو (✗) أمام العبارات التالية مع تصويب العبارة الخاطئة وفق نص كتاب الوزارة:
+        </span>
+        <span class="lang-en-only">
+          Determine whether each statement is True (✓) or False (✗) and provide official corrections:
+        </span>
+      </p>
+
+      <div class="exercise-box">
+        <div style="display:flex; flex-direction:column; gap:0.85rem; font-size:1.12rem;">
+          <div style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:8px;">
+            <div class="lang-ar-only">
+              <strong>(A)</strong> تتميز المواقع الإلكترونية بأنها لا تتطلب اتصالاً بالإنترنت لتصفح معظم وظائفها.
+            </div>
+            <div class="lang-en-only">
+              <strong>(A)</strong> Websites have the advantage of not requiring an Internet connection to browse most of their features.
+            </div>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:8px;">
+            <div class="lang-ar-only">
+              <strong>(B)</strong> يُعد التلفزيون وسيلة تواصل ثنائية الاتجاه تسمح للمشاهدين بالتفاعل المباشر وإرسال تعليقاتهم.
+            </div>
+            <div class="lang-en-only">
+              <strong>(B)</strong> Television is a two-way communication medium that allows viewers to interact directly and submit comments.
+            </div>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:8px;">
+            <div class="lang-ar-only">
+              <strong>(C)</strong> المواقع الإلكترونية هي وسيلة تواصل بالاتجاه الواحد في الأساس، ولكن يمكن جعلها ثنائية الاتجاه عبر النماذج.
+            </div>
+            <div class="lang-en-only">
+              <strong>(C)</strong> Websites are basically a one-way medium, but can be made two-way via forms and comments.
+            </div>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:8px;">
+            <div class="lang-ar-only">
+              <strong>(D)</strong> وسائل التواصل الاجتماعي تتميز بقدرة المستخدمين على نشر المحتوى بأنفسهم ومشاركته بسهولة.
+            </div>
+            <div class="lang-en-only">
+              <strong>(D)</strong> Social media is characterized by users being able to publish content themselves and share easily.
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-we1')">
+          👁️ <span class="lang-ar-only">إظهار نموذج الإجابة المعتمد</span><span class="lang-en-only">Reveal Official Answer Key</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-we1">
+          <div class="grid-2">
+            <div style="border-right:3px solid var(--danger); padding-right:0.75rem;">
+              <strong style="color:var(--danger); font-size:1.15rem;">
+                <span class="lang-ar-only">(A) خطأ (✗)</span>
+                <span class="lang-en-only">(A) False (✗)</span>
+              </strong>
+              <div class="lang-ar-only">
+                <p style="margin-top:0.3rem;">
+                  <strong>التصويب:</strong> من أبرز <strong>قيود الموقع الإلكتروني</strong> أنه يتطلب اتصالاً فعالاً بالإنترنت لتصفح وظائفه، باستثناء الوظائف المجهزة أوفلاين.
+                </p>
+              </div>
+              <div class="lang-en-only">
+                <p style="margin-top:0.3rem;">
+                  <strong>Correction:</strong> A major limitation is that websites <strong>strictly require an Internet connection</strong> for most features.
+                </p>
+              </div>
+            </div>
+
+            <div style="border-right:3px solid var(--danger); padding-right:0.75rem;">
+              <strong style="color:var(--danger); font-size:1.15rem;">
+                <span class="lang-ar-only">(B) خطأ (✗)</span>
+                <span class="lang-en-only">(B) False (✗)</span>
+              </strong>
+              <div class="lang-ar-only">
+                <p style="margin-top:0.3rem;">
+                  <strong>التصويب:</strong> التلفزيون وسيلة اتصال <strong>بالاتجاه الواحد فقط (One-Way)</strong> من المرسل إلى المستقبل دون إمكانية الرد المباشر.
+                </p>
+              </div>
+              <div class="lang-en-only">
+                <p style="margin-top:0.3rem;">
+                  <strong>Correction:</strong> Television is purely a <strong>one-way communication channel</strong> with zero direct return loop.
+                </p>
+              </div>
+            </div>
+
+            <div style="border-right:3px solid var(--teal); padding-right:0.75rem;">
+              <strong style="color:var(--teal); font-size:1.15rem;">
+                <span class="lang-ar-only">(C) صحيحة (✓)</span>
+                <span class="lang-en-only">(C) True (✓)</span>
+              </strong>
+              <div class="lang-ar-only">
+                <p style="margin-top:0.3rem;">
+                  <strong>التفسير:</strong> الموقع بالأساس يقدم صفحات يطالعها الزائر، ولكن إضافة <code>&lt;form&gt;</code> والتعليقات تحوله لقناة تفاعلية ثنائية الاتجاه.
+                </p>
+              </div>
+              <div class="lang-en-only">
+                <p style="margin-top:0.3rem;">
+                  <strong>Explanation:</strong> Websites fundamentally serve content outward, but become two-way interactive via input forms and comments.
+                </p>
+              </div>
+            </div>
+
+            <div style="border-right:3px solid var(--teal); padding-right:0.75rem;">
+              <strong style="color:var(--teal); font-size:1.15rem;">
+                <span class="lang-ar-only">(D) صحيحة (✓)</span>
+                <span class="lang-en-only">(D) True (✓)</span>
+              </strong>
+              <div class="lang-ar-only">
+                <p style="margin-top:0.3rem;">
+                  <strong>التفسير:</strong> وسائل التواصل مبنية على المحتوى المنشأ بواسطة المستخدم (UGC) والمشاركة الطوعية الفيروسية السريعة.
+                </p>
+              </div>
+              <div class="lang-en-only">
+                <p style="margin-top:0.3rem;">
+                  <strong>Explanation:</strong> Social platforms thrive on user-generated content (UGC) and frictionless viral peer sharing.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 14: WORKED EXAMPLE PART 2 (MATCHING)
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">مثال محلول (2) &bull; كتاب الوزارة ص 71 / 78</span>
+        <span class="lang-en-only">Worked Example (2) &bull; Textbook p. 71 / 78</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">التطبيق الثاني: مطابقة الأهداف التسويقية بالوسيلة الهندسية الأنسب</span>
+        <span class="lang-en-only">Worked Example (2): Matching Goals to Optimal Media Channels</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          زاوج بين الحالات التشغيلية (a, b, c) والوسيلة الإعلامية الأنسب لها (A, B, C):
+        </span>
+        <span class="lang-en-only">
+          Match each operational scenario (a, b, c) with its optimal media channel (A, B, C):
+        </span>
+      </p>
+
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <div class="feature-card">
+          <div style="font-weight:700; font-size:1.15rem; color:var(--ink); margin-bottom:0.6rem;">
+            <span class="lang-ar-only">📌 الأهداف والحالات:</span>
+            <span class="lang-en-only">📌 Operational Scenarios:</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.6rem; font-size:1.05rem;">
+            <div style="background:var(--bg-surface); padding:0.6rem; border-radius:6px; border:1px solid var(--gray-border);">
+              <span class="lang-ar-only"><strong>(a)</strong> الرغبة في إعلام أعداد غفيرة من الجمهور العام بافتتاح الفرع في لحظة واحدة.</span>
+              <span class="lang-en-only"><strong>(a)</strong> Informing a large audience simultaneously about the grand branch opening.</span>
+            </div>
+            <div style="background:var(--bg-surface); padding:0.6rem; border-radius:6px; border:1px solid var(--gray-border);">
+              <span class="lang-ar-only"><strong>(b)</strong> الرغبة في عرض تفاصيل قائمة الطعام والأسعار الكاملة مع إمكانية حجز طاولة.</span>
+              <span class="lang-en-only"><strong>(b)</strong> Presenting comprehensive food menus, detailed pricing, and online table reservations.</span>
+            </div>
+            <div style="background:var(--bg-surface); padding:0.6rem; border-radius:6px; border:1px solid var(--gray-border);">
+              <span class="lang-ar-only"><strong>(c)</strong> الرغبة في إرسال بطاقة تهنئة وقسيمة تخفيض سرية خاصة بالعملاء المسجلين فقط.</span>
+              <span class="lang-en-only"><strong>(c)</strong> Delivering private birthday greetings and exclusive discount vouchers to registered VIPs only.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card card-blue">
+          <div style="font-weight:700; font-size:1.15rem; color:var(--blue); margin-bottom:0.6rem;">
+            <span class="lang-ar-only">📡 القنوات الإعلامية المتاحة:</span>
+            <span class="lang-en-only">📡 Available Media Channels:</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.6rem; font-size:1.05rem;">
+            <div style="background:var(--bg-surface); padding:0.6rem; border-radius:6px; border:1px solid var(--gray-border);">
+              <span class="lang-ar-only"><strong>(A)</strong> الموقع الإلكتروني الرسمي (Official Website)</span>
+              <span class="lang-en-only"><strong>(A)</strong> Official Website</span>
+            </div>
+            <div style="background:var(--bg-surface); padding:0.6rem; border-radius:6px; border:1px solid var(--gray-border);">
+              <span class="lang-ar-only"><strong>(B)</strong> البريد الإلكتروني أو الرسائل المباشرة (Direct Email / DM)</span>
+              <span class="lang-en-only"><strong>(B)</strong> Direct Email or Direct Messaging (DM)</span>
+            </div>
+            <div style="background:var(--bg-surface); padding:0.6rem; border-radius:6px; border:1px solid var(--gray-border);">
+              <span class="lang-ar-only"><strong>(C)</strong> إعلان التلفزيون أو السوشيال ميديا الواسع (TV / SNS Broadcast)</span>
+              <span class="lang-en-only"><strong>(C)</strong> Television Broadcast or Wide Social Media Ads</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <button class="btn-reveal" onclick="toggleAnswer('ans-we2')">
+          👁️ <span class="lang-ar-only">كشف خريطة المطابقة والتعليل</span><span class="lang-en-only">Reveal Matching Map & Justification</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-we2">
+          <div class="grid-3">
+            <div class="feature-card card-lime">
+              <strong style="color:var(--ink); font-size:1.15rem;">(a) ➔ (C)</strong>
+              <div class="lang-ar-only">
+                <p style="margin-top:0.3rem;">إعلام أعداد غفيرة في لحظة واحدة يتطلب قوة انتشار <strong>التلفزيون أو إعلانات السوشيال ميديا</strong>.</p>
+              </div>
+              <div class="lang-en-only">
+                <p style="margin-top:0.3rem;">Reaching vast crowds at once requires the broadcast penetration of <strong>TV or wide Social Media Ads</strong>.</p>
+              </div>
+            </div>
+            <div class="feature-card card-lime">
+              <strong style="color:var(--ink); font-size:1.15rem;">(b) ➔ (A)</strong>
+              <div class="lang-ar-only">
+                <p style="margin-top:0.3rem;">عرض تفاصيل وقوائم أسعار بلا قيود وتلقي الحجوزات هو الوظيفة النموذجية لـ <strong>الموقع الإلكتروني</strong>.</p>
+              </div>
+              <div class="lang-en-only">
+                <p style="margin-top:0.3rem;">Displaying exhaustive menus, pricing, and table reservation intake is the textbook strength of <strong>Websites</strong>.</p>
+              </div>
+            </div>
+            <div class="feature-card card-lime">
+              <strong style="color:var(--ink); font-size:1.15rem;">(c) ➔ (B)</strong>
+              <div class="lang-ar-only">
+                <p style="margin-top:0.3rem;">إيصال معلومات خاصة وسرية لأشخاص محددين يتم حصراً عبر <strong>البريد الإلكتروني والرسائل المباشرة</strong>.</p>
+              </div>
+              <div class="lang-en-only">
+                <p style="margin-top:0.3rem;">Confidential, direct voucher delivery to targeted individuals requires <strong>Email or Direct Messaging</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 15: EXAM-STYLE ESSAY QUESTION [6 MARKS]
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">سؤال مقالي وزاري [6 درجات] &bull; ص 71</span>
+        <span class="lang-en-only">Official Exam Essay [6 Marks] &bull; p. 71</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">سؤال امتحاني مقالي: تخطيط حملة تسويقية متكاملة لمنتج تقني جديد</span>
+        <span class="lang-en-only">Exam-Style Question: Engineering an Integrated Multi-Channel Campaign</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          نموذج لسؤال مقالي عالي التفكير يقيس قدرة الطالب على دمج الوسائط وفق معايير التصحيح الوزارية:
+        </span>
+        <span class="lang-en-only">
+          Higher-order essay question testing integrated media synthesis aligned with official rubrics:
+        </span>
+      </p>
+
+      <div class="exercise-box">
+        <div class="exercise-title">
+          <span>📝</span>
+          <span class="lang-ar-only">نص السؤال المقالي المعتمد:</span>
+          <span class="lang-en-only">Official Exam Prompt:</span>
+        </div>
+        <div class="exercise-question">
+          <div class="lang-ar-only">
+            «أرادت شركة جديدة تسويق تطبيق هاتف ذكي للجمهور. اقترح استراتيجية متكاملة تدمج بين 3 وسائط إعلامية مختلفة، موضحاً دور كل وسيلة في تحقيق: <strong>(1) الوصول العريض السريع</strong>، و<strong>(2) تقديم المعلومات التفصيلية وتلقي الطلبات</strong>، و<strong>(3) الانتشار الفيروسي عبر التناقل الشفهي</strong>، مع توزيع درجات الإجابة [6 درجات].»
+          </div>
+          <div class="lang-en-only">
+            "A tech startup wishes to launch a new mobile application. Propose an integrated media strategy combining 3 channels, explaining the role of each in achieving: <strong>(1) Rapid broad reach</strong>, <strong>(2) Detailed specifications & order intake</strong>, and <strong>(3) Viral word-of-mouth spread</strong>. Detail the official 6-mark scoring rubric."
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-essay')">
+          👁️ <span class="lang-ar-only">عرض نموذج الإجابة وسلالم التصحيح [6 / 6]</span><span class="lang-en-only">Show Model Answer & Grading Rubric [6/6]</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-essay">
+          <div class="grid-3">
+            <div class="feature-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                <strong style="color:var(--danger); font-size:1.15rem;">
+                  <span class="lang-ar-only">1. الوصول العريض السريع</span>
+                  <span class="lang-en-only">1. Rapid Broad Reach</span>
+                </strong>
+                <span style="font-weight:700; background:var(--bg-surface); padding:2px 8px; border-radius:4px; border:1px solid var(--gray-border);">[2 Marks]</span>
+              </div>
+              <div class="lang-ar-only">
+                <p>استخدام <strong>إعلان تلفزيوني جذاب أو فيديو ترويجي على السوشيال ميديا</strong> للوصول لآلاف المشاهدين في وقت واحد، وتوجيههم برابط مباشر للموقع الرسمي.</p>
+              </div>
+              <div class="lang-en-only">
+                <p>Utilize <strong>TV broadcast commercials or sponsored social media videos</strong> to reach thousands simultaneously, embedding a direct call-to-action link.</p>
+              </div>
+            </div>
+
+            <div class="feature-card card-lime">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                <strong style="color:var(--ink); font-size:1.15rem;">
+                  <span class="lang-ar-only">2. التفاصيل وتلقي الطلبات</span>
+                  <span class="lang-en-only">2. Deep Info & Orders</span>
+                </strong>
+                <span style="font-weight:700; background:var(--bg-surface); padding:2px 8px; border-radius:4px; border:1px solid var(--gray-border);">[2 Marks]</span>
+              </div>
+              <div class="lang-ar-only">
+                <p>بناء <strong>موقع إلكتروني تفاعلي</strong> يعرض مزايا التطبيق وفيديوهات الشرح والأسعار بلا حدود للمساحة، مع رابط تحميل ونموذج تواصل ودعم فني 24/7.</p>
+              </div>
+              <div class="lang-en-only">
+                <p>Deploy an <strong>interactive website</strong> presenting exhaustive feature specs, demo videos, and pricing, with 24/7 app download and support forms.</p>
+              </div>
+            </div>
+
+            <div class="feature-card card-blue">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                <strong style="color:var(--blue); font-size:1.15rem;">
+                  <span class="lang-ar-only">3. التناقل الشفهي والولاء</span>
+                  <span class="lang-en-only">3. Word of Mouth & Loyalty</span>
+                </strong>
+                <span style="font-weight:700; background:var(--bg-surface); padding:2px 8px; border-radius:4px; border:1px solid var(--gray-border);">[2 Marks]</span>
+              </div>
+              <div class="lang-ar-only">
+                <p>تضمين <strong>أزرار مشاركة اجتماعية ومكافآت دعوة الأصدقاء</strong> لنشر التجربة طوعاً، مع إرسال <strong>بريد إلكتروني مباشر</strong> للمستخدمين المسجلين لضمان بقائهم.</p>
+              </div>
+              <div class="lang-en-only">
+                <p>Integrate <strong>social share buttons and referral incentives</strong> to foster voluntary word of mouth, backed by <strong>direct email newsletters</strong> for user retention.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 16: PAUSE & THINK 2
+         ========================================== -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">قف وفكر (2) &bull; كتاب الوزارة ص 71 / 78</span>
+        <span class="lang-en-only">Pause & Think (2) &bull; Textbook p. 71 / 78</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">توقف وفكر (2): تحليل المواقف الحياتية واختيار القناة الأكثر كفاءة</span>
+        <span class="lang-en-only">Pause & Think (2): Situational Channel Optimization</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          ناقش مع زملائك: ما الوسيلة الأنسب لكل من المواقف الـ 4 التالية ولماذا؟
+        </span>
+        <span class="lang-en-only">
+          Classroom Discussion: Which channel is most optimal for each of the following 4 situations, and why?
+        </span>
+      </p>
+
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <div class="feature-card">
+          <strong style="font-size:1.12rem; color:var(--ink); display:block; margin-bottom:0.3rem;">
+            <span class="lang-ar-only">الموقف (1):</span><span class="lang-en-only">Situation (1):</span>
+          </strong>
+          <span class="lang-ar-only">تحديث طارئ وفوري في مواعيد العمل أو رحلات القطار بسبب عطل فني مفاجئ.</span>
+          <span class="lang-en-only">Urgent real-time schedule update for train departures due to sudden technical failure.</span>
+        </div>
+        <div class="feature-card">
+          <strong style="font-size:1.12rem; color:var(--ink); display:block; margin-bottom:0.3rem;">
+            <span class="lang-ar-only">الموقف (2):</span><span class="lang-en-only">Situation (2):</span>
+          </strong>
+          <span class="lang-ar-only">نشر تقرير علمي توثيقي كامل من 20 صفحة يتضمن إحصائيات دقيقة ورسومات هندسية.</span>
+          <span class="lang-en-only">Publishing a 20-page comprehensive scientific report featuring detailed charts and diagrams.</span>
+        </div>
+        <div class="feature-card">
+          <strong style="font-size:1.12rem; color:var(--ink); display:block; margin-bottom:0.3rem;">
+            <span class="lang-ar-only">الموقف (3):</span><span class="lang-en-only">Situation (3):</span>
+          </strong>
+          <span class="lang-ar-only">إبهار بصري وحركي سريع للجمهور العام في 15 ثانية لعرض طريقة تحضير وجبة جديدة.</span>
+          <span class="lang-en-only">Rapid 15-second visual dynamic demo engaging public senses to showcase a new dish.</span>
+        </div>
+        <div class="feature-card">
+          <strong style="font-size:1.12rem; color:var(--ink); display:block; margin-bottom:0.3rem;">
+            <span class="lang-ar-only">الموقف (4):</span><span class="lang-en-only">Situation (4):</span>
+          </strong>
+          <span class="lang-ar-only">إرسال فاتورة إلكترونية مفصلة وكود استرداد نقدي سري لعميل قام بالشراء بالأمس.</span>
+          <span class="lang-en-only">Delivering an itemized invoice and private cashback voucher code to an individual purchaser.</span>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <button class="btn-reveal" onclick="toggleAnswer('ans-pt2')">
+          👁️ <span class="lang-ar-only">إظهار التقييم الهندسي للمواقف الأربعة</span><span class="lang-en-only">Reveal Engineering Solutions</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-pt2">
+          <div class="grid-2">
+            <div>
+              <span class="lang-ar-only"><strong>(1) وسائل التواصل + الموقع:</strong> السوشيال ميديا للنشر اللحظي الفوري لجميع المتابعين، وتحديث شريط التنبيهات بالموقع.</span>
+              <span class="lang-en-only"><strong>(1) Social Media + Website Banner:</strong> SNS for instant mass alert to followers, plus pinned banner update on site.</span>
+            </div>
+            <div>
+              <span class="lang-ar-only"><strong>(2) الموقع الإلكتروني:</strong> الموقع يستوعب الوثائق الطويلة والأقسام المتعددة والتحميل بصيغة PDF بلا أي قيود على المساحة.</span>
+              <span class="lang-en-only"><strong>(2) Website:</strong> Unlimited content volume capacity, structured sections, and downloadable PDF files.</span>
+            </div>
+            <div>
+              <span class="lang-ar-only"><strong>(3) التلفزيون أو مقاطع ريلز السوشيال ميديا:</strong> استثمار قوة الفيديو والصوت في إبهار حواس المشاهد وإثارة فضوله.</span>
+              <span class="lang-en-only"><strong>(3) TV Commercial or Social Video Reels:</strong> Leveraging dynamic audio-visual emotional impact.</span>
+            </div>
+            <div>
+              <span class="lang-ar-only"><strong>(4) البريد الإلكتروني أو الرسائل المباشرة (SMS):</strong> أقصى درجات الخصوصية والأمان والتوثيق المالي الفردي المباشر.</span>
+              <span class="lang-en-only"><strong>(4) Direct Email or SMS:</strong> Confidential, auditable 1-to-1 secure financial communication.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 17: TRY IT YOURSELF 1
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">جرّب بنفسك (1) &bull; كتاب الوزارة ص 72 / 79</span>
+        <span class="lang-en-only">Try It Yourself (1) &bull; Textbook p. 72 / 79</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">جرّب بنفسك (1): تحديد نقاط القوة والقيود وأثرها المباشر على تجربة المستخدم (UX)</span>
+        <span class="lang-en-only">Try It Yourself (1): Website Strengths & Constraints Impact on UX</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          المهمة المقررة: حدد اثنتين من نقاط القوة واثنتين من القيود، واشرح أثرهما على تجربة المستخدم (UX):
+        </span>
+        <span class="lang-en-only">
+          Official Task: Identify two strengths and two constraints, detailing their direct impact on User Experience (UX):
+        </span>
+      </p>
+
+      <div class="exercise-box">
+        <button class="btn-reveal" onclick="toggleAnswer('ans-try1')">
+          👁️ <span class="lang-ar-only">إظهار نموذج الإجابة وتحليل UX</span><span class="lang-en-only">Reveal Model Answer & UX Impact</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-try1">
+          <div class="grid-2">
+            <div class="feature-card card-lime">
+              <strong style="color:var(--ink); font-size:1.15rem; display:block; margin-bottom:0.5rem;">
+                <span class="lang-ar-only">🟢 نقطتا القوة وأثرهما الإيجابي على UX:</span>
+                <span class="lang-en-only">🟢 Two Strengths & Positive UX Impact:</span>
+              </strong>
+              <div class="lang-ar-only">
+                <p style="margin-bottom:0.4rem;">
+                  <strong>1. تكامل الوسائط المتعددة:</strong> يثري فهم الزائر ويوفر صوراً وفيديوهات توضيحية ترفع ثقته بالمنتج وتزيد مدة تصفحه.
+                </p>
+                <p>
+                  <strong>2. مرونة التحديث اللحظي:</strong> يضمن حصول العميل دائماً على أحدث الأسعار والمعلومات دون أخطاء أو تضارب.
+                </p>
+              </div>
+              <div class="lang-en-only">
+                <p style="margin-bottom:0.4rem;">
+                  <strong>1. Multimedia Cocktail:</strong> Enriches user comprehension and engagement with videos and visuals, elevating trust and session duration.
+                </p>
+                <p>
+                  <strong>2. Instant Live Updates:</strong> Guarantees visitors always receive 100% accurate, up-to-date pricing and information without confusion.
+                </p>
+              </div>
+            </div>
+
+            <div class="feature-card card-coral">
+              <strong style="color:var(--danger); font-size:1.15rem; display:block; margin-bottom:0.5rem;">
+                <span class="lang-ar-only">🔴 نقطتا القيد وعلاجهما الهندسي:</span>
+                <span class="lang-en-only">🔴 Two Constraints & Engineering Mitigation:</span>
+              </strong>
+              <div class="lang-ar-only">
+                <p style="margin-bottom:0.4rem;">
+                  <strong>1. الارتهان بالإنترنت:</strong> انقطاع الشبكة يمنع الزائر من الوصول للموقع. <em>الحل:</em> تفعيل التخزين المؤقت وتطبيقات الويب التقدمية (PWA).
+                </p>
+                <p>
+                  <strong>2. التباين بحسب جهاز وسرعة المستخدم:</strong> بطء التحميل ينفر العميل. <em>الحل:</em> ضغط الصور واعتماد التصميم المتجاوب فائق السرعة.
+                </p>
+              </div>
+              <div class="lang-en-only">
+                <p style="margin-bottom:0.4rem;">
+                  <strong>1. Internet Dependency:</strong> Network failure prevents browsing. <em>Solution:</em> Implement service-worker offline caching (PWA).
+                </p>
+                <p>
+                  <strong>2. Device/Bandwidth Variance:</strong> Sluggish loading frustrates visitors. <em>Solution:</em> Asset optimization and lightweight responsive layouts.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 18: TRY IT YOURSELF 2
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">جرّب بنفسك (2) &bull; كتاب الوزارة ص 72 / 79</span>
+        <span class="lang-en-only">Try It Yourself (2) &bull; Textbook p. 72 / 79</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">جرّب بنفسك (2): اكتشاف العبارة غير الصحيحة من بين الخيارات</span>
+        <span class="lang-en-only">Try It Yourself (2): Identifying the Incorrect Statement</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          اختبار مهارة تمييز المشتتات والتدقيق العلمي في خصائص الوسائط:
+        </span>
+        <span class="lang-en-only">
+          Distractor identification test to rigorously verify comprehension of media characteristics:
+        </span>
+      </p>
+
+      <div class="exercise-box">
+        <div class="exercise-title">
+          <span>🎯</span>
+          <span class="lang-ar-only">حدد العبارة <u>غير الصحيحة</u> علمياً من بين الخيارات التالية:</span>
+          <span class="lang-en-only">Identify the single <u>INCORRECT</u> statement among the following:</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.75rem; font-size:1.12rem;">
+          <div style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:8px;">
+            <span class="lang-ar-only"><strong>(A)</strong> التلفزيون وسيلة تواصل باتجاه واحد، بينما وسائل التواصل الاجتماعي ثنائية الاتجاه.</span>
+            <span class="lang-en-only"><strong>(A)</strong> Television is a one-way communication medium, whereas social media is two-way.</span>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:8px;">
+            <span class="lang-ar-only"><strong>(B)</strong> الموقع الإلكتروني يُعد وسيلة سحب (Pull) تتطلب من المستخدم زيارته بنفسه.</span>
+            <span class="lang-en-only"><strong>(B)</strong> A website is a pull medium requiring users to actively seek it out and visit.</span>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:8px;">
+            <span class="lang-ar-only"><strong>(C)</strong> البريد الإلكتروني هو الوسيلة الأنسب لإعلام ملايين الجمهور العام في لحظة واحدة.</span>
+            <span class="lang-en-only"><strong>(C)</strong> Email is the best medium to simultaneously broadcast to millions of the general public at once.</span>
+          </div>
+          <div style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:8px;">
+            <span class="lang-ar-only"><strong>(D)</strong> يمكن تحويل الموقع الإلكتروني إلى تفاعلي ثنائي الاتجاه عبر إضافة النماذج (Forms).</span>
+            <span class="lang-en-only"><strong>(D)</strong> Websites can be upgraded to two-way interactive channels by adding forms.</span>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-try2')">
+          👁️ <span class="lang-ar-only">إظهار الإجابة الصحيحة وتفكيك المشتت</span><span class="lang-en-only">Reveal Correct Answer & Analysis</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-try2">
+          <div style="background:#FFF1F2; border-right:4px solid var(--danger); padding:1rem; border-radius:8px;">
+            <strong style="color:var(--danger); font-size:1.2rem; display:block; margin-bottom:0.4rem;">
+              <span class="lang-ar-only">العبارة غير الصحيحة هي: (C)</span>
+              <span class="lang-en-only">The INCORRECT statement is: (C)</span>
+            </strong>
+            <div class="lang-ar-only">
+              <p style="font-size:1.05rem; line-height:1.6; margin:0;">
+                <strong>التعليل الهندسي لكتاب الوزارة:</strong> البريد الإلكتروني مخصص <strong>«لإيصال معلومات مباشرة لأشخاص محددين»</strong> (تواصل فردي 1-to-1). أما إعلام ملايين الجمهور العام في لحظة واحدة فالوسيلة الأنسب له هي <strong>التلفزيون أو إعلانات وسائل التواصل الاجتماعي الواسعة</strong>.
+              </p>
+            </div>
+            <div class="lang-en-only">
+              <p style="font-size:1.05rem; line-height:1.6; margin:0;">
+                <strong>Textbook Rationale:</strong> Email is designated for <strong>delivering direct information to specific individuals</strong> (1-to-1 direct channel). For broadcasting to millions simultaneously, <strong>television or wide social media ads</strong> are the appropriate media.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 19: THINK AS AN ENGINEER (LIBRARY PROJECT)
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge metaphor">
+        <span class="lang-ar-only">فكر كمهندس &bull; كتاب الوزارة ص 72 / 79</span>
+        <span class="lang-en-only">Think as an Engineer &bull; Textbook p. 72 / 79</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">فكر كمهندس: هندسة خطة إعلامية متكاملة للمكتبة المدرسية 📚</span>
+        <span class="lang-en-only">Think as an Engineer: School Library Integrated Media Blueprint</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          طلب منك أمين المكتبة المدرسية وضع خطة رقمية لتشجيع الطلاب على القراءة واستعارة الكتب:
+        </span>
+        <span class="lang-en-only">
+          The school librarian asked you to engineer an integrated campaign to boost book borrowing:
+        </span>
+      </p>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson1_library_engineer_project.jpg" alt="School Library Digital Transformation">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 منظومة المكتبة الذكية: الإذاعة المدرسية للإعلان &bull; فهرس الموقع للبحث والحجز &bull; تنبيهات الموبايل للمواعيد</span>
+          <span class="lang-en-only">📸 Smart Library System: School PA Broadcast &bull; Web Catalog for Search &bull; Mobile Direct Alerts</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <button class="btn-reveal" onclick="toggleAnswer('ans-lib')">
+          👁️ <span class="lang-ar-only">إظهار الخطة الهندسية التنفيذية للمشروع</span><span class="lang-en-only">Reveal Engineering Blueprint</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-lib">
+          <div class="grid-3">
+            <div class="feature-card">
+              <strong style="color:var(--danger); font-size:1.15rem; display:block; margin-bottom:0.4rem;">
+                <span class="lang-ar-only">1. الإذاعة والبوسترات</span>
+                <span class="lang-en-only">1. Morning Broadcast & Posters</span>
+              </strong>
+              <div class="lang-ar-only">
+                <p>استخدام <strong>الإذاعة المدرسية الصباحية (صوت/راديو)</strong> + بوسترات جدارية جذابة للإعلان عن مسابقة القراءة وجذب انتباه الطلاب في لحظة واحدة.</p>
+              </div>
+              <div class="lang-en-only">
+                <p>Leverage the <strong>morning school PA audio broadcast</strong> plus visual posters to announce reading challenges to all students simultaneously.</p>
+              </div>
+            </div>
+            <div class="feature-card card-lime">
+              <strong style="color:var(--ink); font-size:1.15rem; display:block; margin-bottom:0.4rem;">
+                <span class="lang-ar-only">2. بوابة الموقع الإلكتروني</span>
+                <span class="lang-en-only">2. Web Library Portal</span>
+              </strong>
+              <div class="lang-ar-only">
+                <p>بناء <strong>قسم للمكتبة على موقع المدرسة</strong> يعرض فهرس الكتب، والملخصات، ونموذجاً تفاعلياً لحجز الكتاب واستعارته أونلاين 24/7.</p>
+              </div>
+              <div class="lang-en-only">
+                <p>Build a <strong>school library web portal</strong> featuring an indexed search catalog, book reviews, and 24/7 online borrowing reservation forms.</p>
+              </div>
+            </div>
+            <div class="feature-card card-blue">
+              <strong style="color:var(--blue); font-size:1.15rem; display:block; margin-bottom:0.4rem;">
+                <span class="lang-ar-only">3. التنبيهات المباشرة والتناقل</span>
+                <span class="lang-en-only">3. Direct Alerts & Peer Sharing</span>
+              </strong>
+              <div class="lang-ar-only">
+                <p>إرسال <strong>رسائل واتساب/بريد مباشر</strong> للتذكير بموعد إرجاع الكتاب، ومسابقات مشاركة اقتباسات الكتب على جروبات الدفعة (تناقل شفهي).</p>
+              </div>
+              <div class="lang-en-only">
+                <p>Send <strong>direct WhatsApp/SMS due-date reminders</strong>, coupled with peer quote sharing contests for organic student word-of-mouth.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 20: IN A NEW CONTEXT (HOSPITAL SYSTEM)
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge metaphor">
+        <span class="lang-ar-only">في سياق جديد &bull; كتاب الوزارة ص 72 / 79</span>
+        <span class="lang-en-only">In a New Context &bull; Textbook p. 72 / 79</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">في سياق جديد: دمج الوسائط في منظومة الرعاية الصحية والمستشفيات 🏥</span>
+        <span class="lang-en-only">In a New Context: Multi-Channel Synergy in Smart Healthcare</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          نقل المعرفة الهندسية لميدان الرعاية الطبية لتحقيق التوعية العامة والخدمات الفردية التفاعلية:
+        </span>
+        <span class="lang-en-only">
+          Transferring media engineering principles to healthcare for broad public awareness and secure 1-to-1 patient care:
+        </span>
+      </p>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson1_hospital_healthcare_flow.jpg" alt="Smart Hospital Healthcare Ecosystem">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 معمارية الرعاية الصحية: شاشات الانتظار والسوشيال للتوعية العريضة &bull; البوابة الإلكترونية والرسائل لحجز العيادات والنتائج</span>
+          <span class="lang-en-only">📸 Healthcare Media Architecture: Public Awareness Displays &bull; Secure Portal for Clinic Booking & Lab Results</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <button class="btn-reveal" onclick="toggleAnswer('ans-hosp')">
+          👁️ <span class="lang-ar-only">إظهار الحل الهندسي المعتمد للمستشفى</span><span class="lang-en-only">Reveal Certified Healthcare Solution</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-hosp">
+          <div class="grid-2">
+            <div class="feature-card card-lime">
+              <strong style="color:var(--ink); font-size:1.15rem; display:block; margin-bottom:0.4rem;">
+                <span class="lang-ar-only">📢 الهدف 1: التوعية الوقائية العريضة</span>
+                <span class="lang-en-only">📢 Goal 1: Broad Public Health Awareness</span>
+              </strong>
+              <div class="lang-ar-only">
+                <p>
+                  <strong>شاشات الانتظار والتلفزيون:</strong> بث فيديوهات قصيرة عن العادات الصحية والوقاية من العدوى.<br>
+                  <strong>وسائل التواصل الاجتماعي (SNS):</strong> نشر نصائح سريعة وإنفوجرافيك تشجيعاً للمواطنين على مشاركتها طوعاً.
+                </p>
+              </div>
+              <div class="lang-en-only">
+                <p>
+                  <strong>Waiting Room TV Displays:</strong> Broadcast engaging short video tips on disease prevention.<br>
+                  <strong>Social Media (SNS):</strong> Share visual infographics designed for voluntary organic sharing among families.
+                </p>
+              </div>
+            </div>
+
+            <div class="feature-card card-blue">
+              <strong style="color:var(--blue); font-size:1.15rem; display:block; margin-bottom:0.4rem;">
+                <span class="lang-ar-only">🔐 الهدف 2: الخدمات التفاعلية والخصوصية</span>
+                <span class="lang-en-only">🔐 Goal 2: Interactive Services & Patient Privacy</span>
+              </strong>
+              <div class="lang-ar-only">
+                <p>
+                  <strong>بوابة الموقع الإلكتروني:</strong> توفير نماذج حجز العيادات 24/7، ومطالعة مواعيد الأطباء بدقة.<br>
+                  <strong>الرسائل المباشرة والبريد المباشر:</strong> إرسال نتائج التحاليل المحمية بكلمة مرور، والتذكير بميعاد الكشف.
+                </p>
+              </div>
+              <div class="lang-en-only">
+                <p>
+                  <strong>Web Portal:</strong> Provide 24/7 online doctor clinic appointment scheduling and staff directory.<br>
+                  <strong>Direct SMS / Email:</strong> Deliver password-encrypted lab results and automated clinic visit reminders privately.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 21: GUIDING QUESTION RESOLVED
+         ========================================== -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">إجابة سؤال الدرس التوجيهي &bull; ص 69 / 76</span>
+        <span class="lang-en-only">Core Guiding Question Resolved &bull; p. 69 / 76</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">حل لغز الافتتاحية: لماذا نختار وسيلة معينة؟ وهل الموقع لوحده يكفي؟</span>
+        <span class="lang-en-only">Resolving the Guiding Question: Why Choose a Medium, and Is Web Alone Enough?</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          الخلاصة العلمية المعتمدة التي يجيب بها كتاب الوزارة عن السؤال المحوري للدرس:
+        </span>
+        <span class="lang-en-only">
+          The official textbook verdict synthesizing the core purpose of Lesson 4-1:
+        </span>
+      </p>
+
+      <div class="grid-2">
+        <div class="feature-card card-lime">
+          <div class="feature-card-title">
+            <span class="lang-ar-only">1. لماذا نختار وسيلة معينة؟</span>
+            <span class="lang-en-only">1. Why Choose a Specific Medium?</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">
+              لأن لكل وسيلة إعلامية خصائص حصرية من حيث <em>نوع المحتوى المنقول</em> و<em>طبيعة الاتجاه (أحادي أو ثنائي)</em> و<em>سرعة الانتشار</em>. لا توجد وسيلة مثالية لكل شيء، بل نختار دائماً وفق <strong>الغرض من الرسالة وطبيعة الجمهور المستهدف</strong>.
+            </span>
+            <span class="lang-en-only">
+              Because each medium possesses unique attributes regarding <em>content formats</em>, <em>directionality (one-way vs two-way)</em>, and <em>dissemination speed</em>. No single channel is universally superior; choice is dictated by <strong>communication purpose and audience traits</strong>.
+            </span>
+          </div>
+        </div>
+
+        <div class="feature-card card-coral">
+          <div class="feature-card-title">
+            <span class="lang-ar-only">2. هل الموقع الإلكتروني لوحده يكفي؟</span>
+            <span class="lang-en-only">2. Is a Website Alone Ever Sufficient?</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">
+              <strong>قطعاً لا!</strong> لأن الموقع وسيلة «سحب» صامتة تتطلب أن يبحث المستخدم عنها ويزورها بنفسه. لكي ينجح الموقع، يجب دمجه مع <strong>وسائل انتشار عريض (كالتلفزيون وإعلانات السوشيال ميديا)</strong> لجلب الزوار، ومع <strong>وسائل التواصل المباشر</strong> للاحتفاظ بهم.
+            </span>
+            <span class="lang-en-only">
+              <strong>Absolutely not!</strong> A website is a passive pull medium requiring users to actively discover and access it. For success, it must be integrated with <strong>broadcast channels (TV / Social)</strong> to drive traffic, and <strong>direct channels</strong> for retention.
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-box" style="margin-top:1.25rem;">
+        <span class="story-character-tag">
+          <span class="lang-ar-only">👨‍🍳 ابتسامة النجاح للحاج شريف</span>
+          <span class="lang-en-only">👨‍🍳 Chef Sherif's Aha Moment</span>
+        </span>
+        <div style="font-size: 1.15rem; line-height: 1.6; color: var(--ink);">
+          <div class="lang-ar-only">
+            «فهمت دلوقتي يا باشمهندس! الموقع هو الصالة الرئيسية لمطعمي، والسوشيال ميديا والتلفزيون هما اليافطة الكبيرة والعزومة اللي بتجيب الزباين من كل مكان!»
+          </div>
+          <div class="lang-en-only">
+            "I get it now, Engineer! The website is my main dining hall, while TV and Social Media are the grand street sign and invitation that bring diners from everywhere!"
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 22: EXERCISE 2 (FILL IN THE BLANKS)
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تمرين (2) &bull; كتاب الوزارة ص 73 / 80</span>
+        <span class="lang-en-only">Exercise (2) &bull; Textbook p. 73 / 80</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تمرين (2): قراءة الفقرة واستكمال الفراغات بالمصطلحات العلمية الدقيقة</span>
+        <span class="lang-en-only">Exercise (2): Passage Reading & Fill in the Blanks</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          اقرأ الفقرة التالية بعناية، ثم استنتج المصطلح المناسب لكل رقم من أرقام الفراغات:
+        </span>
+        <span class="lang-en-only">
+          Carefully read the passage and identify the missing technical term for each numbered blank:
+        </span>
+      </p>
+
+      <div class="exercise-box">
+        <div style="background:var(--bg-subtle); padding:1.25rem 1.5rem; border-radius:10px; font-size:1.15rem; line-height:1.8; color:var(--ink); margin-bottom:1rem;">
+          <div class="lang-ar-only">
+            «عند التخطيط لبناء موقع إلكتروني، يجب أولاً تحديد <strong>[ 1 ]</strong> من التواصل وخصائص الجمهور. يتميز الموقع بأنه يجمع وسائط متعددة ويمكن تحديثه في أي وقت، ولكنه في الأساس وسيلة اتصال <strong>[ 2 ]</strong> الاتجاه، إلا إذا أضفنا له نماذج تفاعلية تجعله <strong>[ 3 ]</strong> الاتجاه. ولتحقيق أقصى فاعلية تسويقية، ينبغي دمج الموقع مع وسائل التواصل الاجتماعي للاستفادة من ظاهرة <strong>[ 4 ]</strong> الشفهي، واستخدام التلفزيون أو إعلانات السوشيال لإعلام <strong>[ 5 ]</strong> كبير من الناس في وقت واحد.»
+          </div>
+          <div class="lang-en-only">
+            "When planning to build a website, you must first define the <strong>[ 1 ]</strong> of communication and target audience traits. A website combines diverse media and can update anytime, but is fundamentally a <strong>[ 2 ]</strong> medium, unless interactive forms make it <strong>[ 3 ]</strong>. For maximum synergy, integrate the site with social platforms to leverage <strong>[ 4 ]</strong> of mouth, and TV or social ads to reach a <strong>[ 5 ]</strong> crowd simultaneously."
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-ex2')">
+          👁️ <span class="lang-ar-only">إظهار الكلمات والمصطلحات المفقودة</span><span class="lang-en-only">Reveal Missing Terms</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-ex2">
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <div style="background:var(--bg-surface); padding:0.6rem 1.25rem; border:1.5px solid var(--lime-dark); border-radius:8px; font-weight:700;">
+              <span class="lang-ar-only">[ 1 ] الغرض (Purpose)</span><span class="lang-en-only">[ 1 ] Purpose</span>
+            </div>
+            <div style="background:var(--bg-surface); padding:0.6rem 1.25rem; border:1.5px solid var(--lime-dark); border-radius:8px; font-weight:700;">
+              <span class="lang-ar-only">[ 2 ] أحادي / باتجاه واحد (One-Way)</span><span class="lang-en-only">[ 2 ] One-Way</span>
+            </div>
+            <div style="background:var(--bg-surface); padding:0.6rem 1.25rem; border:1.5px solid var(--lime-dark); border-radius:8px; font-weight:700;">
+              <span class="lang-ar-only">[ 3 ] ثنائي (Two-Way)</span><span class="lang-en-only">[ 3 ] Two-Way</span>
+            </div>
+            <div style="background:var(--bg-surface); padding:0.6rem 1.25rem; border:1.5px solid var(--lime-dark); border-radius:8px; font-weight:700;">
+              <span class="lang-ar-only">[ 4 ] التناقل (Word of Mouth)</span><span class="lang-en-only">[ 4 ] Word (of mouth)</span>
+            </div>
+            <div style="background:var(--bg-surface); padding:0.6rem 1.25rem; border:1.5px solid var(--lime-dark); border-radius:8px; font-weight:700;">
+              <span class="lang-ar-only">[ 5 ] عدد / جمهور (Large / Mass Audience)</span><span class="lang-en-only">[ 5 ] Large / Mass Audience</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 23: EXERCISE 3 (CUMULATIVE MCQS)
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تمرين (3) &bull; كتاب الوزارة ص 73 / 80</span>
+        <span class="lang-en-only">Exercise (3) &bull; Textbook p. 73 / 80</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تمرين (3): بنك أسئلة الاختيار من متعدد التراكمية للدرس الأول</span>
+        <span class="lang-en-only">Exercise (3): Official Textbook Cumulative MCQs</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          اختبر استيعابك النهائي لمفاهيم الوسائط الإعلامية الخمسة وقواعد الاختيار:
+        </span>
+        <span class="lang-en-only">
+          Final comprehension check on media channels, characteristics, and selection rules:
+        </span>
+      </p>
+
+      <div class="grid-2">
+        <div class="exercise-box">
+          <div class="exercise-title">
+            <span class="lang-ar-only">1. أي الوسائل تقتصر محتوياتها الأساسية على الصوت فقط؟</span>
+            <span class="lang-en-only">1. Which medium fundamentally relies on audio only?</span>
+          </div>
+          <div style="font-size:1.05rem; line-height:1.7; color:var(--ink-muted);">
+            <div class="lang-ar-only">
+              A) التلفزيون<br>
+              B) الموقع الإلكتروني<br>
+              C) الراديو<br>
+              D) الصحيفة الورقية
+            </div>
+            <div class="lang-en-only">
+              A) Television<br>
+              B) Website<br>
+              C) Radio<br>
+              D) Newspaper
+            </div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('ans-mcq1')">
+            👁️ <span class="lang-ar-only">إظهار الإجابة</span><span class="lang-en-only">Reveal Answer</span>
+          </button>
+          <div class="reveal-answer" id="ans-mcq1">
+            <div class="lang-ar-only">
+              <strong>الإجابة: (C) الراديو</strong><br>
+              الراديو يعتمد حصرياً على الصوت، مما يتيح الاستماع أثناء القيادة والأنشطة الأخرى دون تشتيت بصري.
+            </div>
+            <div class="lang-en-only">
+              <strong>Answer: (C) Radio</strong><br>
+              Radio is purely auditory, allowing listening while driving or performing other tasks without visual distraction.
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-box">
+          <div class="exercise-title">
+            <span class="lang-ar-only">2. ميزة تجعل وسائل التواصل تتفوق على الصحيفة في سرعة النشر:</span>
+            <span class="lang-en-only">2. Key feature giving social media the edge over newspapers in speed:</span>
+          </div>
+          <div style="font-size:1.05rem; line-height:1.7; color:var(--ink-muted);">
+            <div class="lang-ar-only">
+              A) الطباعة الورقية الملموسة<br>
+              B) مشاركة ونشر المحتوى فورياً من المستخدمين<br>
+              C) العمل دون الحاجة لشبكة إنترنت<br>
+              D) الاتصال بالاتجاه الواحد فقط
+            </div>
+            <div class="lang-en-only">
+              A) Tangible physical printout<br>
+              B) Instant user publishing, sharing, and interactions<br>
+              C) Operating without an active internet connection<br>
+              D) Strictly one-way communication
+            </div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('ans-mcq2')">
+            👁️ <span class="lang-ar-only">إظهار الإجابة</span><span class="lang-en-only">Reveal Answer</span>
+          </button>
+          <div class="reveal-answer" id="ans-mcq2">
+            <div class="lang-ar-only">
+              <strong>الإجابة: (B) مشاركة ونشر المحتوى فورياً من المستخدمين</strong><br>
+              السوشيال ميديا ثنائية الاتجاه، وسرعة النشر التشاركي الفيروسي تفوق مراحل طباعة وتوزيع الصحف الورقية.
+            </div>
+            <div class="lang-en-only">
+              <strong>Answer: (B) Instant user publishing and sharing</strong><br>
+              Social media is two-way and decentralized, enabling viral instant spread compared to slow physical newspaper printing.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 24: REFLECT & CHALLENGE
+         ========================================== -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تأمل وتحدَّ &bull; كتاب الوزارة ص 73 / 80</span>
+        <span class="lang-en-only">Reflect & Challenge &bull; Textbook p. 73 / 80</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تأمل وتحدَّ: عامل المصداقية والتحدي التسويقي بدون ميزانية تلفزيونية</span>
+        <span class="lang-en-only">Reflect & Challenge: Media Credibility & Zero-Budget Strategy</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          تفكير نقدي عالي المستوى للربط بين هندسة الوسائط وعلم النفس الاجتماعي والتكاليف المالية:
+        </span>
+        <span class="lang-en-only">
+          Higher-order reflection bridging media architecture, user trust psychology, and financial realities:
+        </span>
+      </p>
+
+      <div class="grid-2">
+        <div class="exercise-box">
+          <div class="exercise-title">
+            <span class="lang-ar-only">🤔 سؤال التأمل: المصداقية والتوثيق</span>
+            <span class="lang-en-only">🤔 Critical Reflection: Credibility & Trust</span>
+          </div>
+          <div class="exercise-question">
+            <div class="lang-ar-only">
+              «أي الوسائط الإعلامية تعتقد أنها تحظى بأعلى درجات المصداقية والتوثيق لدى الجمهور؟ وأيها أكثر عرضة للشائعات؟ ولماذا؟»
+            </div>
+            <div class="lang-en-only">
+              "Which media channel carries the highest credibility and archival documentation in public eyes? Which is most susceptible to rumors? Why?"
+            </div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('ans-ref1')">
+            👁️ <span class="lang-ar-only">إظهار التحليل النقدي</span><span class="lang-en-only">Reveal Critical Analysis</span>
+          </button>
+          <div class="reveal-answer" id="ans-ref1">
+            <div class="lang-ar-only">
+              <strong>الصحف والمواقع الرسمية</strong> تحظى بأعلى درجات المصداقية نظراً لصرامة التحرير والمسؤولية القانونية. في المقابل، <strong>وسائل التواصل الاجتماعي</strong> أكثر عرضة للشائعات لسهولة نشر أي محتوى دون تدقيق.
+            </div>
+            <div class="lang-en-only">
+              <strong>Newspapers and official websites</strong> carry the highest credibility due to editorial oversight and institutional accountability. In contrast, <strong>social media</strong> is most prone to misinformation due to frictionless anonymous posting.
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-box">
+          <div class="exercise-title">
+            <span class="lang-ar-only">🔥 تحدي المهندس: حملة بميزانية صفر!</span>
+            <span class="lang-en-only">🔥 Engineering Challenge: Zero-Budget Campaign</span>
+          </div>
+          <div class="exercise-question">
+            <div class="lang-ar-only">
+              «إذا كنت مكلفاً بحملة توعوية لمشروع مدرسي بلا أي ميزانية لإعلانات التلفزيون أو المشاهير، كيف تحقق انتشاراً واسعاً مجاناً؟»
+            </div>
+            <div class="lang-en-only">
+              "If tasked with a high-school awareness campaign with zero budget for TV commercials or celebrity endorsements, how do you engineer massive free organic reach?"
+            </div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('ans-ref2')">
+            👁️ <span class="lang-ar-only">إظهار الحل الابتكاري</span><span class="lang-en-only">Reveal Solution</span>
+          </button>
+          <div class="reveal-answer" id="ans-ref2">
+            <div class="lang-ar-only">
+              استثمار <strong>صناع المحتوى من الطلاب أنفسهم (UGC)</strong> + إطلاق تحدي هاشتاج تفاعلي بمقاطع فيديو قصيرة + استثمار الإذاعة المدرسية وجروبات أولياء الأمور (تناقل شفهي مجاني فائق التأثير).
+            </div>
+            <div class="lang-en-only">
+              Empower <strong>student-generated content (UGC)</strong> + launch a viral short video hashtag challenge + leverage morning school PA announcements and parent community messaging groups (trusted, free organic word-of-mouth).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 25: CONCLUSION & THE 3 GOLDEN RULES
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة الختامية &bull; القواعد الذهبية الثلاث</span>
+        <span class="lang-en-only">Closing Station &bull; The 3 Golden Rules</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">خلاصة الدرس 4-1: القواعد الذهبية الثلاث لمهندس البرمجيات الناجح 🏆</span>
+        <span class="lang-en-only">Lesson 4-1 Takeaway: The 3 Golden Rules for Modern Web Engineers</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          الوصايا الثلاث التي تحكم نجاح أي مشروع تصميم ويب ووسائط متعددة:
+        </span>
+        <span class="lang-en-only">
+          The three foundational commandments guiding all web design and media projects:
+        </span>
+      </p>
+
+      <div class="grid-3" style="margin-bottom:1.25rem;">
+        <div class="feature-card card-lime">
+          <div class="feature-card-title">
+            <span>🎯</span>
+            <span class="lang-ar-only">1. الغرض يحكم الوسيلة</span>
+            <span class="lang-en-only">1. Purpose Dictates Medium</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">لا تبنِ موقعاً لمجرد المظاهر! حدد غرض رسالتك (إعلام عريض، معلومات تفصيلية، تواصل مباشر) واختر الأداة المناسبة.</span>
+            <span class="lang-en-only">Never build a website for vanity! Define your exact communication purpose (broad reach, in-depth detail, 1-to-1 direct) and match the tool.</span>
+          </div>
+        </div>
+
+        <div class="feature-card card-lime">
+          <div class="feature-card-title">
+            <span>⚙️</span>
+            <span class="lang-ar-only">2. القوة في التكامل والدمج</span>
+            <span class="lang-en-only">2. Synergy Over Silos</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">الموقع وحده وسيلة سحب صامتة؛ ادمجه مع التلفزيون والسوشيال لجلب الزوار، ومع البريد والرسائل المباشرة لولائهم.</span>
+            <span class="lang-en-only">A website alone is a passive pull medium; link it with broadcast media to drive traffic, and direct channels for lifelong retention.</span>
+          </div>
+        </div>
+
+        <div class="feature-card card-lime">
+          <div class="feature-card-title">
+            <span>📐</span>
+            <span class="lang-ar-only">3. التفكير يسبق سطر الكود</span>
+            <span class="lang-en-only">3. Design Before Code</span>
+          </div>
+          <div class="feature-card-desc">
+            <span class="lang-ar-only">قبل فتح محرر الأكواد، خطط لهيكل المعلومات، وقيود سرعة الأجهزة، وتجربة المستخدم لتحقق مشروعاً ناجحاً ومؤثراً.</span>
+            <span class="lang-en-only">Before opening your code editor, architect information hierarchy, device bandwidth limits, and user experience for real impact.</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.25rem 1.6rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; box-shadow:3px 3px 0 var(--ink);">
+        <div>
+          <span class="slide-badge" style="margin-bottom:0.35rem; display:inline-block;">
+            <span class="lang-ar-only">المحطة القادمة: الدرس 4-2</span>
+            <span class="lang-en-only">Next Station: Lesson 4-2</span>
+          </span>
+          <div style="font-size:1.2rem; font-weight:700; color:var(--ink);">
+            <span class="lang-ar-only">هياكل صفحات الويب وتخطيط الواجهات (Wireframing & Page Layout)</span>
+            <span class="lang-en-only">Web Page Structures & Wireframe Layouts</span>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:0.95rem; color:var(--ink-muted);">
+            <span class="lang-ar-only">معلم المادة ومعد العرض:</span>
+            <span class="lang-en-only">Course Instructor:</span>
+          </div>
+          <div style="font-size:1.25rem; font-weight:700; color:var(--ink);">
+            <span class="lang-ar-only">م/ أحمد عبدالمجيد</span>
+            <span class="lang-en-only">Eng. Ahmed Abdelmaged</span>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:1.05rem; font-weight:700; color:var(--blue); direction:ltr;">01552136249</div>
+        </div>
+      </div>
+    </section>
+</main>
+
+  <!-- ==========================================
+       DECK FOOTER (NEO-BRUTALIST TACTILE CONTROLS)
+       ========================================== -->
+  <footer class="deck-footer">
+    <div class="footer-left">
+      <div class="slide-counter">
+        <span id="currentSlideNum">01</span>
+        <span>/</span>
+        <span id="totalSlideNum">25</span>
+      </div>
+      <div style="color:var(--ink-muted); font-size:0.95rem;" class="lang-ar-only">
+        تصميم الويب والوسائط &bull; الدرس 4-1
+      </div>
+      <div style="color:var(--ink-muted); font-size:0.95rem;" class="lang-en-only">
+        Web Design & Media &bull; Lesson 4-1
+      </div>
+    </div>
+
+    <div class="footer-center">
+      <button class="btn-nav" id="btnPrev" onclick="prevSlide()" title="الشريحة السابقة (السهم الأيمن &rarr;)">
+        <span class="lang-ar-only">السابق</span>
+        <span class="lang-en-only">Previous</span>
+        <span>&rarr;</span>
+      </button>
+      <button class="btn-nav" id="btnNext" onclick="nextSlide()" title="الشريحة التالية (السهم الأيسر &larr; أو المسافة)">
+        <span>&larr;</span>
+        <span class="lang-ar-only">التالي</span>
+        <span class="lang-en-only">Next</span>
+      </button>
+    </div>
+
+    <div class="footer-right">
+      <button class="btn-quiet" onclick="window.print()" title="طباعة العرض كملف PDF">🖨️ <span>PDF</span></button>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       MODAL: OVERVIEW GRID
+       ========================================== -->
+  <div class="modal-overlay" id="overviewModal" onclick="closeOverviewOnBackdrop(event)">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <span style="font-size:1.5rem;">📑</span>
+          <div>
+            <h3 style="margin:0; font-size:1.25rem; color:var(--ink);">
+              <span class="lang-ar-only">فهرس محطات الدرس (25 شريحة)</span>
+              <span class="lang-en-only">Lesson Navigator (25 Slides)</span>
+            </h3>
+            <span style="font-size:0.85rem; color:var(--ink-muted);">
+              <span class="lang-ar-only">اضغط على أي محطة للانتقال المباشر إليها</span>
+              <span class="lang-en-only">Click any slide to jump directly</span>
+            </span>
+          </div>
+        </div>
+        <button class="btn-quiet" onclick="closeOverviewModal()">
+          <span class="lang-ar-only">✕ إغلاق</span>
+          <span class="lang-en-only">✕ Close</span>
+        </button>
+      </div>
+      <div class="overview-grid" id="overviewGrid">
+        <!-- Dynamically generated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL: LIGHTBOX ZOOM
+       ========================================== -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightboxOnBackdrop(event)">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <img id="lightboxImg" src="" alt="Zoomed Graphic">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- ==========================================
+       PRESENTATION SCRIPT ENGINE
+       ========================================== -->
+  <script>
+    // State Variables
+    let currentSlide = 1;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let isLangEn = false;
+    let currentSimChannel = 'tv';
+    let currentFunnelStage = 1;
+
+    // Elements
+    const curNumEl = document.getElementById('currentSlideNum');
+    const totNumEl = document.getElementById('totalSlideNum');
+    totNumEl.textContent = String(totalSlides).padStart(2, '0');
+
+    // Thinking Path Mapping
+    const stepMap = {
+      'question': 'tp-question',
+      'think': 'tp-think',
+      'explore': 'tp-explore',
+      'solve': 'tp-solve',
+      'build': 'tp-build'
+    };
+
+    function updateSlide() {
+      slides.forEach((s, idx) => {
+        if (idx === currentSlide - 1) {
+          s.classList.add('active');
+          // Update Thinking Path Header
+          const step = s.getAttribute('data-step') || 'explore';
+          Object.values(stepMap).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('active');
+          });
+          if (stepMap[step]) {
+            const el = document.getElementById(stepMap[step]);
+            if (el) el.classList.add('active');
+          }
+        } else {
+          s.classList.remove('active');
+        }
+      });
+
+      curNumEl.textContent = String(currentSlide).padStart(2, '0');
+      const stage = document.getElementById('deckStage');
+      if (stage) stage.scrollTop = 0;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(num) {
+      if (num >= 1 && num <= totalSlides) {
+        currentSlide = num;
+        updateSlide();
+        closeOverviewModal();
+      }
+    }
+
+    // Question Reveal Toggle
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('revealed');
+      }
+    }
+
+    // Language Toggle
+    function setLanguage(lang) {
+      const label = document.getElementById('langLabel');
+      if (lang === 'en') {
+        document.body.classList.add('is-lang-en');
+        if (label) label.textContent = 'العربية / Arabic';
+        isLangEn = true;
+      } else {
+        document.body.classList.remove('is-lang-en');
+        if (label) label.textContent = 'English / لغات';
+        isLangEn = false;
+      }
+      testSimChannel(currentSimChannel);
+      testFunnelStage(currentFunnelStage);
+      buildOverviewGrid();
+    }
+
+    function toggleLanguage() {
+      setLanguage(isLangEn ? 'ar' : 'en');
+    }
+
+    // Lightbox Controls
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption || '';
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function openMediaLightbox(card) {
+      const img = card.querySelector('img');
+      if (!img) return;
+      const captionEl = isLangEn ? card.querySelector('.media-caption .lang-en-only') : card.querySelector('.media-caption .lang-ar-only');
+      const caption = captionEl ? captionEl.textContent.trim() : (img.alt || '');
+      openLightbox(img.src, caption);
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+    }
+
+    function closeLightboxOnBackdrop(e) {
+      if (e.target.id === 'lightboxModal') {
+        closeLightbox();
+      }
+    }
+
+    // Overview Index Modal
+    function toggleOverview() {
+      const modal = document.getElementById('overviewModal');
+      if (modal.classList.contains('open')) {
+        closeOverviewModal();
+      } else {
+        buildOverviewGrid();
+        modal.classList.add('open');
+      }
+    }
+
+    function closeOverviewModal() {
+      document.getElementById('overviewModal').classList.remove('open');
+    }
+
+    function closeOverviewOnBackdrop(e) {
+      if (e.target.id === 'overviewModal') {
+        closeOverviewModal();
+      }
+    }
+
+    function buildOverviewGrid() {
+      const grid = document.getElementById('overviewGrid');
+      grid.innerHTML = '';
+      slides.forEach((s, idx) => {
+        const titleEl = isLangEn 
+          ? s.querySelector('.slide-title .lang-en-only') || s.querySelector('.slide-title')
+          : s.querySelector('.slide-title .lang-ar-only') || s.querySelector('.slide-title');
+        let titleText = titleEl ? titleEl.innerText.replace(/\n/g, ' ') : `محطة ${idx + 1}`;
+        if (titleText.length > 50) titleText = titleText.substring(0, 50) + '...';
+
+        const tile = document.createElement('div');
+        tile.className = 'overview-tile';
+        if (idx === currentSlide - 1) tile.style.borderColor = 'var(--lime-dark)';
+        tile.onclick = () => goToSlide(idx + 1);
+        tile.innerHTML = `
+          <div class="overview-num">${isLangEn ? 'Station #' : 'محطة #'}${String(idx + 1).padStart(2, '0')}</div>
+          <div class="overview-title">${titleText}</div>
+        `;
+        grid.appendChild(tile);
+      });
+    }
+
+    // =========================================================
+    // SIMULATOR 1: DIRECTIONALITY LAB
+    // =========================================================
+    const simChannels = {
+      tv: {
+        titleAr: "التلفزيون (Television)",
+        titleEn: "Television",
+        type: "one-way",
+        dirTextAr: "اتصال بالاتجاه الواحد فقط ➔",
+        dirTextEn: "One-Way Communication Only ➔",
+        descAr: "تبث المحطة إشارة الفيديو والصوت في الهواء أو الكابل إلى ملايين المشاهدين في منازلهم. لا يملك جهاز التلفزيون في يد المشاهد أي وسيلة للرد أو إرسال استفسار للمذيع.",
+        descEn: "Broadcast studio transmits video & audio down to millions of home televisions. The TV receiver has zero direct return channel to send feedback to the broadcaster."
+      },
+      radio: {
+        titleAr: "الراديو (Radio)",
+        titleEn: "Radio",
+        type: "one-way",
+        dirTextAr: "اتصال بالاتجاه الواحد فقط ➔",
+        dirTextEn: "One-Way Communication Only ➔",
+        descAr: "تبث الأبراج موجات صوتية فقط. يستمع السائق في سيارته أثناء القيادة بلا أي إمكانية للرد المباشر عبر نفس جهاز الاستقبال.",
+        descEn: "Towers transmit pure auditory radio waves. Drivers listen while traveling without any direct capability to reply back through the receiver."
+      },
+      newspaper: {
+        titleAr: "الصحيفة المطبوعة (Newspaper)",
+        titleEn: "Printed Newspaper",
+        type: "one-way",
+        dirTextAr: "اتصال بالاتجاه الواحد فقط ➔",
+        dirTextEn: "One-Way Communication Only ➔",
+        descAr: "مطبوعة ورقية ملموسة تُطبع فجراً وتوزع في الصباح. وسيلة صامتة بالاتجاه الواحد تماماً، ميزتها أنها تُقرأ بلا حاجة لأي شبكة إنترنت.",
+        descEn: "Physical paper printed with ink and distributed. A silent, tangible, purely one-way broadcast that requires zero internet access."
+      },
+      website: {
+        titleAr: "الموقع الإلكتروني (Website)",
+        titleEn: "Official Website",
+        type: "two-way",
+        dirTextAr: "بالأساس اتجاه واحد ➔ ويتحول لثنائي الاتجاه بالنماذج ⇄",
+        dirTextEn: "Basically One-Way ➔ Two-Way Interactive via Forms ⇄",
+        descAr: "الخادم يرسل صفحات الويب للمتصفح، لكن عند إضافة حقول النماذج وسلات الشراء وخانات التعليق، يستطيع المستخدم إرسال بياناته وطلباته فوراً ليصبح التفاعل ثنائياً كاملاً!",
+        descEn: "Web server delivers HTML content. When user fills forms, comments, or submits table bookings, it elevates into full two-way interaction!"
+      },
+      sns: {
+        titleAr: "وسائل التواصل الاجتماعي (SNS)",
+        titleEn: "Social Media (SNS)",
+        type: "two-way",
+        dirTextAr: "اتصال تفاعلي ثنائي الاتجاه بالكامل ⇄",
+        dirTextEn: "Fully Two-Way Interactive ⇄",
+        descAr: "كل مستخدم هو مرسل ومستقبل في نفس اللحظة! ينشر التدوينات، ويعلق، ويشارك التوصيات، ويتفاعل طوعاً بسرعة انتشار فيروسية هائلة.",
+        descEn: "Every user is simultaneously a sender and receiver! Posts, comments, likes, and instant shares flow frictionlessly with rapid viral spread."
+      }
+    };
+
+    function testSimChannel(key) {
+      currentSimChannel = key;
+      document.querySelectorAll('.sim-btn-group .sim-pill-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById(`sbtn-${key}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const data = simChannels[key];
+      const box = document.getElementById('simDisplayBox');
+      const isTwoWay = data.type === 'two-way';
+
+      const title = isLangEn ? data.titleEn : data.titleAr;
+      const dirText = isLangEn ? data.dirTextEn : data.dirTextAr;
+      const desc = isLangEn ? data.descEn : data.descAr;
+
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <strong style="font-size:1.2rem; color:var(--ink);">${title}</strong>
+          <span class="sim-status-tag ${isTwoWay ? 'two-way' : 'one-way'}">${dirText}</span>
+        </div>
+        <p style="font-size:1.05rem; line-height:1.65; margin:0; color:var(--ink);">
+          ${desc}
+        </p>
+      `;
+    }
+
+    // =========================================================
+    // SIMULATOR 2: FUNNEL LAB
+    // =========================================================
+    const funnelStages = [
+      {
+        num: 1,
+        titleAr: "المرحلة 1: جذب الانتباه والانتشار العريض (Broadcast Awareness)",
+        titleEn: "Stage 1: Broadcast Awareness (Mass Reach)",
+        statAr: "100,000 مشاهدة فورية",
+        statEn: "100,000 Instant Views",
+        channelAr: "التلفزيون + فيديو ممول على وسائل التواصل الاجتماعي",
+        channelEn: "Television + Sponsored Social Media Video",
+        roleAr: "إثارة فضول الجمهور العام وإعلان افتتاح المطعم وعرض أطباقه الشهية في 15 ثانية، مع إبراز رابط الموقع الإلكتروني.",
+        roleEn: "Spark mass curiosity with a mouthwatering 15-second teaser featuring the restaurant URL call-to-action."
+      },
+      {
+        num: 2,
+        titleAr: "المرحلة 2: المعلومات التفصيلية والحجز (Destination Hub)",
+        titleEn: "Stage 2: Detailed Information & Interactive Booking",
+        statAr: "20,000 زائر للموقع",
+        statEn: "20,000 High-Intent Visitors",
+        channelAr: "الموقع الإلكتروني الرسمي للمطعم (Official Website)",
+        channelEn: "Official Interactive Website",
+        roleAr: "يتصفح الزوار قائمة الطعام المصورة بالأسعار الكاملة، وموقع الفروع على الخريطة، ونموذج حجز الطاولات أونلاين 24/7 دون قيود مساحة.",
+        roleEn: "Visitors browse exhaustive photo menus, branch maps, and reserve tables 24/7 with zero space restrictions."
+      },
+      {
+        num: 3,
+        titleAr: "المرحلة 3: التناقل الشفهي والمشاركة (Word-of-Mouth)",
+        titleEn: "Stage 3: Viral Organic Word-of-Mouth",
+        statAr: "5,000 مشاركة طوعية",
+        statEn: "5,000 Organic Peer Shares",
+        channelAr: "منصات التواصل الاجتماعي (SNS) عبر أزرار المشاركة بالموقع",
+        channelEn: "Social Platforms (SNS) via On-Site Share Action",
+        roleAr: "العميل الراضي ينقر زر 'شارك مع أصدقائك' للحصول على تحلية مجانية، فينتشر اسم المطعم بين دوائر المعارف والأصدقاء بثقة عالية.",
+        roleEn: "Delighted customers share their reservation with friends for a bonus dessert, generating trusted organic recommendations."
+      },
+      {
+        num: 4,
+        titleAr: "المرحلة 4: الولاء المباشر والاحتفاظ (Direct VIP Retention)",
+        titleEn: "Stage 4: Direct 1-to-1 Loyalty & VIP Retention",
+        statAr: "1,500 عميل دائم ومسجل",
+        statEn: "1,500 Registered VIP Members",
+        channelAr: "البريد الإلكتروني المباشر (Direct Email) + رسائل SMS",
+        channelEn: "Direct Email & Personalized SMS",
+        roleAr: "إرسال قسائم خصم خاصة في أعياد الميلاد وتأكيد الحجوزات واستطلاع رأي سري لضمان تكرار الزيارة مدى الحياة.",
+        roleEn: "Delivering private birthday discounts, reservation confirmations, and VIP feedback surveys to maximize retention."
+      }
+    ];
+
+    function testFunnelStage(num) {
+      currentFunnelStage = num;
+      document.querySelectorAll('#slide-12 .sim-pill-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById(`fbtn-${num}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const data = funnelStages[num - 1];
+      const box = document.getElementById('funnelDisplayBox');
+
+      const title = isLangEn ? data.titleEn : data.titleAr;
+      const stat = isLangEn ? data.statEn : data.statAr;
+      const channel = isLangEn ? data.channelEn : data.channelAr;
+      const role = isLangEn ? data.roleEn : data.roleAr;
+
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <strong style="font-size:1.2rem; color:var(--ink);">${title}</strong>
+          <span style="font-weight:700; background:var(--lime); padding:0.25rem 0.75rem; border-radius:6px; font-family:var(--font-mono); border:1.5px solid var(--ink);">${stat}</span>
+        </div>
+        <div style="font-weight:700; color:var(--blue); font-size:1rem; margin-bottom:0.4rem;">
+          📡 ${isLangEn ? 'Channel Used: ' : 'القناة المستخدمة: '}${channel}
+        </div>
+        <p style="font-size:1.05rem; line-height:1.65; margin:0; color:var(--ink);">
+          ${role}
+        </p>
+      `;
+    }
+
+    // Keyboard Listeners
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+
+      if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowRight' || e.key === 'Backspace' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'Home') {
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        goToSlide(totalSlides);
+      } else if (e.key === 'o' || e.key === 'O' || e.key === 'خ') {
+        toggleOverview();
+      } else if (e.key === 'l' || e.key === 'L' || e.key === 'م') {
+        toggleLanguage();
+      } else if (e.key === 'Escape') {
+        closeOverviewModal();
+        closeLightbox();
+      }
+    });
+
+    // Touch Swipe Support
+    let touchStartX = 0;
+    let touchEndX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      if (touchEndX < touchStartX - 50) nextSlide();
+      if (touchEndX > touchStartX + 50) prevSlide();
+    }, { passive: true });
+
+    // Initialize Presentation
+    updateSlide();
+    testSimChannel('tv');
+    testFunnelStage(1);
+  </script>
+</body>
+</html>

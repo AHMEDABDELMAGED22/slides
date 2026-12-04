@@ -1,0 +1,3305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدرس 2-3: الاستجابة للحوادث وإدارة المخاطر | Incident Response and Risk Management | م/ أحمد عبدالمجيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       AHMED ABDELMAGED BRAND IDENTITY SYSTEM (OFFICIAL GUIDELINES)
+       Theme: Minimal Modern Tech + Human Mentor (70% Quiet Tech / 30% Human Mentor)
+       Palette: Warm Off-White (#F5F1E8) | Ink Black (#111318) | Electric Lime (#C7F36B) | Neutral Gray (#8F939A)
+       Typography: IBM Plex Sans Arabic + JetBrains Mono + Plus Jakarta Sans
+       ========================================================= */
+    :root {
+      --bg-base: #F5F1E8;          /* Warm Off-White */
+      --bg-surface: #FFFFFF;       /* Pure clean card surface */
+      --bg-subtle: #EFEAE0;        /* Layered warm surface */
+      --ink: #111318;              /* Deep technical ink */
+      --ink-muted: #575D68;        /* Readable secondary text */
+      --gray-border: #DCD5C8;      /* Precise minimal border */
+      --lime: #C7F36B;              /* Signature Electric Lime */
+      --lime-dark: #8DB82C;        /* Contrast lime for borders/text */
+      --danger: #D9383A;           /* Alert red */
+      --danger-bg: #FDEDEC;        /* Light red */
+      --blue: #1A64DB;             /* Technical blue accent */
+      --purple: #8B5CF6;           /* Accent purple */
+      --warning: #F59E0B;          /* Amber */
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--bg-base);
+      color: var(--ink);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease;
+    }
+
+    /* TOP BRAND NAVIGATION BAR */
+    header.brand-nav {
+      height: 68px;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #000;
+      object-fit: cover;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* 5-STEP THINKING PATH */
+    .thinking-path {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--gray-border);
+    }
+
+    .path-step {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+    }
+
+    .path-step.active {
+      background: var(--lime);
+      color: var(--ink);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .path-arrow {
+      color: var(--ink-muted);
+      font-size: 0.7rem;
+    }
+
+    /* NAV CONTROLS */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-pill {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      background: var(--lime);
+      transform: translateY(-1px);
+    }
+
+    .btn-pill.lang-active {
+      background: var(--ink);
+      color: var(--lime);
+      border-color: var(--ink);
+    }
+
+    .btn-icon {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--gray-border);
+      color: var(--ink);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    /* MAIN PRESENTATION CANVAS */
+    main.deck-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 2.5rem;
+    }
+
+    .slide {
+      position: absolute;
+      top: 1.5rem;
+      bottom: 1.5rem;
+      left: 2.5rem;
+      right: 2.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 24px;
+      padding: 2.2rem 2.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      box-shadow: 0 12px 32px rgba(17, 19, 24, 0.05);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      z-index: 10;
+    }
+
+    /* SLIDE TYPOGRAPHY */
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--gray-border);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 0.75rem;
+      align-self: flex-start;
+    }
+
+    .slide-title {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+
+    .slide-desc {
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+
+    .lime-highlight {
+      background: var(--lime);
+      padding: 0.1rem 0.5rem;
+      border-radius: 6px;
+      color: var(--ink);
+    }
+
+    .term-en-tag {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      font-weight: 700;
+      background: #E8F5E9;
+      color: #1B5E20;
+      border: 1px solid #A5D6A7;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 0 0.2rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .term-book-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-right: 0.4rem;
+      direction: ltr;
+      letter-spacing: 0.3px;
+    }
+
+    body.is-lang-en .term-book-badge {
+      margin-right: 0;
+      margin-left: 0.4rem;
+    }
+
+    /* STORY CARD COMPONENT */
+    .story-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 1.4rem 1.8rem;
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+
+    .story-character-tag {
+      position: absolute;
+      top: -12px;
+      right: 24px;
+      background: var(--ink);
+      color: #FFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.2rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    body.is-lang-en .story-character-tag {
+      right: auto;
+      left: 24px;
+    }
+
+    .story-text {
+      font-size: 1.35rem;
+      line-height: 1.7;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* SIDEBAR KEY FACT / CONCEPT CALLOUT */
+    .book-callout-sidebar {
+      background: #F0FDF4;
+      border: 2px solid #86EFAC;
+      border-radius: 16px;
+      padding: 1.1rem 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .book-callout-sidebar h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #166534;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .book-callout-sidebar p {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: #14532D;
+    }
+
+    /* ANALOGY BOX */
+    .analogy-box {
+      background: #FFFDF5;
+      border: 2px dashed #EAB308;
+      border-radius: 14px;
+      padding: 1.1rem 1.5rem;
+      margin: 0.8rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .analogy-icon {
+      font-size: 2rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .analogy-content h4 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #854D0E;
+      margin-bottom: 0.3rem;
+    }
+
+    .analogy-content p {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    /* GRID LAYOUTS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.8rem;
+    }
+
+    /* CONCEPT CARDS */
+    .concept-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--gray-border);
+      border-radius: 16px;
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: all 0.2s ease;
+    }
+
+    .concept-card:hover {
+      border-color: var(--ink);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    .concept-card.featured {
+      border-color: var(--ink);
+      background: #FAFAF7;
+    }
+
+    .concept-card.alert-card {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .card-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-text {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    /* TEACHER REVEAL BUTTON & CONTAINER */
+    .question-box {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .btn-reveal {
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 0.75rem 1.6rem;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      transition: all 0.2s ease;
+      margin-top: 0.8rem;
+    }
+
+    .btn-reveal:hover {
+      background: #B6E552;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+    .reveal-content {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.3s ease;
+      background: #F4F8EC;
+      border: 2px dashed var(--lime-dark);
+      border-radius: 12px;
+      padding: 0 1.5rem;
+      margin-top: 0;
+    }
+
+    .reveal-content.open {
+      max-height: 650px;
+      opacity: 1;
+      padding: 1.2rem 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .reveal-content h4 {
+      font-size: 1.25rem;
+      color: #2E5A1C;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .reveal-content p {
+      font-size: 1.2rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    /* 3x3 MATRIX STYLING */
+    .matrix-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 8px;
+      margin: 1rem 0;
+    }
+
+    .matrix-table th, .matrix-table td {
+      padding: 1.1rem;
+      text-align: center;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .matrix-th {
+      background: var(--bg-subtle);
+      color: var(--ink);
+      border: 1.5px solid var(--gray-border);
+    }
+
+    .cell-critical {
+      background: #111318;
+      border: 2.5px solid #000;
+      color: #C7F36B;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .cell-high {
+      background: #FEE2E2;
+      border: 2px solid var(--danger);
+      color: #991B1B;
+    }
+
+    .cell-med {
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+    }
+
+    .cell-low {
+      background: #F0FDF4;
+      border: 1.5px solid #86EFAC;
+      color: #166534;
+    }
+
+    .cell-vlow {
+      background: #F9FAFB;
+      border: 1.5px solid #D1D5DB;
+      color: #4B5563;
+    }
+
+    /* BOOK OFFICIAL TABLE STYLE */
+    .book-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .book-table th, .book-table td {
+      padding: 1rem 1.4rem;
+      border-bottom: 1px solid var(--gray-border);
+      font-size: 1.15rem;
+      text-align: inherit;
+    }
+
+    .book-table th {
+      background: #EAE5DB;
+      font-weight: 700;
+      color: var(--ink);
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .book-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* FOOTER BAR */
+    footer.brand-footer {
+      height: 60px;
+      background: var(--bg-base);
+      border-top: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--ink);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .footer-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-nav-arrow {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-nav-arrow:hover {
+      background: var(--lime);
+      transform: scale(1.05);
+    }
+
+    .footer-brand-tag {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* DUAL LANGUAGE TOGGLE SYSTEM */
+    .lang-en-only {
+      display: none !important;
+    }
+    .lang-ar-only {
+      display: block;
+    }
+    span.lang-ar-only {
+      display: inline;
+    }
+    span.lang-en-only {
+      display: none !important;
+    }
+
+    body.is-lang-en {
+      direction: ltr;
+      font-family: var(--font-en);
+    }
+    body.is-lang-en .lang-ar-only {
+      display: none !important;
+    }
+    body.is-lang-en .lang-en-only {
+      display: block !important;
+      direction: ltr;
+      text-align: left;
+    }
+    body.is-lang-en span.lang-ar-only {
+      display: none !important;
+    }
+    body.is-lang-en span.lang-en-only {
+      display: inline !important;
+      direction: ltr;
+    }
+    body.is-lang-en header.brand-nav {
+      flex-direction: row;
+    }
+    body.is-lang-en .story-card {
+      direction: ltr;
+      text-align: left;
+    }
+    body.is-lang-en .slide {
+      text-align: left;
+    }
+    body.is-lang-en .slide-badge {
+      align-self: flex-start;
+    }
+    body.is-lang-en .concept-card {
+      text-align: left;
+    }
+    body.is-lang-en .question-box {
+      text-align: left;
+      direction: ltr;
+    }
+    body.is-lang-en .reveal-content {
+      text-align: left;
+      direction: ltr;
+    }
+    body.is-lang-en .analogy-box {
+      text-align: left;
+      direction: ltr;
+    }
+    body.is-lang-en .book-table {
+      text-align: left;
+    }
+    body.is-lang-en .sim-console {
+      text-align: left;
+      direction: ltr;
+    }
+
+    /* MODALS */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(17, 19, 24, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 2500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.open {
+      display: flex !important;
+    }
+    .modal-card {
+      background: var(--bg-base);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      max-width: 850px;
+      width: 90%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--gray-border);
+      padding-bottom: 0.8rem;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .modal-slide-item {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--gray-border);
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .modal-slide-item:hover {
+      border-color: var(--ink);
+      background: var(--lime);
+    }
+
+    /* BRAND SIMULATOR SYSTEM (HIGH VISIBILITY & CLASSROOM INTERACTIVE) */
+    .sim-container {
+      background: var(--bg-subtle);
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      padding: 1.6rem 2rem;
+      box-shadow: 6px 6px 0px var(--ink);
+      margin-top: 0.6rem;
+    }
+    .sim-pipeline {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .sim-stage-btn {
+      padding: 0.9rem 0.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 3px 3px 0px var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .sim-stage-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 4px 5px 0px var(--ink);
+      background: var(--lime);
+    }
+    .sim-stage-btn .sim-btn-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .sim-stage-btn .sim-btn-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .sim-stage-btn .sim-btn-sub {
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .sim-stage-btn.completed {
+      background: var(--lime);
+      border-color: var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+    .sim-stage-btn.completed .sim-btn-num {
+      background: var(--ink);
+      color: var(--lime);
+    }
+    .sim-stage-btn.failed {
+      background: #FEE2E2 !important;
+      border-color: var(--danger) !important;
+      animation: shake 0.4s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    /* VISUAL SERVER DASHBOARD */
+    .sim-dashboard {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .sim-server-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 1.2rem;
+      box-shadow: 4px 4px 0px var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .sim-server-icon {
+      font-size: 3.6rem;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      transition: transform 0.3s ease;
+    }
+    .sim-server-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+    .sim-server-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 1.5px solid var(--ink);
+      transition: all 0.3s ease;
+    }
+    .sim-badge-danger {
+      background: #FEE2E2;
+      color: #991B1B;
+      border-color: var(--danger);
+    }
+    .sim-badge-warning {
+      background: #FEF3C7;
+      color: #92400E;
+      border-color: #F59E0B;
+    }
+    .sim-badge-info {
+      background: #E0E7FF;
+      color: #3730A3;
+      border-color: #4F46E5;
+    }
+    .sim-badge-success {
+      background: var(--lime);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .sim-network-status {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 0.6rem;
+      color: var(--ink);
+      background: var(--bg-subtle);
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--gray-border);
+    }
+
+    .sim-console {
+      background: #0B0E14;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 1.2rem 1.4rem;
+      color: #A3E635;
+      font-family: var(--font-mono);
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .sim-console-header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #27272A;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.95rem;
+      color: #71717A;
+    }
+    .sim-console-body {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      flex: 1;
+      overflow-y: auto;
+      max-height: 120px;
+    }
+
+    .sim-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn-sim-action {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      padding: 0.6rem 1.4rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 3px 3px 0px var(--ink);
+      transition: all 0.15s ease;
+    }
+    .btn-sim-action:hover {
+      background: var(--lime);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+    .btn-sim-danger {
+      background: #FEE2E2;
+      border-color: var(--danger);
+      color: #991B1B;
+    }
+    .btn-sim-danger:hover {
+      background: var(--danger);
+      color: #FFF;
+    }
+
+    /* LIGHTBOX MEDIA OVERLAY */
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 16px;
+      border: 2px solid var(--ink);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BRAND NAVIGATION BAR -->
+  <header class="brand-nav">
+    <div class="brand-id">
+      <img src="assets/ahmed_avatar_new.png" alt="Eng. Ahmed Abdelmaged" class="brand-avatar" onerror="this.src='https://via.placeholder.com/44x44?text=AM'">
+      <div class="brand-text">
+        <h1>م/ أحمد عبدالمجيد</h1>
+        <span>Less Noise. More Thinking.</span>
+      </div>
+    </div>
+
+    <!-- 5-STEP THINKING PATH -->
+    <div class="thinking-path">
+      <div class="path-step active" id="path-question">
+        <span>❓</span>
+        <span class="lang-ar-only">سؤال الحصة</span>
+        <span class="lang-en-only">QUESTION</span>
+      </div>
+      <span class="path-arrow">➔</span>
+      <div class="path-step" id="path-think">
+        <span>💡</span>
+        <span class="lang-ar-only">فكر</span>
+        <span class="lang-en-only">THINK</span>
+      </div>
+      <span class="path-arrow">➔</span>
+      <div class="path-step" id="path-explore">
+        <span>🔍</span>
+        <span class="lang-ar-only">استكشف</span>
+        <span class="lang-en-only">EXPLORE</span>
+      </div>
+      <span class="path-arrow">➔</span>
+      <div class="path-step" id="path-solve">
+        <span>⚡</span>
+        <span class="lang-ar-only">حلل وطبّق</span>
+        <span class="lang-en-only">SOLVE</span>
+      </div>
+      <span class="path-arrow">➔</span>
+      <div class="path-step" id="path-build">
+        <span>🚀</span>
+        <span class="lang-ar-only">ابنِ خبرتك</span>
+        <span class="lang-en-only">BUILD</span>
+      </div>
+    </div>
+
+    <!-- NAV ACTIONS -->
+    <div class="nav-actions">
+      <button class="btn-pill" id="langToggleBtn" onclick="toggleLanguage()" title="تبديل اللغة / Switch Language (Hotkey: L)">
+        <span>🌐</span>
+        <span class="lang-ar-only">اللغات (Languages)</span>
+        <span class="lang-en-only">عربي (Arabic)</span>
+      </button>
+      <button class="btn-icon" onclick="toggleIndexModal()" title="فهرس الشرائح (اضغط O)">📑</button>
+      <button class="btn-icon" onclick="toggleFullscreen()" title="ملء الشاشة (اضغط F)">⛶</button>
+      <button class="btn-icon" onclick="window.print()" title="طباعة">🖨️</button>
+    </div>
+  </header>
+
+  <!-- MAIN PRESENTATION CANVAS -->
+  <main class="deck-viewport">
+
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <div class="slide active" id="s1">
+      <div class="slide-badge">
+        <span class="lang-ar-only">الوحدة الثانية • الدرس 2-3 • الصف الثاني الثانوي</span>
+        <span class="lang-en-only">Unit 2 • Lesson 2-3 • Secondary 2 (Official Textbook)</span>
+      </div>
+      <h1 class="slide-title" style="font-size: 2.8rem;">
+        <span class="lang-ar-only">الاستجابة للحوادث <span class="lime-highlight">وإدارة المخاطر</span></span>
+        <span class="lang-en-only">Incident Response <span class="lime-highlight">& Risk Management</span></span>
+      </h1>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          حتى أكثر الأنظمة حمايةً قد تتعرض للاختراق! عندما يقع الحادث الأمني، كيف نتحرك وفق المراحل الست المنظمة، وكيف نحدد أولويات التعامل مع المخاطر؟
+        </span>
+        <span class="lang-en-only">
+          Even a well-protected system can be attacked. When a security incident happens, how should an organization respond in order — and how does it decide which risks to address first?
+        </span>
+      </p>
+
+      <!-- OFFICIAL TEXTBOOK KEY FACT BOX -->
+      <div class="book-callout-sidebar">
+        <h4>
+          <span>📌</span>
+          <span class="lang-ar-only">حقيقة جوهرية من كتاب الوزارة (Key Fact):</span>
+          <span class="lang-en-only">Official Textbook Key Fact:</span>
+        </h4>
+        <p>
+          <span class="lang-ar-only">
+            تتبع الاستجابة للحوادث <strong>ست مراحل مرتبة</strong>، ويحدد تقييم المخاطر أولوياتها عبر معادلة <strong>(التأثير × الاحتمالية)</strong>؛ لتتحرك المؤسسة بالترتيب الصحيح وعلى المخاطر الصحيحة أولاً.
+          </span>
+          <span class="lang-en-only">
+            Incident response follows <strong>six ordered stages</strong>, and risk assessment prioritizes risks by <strong>impact × likelihood</strong> — so an organization acts in the right order and on the right risks first.
+          </span>
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-top: 0.8rem;">
+        <div class="concept-card">
+          <div class="card-title">
+            <span class="lang-ar-only">1. الحادث الأمني</span>
+            <span class="lang-en-only">1. Security Incident</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">موقف يحدث فيه ضرر فعلي بسبب مشكلة في أمن المعلومات (CIA).</span>
+            <span class="lang-en-only">A situation in which actual damage occurs due to an information security problem.</span>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-title">
+            <span class="lang-ar-only">2. نموذج المراحل الست</span>
+            <span class="lang-en-only">2. The Six Stages</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">تحضير ➔ اكتشاف ➔ احتواء ➔ استئصال ➔ استعادة ➔ منع التكرار.</span>
+            <span class="lang-en-only">Preparation ➔ Detection ➔ Containment ➔ Eradication ➔ Recovery ➔ Prevention.</span>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-title">
+            <span class="lang-ar-only">3. مصفوفة تقييم المخاطر</span>
+            <span class="lang-en-only">3. Risk Evaluation Matrix</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">حجم المخاطرة = التأثير × الاحتمالية (معالجة الأعلى تأثيرًا واحتماليةً أولاً).</span>
+            <span class="lang-en-only">Risk size = Impact × Likelihood (High-impact & high-likelihood risks fixed first).</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 2: THE HOOK ==================== -->
+    <div class="slide" id="s2">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🎬 الدقائق الـ 10 الأولى: إشعال التحدي بالواقع</span>
+        <span class="lang-en-only">🎬 Opening 10 Minutes: Real-World Incident</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">ليلة النتيجة: <span class="lime-highlight">منصة وزارة التربية والتعليم تحت الحصار</span></span>
+        <span class="lang-en-only">Results Eve: <span class="lime-highlight">Ministry Portal Under Attack</span></span>
+      </h2>
+
+      <img src="assets/media/lesson03_story_alert.jpg" alt="مركز العمليات وإنذار الاختراق" style="width: 100%; border-radius: 14px; border: 2px solid var(--ink); margin-bottom: 1rem; max-height: 220px; object-fit: cover; cursor: pointer;" onclick="openLightbox(this.src, 'مركز العمليات: ليلة إعلان النتيجة وهجوم برمجية الفدية')">
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">مركز عمليات أمن المعلومات بالوزارة (SOC) • 2:15 فجرًا</span>
+          <span class="lang-en-only">Ministry Security Operations Center (SOC) • 2:15 AM</span>
+        </div>
+        <div class="story-text">
+          <div class="lang-ar-only">
+            تفصلنا <strong>7 ساعات فقط</strong> عن إعلان نتائج الثانوية العامة لمليون طالب عبر <strong>«منصة النتيجة - وزارة التربية والتعليم»</strong>!<br>
+            يقود <strong>مهندس أمن المعلومات (Cyber Security Engineer)</strong> نوبة الطوارئ، وفجأة تشتعل الشاشات باللون الأحمر معلنةً عن 🚨 <strong>حادث أمني خطير (Security Incident)</strong>:<br>
+            هجوم ببرمجية فدية خبيثة <span class="term-en-tag">Ransomware</span> بدأ بتشفير قاعدة بيانات درجات الطلاب، مما يهدد بانقطاع الخدمة والتلاعب بالبيانات!<br>
+            المدير التنفيذي لشبكات الوزارة يعيش حالة ذعر ويصرخ: <em>"اعملوا استعادة للنسخة الاحتياطية (Restore Backup) فورًا في 5 دقائق قبل ما الصحافة تشم خبر!"</em>
+          </div>
+          <div class="lang-en-only">
+            Just <strong>7 hours</strong> remain before announcing high school results for one million students on the <strong>«Ministry Results Portal»</strong>!<br>
+            The <strong>Cyber Security Engineer</strong> leads the night emergency shift when monitors flash red, signaling a 🚨 <strong>Severe Security Incident</strong>:<br>
+            A <strong>Ransomware</strong> attack has begun encrypting the students' grades database, threatening data tampering and a catastrophic service outage!<br>
+            Panicked by public scrutiny, the Executive Director shouts: <em>"Restore the clean backup immediately in 5 minutes before anyone finds out!"</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="concept-card alert-card">
+          <div class="card-title">
+            <span class="lang-ar-only">⚠️ رد الفعل الغريزي المتسرع (الفخ القاتل)</span>
+            <span class="lang-en-only">⚠️ The Rushed Reaction (Fatal Trap)</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">المدير يريد استعادة فورية (Recovery) دون معرفة أين الهاكر ودون عزل الخطر أو سد الثغرة!</span>
+            <span class="lang-en-only">The Director demands immediate recovery from backup without containing the attacker or patching the root cause!</span>
+          </div>
+        </div>
+        <div class="concept-card featured">
+          <div class="card-title">
+            <span class="lang-ar-only">🛡️ موقف مهندس أمن المعلومات المحترف</span>
+            <span class="lang-en-only">🛡️ The Security Engineer's Stand</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">"لو عملنا استعادة والهاكر لسه جوه والثغرة مفتوحة، النسخة الاحتياطية نفسها هتتشفر ونمسح الأدلة الجنائية! لازم نمشي بمراحل الاستجابة الست بالترتيب!"</span>
+            <span class="lang-en-only">"If we restore while the attacker is inside and the vulnerability unpatched, the backup itself will be encrypted and forensic evidence wiped! We must follow the 6 ordered stages!"</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 3: SECURITY INCIDENT DEFINITION ==================== -->
+    <div class="slide" id="s3">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 1 • ماهية الحادث الأمني (كتاب الوزارة ص 45)</span>
+        <span class="lang-en-only">Station 1 • What is a Security Incident (Textbook p. 45)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">ما هو <span class="lime-highlight">الحادث الأمني</span> بالضبط؟</span>
+        <span class="lang-en-only">What is a <span class="lime-highlight">Security Incident</span>?</span>
+        <span class="term-en-tag">Security Incident</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">التعريف الرسمي لكتاب المدرسة</span>
+          <span class="lang-en-only">Official Textbook Definition</span>
+        </div>
+        <div class="story-text">
+          <div class="lang-ar-only">
+            📌 <strong>تعريف كتاب المدرسة:</strong> «موقف يحدث فيه ضرر فعلي بسبب مشكلة في أمن المعلومات»<br>
+            <span style="font-size: 1.15rem; color: var(--ink-muted);">(أو حدث يؤثر في سرية المعلومات أو سلامتها أو توافرها، أو يهددها بجدية، أو يخالف سياسة أمنية).</span>
+          </div>
+          <div class="lang-en-only">
+            📌 <strong>Official Textbook Definition:</strong> <span class="term-book-badge">VERBATIM</span> <strong>"a situation in which actual damage occurs due to an information security problem."</strong><br>
+            <span style="font-size: 1.15rem; color: var(--ink-muted);">(An incident breaches confidentiality, integrity, or availability, or violates organizational security policies).</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.8rem;">
+        <span class="lang-ar-only">أمثلة نموذجية على الحوادث الأمنية من جدول كتاب الوزارة الرسمي (ص 45):</span>
+        <span class="lang-en-only">Typical Examples of Security Incidents (Official Textbook Table p. 45):</span>
+      </div>
+
+      <table class="book-table">
+        <thead>
+          <tr>
+            <th style="width: 28%;">
+              <span class="lang-ar-only">النوع (Type)</span>
+              <span class="lang-en-only">Type</span>
+            </th>
+            <th style="width: 48%;">
+              <span class="lang-ar-only">الوصف المعتمد في كتاب الوزارة (Description)</span>
+              <span class="lang-en-only">Official Description (Verbatim Textbook)</span>
+            </th>
+            <th style="width: 24%;">
+              <span class="lang-ar-only">ركن الثالوث الأمني المتأثر</span>
+              <span class="lang-en-only">Impacted Pillar</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>
+                <span class="lang-ar-only">تسرب المعلومات</span>
+                <span class="lang-en-only">Information leak</span>
+              </strong>
+            </td>
+            <td>
+              <span class="lang-ar-only">تسرب المعلومات الشخصية أو السرية إلى الخارج.</span>
+              <span class="lang-en-only">Personal information or confidential information is leaked to the outside.</span>
+            </td>
+            <td><span class="term-en-tag">Confidentiality (السرية)</span></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>
+                <span class="lang-ar-only">التلاعب بالبيانات</span>
+                <span class="lang-en-only">Data tampering</span>
+              </strong>
+            </td>
+            <td>
+              <span class="lang-ar-only">تعديل البيانات داخل نظام ما دون تصريح.</span>
+              <span class="lang-en-only">Data within a system is altered without authorization.</span>
+            </td>
+            <td><span class="term-en-tag">Integrity (السلامة)</span></td>
+          </tr>
+          <tr>
+            <td>
+              <strong>
+                <span class="lang-ar-only">انقطاع الخدمة</span>
+                <span class="lang-en-only">Service outage</span>
+              </strong>
+            </td>
+            <td>
+              <span class="lang-ar-only">تصبح الخدمة غير متاحة بسبب هجمات على الخادم، إلخ.</span>
+              <span class="lang-en-only">A service becomes unavailable due to attacks on the server, etc.</span>
+            </td>
+            <td><span class="term-en-tag">Availability (التوافر)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ==================== SLIDE 4: THE RESTORE TRAP ==================== -->
+    <div class="slide" id="s4">
+      <div class="slide-badge">
+        <span class="lang-ar-only">توقف وفكر • الفخ الكارثي والتحدي العلمي</span>
+        <span class="lang-en-only">Pause & Think • The Fatal Trap & Scientific Logic</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">فخ الاستعادة المتسرعة: <span class="lime-highlight">لماذا رفض مهندس الأمن استعادة الباك آب فورًا؟</span></span>
+        <span class="lang-en-only">The Restore Trap: <span class="lime-highlight">Why Refuse Immediate Backup Restoration?</span></span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">حوار المدير التنفيذي ومهندس الأمن</span>
+          <span class="lang-en-only">Dialogue: Executive Director & Security Engineer</span>
+        </div>
+        <div class="story-text">
+          <span class="lang-ar-only">
+            المدير التنفيذي: <em>"يا بشمهندس، إحنا عندنا نسخة احتياطية سليمة من إمبارح بالليل.. ليه منعملش استعادة في 5 دقائق ونخلص؟"</em><br>
+            مهندس أمن المعلومات: <em>"لو عملنا استعادة دلوقتي والهاكر جوه والثغرة مفتوحة، هنقع في الفخ الكارثي؛ النسخة الاحتياطية نفسها هتتشفر ونخسر البيانات للأبد ونمسح الأدلة الجنائية! لازم نتبع مراحل الاستجابة الست بالترتيب!"</em>
+          </span>
+          <span class="lang-en-only">
+            Executive Director: <em>"We have a clean backup from last night! Why not restore in 5 minutes and finish?"</em><br>
+            Security Engineer: <em>"If recovery is performed without identifying the cause and containing the threat, the same incident occurs immediately. The clean backup itself gets encrypted, and forensic traces are erased! We must execute the 6 stages in order!"</em>
+          </span>
+        </div>
+      </div>
+
+      <div class="analogy-box">
+        <div class="analogy-icon">🏠🔥</div>
+        <div class="analogy-content">
+          <h4>
+            <span class="lang-ar-only">تشبيه واقعي لفهم الفكرة (Real-World Analogy):</span>
+            <span class="lang-en-only">Real-World Analogy:</span>
+          </h4>
+          <p>
+            <span class="lang-ar-only">
+              تخيل شقة فيها حريق بسبب ماسورة غاز مكسورة.. هل ينفع تروح تشتري عفش جديد وترتبه جوه الشقة والنار لسه قايدة والماسورة بتسرب؟! طبعًا لأ! العفش الجديد هيتحرق فورًا! لازم الأول <strong>تعزل النار (الاحتواء)</strong> و<strong>تصلح ماسورة الغاز (الاستئصال)</strong>، وبعد كده ترتب العفش الجديد براحتك <strong>(الاستعادة)</strong>!
+            </span>
+            <span class="lang-en-only">
+              Imagine an apartment fire caused by a broken gas pipe. Would you buy new furniture and put it inside while the fire is blazing and gas is leaking? Of course not! The new furniture burns instantly. You must first <strong>contain the fire (Containment)</strong>, <strong>seal the broken pipe (Eradication)</strong>, and only then bring in new furniture <strong>(Recovery)</strong>!
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div style="font-size: 1.25rem; font-weight: 700;">
+          <span class="lang-ar-only">❓ ماذا يحدث إذا بدأت الاستعادة (Recovery) قبل الاحتواء والاستئصال؟ (سؤال كتاب الوزارة)</span>
+          <span class="lang-en-only">❓ What happens if recovery begins before containment and eradication? (Textbook Core)</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('ans_restore_trap')">
+          <span class="lang-ar-only">طب فكر معايا .. كشف النتيجة 👁️</span>
+          <span class="lang-en-only">Reveal Engineering Answer 👁️</span>
+        </button>
+        <div class="reveal-content" id="ans_restore_trap">
+          <h4>
+            <span class="lang-ar-only">💡 التحليل الهندسي الصارم من كتاب الوزارة (ص 46):</span>
+            <span class="lang-en-only">💡 Official Textbook Explanation (p. 46):</span>
+          </h4>
+          <p>
+            <span class="lang-ar-only">
+              1. <strong>بقاء التهديد والثغرة:</strong> المهاجم ما زال متصلاً بالشبكة، والثغرة التي دخل منها ما زالت مفتوحة.<br>
+              2. <strong>إصابة النسخة الاحتياطية المسترجعة:</strong> ستهاجم البرمجية الخبيثة فوراً البيانات المسترجعة وتفرمتها مجددًا!<br>
+              3. <strong>تدمير الأدلة الجنائية:</strong> الاستعادة العشوائية ستمحو سجلات الاختراق مما يجعل معرفة سبب الحادث مستحيلة.<br>
+              👈 <strong>نص الكتاب:</strong> «إذا تم الاسترداد دون تحديد السبب، فقد يتكرر الحادث نفسه».
+            </span>
+            <span class="lang-en-only">
+              1. <strong>Active Threat & Open Door:</strong> The attacker remains inside the system and the exploited vulnerability is still unpatched.<br>
+              2. <strong>Backup Re-Infection:</strong> Malware immediately attacks and re-encrypts the newly restored clean database.<br>
+              3. <strong>Forensic Evidence Wiped:</strong> Hasty recovery wipes logs, making root cause identification impossible.<br>
+              👈 <strong>Verbatim Textbook Rule:</strong> <em>"If recovery is performed without identifying the cause, the same incident may occur again."</em>
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 5: 6 STAGES ROADMAP ==================== -->
+    <div class="slide" id="s5">
+      <div class="slide-badge">
+        <span class="lang-ar-only">خريطة الحفظ الذهبية • نموذج المراحل الست (كتاب الوزارة ص 45 - 46)</span>
+        <span class="lang-en-only">The 6 Phases • Incident Response Flow (Textbook pp. 45-46)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">خريطة الاستجابة: <span class="lime-highlight">Incident Response: 6 Phases</span></span>
+        <span class="lang-en-only">Incident Response: <span class="lime-highlight">6 Phases</span></span>
+      </h2>
+
+      <!-- OFFICIAL TEXTBOOK 6 PHASES DIAGRAM CARDS -->
+      <div class="grid-6" style="margin-top: 1.2rem;">
+        <div class="concept-card featured" style="padding: 1.2rem 0.8rem; text-align: center;">
+          <div class="card-num" style="margin: 0 auto 0.6rem;">1</div>
+          <div class="card-title" style="font-size: 1.2rem; margin-bottom: 0.3rem;">
+            <span class="lang-ar-only">التحضير</span>
+            <span class="lang-en-only">Preparation</span>
+          </div>
+          <div class="term-en-tag" style="margin-bottom: 0.5rem; font-size: 0.75rem;">Preparation</div>
+          <div class="card-text" style="font-size: 0.95rem; line-height: 1.5;">
+            <span class="lang-ar-only">إجراءات استجابة وهياكل مسبقًا</span>
+            <span class="lang-en-only">Set up procedures in advance</span>
+          </div>
+        </div>
+
+        <div class="concept-card featured" style="padding: 1.2rem 0.8rem; text-align: center;">
+          <div class="card-num" style="margin: 0 auto 0.6rem;">2</div>
+          <div class="card-title" style="font-size: 1.2rem; margin-bottom: 0.3rem;">
+            <span class="lang-ar-only">الاكتشاف</span>
+            <span class="lang-en-only">Detection</span>
+          </div>
+          <div class="term-en-tag" style="margin-bottom: 0.5rem; font-size: 0.75rem;">Detection</div>
+          <div class="card-text" style="font-size: 0.95rem; line-height: 1.5;">
+            <span class="lang-ar-only">اكتشاف وتأكيد وقوع الحادث</span>
+            <span class="lang-en-only">Find and confirm incidents</span>
+          </div>
+        </div>
+
+        <div class="concept-card featured" style="padding: 1.2rem 0.8rem; text-align: center;">
+          <div class="card-num" style="margin: 0 auto 0.6rem;">3</div>
+          <div class="card-title" style="font-size: 1.2rem; margin-bottom: 0.3rem;">
+            <span class="lang-ar-only">الاحتواء</span>
+            <span class="lang-en-only">Containment</span>
+          </div>
+          <div class="term-en-tag" style="margin-bottom: 0.5rem; font-size: 0.75rem;">Containment</div>
+          <div class="card-text" style="font-size: 0.95rem; line-height: 1.5;">
+            <span class="lang-ar-only">الحد من نطاق التأثير والانتشار</span>
+            <span class="lang-en-only">Limit impact (isolate host)</span>
+          </div>
+        </div>
+
+        <div class="concept-card featured" style="padding: 1.2rem 0.8rem; text-align: center;">
+          <div class="card-num" style="margin: 0 auto 0.6rem;">4</div>
+          <div class="card-title" style="font-size: 1.2rem; margin-bottom: 0.3rem;">
+            <span class="lang-ar-only">الاستئصال</span>
+            <span class="lang-en-only">Eradication</span>
+          </div>
+          <div class="term-en-tag" style="margin-bottom: 0.5rem; font-size: 0.75rem;">Eradication</div>
+          <div class="card-text" style="font-size: 0.95rem; line-height: 1.5;">
+            <span class="lang-ar-only">إزالة سبب الحادث والبرمجية</span>
+            <span class="lang-en-only">Remove the root cause</span>
+          </div>
+        </div>
+
+        <div class="concept-card featured" style="padding: 1.2rem 0.8rem; text-align: center;">
+          <div class="card-num" style="margin: 0 auto 0.6rem;">5</div>
+          <div class="card-title" style="font-size: 1.2rem; margin-bottom: 0.3rem;">
+            <span class="lang-ar-only">الاستعادة</span>
+            <span class="lang-en-only">Recovery</span>
+          </div>
+          <div class="term-en-tag" style="margin-bottom: 0.5rem; font-size: 0.75rem;">Recovery</div>
+          <div class="card-text" style="font-size: 0.95rem; line-height: 1.5;">
+            <span class="lang-ar-only">إعادة الأنظمة لحالتها الطبيعية</span>
+            <span class="lang-en-only">Restore clean systems</span>
+          </div>
+        </div>
+
+        <div class="concept-card featured" style="padding: 1.2rem 0.8rem; text-align: center;">
+          <div class="card-num" style="margin: 0 auto 0.6rem;">6</div>
+          <div class="card-title" style="font-size: 1.2rem; margin-bottom: 0.3rem;">
+            <span class="lang-ar-only">منع التكرار</span>
+            <span class="lang-en-only">Prevention</span>
+          </div>
+          <div class="term-en-tag" style="margin-bottom: 0.5rem; font-size: 0.75rem;">Prevention</div>
+          <div class="card-text" style="font-size: 0.95rem; line-height: 1.5;">
+            <span class="lang-ar-only">تحليل السبب وضمان عدم التكرار</span>
+            <span class="lang-en-only">Prevent recurrence</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-card" style="margin-top: 1.2rem; margin-bottom: 0; background: var(--lime); border-color: var(--ink);">
+        <div class="story-text" style="font-size: 1.25rem; font-weight: 700; text-align: center; color: var(--ink);">
+          <span class="lang-ar-only">⚡ القاعدة الحتمية في كتاب الوزارة: «يجب تنفيذ المراحل الست بالترتيب (The 6 phases must be carried out in order)»</span>
+          <span class="lang-en-only">⚡ Official Mandatory Rule: "The 6 phases must be carried out in order."</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 6: STAGE 1 PREPARATION ==================== -->
+    <div class="slide" id="s6">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المرحلة 1 في القصة • التحضير (Preparation)</span>
+        <span class="lang-en-only">Stage 1 in Story • Preparation</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">المرحلة 1: <span class="lime-highlight">التحضير (Preparation)</span></span>
+        <span class="lang-en-only">Stage 1: <span class="lime-highlight">Preparation</span></span>
+        <span class="term-en-tag">① Preparation</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">ما قبل ليلة إعلان النتيجة</span>
+          <span class="lang-en-only">Advance Readiness</span>
+        </div>
+        <div class="story-text">
+          <span class="lang-ar-only">
+            يوضح <strong>مهندس أمن المعلومات</strong> للمدير التنفيذي أن الفريق لم يترك الأمور للصدفة، بل قام مسبقًا بالآتي:<br>
+            • إنشاء <strong>إجراءات وهياكل استجابة محددة مسبقًا</strong> للتعامل مع أي طارئ.<br>
+            • حفظ <strong>نسخ احتياطية معزولة تمامًا عن الشبكة (Air-Gapped / Offline)</strong> لا تطالها برمجيات الفدية.<br>
+            • تدريب الفريق على سيناريوهات العزل الفوري في ثوانٍ.
+          </span>
+          <span class="lang-en-only">
+            The <strong>Cyber Security Engineer</strong> explains to the Director that they prepared well in advance:<br>
+            • Established incident response structures and protocols (playbooks).<br>
+            • Stored clean, air-gapped offline backups impervious to ransomware.<br>
+            • Prepared instant host isolation mechanisms before any emergency occurs.
+          </span>
+        </div>
+      </div>
+
+      <div class="analogy-box">
+        <div class="analogy-icon">🧯🚒</div>
+        <div class="analogy-content">
+          <h4>
+            <span class="lang-ar-only">التشبيه الذكي:</span>
+            <span class="lang-en-only">Real-World Analogy:</span>
+          </h4>
+          <p>
+            <span class="lang-ar-only">
+              التحضير زي إنك تشتري طفاية حريق وتعلقها في المطبخ وتعرف أفراد البيت كلهم مكانها وطريقة استخدامها! لو استنيت لما النار تولع عشان تنزل تدور على طفاية تشتريها، البيت كله هيكون اتحرق!
+            </span>
+            <span class="lang-en-only">
+              Preparation is like mounting a fire extinguisher in the kitchen and training your family how to use it before any flame sparks. If you wait until the fire starts before buying an extinguisher, the whole building burns down!
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="concept-card featured">
+          <div class="card-title">
+            <span class="lang-ar-only">📌 نص كتاب الوزارة الرسمي (ص 45)</span>
+            <span class="lang-en-only">📌 Official Textbook Text (p. 45)</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">«إنشاء إجراءات وهياكل استجابة مسبقًا، استعدادًا للحوادث».</span>
+            <span class="lang-en-only"><strong>"Establish response procedures and structures in advance, in preparation for incidents."</strong></span>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-title">
+            <span class="lang-ar-only">🎯 كلمة السر للامتحان</span>
+            <span class="lang-en-only">🎯 Exam Takeaway</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">التحضير هو المرحلة الوحيدة التي تُنفّذ <strong>قبل</strong> وقوع الحادث الأمني، وعليها يتوقف نجاح وسرعة جميع المراحل التالية!</span>
+            <span class="lang-en-only">Preparation is the <strong>only stage</strong> conducted before the incident happens. It dictates the speed and success of every subsequent response phase!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 7: STAGE 2 DETECTION ==================== -->
+    <div class="slide" id="s7">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المرحلة 2 في القصة • الاكتشاف (Detection)</span>
+        <span class="lang-en-only">Stage 2 in Story • Detection</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">المرحلة 2: <span class="lime-highlight">الاكتشاف والتأكيد (Detection)</span></span>
+        <span class="lang-en-only">Stage 2: <span class="lime-highlight">Detection</span></span>
+        <span class="term-en-tag">② Detection</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">الساعة 2:15 فجرًا: الرصد والتأكيد</span>
+          <span class="lang-en-only">2:15 AM: Detection & Verification</span>
+        </div>
+        <div class="story-text">
+          <span class="lang-ar-only">
+            مع انطلاق جرس التنبيه، لم يصب <strong>مهندس أمن المعلومات</strong> بالذعر، بل فتح شاشات <strong>سجلات النظام (Logs)</strong> للتأكد:<br>
+            1. فحص السجلات للتأكد من أن هذا <strong>حادث أمني حقيقي</strong> وليس إنذارًا كاذبًا (False Alarm) ناتجًا عن ضغط حركة المرور.<br>
+            2. تأكيد وقوع هجوم برمجية فدية نشط على خادم قاعدة البيانات، وتحديد عنوان الـ IP المهاجم وحجم الملفات المتأثرة.
+          </span>
+          <span class="lang-en-only">
+            When sirens blazed, the <strong>Security Engineer</strong> investigated the <strong>System Logs</strong> methodically:<br>
+            1. Verified whether the alarm indicated a true security incident or a harmless false positive from high visitor traffic.<br>
+            2. Confirmed that an active ransomware infection was encrypting the student records database, pinpointing the attacker's IP and affected server.
+          </span>
+        </div>
+      </div>
+
+      <div class="analogy-box">
+        <div class="analogy-icon">🚨🔍</div>
+        <div class="analogy-content">
+          <h4>
+            <span class="lang-ar-only">التشبيه الذكي:</span>
+            <span class="lang-en-only">Real-World Analogy:</span>
+          </h4>
+          <p>
+            <span class="lang-ar-only">
+              زي سارينة الحريق لما تضرب في المدرسة.. المشرف بيجري فورًا يتأكد: هل فيه دخان وحريق حقيقي ولا طالب لمس الزرار بالغلط؟ التأكيد هو اللي بيمنع القرارات الغلط ويوجه المطافئ لمكان النار بالضبط!
+            </span>
+            <span class="lang-en-only">
+              Like a fire alarm sounding in school: staff rush to verify whether there is real smoke and fire, or just a student pressing the button accidentally. Verification prevents chaos and directs firefighters straight to the blaze!
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="concept-card featured">
+          <div class="card-title">
+            <span class="lang-ar-only">📌 نص كتاب الوزارة الرسمي (ص 45)</span>
+            <span class="lang-en-only">📌 Official Textbook Text (p. 45)</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">«اكتشاف وتأكيد وقوع الحادث».</span>
+            <span class="lang-en-only"><strong>"Discover and confirm that an incident has occurred."</strong></span>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-title">
+            <span class="lang-ar-only">🎯 كلمة السر للامتحان</span>
+            <span class="lang-en-only">🎯 Exam Takeaway</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">الاكتشاف لا يعني مجرد رؤية تنبيه، بل يشمل <strong>التأكيد (Confirm)</strong> والتحقق من حجم الضرر والنطاق المصاب لبدء الاحتواء فورًا.</span>
+            <span class="lang-en-only">Detection requires both discovery and <strong>confirmation</strong>, verifying scope to initiate immediate containment without wasting time on false alarms.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 8: STAGE 3 CONTAINMENT ==================== -->
+    <div class="slide" id="s8">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المرحلة 3 في القصة • الاحتواء (Containment)</span>
+        <span class="lang-en-only">Stage 3 in Story • Containment</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">المرحلة 3: <span class="lime-highlight">الاحتواء (Containment)</span></span>
+        <span class="lang-en-only">Stage 3: <span class="lime-highlight">Containment</span></span>
+        <span class="term-en-tag">③ Containment</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">خطوة إنقاذ الموقف الحاسمة</span>
+          <span class="lang-en-only">Decisive Triage Action</span>
+        </div>
+        <div class="story-text">
+          <span class="lang-ar-only">
+            هنا أصدر <strong>مهندس أمن المعلومات</strong> أمره الفوري الحاسم قبل لمس أي ملف:<br>
+            🚨 <em>"افصلوا كابلات شبكة سيرفر قاعدة البيانات فورًا واعزلوه في VLAN معزولة تمامًا عن بقية أجهزة الوزارة!"</em><br>
+            بهذا القرار الهندسي الشجاع، حُبس الهجوم داخل هذا السيرفر فقط، ومُنع الفيروس من الانتشار وتشفير بقية سيرفرات الوزارة وموقع النتيجة العام!
+          </span>
+          <span class="lang-en-only">
+            The <strong>Cyber Security Engineer</strong> gave the decisive order before modifying any file:<br>
+            🚨 <em>"Disconnect the infected database server from the network immediately and isolate it in a quarantine VLAN!"</em><br>
+            By isolating the machine, ransomware was trapped inside that single host, stopping the infection from spreading across the Ministry's other systems!
+          </span>
+        </div>
+      </div>
+
+      <div class="book-callout-sidebar">
+        <h4>
+          <span>🖼️</span>
+          <span class="lang-ar-only">تعليق الصورة في كتاب الوزارة (ص 45):</span>
+          <span class="lang-en-only">Textbook Illustration Caption (p. 45):</span>
+        </h4>
+        <p>
+          <span class="lang-ar-only">«الاحتواء أولًا: اعزل الجهاز المصاب (Contain first: isolate the infected machine)».</span>
+          <span class="lang-en-only"><strong>"Contain first: isolate the infected machine."</strong></span>
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="concept-card featured">
+          <div class="card-title">
+            <span class="lang-ar-only">📌 نص كتاب الوزارة الرسمي (ص 45)</span>
+            <span class="lang-en-only">📌 Official Textbook Text (p. 45)</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">«الحد من نطاق التأثير حتى لا ينتشر الضرر أكثر».</span>
+            <span class="lang-en-only"><strong>"Limit the scope of impact so that damage does not spread further."</strong></span>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-title">
+            <span class="lang-ar-only">🎯 كلمة السر للامتحان</span>
+            <span class="lang-en-only">🎯 Exam Takeaway</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">الاحتواء هو <strong>رباط الضغط (Tourniquet)</strong>؛ يوقف نزيف وتمدد الخطر أولًا ويحمي باقي المؤسسة، ليمنح المهندسين الوقت الآمن لإزالة السبب.</span>
+            <span class="lang-en-only">Containment stops the bleeding first! It freezes the blast radius, isolating the infected machine so the team can eradicate malware safely.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 9: STAGE 4 ERADICATION ==================== -->
+    <div class="slide" id="s9">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المرحلة 4 في القصة • الاستئصال (Eradication)</span>
+        <span class="lang-en-only">Stage 4 in Story • Eradication</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">المرحلة 4: <span class="lime-highlight">إزالة التهديد / الاستئصال (Eradication)</span></span>
+        <span class="lang-en-only">Stage 4: <span class="lime-highlight">Eradication</span></span>
+        <span class="term-en-tag">④ Eradication</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">طرد الخبيث وسد الباب خلفه</span>
+          <span class="lang-en-only">Root Cause Removal</span>
+        </div>
+        <div class="story-text">
+          <span class="lang-ar-only">
+            السيرفر الآن معزول بالكامل في شبكة الحجر الصحي ولا خطر على بقية الوزارة.. بدأ <strong>مهندس أمن المعلومات</strong> مرحلة إزالة التهديد في خطوتين حاسمتين:<br>
+            • <strong>الخطوة 1: حذف البرمجية الخبيثة:</strong> حذف ملفات برمجية الفدية ومسح أي شفرات ضارة مرتبطة بها من الجذور.<br>
+            • <strong>الخطوة 2: معالجة الثغرة وسد المنفذ:</strong> اكتشاف الثغرة التي تسلل منها المهاجم (منفذ إداري مفتوح بدون تحديث)، وترقيعها وإغلاقها فورًا بحزم أمني لمنع العودة.
+          </span>
+          <span class="lang-en-only">
+            With the host safely isolated, the <strong>Cyber Security Engineer</strong> conducted Eradication in two vital actions:<br>
+            • <strong>Action 1 (Remove Malware):</strong> Thoroughly wiped the ransomware payload, scripts, and persistent backdoor keys from root storage.<br>
+            • <strong>Action 2 (Patch Root Cause):</strong> Identified the attack vector (an unpatched remote management port), patched it, and secured firewall rules to prevent re-entry.
+          </span>
+        </div>
+      </div>
+
+      <div class="analogy-box">
+        <div class="analogy-icon">🪓🧱</div>
+        <div class="analogy-content">
+          <h4>
+            <span class="lang-ar-only">التشبيه الذكي:</span>
+            <span class="lang-en-only">Real-World Analogy:</span>
+          </h4>
+          <p>
+            <span class="lang-ar-only">
+              تخيل حرامي دخل بيتك من شباك مكسور وضربته وطردته بره البيت.. هل تسيب الشباك مكسور؟ أكيد لأ! لازم <strong>تبني الشباك بحديد وقفل جديد</strong> عشان الحرامي ميرجعش تاني بعد 5 دقائق! ده الاستئصال: طرد الفيروس + سد الثغرة!
+            </span>
+            <span class="lang-en-only">
+              Imagine an intruder broke into your home through a broken window and you chased him out. Would you leave the window shattered? No! You install iron bars and deadbolts so he cannot return 5 minutes later. That is Eradication: purge malware + seal the vulnerability!
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="concept-card featured">
+          <div class="card-title">
+            <span class="lang-ar-only">📌 نص كتاب الوزارة الرسمي (ص 45)</span>
+            <span class="lang-en-only">📌 Official Textbook Text (p. 45)</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">«إزالة سبب الحادث (مثل إزالة البرمجيات الخبيثة ومعالجة الثغرة المستغلة)».</span>
+            <span class="lang-en-only"><strong>"Remove the cause of the incident (e.g., remove malware)."</strong></span>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-title">
+            <span class="lang-ar-only">🎯 كلمة السر للامتحان</span>
+            <span class="lang-en-only">🎯 Exam Takeaway</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">الاستئصال يشمل شقين معًا: <strong>حذف البرمجية الخبيثة</strong> + <strong>معالجة الثغرة المستغلة</strong>. حذف الفيروس وحده دون سد الثغرة يعني تكرار الاختراق في دقائق!</span>
+            <span class="lang-en-only">Eradication requires two parts: <strong>removing malware</strong> AND <strong>patching the exploited root cause</strong>. Deleting malware without fixing the vulnerability guarantees instant re-infection!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 10: INTERACTIVE SIMULATOR ==================== -->
+    <div class="slide" id="s10">
+      <div class="slide-badge">
+        <span class="lang-ar-only">⚡ محاكي تفاعلي ذكي • قيادة استجابة طوارئ منصة النتيجة</span>
+        <span class="lang-en-only">⚡ Interactive Simulator • Live Smartboard Sandbox</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">محاكي الاستجابة: <span class="lime-highlight">جرب قراراتك الهندسية على السبورة الذكية</span></span>
+        <span class="lang-en-only">Incident Response Simulator: <span class="lime-highlight">Interactive Smartboard Sandbox</span></span>
+      </h2>
+
+      <div class="sim-container">
+        <div style="font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-bottom: 0.9rem;">
+          <span class="lang-ar-only">🎯 اضغط على المرحلة التالية للتعامل مع السيرفر المصاب حسب الترتيب العلمي:</span>
+          <span class="lang-en-only">🎯 Select the correct next stage to respond to the infected server in order:</span>
+        </div>
+
+        <!-- 6 INTERACTIVE STAGE BUTTONS -->
+        <div class="sim-pipeline">
+          <button class="sim-stage-btn" id="sim-btn-prep" onclick="runSimStep('prep')">
+            <span class="sim-btn-num">1</span>
+            <span class="sim-btn-title">
+              <span class="lang-ar-only">التحضير</span>
+              <span class="lang-en-only">Prep</span>
+            </span>
+            <span class="sim-btn-sub">Preparation</span>
+          </button>
+          <button class="sim-stage-btn" id="sim-btn-detect" onclick="runSimStep('detect')">
+            <span class="sim-btn-num">2</span>
+            <span class="sim-btn-title">
+              <span class="lang-ar-only">الاكتشاف</span>
+              <span class="lang-en-only">Detect</span>
+            </span>
+            <span class="sim-btn-sub">Detection</span>
+          </button>
+          <button class="sim-stage-btn" id="sim-btn-contain" onclick="runSimStep('contain')">
+            <span class="sim-btn-num">3</span>
+            <span class="sim-btn-title">
+              <span class="lang-ar-only">الاحتواء</span>
+              <span class="lang-en-only">Contain</span>
+            </span>
+            <span class="sim-btn-sub">Containment</span>
+          </button>
+          <button class="sim-stage-btn" id="sim-btn-eradicate" onclick="runSimStep('eradicate')">
+            <span class="sim-btn-num">4</span>
+            <span class="sim-btn-title">
+              <span class="lang-ar-only">الاستئصال</span>
+              <span class="lang-en-only">Eradicate</span>
+            </span>
+            <span class="sim-btn-sub">Eradication</span>
+          </button>
+          <button class="sim-stage-btn" id="sim-btn-recover" onclick="runSimStep('recover')">
+            <span class="sim-btn-num">5</span>
+            <span class="sim-btn-title">
+              <span class="lang-ar-only">الاستعادة</span>
+              <span class="lang-en-only">Recover</span>
+            </span>
+            <span class="sim-btn-sub">Recovery</span>
+          </button>
+          <button class="sim-stage-btn" id="sim-btn-lessons" onclick="runSimStep('lessons')">
+            <span class="sim-btn-num">6</span>
+            <span class="sim-btn-title">
+              <span class="lang-ar-only">منع التكرار</span>
+              <span class="lang-en-only">Prevent</span>
+            </span>
+            <span class="sim-btn-sub">Prevention</span>
+          </button>
+        </div>
+
+        <!-- VISUAL DASHBOARD -->
+        <div class="sim-dashboard">
+          <div class="sim-server-card" id="simServerCard">
+            <div class="sim-server-icon" id="simServerIcon">🚨</div>
+            <div class="sim-server-name">
+              <span class="lang-ar-only">خادم قواعد بيانات النتيجة</span>
+              <span class="lang-en-only">Results Database Server</span>
+            </div>
+            <div class="sim-server-badge sim-badge-danger" id="simServerBadge">
+              <span class="lang-ar-only">🔴 هجوم نشط: مشفر بالفدية</span>
+              <span class="lang-en-only">🔴 Active Attack: Ransomware</span>
+            </div>
+            <div class="sim-network-status" id="simNetStatus">
+              <span class="lang-ar-only">🌐 كابل الشبكة: متصل بالإنترنت</span>
+              <span class="lang-en-only">🌐 Network Status: Online / Exposed</span>
+            </div>
+          </div>
+
+          <div class="sim-console">
+            <div class="sim-console-header">
+              <span>
+                <span class="lang-ar-only">● سجل مركز العمليات (INCIDENT COMMAND LOG)</span>
+                <span class="lang-en-only">● INCIDENT COMMAND LOG (SOC Console)</span>
+              </span>
+              <span id="simPhaseIndicator">
+                <span class="lang-ar-only">المرحلة: بانتظار القرار الأول</span>
+                <span class="lang-en-only">Phase: Awaiting Initial Decision</span>
+              </span>
+            </div>
+            <div class="sim-console-body" id="simConsole">
+              <span class="lang-ar-only">
+                > مركز العمليات: السيرفر مصاب ببرمجية فدية نشطة!<br>
+                > اختر المرحلة 1 لبدء مسار الاستجابة العلمي المنظم...
+              </span>
+              <span class="lang-en-only">
+                > SOC Alert: Database server under active ransomware attack!<br>
+                > Click Stage 1 to begin ordered incident response...
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <button class="btn-sim-action btn-sim-danger" onclick="testWrongRestore()">
+            <span>⚠️</span>
+            <span class="lang-ar-only">تجربة فخ: استعادة فورية عشوائية</span>
+            <span class="lang-en-only">Test Trap: Hasty Immediate Recovery</span>
+          </button>
+          <button class="btn-sim-action" onclick="resetSim()">
+            <span>🔄</span>
+            <span class="lang-ar-only">إعادة تعيين المحاكي</span>
+            <span class="lang-en-only">Reset Simulator</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 11: STAGE 5 RECOVERY ==================== -->
+    <div class="slide" id="s11">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المرحلة 5 في القصة • الاستعادة (Recovery)</span>
+        <span class="lang-en-only">Stage 5 in Story • Recovery</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">المرحلة 5: <span class="lime-highlight">الاستعادة والتشغيل الآمن (Recovery)</span></span>
+        <span class="lang-en-only">Stage 5: <span class="lime-highlight">Recovery</span></span>
+        <span class="term-en-tag">⑤ Recovery</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">الساعة 6:00 صباحًا: الآن جاء وقت الاستعادة</span>
+          <span class="lang-en-only">6:00 AM: Now It's Time to Recover Safely</span>
+        </div>
+        <div class="story-text">
+          <span class="lang-ar-only">
+            بعدما تأكد <strong>مهندس أمن المعلومات</strong> من عزل السيرفر وحذف البرمجية وسد الثغرة تمامًا، ابتسم وقال للمدير: <em>"الآن.. وفقط الآن، أصبح بإمكاننا استعادة البيانات بأمان تام!"</em><br>
+            • قام الفريق باسترداد قاعدة درجات الطلاب من <strong>النسخة الاحتياطية النظيفة (Air-Gapped Clean Backup)</strong>.<br>
+            • أعيد تشغيل الخادم والخدمات تدريجيًا مع <strong>مراقبة مكثفة لحركة البيانات</strong> للتأكد من استقرار المنصة وعملها الطبيعي 100%.
+          </span>
+          <span class="lang-en-only">
+            Only after verifying containment, eradicating malware, and patching vulnerabilities did the <strong>Engineer</strong> approve recovery:<br>
+            • Restored the students' grades database safely from the <strong>clean offline backup</strong>.<br>
+            • Returned systems and services to normal operation under intensive telemetry monitoring, confirming 100% data integrity before going live.
+          </span>
+        </div>
+      </div>
+
+      <div class="book-callout-sidebar">
+        <h4>
+          <span>🖼️</span>
+          <span class="lang-ar-only">تعليق الصورة في كتاب الوزارة (ص 46):</span>
+          <span class="lang-en-only">Textbook Illustration Caption (p. 46):</span>
+        </h4>
+        <p>
+          <span class="lang-ar-only">«الاسترداد: استعادة نظام نظيف من نسخة احتياطية (Recover: restore a clean system from backup)».</span>
+          <span class="lang-en-only"><strong>"Recover: restore a clean system from backup."</strong></span>
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="concept-card featured">
+          <div class="card-title">
+            <span class="lang-ar-only">📌 نص كتاب الوزارة الرسمي (ص 45)</span>
+            <span class="lang-en-only">📌 Official Textbook Text (p. 45)</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">«إعادة الأنظمة والخدمات إلى حالتها الطبيعية».</span>
+            <span class="lang-en-only"><strong>"Return systems and services to their normal state."</strong></span>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-title">
+            <span class="lang-ar-only">🎯 كلمة السر للامتحان</span>
+            <span class="lang-en-only">🎯 Exam Takeaway</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">الاستعادة تأتي <strong>دائمًا بعد الاستئصال</strong>؛ لاسترجاع بيئة عمل نظيفة ومستقرة، وتتضمن التحقق من عدم وجود أي بقايا خبيثة قبل الفتح العام.</span>
+            <span class="lang-en-only">Recovery always succeeds Containment and Eradication! It restores clean backups and monitors systems to confirm normal, uncompromised operations.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 12: STAGE 6 PREVENTION OF RECURRENCE ==================== -->
+    <div class="slide" id="s12">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المرحلة 6 في القصة • منع التكرار والتحسين (Prevention)</span>
+        <span class="lang-en-only">Stage 6 in Story • Prevention of Recurrence</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">المرحلة 6: <span class="lime-highlight">منع تكرار الحادث (Prevention of Recurrence)</span></span>
+        <span class="lang-en-only">Stage 6: <span class="lime-highlight">Prevention of Recurrence</span></span>
+        <span class="term-en-tag">⑥ Prevention of Recurrence</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">ما بعد إعلان النتيجة ونجاح اليوم</span>
+          <span class="lang-en-only">Post-Incident Review & Hardening</span>
+        </div>
+        <div class="story-text">
+          <span class="lang-ar-only">
+            بعدما فُتحت المنصة بسلام في تمام التاسعة صباحًا، لم ينتهِ عمل <strong>مهندس أمن المعلومات</strong>!<br>
+            عقد اجتماع مراجعة شامل (Post-Incident Review):<br>
+            • حلل السبب الجذري للاختراق وسجل كل خطوة في تقرير فني رسمي.<br>
+            • حدث سياسات جدار الحماية (Firewall) وأنظمة مراقبة المنافذ على مستوى كل سيرفرات الوزارة لمنع تكرار الحادث نفسه أبدًا.
+          </span>
+          <span class="lang-en-only">
+            After results went live safely at 9:00 AM, the <strong>Security Engineer</strong> held a debriefing session:<br>
+            • Analyzed the root cause and documented lessons learned in a detailed forensic report.<br>
+            • Upgraded firewall policies, closed unneeded services, and hardened server configurations so the same vulnerability can never be exploited again.
+          </span>
+        </div>
+      </div>
+
+      <div class="analogy-box">
+        <div class="analogy-icon">📋✈️</div>
+        <div class="analogy-content">
+          <h4>
+            <span class="lang-ar-only">التشبيه الذكي:</span>
+            <span class="lang-en-only">Real-World Analogy:</span>
+          </h4>
+          <p>
+            <span class="lang-ar-only">
+              زي الطيارة لما يحصل فيها عطل طارئ والطيار يهبط بسلام.. لازم لجنة الخبراء تفتح الصندوق الأسود وتفحص كل سلك: العطل حصل ليه؟ ونغير إيه في كل الطيارات التانية عشان الحادثة دي متتكررش تاني أبدًا! "لا يُلدغ المؤمن من جُحرٍ مرتين".
+            </span>
+            <span class="lang-en-only">
+              Like aviation safety: when a flight encounters an emergency and lands safely, investigators open the Black Box to inspect every wire: Why did it fail? What must be upgraded across all airplanes to guarantee it never happens again?
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="concept-card featured">
+          <div class="card-title">
+            <span class="lang-ar-only">📌 نص كتاب الوزارة الرسمي (ص 45)</span>
+            <span class="lang-en-only">📌 Official Textbook Text (p. 45)</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">«تحليل السبب واتخاذ التدابير لضمان عدم تكرار الحادث نفسه».</span>
+            <span class="lang-en-only"><strong>"Analyze the cause and take measures so that the same incident does not occur again."</strong></span>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-title">
+            <span class="lang-ar-only">🎯 كلمة السر للامتحان</span>
+            <span class="lang-en-only">🎯 Exam Takeaway</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">المرحلة الأخيرة هي التي تحول الحادث الأمني من كارثة وضعف إلى <strong>مناعة مستمرة وقوة دفاعية دائمة</strong> في المستقبل!</span>
+            <span class="lang-en-only">The final stage transforms a security crisis into <strong>organizational immunity</strong>, hardening systems against all future recurrence!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 13: OVERLAP & ITERATION ==================== -->
+    <div class="slide" id="s13">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 6 • واقع الاستجابة: التداخل والتكرار (كتاب الوزارة ص 46)</span>
+        <span class="lang-en-only">Station 6 • Real-World Reality: Overlap & Iteration (p. 46)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">الواقع العملي: <span class="lime-highlight">التداخل والرجوع لمراحل سابقة</span></span>
+        <span class="lang-en-only">Practical Reality: <span class="lime-highlight">Overlap & Returning to Prior Stages</span></span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">ملاحظة الكتاب الهامة جدًا</span>
+          <span class="lang-en-only">Crucial Textbook Note</span>
+        </div>
+        <div class="story-text">
+          <div class="lang-ar-only">
+            «يساعد ترتيب المراحل على فهم التسلسل العام، لكن الاستجابة الفعلية قد تتضمن تداخلًا أو تكرارًا بين بعض الأنشطة.<br>
+            فمثلًا، <strong>قد يكشف الاسترداد (Recovery) عن بقايا للتهديد تستلزم العودة إلى الاحتواء أو إزالة التهديد</strong>».
+          </div>
+          <div class="lang-en-only">
+            "It is important to proceed through the six stages of incident response in order. However, actual response may involve overlap or repetition between some activities.<br>
+            <strong>For example, recovery may reveal remnants of the threat, requiring an immediate return to containment or eradication.</strong>"
+          </div>
+        </div>
+      </div>
+
+      <div class="analogy-box">
+        <div class="analogy-icon">🔄🩺</div>
+        <div class="analogy-content">
+          <h4>
+            <span class="lang-ar-only">التشبيه الذكي:</span>
+            <span class="lang-en-only">Real-World Analogy:</span>
+          </h4>
+          <p>
+            <span class="lang-ar-only">
+              تخيل دكتور بيعمل عملية جراحية وخيط الجرح خلاص (مرحلة الاستعادة).. وفجأة جهاز النبض أظهر نزيف داخلي مخفي! هل هيكمل تقفيل ويمشي؟ لأ طبعًا! هيفتح الجرح تاني ويعزل النزيف ويطهره (الرجوع للاحتواء والاستئصال)! المرونة دي هي اللي بتنقذ الأرواح والأنظمة!
+            </span>
+            <span class="lang-en-only">
+              Imagine a surgeon stitching up an incision (Recovery) when monitors detect hidden internal bleeding. Does he close up and leave? Never! He re-opens, isolates the bleeding artery (Containment), and seals it (Eradication). That intelligent agility saves lives and digital infrastructure!
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="concept-card">
+          <div class="card-title">
+            <span class="lang-ar-only">🔄 متى نرجع للخلف في الاستجابة؟</span>
+            <span class="lang-en-only">🔄 When Do We Loop Backwards?</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">إذا لاحظ المهندس أثناء إعادة تشغيل السيرفر ملفًا مشبوهًا خاملًا أو اتصالاً بمنفذ مجهول، يوقف فوراً تشغيل السيرفر ويعود مباشرة إلى خطوة الاحتواء لعزله، ثم الاستئصال لتطهيره.</span>
+            <span class="lang-en-only">If during recovery checks an engineer discovers a dormant backdoor or unauthorized socket activity, they halt recovery immediately and loop back to Containment and Eradication.</span>
+          </div>
+        </div>
+        <div class="concept-card featured">
+          <div class="card-title">
+            <span class="lang-ar-only">🛡️ مرونة الاستجابة الذكية</span>
+            <span class="lang-en-only">🛡️ Agile Response Discipline</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">النموذج خريطة طريق واضحة ترتب أولوياتك، ولكن لا تمنعك أبدًا من الرجوع لمرحلة سابقة إذا ظهر خطر جديد مفاجئ!</span>
+            <span class="lang-en-only">The 6 stages provide a structured roadmap, yet professional responders must be agile enough to iterate back whenever new threat telemetry surfaces!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 14: PAUSE & THINK ==================== -->
+    <div class="slide" id="s14">
+      <div class="slide-badge">
+        <span class="lang-ar-only">توقف وفكر • سؤال كتاب الوزارة الرسمي (ص 46)</span>
+        <span class="lang-en-only">Pause & Think • Official Textbook Prompt (p. 46)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">توقف وفكر: <span class="lime-highlight">لماذا يأتي الاحتواء قبل الاستئصال؟</span></span>
+        <span class="lang-en-only">Pause & Think: <span class="lime-highlight">Why Containment Before Eradication?</span></span>
+      </h2>
+
+      <div class="question-box">
+        <div style="font-size: 1.35rem; font-weight: 700; color: var(--ink);">
+          <span class="lang-ar-only">❓ نص سؤال الكتاب: «لماذا يجب أن يأتي الاحتواء قبل الاستئصال في الاستجابة ذات المراحل الست؟»</span>
+          <span class="lang-en-only">❓ Textbook Prompt: "Why must containment come before eradication in the six-stage response?"</span>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans_pause_think')">
+          <span class="lang-ar-only">طب فكر معايا .. كشف النتيجة 👁️</span>
+          <span class="lang-en-only">Reveal Textbook Answer 👁️</span>
+        </button>
+
+        <div class="reveal-content" id="ans_pause_think">
+          <h4>
+            <span class="lang-ar-only">💡 الإجابة النموذجية المعتمدة (بأبسط أسلوب):</span>
+            <span class="lang-en-only">💡 Model Answer (Three Core Pillars):</span>
+          </h4>
+          <p>
+            <span class="lang-ar-only">
+              1. <strong>الاستئصال يستغرق وقتًا:</strong> البحث عن الفيروس وحذفه وسد الثغرة قد يستغرق ساعات أو أيامًا.<br>
+              2. <strong>منع انتشار الضرر:</strong> لو بدأت في إزالة السبب دون عزل الجهاز (الاحتواء)، سيستمر الفيروس في الانتقال وتشفير بقية سيرفرات الوزارة أثناء انشغالك بالحذف!<br>
+              3. <strong>الاحتواء يوقف النزيف أولًا:</strong> يعزل الخطر في مكانه، فيمنح الفريق الأمان والوقت الهادئ لإجراء الاستئصال بنجاح.
+            </span>
+            <span class="lang-en-only">
+              1. <strong>Eradication Takes Time:</strong> Finding root causes, purging deep malware, and testing patches takes hours or days.<br>
+              2. <strong>Stopping Active Spread:</strong> If you try to clean the host without isolating it first (Containment), the malware keeps traversing the network, infecting new servers while you work!<br>
+              3. <strong>Containment Freezes the Damage:</strong> Isolating the infected machine stops the spread instantly, providing the team safe breathing room to conduct complete eradication without compounding losses.
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 15: RISK ASSESSMENT CONCEPT ==================== -->
+    <div class="slide" id="s15">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 7 • إدارة المخاطر ومصفوفة القرار (كتاب الوزارة ص 46 - 47)</span>
+        <span class="lang-en-only">Station 7 • 3. The Concept of Risk Assessment (pp. 46-47)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مفهوم تقييم المخاطر: <span class="lime-highlight">شات الدعم الفني أم سيرفر النتيجة؟</span></span>
+        <span class="lang-en-only">Concept of Risk Assessment: <span class="lime-highlight">Support Chat vs Results Database?</span></span>
+        <span class="term-en-tag">Risk Assessment</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">أزمة الصباح: ارتباك الأولويات ومعادلة القرار</span>
+          <span class="lang-en-only">Morning Crisis: Priority Dilemma</span>
+        </div>
+        <div class="story-text">
+          <div class="lang-ar-only">
+            أثناء الأزمة، لاحظ المدير التنفيذي تعطل <strong>"شات الدعم الفني"</strong> على الموقع، فصرخ: <em>"الناس بتشتكي والشات واقع.. سيبوا كل حاجة وصلحوا الشات فورًا!"</em><br>
+            رفض <strong>مهندس أمن المعلومات</strong> ذلك موضحًا معادلة كتاب الوزارة الرسمية:<br>
+            <div style="background: var(--lime); border: 2.5px solid var(--ink); border-radius: 12px; padding: 0.8rem 1.5rem; text-align: center; margin: 0.8rem 0; font-size: 1.35rem; font-weight: 700; color: var(--ink);">
+              حجم المخاطرة = درجة التأثير (Impact) × درجة الاحتمالية (Likelihood)
+            </div>
+            وشرح له المقارنة العلمية:<br>
+            • <strong>تعطل شات الدعم:</strong> تأثير منخفض × احتمالية متوسطة ➔ <em>(مخاطرة منخفضة/متوسطة)</em>.<br>
+            • <strong>تشفير قاعدة بيانات النتيجة:</strong> تأثير مرتفع جدًا × احتمالية مرتفعة جدًا ➔ <em>(مخاطرة حرجة - أولوية قصوى!)</em>.
+          </div>
+          <div class="lang-en-only">
+            During the response, the Director panicked because the <strong>"Support Chat"</strong> crashed: <em>"Leave everything and fix the chat, users are complaining!"</em><br>
+            The <strong>Security Engineer</strong> refused firmly, showing the official textbook formula:<br>
+            <div style="background: var(--lime); border: 2.5px solid var(--ink); border-radius: 12px; padding: 0.8rem 1.5rem; text-align: center; margin: 0.8rem 0; font-size: 1.25rem; font-weight: 700; color: var(--ink);">
+              Risk size = Impact × Likelihood
+            </div>
+            Comparing priorities scientifically:<br>
+            • <strong>Support Chat Outage:</strong> Low impact × Medium likelihood ➔ <em>(Low / Medium Risk)</em>.<br>
+            • <strong>Results Database Encryption:</strong> High impact × High likelihood ➔ <em>(CRITICAL Risk — Fix First!)</em>.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="concept-card">
+          <div class="card-title">
+            <span class="lang-ar-only">1. التأثير (Impact)</span>
+            <span class="lang-en-only">1. Impact</span>
+            <span class="term-en-tag">Impact</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">
+              <strong>نص كتاب الوزارة:</strong> «حجم الضرر إذا وقع الخطر فعليًا».<br>
+              <strong>في قصتنا:</strong> ضياع درجات مليون طالب أثره كارثي، بينما تعطل الشات أثره طفيف ومؤقت.
+            </span>
+            <span class="lang-en-only">
+              <strong>Verbatim Textbook:</strong> <span class="term-book-badge">VERBATIM</span> <strong>"how much damage occurs if the risk actually materializes."</strong> (Key term: <em>how much damage if a risk occurs</em>).
+            </span>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="card-title">
+            <span class="lang-ar-only">2. الاحتمالية (Likelihood)</span>
+            <span class="lang-en-only">2. Likelihood</span>
+            <span class="term-en-tag">Likelihood</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">
+              <strong>نص كتاب الوزارة:</strong> «مدى احتمال أن يتحقق الخطر فعليًا».<br>
+              <strong>في قصتنا:</strong> هجوم الفدية قائم ونشط، مما يجعل احتماليته في ذروتها القصوى!
+            </span>
+            <span class="lang-en-only">
+              <strong>Verbatim Textbook:</strong> <span class="term-book-badge">VERBATIM</span> <strong>"how high the probability is that the risk will actually materialize."</strong> (Key term: <em>how probable the risk is</em>).
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 16: RISK EVALUATION MATRIX ==================== -->
+    <div class="slide" id="s16">
+      <div class="slide-badge">
+        <span class="lang-ar-only">مصفوفة تقييم المخاطر (كتاب الوزارة ص 47)</span>
+        <span class="lang-en-only">Risk Evaluation Matrix (Textbook Figure p. 47)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مصفوفة تقييم المخاطر: <span class="lime-highlight">Risk = Impact × Likelihood</span></span>
+        <span class="lang-en-only">Risk Evaluation Matrix: <span class="lime-highlight">Risk = Impact × Likelihood</span></span>
+      </h2>
+
+      <!-- OFFICIAL 3x3 MATRIX VERBATIM FROM IMAGE 2 -->
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th class="matrix-th">
+              <span class="lang-ar-only">التأثير \ الاحتمالية</span>
+              <span class="lang-en-only">Impact \ Likelihood</span>
+            </th>
+            <th class="matrix-th">
+              <span class="lang-ar-only">منخفض (Low)</span>
+              <span class="lang-en-only">Low</span>
+            </th>
+            <th class="matrix-th">
+              <span class="lang-ar-only">متوسط (Medium)</span>
+              <span class="lang-en-only">Medium</span>
+            </th>
+            <th class="matrix-th">
+              <span class="lang-ar-only">مرتفع (High)</span>
+              <span class="lang-en-only">High</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th class="matrix-th">
+              <span class="lang-ar-only">مرتفع (High)</span>
+              <span class="lang-en-only">High</span>
+            </th>
+            <td class="cell-med">
+              <span class="lang-ar-only">متوسط (Medium)</span>
+              <span class="lang-en-only">Medium</span>
+            </td>
+            <td class="cell-high">
+              <span class="lang-ar-only">مرتفع (High)</span>
+              <span class="lang-en-only">High</span>
+            </td>
+            <td class="cell-critical" style="font-size: 1.3rem;">
+              <span class="lang-ar-only">🚨 حرج (Critical) — أولوية قصوى!</span>
+              <span class="lang-en-only">🚨 Critical (Highest Priority)</span>
+            </td>
+          </tr>
+          <tr>
+            <th class="matrix-th">
+              <span class="lang-ar-only">متوسط (Medium)</span>
+              <span class="lang-en-only">Medium</span>
+            </th>
+            <td class="cell-low">
+              <span class="lang-ar-only">منخفض (Low)</span>
+              <span class="lang-en-only">Low</span>
+            </td>
+            <td class="cell-med">
+              <span class="lang-ar-only">متوسط (Medium)</span>
+              <span class="lang-en-only">Medium</span>
+            </td>
+            <td class="cell-high">
+              <span class="lang-ar-only">مرتفع (High)</span>
+              <span class="lang-en-only">High</span>
+            </td>
+          </tr>
+          <tr>
+            <th class="matrix-th">
+              <span class="lang-ar-only">منخفض (Low)</span>
+              <span class="lang-en-only">Low</span>
+            </th>
+            <td class="cell-vlow">
+              <span class="lang-ar-only">منخفض جدًا (Very Low)</span>
+              <span class="lang-en-only">Very Low</span>
+            </td>
+            <td class="cell-low">
+              <span class="lang-ar-only">منخفض (Low)</span>
+              <span class="lang-en-only">Low</span>
+            </td>
+            <td class="cell-med">
+              <span class="lang-ar-only">متوسط (Medium)</span>
+              <span class="lang-en-only">Medium</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="story-card" style="margin-top: 0.8rem; margin-bottom: 0;">
+        <div class="story-text">
+          <div class="lang-ar-only">
+            ⭐ <strong>القاعدة الذهبية المعتمدة في كتاب الوزارة (ص 47):</strong><br>
+            «ينبغي معالجة المخاطر ذات التأثير المرتفع والاحتمالية المرتفعة أولاً (High-impact and high-likelihood risks should be addressed first). وبما أنه من الصعب معالجة جميع المخاطر في نفس الوقت، فمن المهم تحديد الأولويات واتخاذ الإجراءات بشكل منهجي».
+          </div>
+          <div class="lang-en-only">
+            ⭐ <strong>Official Textbook Rule:</strong> <span class="term-book-badge">VERBATIM</span> <strong>"High-impact and high-likelihood risks should be addressed first. Since it is difficult to address all risks at the same time, it is important to set priorities and take measures systematically."</strong><br>
+            Side caption: <em>"Rank risks by impact and likelihood; fix the worst first."</em>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 17: WORKED EXAMPLE 1 ==================== -->
+    <div class="slide" id="s17">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تطبيق وتدريب • مثال محلول 1 (كتاب الوزارة ص 47)</span>
+        <span class="lang-en-only">Practice • Worked Example 1 (Textbook p. 47)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مثال محلول 1: <span class="lime-highlight">ضع علامة ○ (صواب) أو × (خطأ)</span></span>
+        <span class="lang-en-only">Worked Example 1: <span class="lime-highlight">Mark ○ if True or × if False</span></span>
+      </h2>
+
+      <div class="question-box">
+        <div style="font-size: 1.25rem; line-height: 1.8;">
+          <div class="lang-ar-only">
+            <strong>أ.</strong> الحادث الأمني هو موقف يحدث فيه ضرر فعلي بسبب مشكلة في أمن المعلومات.<br>
+            <strong>ب.</strong> في الاستجابة للحوادث، من المهم أولاً الحد من انتشار الضرر قبل إزالة السبب.<br>
+            <strong>جـ.</strong> يمكن تحديد حجم المخاطرة بالتأثير وحده.<br>
+            <strong>د.</strong> المرحلة الأخيرة من الاستجابة للحوادث هي منع تكرار الحادث.
+          </div>
+          <div class="lang-en-only">
+            <strong>A.</strong> A security incident is a situation in which actual damage occurs due to an information security problem.<br>
+            <strong>B.</strong> In incident response, it is important first to contain damage before removing the cause.<br>
+            <strong>C.</strong> Risk size can be determined by impact alone.<br>
+            <strong>D.</strong> The final stage of incident response is prevention of recurrence.
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans_worked_ex1')">
+          <span class="lang-ar-only">طب فكر معايا .. كشف النتيجة 👁️</span>
+          <span class="lang-en-only">Reveal Textbook Answers 👁️</span>
+        </button>
+
+        <div class="reveal-content" id="ans_worked_ex1">
+          <h4>
+            <span class="lang-ar-only">💡 الحل النموذجي مع التفسير من كتاب الوزارة:</span>
+            <span class="lang-en-only">💡 Model Answer & Textbook Justification:</span>
+          </h4>
+          <p>
+            <span class="lang-ar-only">
+              • <strong>العبارة أ: ( ○ ) صواب؛</strong> نص تعريف كتاب الوزارة الحرفي للحادث الأمني.<br>
+              • <strong>العبارة ب: ( ○ ) صواب؛</strong> يُجرى الاحتواء (منع انتشار الضرر) أولاً قبل الاستئصال (إزالة السبب).<br>
+              • <strong>العبارة جـ: ( × ) خطأ؛</strong> حجم المخاطرة يتحدد بعاملين معًا: التأثير × الاحتمالية.<br>
+              • <strong>العبارة د: ( ○ ) صواب؛</strong> المرحلة السادسة والأخيرة هي منع تكرار الحادث (Prevention of recurrence).
+            </span>
+            <span class="lang-en-only">
+              • <strong>Statement A: ( ○ True )</strong> Verbatim definition of a security incident.<br>
+              • <strong>Statement B: ( ○ True )</strong> Containment (limiting impact) must precede eradication (removing root cause).<br>
+              • <strong>Statement C: ( × False )</strong> Risk size requires both factors: Impact × Likelihood.<br>
+              • <strong>Statement D: ( ○ True )</strong> The 6th and final stage is Prevention of recurrence.
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 18: WORKED EXAMPLE 2 ==================== -->
+    <div class="slide" id="s18">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تطبيق وتدريب • مثال محلول 2: مطابقة المراحل (كتاب الوزارة ص 47)</span>
+        <span class="lang-en-only">Practice • Worked Example 2: Matching Stages (Textbook p. 47)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مثال محلول 2: <span class="lime-highlight">بيّن أي مرحلة تنتمي إليها الإجراءات</span></span>
+        <span class="lang-en-only">Worked Example 2: <span class="lime-highlight">Match Actions to Corresponding Stages</span></span>
+      </h2>
+
+      <div class="question-box">
+        <div style="font-size: 1.25rem; line-height: 1.9;">
+          <div class="lang-ar-only">
+            <strong>أ.</strong> إنشاء إجراءات استجابة وهياكل مسبقًا، استعدادًا للحوادث.<br>
+            <strong>ب.</strong> فصل حاسوب مصاب بالبرمجيات الخبيثة عن الشبكة.<br>
+            <strong>جـ.</strong> إزالة إصابة البرمجيات الخبيثة ومعالجة الثغرة.<br>
+            <strong>د.</strong> تحليل السبب واتخاذ التدابير لضمان عدم تكرار الحادث نفسه.<br>
+            <em>[الخيارات: التحضير • الاحتواء • الاستئصال • منع تكرار الحادث]</em>
+          </div>
+          <div class="lang-en-only">
+            <strong>A.</strong> Establish response procedures and structures in advance, in preparation for incidents.<br>
+            <strong>B.</strong> Isolate a malware-infected computer from the network.<br>
+            <strong>C.</strong> Remove malware infection and patch vulnerabilities.<br>
+            <strong>D.</strong> Analyze the cause and take measures so that the same incident does not occur again.<br>
+            <em>[Options: Preparation • Containment • Eradication • Prevention of recurrence]</em>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans_worked_ex2')">
+          <span class="lang-ar-only">طب فكر معايا .. كشف النتيجة 👁️</span>
+          <span class="lang-en-only">Reveal Stage Classifications 👁️</span>
+        </button>
+
+        <div class="reveal-content" id="ans_worked_ex2">
+          <h4>
+            <span class="lang-ar-only">💡 التصنيف الرسمي الصحيح:</span>
+            <span class="lang-en-only">💡 Official Textbook Classifications:</span>
+          </h4>
+          <p>
+            <span class="lang-ar-only">
+              • <strong>أ: التحضير (Preparation)</strong> — إعداد الإجراءات مسبقًا قبل وقوع الحادث.<br>
+              • <strong>ب: الاحتواء (Containment)</strong> — عزل الجهاز فورًا لمنع انتشار الضرر للشبكة.<br>
+              • <strong>جـ: الاستئصال (Eradication)</strong> — إزالة مسبب الحادث والبرمجية وسد الثغرة.<br>
+              • <strong>د: منع تكرار الحادث (Prevention of recurrence)</strong> — تحليل السبب وسد الباب للمستقبل.
+            </span>
+            <span class="lang-en-only">
+              • <strong>A: Preparation (المرحلة 1)</strong> — Establishing procedures in advance.<br>
+              • <strong>B: Containment (المرحلة 3)</strong> — Isolating the infected host to stop malware propagation.<br>
+              • <strong>C: Eradication (المرحلة 4)</strong> — Removing malware and eliminating the root cause.<br>
+              • <strong>D: Prevention of recurrence (المرحلة 6)</strong> — Root cause analysis and long-term hardening.
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 19: EXAM-STYLE ESSAY ==================== -->
+    <div class="slide" id="s19">
+      <div class="slide-badge">
+        <span class="lang-ar-only">سؤال على نمط الامتحان [6 درجات] • كتاب الوزارة ص 48</span>
+        <span class="lang-en-only">Exam-Style Question [6 Marks] • Textbook p. 48</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">التحدي الوزاري الكبير: <span class="lime-highlight">سؤال مقالي شامل [6 درجات]</span></span>
+        <span class="lang-en-only">Official Exam Challenge: <span class="lime-highlight">Comprehensive Essay [6 Marks]</span></span>
+      </h2>
+
+      <div class="question-box">
+        <div style="font-size: 1.3rem; line-height: 1.7; font-weight: 600; color: var(--ink);">
+          <div class="lang-ar-only">
+            «اشرح أهمية التسلسل العام لمراحل الاستجابة للحوادث، مستخدمًا الاحتواء والاستئصال والاستعادة كمثال، ووضّح لماذا قد تحتاج الاستجابة الفعلية إلى العودة إلى مرحلة سابقة.<br>
+            <em>استعن بـ: ما يحدث إذا بدأت الاستعادة قبل إزالة السبب</em>».
+          </div>
+          <div class="lang-en-only">
+            "Explain the general sequence of incident response stages using containment, eradication, and recovery as examples, and explain why actual response may require returning to a prior stage.<br>
+            <em>Support your answer with: what happens if recovery starts before the cause is removed.</em>"
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans_exam_6m')">
+          <span class="lang-ar-only">طب فكر معايا .. كشف نموذج الإجابة [6/6 درجات] 👁️</span>
+          <span class="lang-en-only">Reveal 6-Mark Model Answer 👁️</span>
+        </button>
+
+        <div class="reveal-content" id="ans_exam_6m">
+          <h4>
+            <span class="lang-ar-only">💡 نموذج الإجابة الوزاري وتوزيع الدرجات (6 درجات كاملة):</span>
+            <span class="lang-en-only">💡 Official Marking Scheme (Full 6 Marks):</span>
+          </h4>
+          <p>
+            <span class="lang-ar-only">
+              1. <strong>أهمية التسلسل العام [درجتان]:</strong> يضمن تنظيم العمل ومنع تفاقم الضرر؛ حيث يجب أولاً <em>الاحتواء</em> (عزل الجهاز المصاب لمنع تفشي الضرر)، يليه <em>الاستئصال</em> (حذف البرمجية وسد الثغرة)، ثم <em>الاستعادة</em> (إعادة تشغيل النظام الآمن).<br>
+              2. <strong>ما يحدث إذا بدأت الاستعادة قبل إزالة السبب [درجتان]:</strong> ستبقى البرمجية الخبيثة أو الثغرة فعالة؛ مما يؤدي لإصابة وتشفير النسخة الاحتياطية المسترجعة فورًا وتكرار الكارثة وفقدان البيانات ومحو الأدلة الجنائية.<br>
+              3. <strong>لماذا قد تحتاج الاستجابة للعودة لمرحلة سابقة [درجتان]:</strong> لأن الاسترداد قد يكشف أثناء فحص التشغيل عن بقايا خاملة للتهديد، مما يستلزم قطع التشغيل والعودة فورًا إلى مرحلة الاحتواء أو الاستئصال لتطهيرها.
+            </span>
+            <span class="lang-en-only">
+              1. <strong>Importance of General Sequence [2 Marks]:</strong> Ensures structured mitigation: <em>Containment</em> first stops the spread (isolates infected machine), <em>Eradication</em> removes the root cause, and <em>Recovery</em> safely restores operations.<br>
+              2. <strong>Recovery Before Cause Removal [2 Marks]:</strong> The threat remains active; restoring a backup will immediately re-infect and encrypt the restored database, erasing forensic trails.<br>
+              3. <strong>Returning to a Prior Stage [2 Marks]:</strong> Recovery checks may reveal dormant residual malware or open sockets, requiring an immediate agile loop back to Containment and Eradication.
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 20: TRY 1 & 2 ==================== -->
+    <div class="slide" id="s20">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تدرب 1 و 2 • كتاب الوزارة ص 48</span>
+        <span class="lang-en-only">Practice 1 & 2 • Textbook p. 48</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تدرب 1 و 2: <span class="lime-highlight">المفاهيم واختيار الحادث الأمني</span></span>
+        <span class="lang-en-only">Practice 1 & 2: <span class="lime-highlight">Concepts & Incident Identification</span></span>
+      </h2>
+
+      <div class="grid-2">
+        <div class="question-box" style="margin-top: 0;">
+          <div style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">
+            <span class="lang-ar-only">تدرب 1: أجب عن الأسئلة</span>
+            <span class="lang-en-only">Practice 1: Answer the Questions</span>
+          </div>
+          <p style="font-size: 1.1rem; line-height: 1.7;">
+            <span class="lang-ar-only">
+              1. ما المصطلح الذي يطلق على موقف يحدث فيه ضرر فعلي بسبب مشكلة في أمن المعلومات؟<br>
+              2. اذكر المراحل الست للاستجابة للحوادث حسب تسلسلها العام.<br>
+              3. ما العاملان المستخدمان لتحديد حجم المخاطرة؟
+            </span>
+            <span class="lang-en-only">
+              1. What is the term for a situation in which actual damage occurs due to an information security problem?<br>
+              2. State the six stages of incident response in general sequence.<br>
+              3. What two factors determine the size of a risk?
+            </span>
+          </p>
+          <button class="btn-reveal" onclick="toggleAnswer('ans_try1')">
+            <span class="lang-ar-only">كشف إجابة تدرب 1 👁️</span>
+            <span class="lang-en-only">Reveal Practice 1 👁️</span>
+          </button>
+          <div class="reveal-content" id="ans_try1">
+            <p>
+              <span class="lang-ar-only">
+                1. <strong>الحادث الأمني (Security Incident).</strong><br>
+                2. <strong>التحضير ➔ الاكتشاف ➔ الاحتواء ➔ الاستئصال ➔ الاستعادة ➔ منع تكرار الحادث.</strong><br>
+                3. <strong>التأثير والاحتمالية (حجم المخاطرة = التأثير × الاحتمالية).</strong>
+              </span>
+              <span class="lang-en-only">
+                1. <strong>Security Incident.</strong><br>
+                2. <strong>Preparation ➔ Detection ➔ Containment ➔ Eradication ➔ Recovery ➔ Prevention of recurrence.</strong><br>
+                3. <strong>Impact and Likelihood (Risk size = Impact × Likelihood).</strong>
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div class="question-box" style="margin-top: 0;">
+          <div style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">
+            <span class="lang-ar-only">تدرب 2: اختر الخيار المناسب</span>
+            <span class="lang-en-only">Practice 2: Select the Correct Option</span>
+          </div>
+          <p style="font-size: 1.1rem; line-height: 1.7;">
+            <span class="lang-ar-only">
+              (1) أي الخيارات التالية <strong>لا يمثل</strong> مثالًا لحادث أمني؟<br>
+              أ. تشفير البيانات ببرنامج فدية.<br>
+              ب. تسرب معلومات العملاء.<br>
+              <strong>جـ. إجراء تحديث للبرنامج لإضافة ميزات جديدة.</strong><br>
+              د. انقطاع خدمة ويب بسبب هجوم.<br><br>
+              (2) كيف ترتب أولويات المخاطر؟
+            </span>
+            <span class="lang-en-only">
+              (1) Which of the following is <strong>NOT</strong> an example of a security incident?<br>
+              A. Encrypting data with ransomware.<br>
+              B. Customer information leak.<br>
+              <strong>C. Updating software to add new features.</strong><br>
+              D. Web service outage from an attack.<br><br>
+              (2) How should risks be prioritized?
+            </span>
+          </p>
+          <button class="btn-reveal" onclick="toggleAnswer('ans_try2')">
+            <span class="lang-ar-only">كشف إجابة تدرب 2 👁️</span>
+            <span class="lang-en-only">Reveal Practice 2 👁️</span>
+          </button>
+          <div class="reveal-content" id="ans_try2">
+            <p>
+              <span class="lang-ar-only">
+                <strong>(1) الإجابة الصحيحة: (جـ)</strong> إجراء تحديث للبرنامج لإضافة ميزات جديدة؛ هذا نشاط صيانة وتطوير مصرح به، وليس حادثًا أمنيًا.<br>
+                <strong>(2) الأولوية:</strong> ينبغي معالجة المخاطر ذات التأثير المرتفع والاحتمالية المرتفعة أولاً.
+              </span>
+              <span class="lang-en-only">
+                <strong>(1) Answer: (C)</strong> Updating software to add new features is routine authorized development, not an incident.<br>
+                <strong>(2) Priority Rule:</strong> High-impact and high-likelihood risks should be addressed first.
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 21: THINK AS AN ENGINEER ==================== -->
+    <div class="slide" id="s21">
+      <div class="slide-badge">
+        <span class="lang-ar-only">دراسة حالة تطبيقية • فكّر كمهندس: ابحث ثم قرر (كتاب الوزارة ص 48)</span>
+        <span class="lang-en-only">Case Study • Think As An Engineer (Textbook p. 48)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">فكّر كمهندس: <span class="lime-highlight">هجوم الفدية على نظام المدرسة</span></span>
+        <span class="lang-en-only">Think As An Engineer: <span class="lime-highlight">Ransomware on School Records</span></span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-text">
+          <span class="lang-ar-only">
+            «تعرض نظام سجلات الطلاب في إحدى المدارس لهجوم ببرمجية فدية: شُفّرت الملفات، ولم يعد الموظفون قادرين على تسجيل الدخول. أنت تقود الاستجابة».
+          </span>
+          <span class="lang-en-only">
+            "A school's student records system suffered a ransomware attack: files are encrypted, staff are locked out. You lead the incident response."
+          </span>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div style="font-size: 1.25rem; line-height: 1.8;">
+          <div class="lang-ar-only">
+            <strong>1. استجب من هنا:</strong> تم للتو اكتشاف الحادث، اذكر المراحل المتبقية وماذا تعني لهذا الحادث.<br>
+            <strong>2. قيّم المخاطر:</strong> قارن بين (i) هجوم فدية آخر و (ii) انقطاع كهرباء قصير. أيهما يعالج أولاً؟<br>
+            <strong>3. قرر:</strong> أوصِ بأول ثلاثة إجراءات، واختر مع الدليل بين: <em>[ ] الاستعادة فورًا</em> أم <em>[ ] اتباع المراحل الست بالترتيب</em>.
+          </div>
+          <div class="lang-en-only">
+            <strong>1. Respond from here:</strong> Detection just occurred; state remaining stages and what they mean for this incident.<br>
+            <strong>2. Assess risks:</strong> Compare (i) another ransomware attack vs (ii) a brief power outage. Which is addressed first?<br>
+            <strong>3. Decide:</strong> Recommend first three actions, and choose with evidence: <em>[ ] Immediate restore</em> vs <em>[ ] Follow 6 stages in order</em>.
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans_think_eng')">
+          <span class="lang-ar-only">طب فكر معايا .. كشف القرارات الهندسية 👁️</span>
+          <span class="lang-en-only">Reveal Engineering Decision 👁️</span>
+        </button>
+
+        <div class="reveal-content" id="ans_think_eng">
+          <h4>
+            <span class="lang-ar-only">💡 القرار الهندسي الصحيح:</span>
+            <span class="lang-en-only">💡 Certified Engineering Solution:</span>
+          </h4>
+          <p>
+            <span class="lang-ar-only">
+              1. <strong>المراحل المتبقية:</strong> الاحتواء (فصل السيرفرات المصابة عن الشبكة) ➔ الاستئصال (حذف الفدية وسد الثغرة) ➔ الاستعادة (استرجاع سجلات الطلاب من باك آب نظيف) ➔ منع التكرار (تحديث الأمان وتدريب الموظفين).<br>
+              2. <strong>تقييم المخاطر:</strong> هجوم الفدية الآخر (تأثير مرتفع × احتمالية مرتفعة = حرج) يُعالج أولاً قبل انقطاع الكهرباء (تأثير منخفض).<br>
+              3. <strong>القرار الحاسم:</strong> <strong>اتباع الاستجابة ذات المراحل الست بالترتيب</strong>؛ لأن الاستعادة الفورية ستصيب النسخة الاحتياطية بالبرمجية المستمرة في الشبكة!
+            </span>
+            <span class="lang-en-only">
+              1. <strong>Remaining Stages:</strong> Containment (isolate infected LAN/Wi-Fi) ➔ Eradication (purge malware, patch exposed port) ➔ Recovery (restore clean air-gapped backup) ➔ Prevention of recurrence (firewall audit, staff training).<br>
+              2. <strong>Risk Priority:</strong> Another ransomware attack (High Impact × High Likelihood = Critical) must be prioritized over a brief power outage (Low Impact).<br>
+              3. <strong>Decisive Choice:</strong> <strong>Follow the 6 stages in order</strong>; immediate recovery without containment will re-encrypt the clean backup!
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 22: APPLY IN NEW CONTEXT ==================== -->
+    <div class="slide" id="s22">
+      <div class="slide-badge">
+        <span class="lang-ar-only">طبّق ما تعلمته • كتاب الوزارة ص 49</span>
+        <span class="lang-en-only">Apply in New Context • Textbook p. 49</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">طبّق ما تعلمته: <span class="lime-highlight">تسرب بيانات متجر إلكتروني</span></span>
+        <span class="lang-en-only">Apply in New Context: <span class="lime-highlight">E-Commerce Customer Data Leak</span></span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-text">
+          <span class="lang-ar-only">
+            «اكتشف متجر إلكتروني للتو أن بيانات العملاء قد تسرّبت. باستخدام مراحل الاستجابة الست وتقييم المخاطر، حدد المرحلتين التاليتين اللتين يجب على المتجر تنفيذهما وسبب ذلك، وحدد خطرًا واحدًا ينبغي إعطاؤه الأولوية بعد ذلك».
+          </span>
+          <span class="lang-en-only">
+            "An e-commerce store discovered that customer data has leaked. Using the six stages and risk assessment, identify the next two stages and why, and identify one priority risk to address next."
+          </span>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <button class="btn-reveal" onclick="toggleAnswer('ans_apply_learned')">
+          <span class="lang-ar-only">طب فكر معايا .. كشف النتيجة 👁️</span>
+          <span class="lang-en-only">Reveal Application Answer 👁️</span>
+        </button>
+
+        <div class="reveal-content" id="ans_apply_learned">
+          <h4>
+            <span class="lang-ar-only">💡 الحل الهندسي المعتمد:</span>
+            <span class="lang-en-only">💡 Engineering Model Answer:</span>
+          </h4>
+          <p>
+            <span class="lang-ar-only">
+              • <strong>المرحلتان التاليتان:</strong><br>
+              1. <strong>الاحتواء (Containment):</strong> عزل خادم قاعدة البيانات المسربة أو إيقاف واجهة البرمجة (API) المخترقة لمنع استمرار تسرب المزيد من السجلات.<br>
+              2. <strong>الاستئصال (Eradication):</strong> سد الثغرة الأمنية، إلغاء مفاتيح الوصول المسربة، وتغيير بيانات الاعتماد المخترقة.<br>
+              • <strong>الخطر ذو الأولوية بعد ذلك:</strong> خطر استغلال بيانات العملاء المسربة في عمليات احتيال مالي (تأثير مرتفع × احتمالية مرتفعة)، ويجب إخطار العملاء والبنك فورًا لتغيير كلمات المرور وتأمين الحسابات.
+            </span>
+            <span class="lang-en-only">
+              • <strong>Next Two Stages:</strong><br>
+              1. <strong>Containment:</strong> Revoke compromised API keys and isolate the affected customer database endpoint to freeze ongoing data exfiltration.<br>
+              2. <strong>Eradication:</strong> Patch the vulnerability, rotate all credentials, and remove unauthorized administrative backdoor accounts.<br>
+              • <strong>Priority Risk to Address Next:</strong> Risk of fraudulent transactions and identity theft using stolen customer credentials (High Impact × High Likelihood). The store must notify customers and payment gateways immediately to reset authentication tokens.
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 23: EXERCISES & REFLECT ==================== -->
+    <div class="slide" id="s23">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تمارين كتاب الوزارة وتحدّ نفسك (كتاب الوزارة ص 49)</span>
+        <span class="lang-en-only">Textbook Exercises & Self-Challenge (Textbook p. 49)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تمارين ومصفوفة وتحدّي: <span class="lime-highlight">إتقان المفاهيم</span></span>
+        <span class="lang-en-only">Exercises & Challenge: <span class="lime-highlight">Mastery & Depth</span></span>
+      </h2>
+
+      <div class="grid-2">
+        <div class="question-box" style="margin-top: 0;">
+          <div style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">
+            <span class="lang-ar-only">تمارين 2: املأ الفراغات (أ) إلى (هـ)</span>
+            <span class="lang-en-only">Exercise 2: Fill in the Blanks (A to E)</span>
+          </div>
+          <p style="font-size: 1.05rem; line-height: 1.7;">
+            <span class="lang-ar-only">
+              يُسمى الموقف الذي يحدث فيه ضرر فعلي بسبب مشكلة في أمن المعلومات (أ). يُستخدم (ب) للحد من انتشار الضرر، ثم تُنفذ (جـ) لإزالة التهديد ومسبباته، وتليها (د) لإعادة الأنظمة، ثم (هـ) لتحليل ما حدث وضمان عدم التكرار.
+            </span>
+            <span class="lang-en-only">
+              A situation in which actual damage occurs due to an information security problem is called (A). (B) is used to limit the scope of impact, followed by (C) to remove the root cause and malware, then (D) to return systems to their normal state, and finally (E) to analyze the cause and ensure it does not happen again.
+            </span>
+          </p>
+          <button class="btn-reveal" onclick="toggleAnswer('ans_ex_blanks')">
+            <span class="lang-ar-only">كشف الفراغات 👁️</span>
+            <span class="lang-en-only">Reveal Blanks 👁️</span>
+          </button>
+          <div class="reveal-content" id="ans_ex_blanks">
+            <p>
+              <span class="lang-ar-only">
+                • (أ) <strong>الحادث الأمني (Security Incident)</strong>.<br>
+                • (ب) <strong>الاحتواء (Containment)</strong>.<br>
+                • (جـ) <strong>الاستئصال / إزالة التهديد (Eradication)</strong>.<br>
+                • (د) <strong>الاستعادة (Recovery)</strong>.<br>
+                • (هـ) <strong>منع تكرار الحادث (Prevention of recurrence)</strong>.
+              </span>
+              <span class="lang-en-only">
+                • (A) <strong>Security Incident</strong>.<br>
+                • (B) <strong>Containment</strong>.<br>
+                • (C) <strong>Eradication</strong>.<br>
+                • (D) <strong>Recovery</strong>.<br>
+                • (E) <strong>Prevention of recurrence</strong>.
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div class="question-box" style="margin-top: 0;">
+          <div style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem;">
+            <span class="lang-ar-only">فكر وتحدّ نفسك: أصعب مرحلة + إعداد مسبق</span>
+            <span class="lang-en-only">Think & Reflect: Hardest Stage & Advance Readiness</span>
+          </div>
+          <p style="font-size: 1.05rem; line-height: 1.7;">
+            <span class="lang-ar-only">
+              • <strong>تأمل:</strong> ما المرحلة الأصعب لتنفيذها جيدًا تحت ضغط الأزمة، ولماذا؟<br>
+              • <strong>التحدي:</strong> شيء واحد يُعد مسبقًا في (المرحلة 1: التحضير) يجعل باقي المراحل أسرع؟
+            </span>
+            <span class="lang-en-only">
+              • <strong>Reflect:</strong> Which stage is hardest to execute under high incident pressure, and why?<br>
+              • <strong>Challenge:</strong> Name one asset prepared in Stage 1 (Preparation) that accelerates all other stages.
+            </span>
+          </p>
+          <button class="btn-reveal" onclick="toggleAnswer('ans_reflect_challenge')">
+            <span class="lang-ar-only">كشف إجابة التحدي 👁️</span>
+            <span class="lang-en-only">Reveal Insights 👁️</span>
+          </button>
+          <div class="reveal-content" id="ans_reflect_challenge">
+            <p>
+              <span class="lang-ar-only">
+                • <strong>الأصعب: الاحتواء (Containment)؛</strong> لأنه يتطلب قرارًا شجاعًا بعزل خوادم وقطع خدمات قد توقف أعمال المؤسسة مؤقتًا تحت ضغط زمني هائل.<br>
+                • <strong>التحدي: النسخ الاحتياطية المعزولة (Air-Gapped Backups) وسيناريوهات العزل الآلية؛</strong> بضغطة زر يتم عزل السيرفر واسترجاع نسخة نظيفة دون ارتباك.
+              </span>
+              <span class="lang-en-only">
+                • <strong>Hardest Stage: Containment;</strong> taking down an active server requires courageous technical leadership under intense pressure from executives and users.<br>
+                • <strong>Key Asset: Air-gapped offline backups & pre-approved isolation playbooks;</strong> enables 1-click quarantine and guaranteed clean recovery without guesswork.
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 24: CONCLUSION & 3 GOLDEN RULES ==================== -->
+    <div class="slide" id="s24">
+      <div class="slide-badge">
+        <span class="lang-ar-only">ختام الحصة • النصر الكبير وخلاصة الدرس</span>
+        <span class="lang-en-only">Conclusion • Big Triumph & 3 Golden Rules</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">الساعة 9:00 صباحًا: <span class="lime-highlight">إعلان النتيجة بأمان تام على منصة الوزارة!</span></span>
+        <span class="lang-en-only">9:00 AM Triumph: <span class="lime-highlight">Safe Release on Ministry Portal!</span></span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">النهاية السعيدة وانتصار الترتيب العلمي</span>
+          <span class="lang-en-only">Happy Resolution & Scientific Triumph</span>
+        </div>
+        <div class="story-text">
+          <span class="lang-ar-only">
+            في تمام الساعة 9:00 صباحًا، فُتحت <strong>«منصة النتيجة - وزارة التربية والتعليم»</strong> الرسمية، وظهرت نتائج الثانوية العامة لمليون طالب وولي أمر بأمان وسرية تامة دون تسريب ودون دفع مليم واحد فدية!<br>
+            المدير التنفيذي شكر <strong>مهندس أمن المعلومات</strong> قائلاً: <em>"لو سمعت كلامي واستعجلنا في استعادة الباك آب دون احتواء واستئصال، كنا خسرنا كل شيء! الترتيب العلمي المنظم للمراحل الست ومصفوفة الأولويات هما طوق النجاة الحقيقي!"</em>
+          </span>
+          <span class="lang-en-only">
+            At 9:00 AM sharp, the official <strong>«Ministry Results Portal»</strong> launched flawlessly, displaying exam scores for one million students safely without data loss, leaks, or paying ransom!<br>
+            The Executive Director commended the <strong>Security Engineer</strong>: <em>"If we had rushed restoring the backup or ignored ordered containment and eradication, we would have lost everything! The 6 ordered stages and Risk Matrix saved our organization today!"</em>
+          </span>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 1rem;">
+        <div class="concept-card featured">
+          <div class="card-num">1</div>
+          <div class="card-title">
+            <span class="lang-ar-only">الوقاية لا تكفي وحدها</span>
+            <span class="lang-en-only">Prevention is Not Enough</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">حتى أفضل الأنظمة قد تُهاجم؛ خطة الاستجابة المنظمة للمراحل الست هي طوق النجاة الحتمي.</span>
+            <span class="lang-en-only">Even well-protected systems can be attacked; an ordered 6-stage incident response plan is essential.</span>
+          </div>
+        </div>
+
+        <div class="concept-card featured">
+          <div class="card-num">2</div>
+          <div class="card-title">
+            <span class="lang-ar-only">لا استعادة قبل الاحتواء</span>
+            <span class="lang-en-only">No Recovery Before Containment</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">احتوِ الجزء المصاب أولًا لمنع تفشي الضرر، ثم استأصل التهديد، وبعدها تبدأ الاستعادة الآمنة.</span>
+            <span class="lang-en-only">Contain first to stop damage spreading, eradicate the root cause, and only then perform recovery.</span>
+          </div>
+        </div>
+
+        <div class="concept-card featured">
+          <div class="card-num">3</div>
+          <div class="card-title">
+            <span class="lang-ar-only">الأولويات بالمعادلة</span>
+            <span class="lang-en-only">Priorities by Formula</span>
+          </div>
+          <div class="card-text">
+            <span class="lang-ar-only">حجم المخاطرة = التأثير × الاحتمالية. عالج المخاطر ذات التأثير العالي والاحتمالية العالية أولًا.</span>
+            <span class="lang-en-only">Risk size = Impact × Likelihood. High-impact and high-likelihood risks must be addressed first.</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: var(--bg-subtle); border: 2px solid var(--ink); border-radius: 16px; padding: 1.2rem 2rem; display: flex; justify-content: space-between; align-items: center; margin-top: 1.2rem;">
+        <div>
+          <div style="font-weight: 700; font-size: 1.25rem;">
+            <span class="lang-ar-only">م/ أحمد عبدالمجيد • Less Noise. More Thinking.</span>
+            <span class="lang-en-only">Eng. Ahmed Abdelmaged • Less Noise. More Thinking.</span>
+          </div>
+          <div style="font-size: 1rem; color: var(--ink-muted);">
+            <span class="lang-ar-only">معلم خبير الحاسب الآلي والذكاء الاصطناعي • تليفون/واتساب: 01552136249</span>
+            <span class="lang-en-only">Senior Computer Science & AI Teacher • WhatsApp: +201552136249</span>
+          </div>
+        </div>
+        <button class="btn-pill" onclick="goTo(1)">
+          <span>🔄</span>
+          <span class="lang-ar-only">إعادة الدرس من البداية</span>
+          <span class="lang-en-only">Restart Presentation</span>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER CONTROLS -->
+  <footer class="brand-footer">
+    <div class="footer-left">
+      <div class="slide-counter" id="slideCounter">01 / 24</div>
+      <div class="footer-brand-tag">
+        <span class="lang-ar-only">الاستجابة للحوادث وإدارة المخاطر • م/ أحمد عبدالمجيد</span>
+        <span class="lang-en-only">Incident Response & Risk Management • Eng. Ahmed Abdelmaged</span>
+      </div>
+    </div>
+
+    <div class="footer-controls">
+      <button class="btn-nav-arrow" id="btnPrev" onclick="prevSlide()" title="السابق">➔</button>
+      <button class="btn-nav-arrow" id="btnNext" onclick="nextSlide()" title="التالي">⬅</button>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal-overlay" id="lightboxModal" style="z-index: 2500;">
+    <div class="modal-card" style="max-width: 960px; width: 92%; text-align: center; border: 3px solid var(--ink); border-radius: 20px; box-shadow: 0 25px 60px rgba(0,0,0,0.4); padding: 1.5rem 2rem;">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--gray-border); padding-bottom: 0.75rem; margin-bottom: 1rem;">
+        <h3 id="lightboxCaption" style="font-size: 1.35rem; font-weight: 700; color: var(--ink);">عرض توضيحي عالي الدقة</h3>
+        <button class="btn-icon" onclick="closeModals()" title="إغلاق (Esc)" style="font-size: 1.3rem; width: 38px; height: 38px; cursor: pointer;">✕</button>
+      </div>
+      <div style="background: #0B0E14; border: 2px solid var(--ink); border-radius: 14px; padding: 0.6rem; display: flex; align-items: center; justify-content: center; min-height: 250px;">
+        <img id="lightboxImg" src="" alt="عرض كبير" class="lightbox-img" style="margin: 0 auto; display: block; max-width: 100%; max-height: 70vh; border-radius: 8px; object-fit: contain;">
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE INDEX MODAL -->
+  <div class="modal-overlay" id="indexModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size: 1.4rem; font-weight: 700;">
+          <span class="lang-ar-only">📑 فهرس شرائح الحصة (24 شريحة)</span>
+          <span class="lang-en-only">📑 Slide Deck Index (24 Slides)</span>
+        </h3>
+        <button class="btn-icon" onclick="toggleIndexModal()">✕</button>
+      </div>
+      <div class="modal-grid" id="indexGrid">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 24;
+
+    const thinkingSteps = [
+      { maxSlide: 3, step: 'path-question' },
+      { maxSlide: 5, step: 'path-think' },
+      { maxSlide: 14, step: 'path-explore' },
+      { maxSlide: 20, step: 'path-solve' },
+      { maxSlide: 24, step: 'path-build' }
+    ];
+
+    const slideTitlesAr = [
+      "غلاف الدرس: الاستجابة للحوادث وإدارة المخاطر",
+      "الافتتاحية: منصة النتيجة - وزارة التربية والتعليم تحت الحصار",
+      "المحطة 1: ماهية الحادث الأمني وثالوث CIA",
+      "توقف وفكر: فخ الاستعادة المتسرعة من الباك آب",
+      "خريطة الاستجابة: نموذج المراحل الست بالتفصيل",
+      "المرحلة 1: التحضير (الاستعداد المسبق قبل الحادث)",
+      "المرحلة 2: الاكتشاف (سارينة الإنذار والتأكيد)",
+      "المرحلة 3: الاحتواء (عزل السيرفر وحصار الخطر)",
+      "المرحلة 4: الاستئصال (طرد الخبيث وسد بابه)",
+      "محاكي تفاعلي ذكي لقيادة استجابة الطوارئ",
+      "المرحلة 5: الاستعادة (إعادة التشغيل الآمن والتحقق)",
+      "المرحلة 6: منع تكرار الحادث (تحليل السبب والمناعة الدائمة)",
+      "واقع الاستجابة: التداخل والتكرار والرجوع للخلف",
+      "توقف وفكر: لماذا يأتي الاحتواء قبل الاستئصال؟",
+      "المحطة 7: مفهوم تقييم المخاطر (شات الدعم أم النتيجة؟)",
+      "مصفوفة تقييم المخاطر 3×3 والقاعدة الذهبية للأولويات",
+      "مثال محلول 1: صواب أو خطأ مع التفسير",
+      "مثال محلول 2: مطابقة الإجراءات مع المراحل الست",
+      "سؤال على نمط الامتحان [6 درجات]: المقالي الشامل",
+      "تدرب 1 و 2: مصطلحات ومفاهيم الحادث الأمني",
+      "فكّر كمهندس: دراسة حالة هجوم الفدية على سجلات المدرسة",
+      "طبق ما تعلمته: تسرب بيانات متجر إلكتروني",
+      "تمارين ومصفوفة وتحدي: إتقان المفاهيم",
+      "ختام الحصة: النصر الكبير والقواعد الذهبية الثلاث"
+    ];
+
+    const slideTitlesEn = [
+      "Cover: Incident Response and Risk Management",
+      "Hook: Results Eve - Ministry Portal Under Attack",
+      "Station 1: What is a Security Incident?",
+      "Pause & Think: The Fatal Hasty Restore Trap",
+      "Roadmap: Incident Response - 6 Phases",
+      "Stage 1: Preparation (Establish procedures in advance)",
+      "Stage 2: Detection (Discover & confirm incidents)",
+      "Stage 3: Containment (Limit impact & isolate host)",
+      "Stage 4: Eradication (Remove root cause & malware)",
+      "Interactive Sandbox: Incident Command Simulator",
+      "Stage 5: Recovery (Return systems to normal state)",
+      "Stage 6: Prevention of recurrence (Analyze & harden)",
+      "Practical Reality: Overlap & Iteration",
+      "Pause & Think: Why Containment Before Eradication?",
+      "Station 7: Concept of Risk Assessment (Formula)",
+      "Risk Evaluation Matrix (Impact × Likelihood)",
+      "Worked Example 1: Mark True (○) or False (×)",
+      "Worked Example 2: Matching Incident Response Stages",
+      "Exam Challenge [6 Marks]: Comprehensive Essay Question",
+      "Practice 1 & 2: Concepts & Incident Identification",
+      "Think As An Engineer: School Ransomware Attack",
+      "Apply in New Context: E-Commerce Customer Data Leak",
+      "Exercises & Self-Challenge: Mastery & Depth",
+      "Conclusion: Big Triumph & 3 Golden Rules"
+    ];
+
+    function updateSlide() {
+      document.querySelectorAll('.slide').forEach((s, idx) => {
+        s.classList.toggle('active', (idx + 1) === currentSlide);
+      });
+
+      const padNum = String(currentSlide).padStart(2, '0');
+      document.getElementById('slideCounter').textContent = `${padNum} / ${totalSlides}`;
+
+      // Update Thinking Path
+      document.querySelectorAll('.path-step').forEach(step => step.classList.remove('active'));
+      const activeStepObj = thinkingSteps.find(st => currentSlide <= st.maxSlide) || thinkingSteps[thinkingSteps.length - 1];
+      const activeEl = document.getElementById(activeStepObj.step);
+      if (activeEl) activeEl.classList.add('active');
+
+      // Update Arrow Tooltips based on LTR/RTL
+      const isEn = document.body.classList.contains('is-lang-en');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      if (btnPrev && btnNext) {
+        if (isEn) {
+          btnPrev.textContent = '⬅';
+          btnPrev.title = 'Previous slide (Left Arrow)';
+          btnNext.textContent = '➔';
+          btnNext.title = 'Next slide (Right Arrow / Space)';
+        } else {
+          btnPrev.textContent = '➔';
+          btnPrev.title = 'الشريحة السابقة (السهم الأيمن)';
+          btnNext.textContent = '⬅';
+          btnNext.title = 'الشريحة التالية (السهم الأيسر أو مسافة)';
+        }
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goTo(n) {
+      if (n >= 1 && n <= totalSlides) {
+        currentSlide = n;
+        updateSlide();
+        closeModals();
+      }
+    }
+
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
+    function toggleLanguage() {
+      document.body.classList.toggle('is-lang-en');
+      const isEn = document.body.classList.contains('is-lang-en');
+      const btn = document.getElementById('langToggleBtn');
+      if (btn) btn.classList.toggle('lang-active', isEn);
+      updateSlide();
+      if (document.getElementById('indexModal').classList.contains('open')) {
+        renderIndexGrid();
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    function toggleIndexModal() {
+      const modal = document.getElementById('indexModal');
+      modal.classList.toggle('open');
+      if (modal.classList.contains('open')) {
+        renderIndexGrid();
+      }
+    }
+
+    function closeModals() {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+    }
+
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('lightboxModal');
+      const img = document.getElementById('lightboxImg');
+      const cap = document.getElementById('lightboxCaption');
+      if (!modal || !img) return;
+
+      let finalSrc = src;
+      const isSubfolder = window.location.pathname.toLowerCase().indexOf('presentations') !== -1;
+      if (isSubfolder && !finalSrc.startsWith('../') && !finalSrc.startsWith('http') && !finalSrc.startsWith('/')) {
+        finalSrc = '../' + finalSrc;
+      }
+
+      img.src = finalSrc;
+      img.onerror = function() {
+        if (!this.src.includes('../') && !this.src.startsWith('http')) {
+          this.src = '../' + src;
+        }
+      };
+
+      if (cap) cap.textContent = caption || 'معاينة توضيحية';
+      modal.classList.add('open');
+    }
+
+    function renderIndexGrid() {
+      const grid = document.getElementById('indexGrid');
+      grid.innerHTML = '';
+      const isEn = document.body.classList.contains('is-lang-en');
+      const titles = isEn ? slideTitlesEn : slideTitlesAr;
+
+      titles.forEach((t, i) => {
+        const item = document.createElement('div');
+        item.className = 'modal-slide-item';
+        if (i + 1 === currentSlide) {
+          item.style.borderColor = 'var(--ink)';
+          item.style.background = 'var(--lime)';
+        }
+        item.innerHTML = `<strong>${String(i+1).padStart(2, '0')}.</strong> ${t}`;
+        item.onclick = () => goTo(i + 1);
+        grid.appendChild(item);
+      });
+    }
+
+    // ==========================================
+    // INTERACTIVE SMARTBOARD SIMULATOR LOGIC
+    // ==========================================
+    let simStepProgress = 0; // 0=start, 1=prep, 2=detect, 3=contain, 4=eradicate, 5=recover, 6=lessons
+    const simSteps = ['prep', 'detect', 'contain', 'eradicate', 'recover', 'lessons'];
+
+    function runSimStep(stepName) {
+      const expectedStep = simSteps[simStepProgress];
+      const isEn = document.body.classList.contains('is-lang-en');
+      const consoleEl = document.getElementById('simConsole');
+      const phase = document.getElementById('simPhaseIndicator');
+
+      if (stepName === expectedStep) {
+        simStepProgress++;
+        const btn = document.getElementById('sim-btn-' + stepName);
+        if (btn) btn.classList.add('completed');
+
+        if (stepName === 'prep') {
+          updateSimVisuals('prep');
+          if (phase) phase.textContent = isEn ? 'Phase 1 Complete: Procedures Ready' : 'المرحلة 1 مكتملة: جاهزية الإجراءات';
+          if (consoleEl) consoleEl.innerHTML = isEn ?
+            '<span style="color:#A3E635;">> [Preparation]: Advance procedures established. Offline air-gapped backup safe in vault.<br>> Next: Detect and verify the incident!</span>' :
+            '<span style="color:#A3E635;">> [التحضير]: تم إعداد إجراءات الاستجابة مسبقًا وتأمين نسخة احتياطية معزولة.<br>> التالي: تحقق من الإنذار واكتشف الحادث!</span>';
+        } else if (stepName === 'detect') {
+          updateSimVisuals('detect');
+          if (phase) phase.textContent = isEn ? 'Phase 2 Complete: Incident Confirmed' : 'المرحلة 2 مكتملة: تم تأكيد الحادث';
+          if (consoleEl) consoleEl.innerHTML = isEn ?
+            '<span style="color:#FBBF24;">> [Detection]: Investigated logs: Ransomware confirmed active on Database server!<br>> Next: Stop the spread immediately (Containment)!</span>' :
+            '<span style="color:#FBBF24;">> [الاكتشاف]: فحص السجلات: تم تأكيد هجوم برمجية فدية حقيقي على قاعدة الدرجات!<br>> التالي: امنع انتشار الضرر واعزل الخطر فورًا!</span>';
+        } else if (stepName === 'contain') {
+          updateSimVisuals('contain');
+          if (phase) phase.textContent = isEn ? 'Phase 3 Complete: Host Isolated' : 'المرحلة 3 مكتملة: تم عزل السيرفر';
+          if (consoleEl) consoleEl.innerHTML = isEn ?
+            '<span style="color:#60A5FA;">> [Containment]: Severed network cables! Server placed in quarantine VLAN. Threat trapped.<br>> Next: Remove malware & patch vulnerability (Eradication)!</span>' :
+            '<span style="color:#60A5FA;">> [الاحتواء]: تم فصل كابل الشبكة فورًا وحبس الهجوم في VLAN معزولة!<br>> التالي: أزل البرمجية الخبيثة وسد الثغرة المستغلة!</span>';
+        } else if (stepName === 'eradicate') {
+          updateSimVisuals('eradicate');
+          if (phase) phase.textContent = isEn ? 'Phase 4 Complete: Malware Purged & Port Patched' : 'المرحلة 4 مكتملة: تم الاستئصال وسد الثغرة';
+          if (consoleEl) consoleEl.innerHTML = isEn ?
+            '<span style="color:#A78BFA;">> [Eradication]: Ransomware deleted completely. Open management port patched and secured!<br>> Next: Restore clean databases safely (Recovery)!</span>' :
+            '<span style="color:#A78BFA;">> [الاستئصال]: تم مسح ملفات الفدية وسد المنفذ الإداري المفتوح وترقيع الثغرة!<br>> التالي: الآن يمكنك استعادة البيانات الآمنة وتشغيل السيرفر!</span>';
+        } else if (stepName === 'recover') {
+          updateSimVisuals('recover');
+          if (phase) phase.textContent = isEn ? 'Phase 5 Complete: Clean Database Restored' : 'المرحلة 5 مكتملة: استعادة ناجحة';
+          if (consoleEl) consoleEl.innerHTML = isEn ?
+            '<span style="color:#4ADE80;">> [Recovery]: Clean student grades database restored from air-gapped backup. Online with zero tampering!<br>> Next: Conduct post-incident debriefing (Prevention of recurrence)!</span>' :
+            '<span style="color:#4ADE80;">> [الاستعادة]: تم استرجاع قاعدة بيانات درجات الطلاب من النسخة الاحتياطية النظيفة بنجاح 100%! السيرفر يعمل بأمان.<br>> التالي: حلل السبب لضمان عدم تكرار الحادث!</span>';
+        } else if (stepName === 'lessons') {
+          updateSimVisuals('lessons');
+          if (phase) phase.textContent = isEn ? 'Phase 6 Complete: Incident Resolved Permanently' : 'المرحلة 6 مكتملة: مناعة تامة للمنظومة';
+          if (consoleEl) consoleEl.innerHTML = isEn ?
+            '<span style="color:#C7F36B; font-weight:bold;">> [Prevention of Recurrence]: Root cause analyzed, firewalls upgraded, audit complete.<br>🏆 RESULT: Total victory! Zero ransom paid, 1M student results published safely at 9:00 AM!</span>' :
+            '<span style="color:#C7F36B; font-weight:bold;">> [منع تكرار الحادث]: تم تحليل السبب وتحديث الجدار الناري وإغلاق الثغرة في كل خوادم الوزارة.<br>🏆 النتيجة: نصر هندسي مبهر! لم يُدفع مليم واحد فدية، وظهرت نتيجة مليون طالب في موعدها بأمان تام!</span>';
+        }
+      } else {
+        triggerFailButton('sim-btn-' + stepName);
+        if (consoleEl) {
+          const stepNamesAr = {
+            'prep': 'التحضير', 'detect': 'الاكتشاف', 'contain': 'الاحتواء',
+            'eradicate': 'الاستئصال', 'recover': 'الاستعادة', 'lessons': 'منع التكرار'
+          };
+          const stepNamesEn = {
+            'prep': 'Preparation', 'detect': 'Detection', 'contain': 'Containment',
+            'eradicate': 'Eradication', 'recover': 'Recovery', 'lessons': 'Prevention'
+          };
+          const expAr = stepNamesAr[expectedStep] || 'البداية';
+          const expEn = stepNamesEn[expectedStep] || 'Start';
+          consoleEl.innerHTML = isEn ?
+            `<span style="color:#F87171;">⚠️ [Sequence Error!] The 6 stages must be carried out in order!<br>Current required stage: <strong>${expEn}</strong>.</span>` :
+            `<span style="color:#F87171;">⚠️ [خطأ في الترتيب الهندسي!] يجب تنفيذ المراحل الست بالترتيب العلمي!<br>المرحلة المطلوبة الآن هي: <strong>${expAr}</strong>.</span>`;
+        }
+      }
+    }
+
+    function triggerFailButton(btnId) {
+      const btn = document.getElementById(btnId);
+      if (btn) {
+        btn.classList.add('failed');
+        setTimeout(() => btn.classList.remove('failed'), 500);
+      }
+    }
+
+    function updateSimVisuals(state) {
+      const isEn = document.body.classList.contains('is-lang-en');
+      const icon = document.getElementById('simServerIcon');
+      const badge = document.getElementById('simServerBadge');
+      const net = document.getElementById('simNetStatus');
+
+      badge.className = 'sim-server-badge';
+
+      if (state === 'prep') {
+        icon.textContent = '🛡️';
+        badge.classList.add('sim-badge-info');
+        badge.textContent = isEn ? '🔵 Preparation Active' : '🔵 استعداد مسبق ونسخ احتياطية';
+      } else if (state === 'detect') {
+        icon.textContent = '🔍';
+        badge.classList.add('sim-badge-danger');
+        badge.textContent = isEn ? '🔴 Incident Confirmed: Ransomware' : '🔴 حادث مؤكد: هجوم فدية';
+      } else if (state === 'contain') {
+        icon.textContent = '📦';
+        badge.classList.add('sim-badge-warning');
+        badge.textContent = isEn ? '🟡 Contained: Network Isolated' : '🟡 محتوى: معزول في الحجر الصحي';
+        net.textContent = isEn ? '🔌 Network Status: Physically Disconnected' : '🔌 كابل الشبكة: مفصول ومحمي تمامًا';
+      } else if (state === 'eradicate') {
+        icon.textContent = '🧹';
+        badge.classList.add('sim-badge-warning');
+        badge.textContent = isEn ? '🟡 Eradicated: Malware Removed' : '🟡 طرد الفيروس وترقيع الثغرة';
+      } else if (state === 'recover') {
+        icon.textContent = '💻';
+        badge.classList.add('sim-badge-success');
+        badge.textContent = isEn ? '🟢 Recovered: Clean Data Active' : '🟢 مستعاد: بيانات نظيفة وسليمة';
+        net.textContent = isEn ? '🌐 Network: Clean Internal Mesh' : '🌐 الشبكة: تشغيل آمن ومراقب';
+      } else if (state === 'lessons') {
+        icon.textContent = '🏆';
+        badge.classList.add('sim-badge-success');
+        badge.textContent = isEn ? '🟢 Hardened: High Resilience' : '🟢 محمي ومُحصن ضد التكرار';
+        net.textContent = isEn ? '🔒 Network: Live & Secured' : '🔒 كابل الشبكة: متصل بأمان ومراقب 24/7';
+      } else if (state === 'trap') {
+        icon.textContent = '💥';
+        badge.classList.add('sim-badge-danger');
+        badge.textContent = isEn ? '💥 FATAL DISASTER: Backup Encrypted!' : '💥 كارثة: النسخة الاحتياطية تشفرت!';
+        net.textContent = isEn ? '🔥 Network: Total Compromise' : '🔥 الشبكة: الفيروس ابتلع الباك آب!';
+      }
+    }
+
+    function testWrongRestore() {
+      const isEn = document.body.classList.contains('is-lang-en');
+      updateSimVisuals('trap');
+      triggerFailButton('sim-btn-recover');
+      const consoleEl = document.getElementById('simConsole');
+      if (consoleEl) {
+        consoleEl.innerHTML = isEn ?
+          '<span style="color:#F87171;">🚨 [FATAL RESTORE TRAP!] You restored while the attacker is still inside and port open!<br>🔥 The ransomware immediately encrypted the clean backup! Data lost forever & forensic traces erased!</span>' :
+          '<span style="color:#F87171;">🚨 [كارثة الاستعادة المتسرعة!] قمت بالاستعادة بينما الهاكر ما زال بالداخل والثغرة مفتوحة!<br>🔥 البرمجية الخبيثة قامت بتشفير النسخة الاحتياطية فور استرجاعها! فقدان دائم للبيانات ومحو الأدلة الجنائية!</span>';
+      }
+    }
+
+    function resetSim() {
+      const isEn = document.body.classList.contains('is-lang-en');
+      simStepProgress = 0;
+      simSteps.forEach(st => {
+        const b = document.getElementById('sim-btn-' + st);
+        if (b) b.classList.remove('completed', 'failed');
+      });
+      const icon = document.getElementById('simServerIcon');
+      const badge = document.getElementById('simServerBadge');
+      const net = document.getElementById('simNetStatus');
+      const phase = document.getElementById('simPhaseIndicator');
+      const consoleEl = document.getElementById('simConsole');
+
+      if (icon) icon.textContent = '🚨';
+      if (badge) {
+        badge.className = 'sim-server-badge sim-badge-danger';
+        badge.textContent = isEn ? '🔴 Active Attack: Ransomware' : '🔴 هجوم نشط: مشفر بالفدية';
+      }
+      if (net) net.textContent = isEn ? '🌐 Network: Online / Exposed' : '🌐 كابل الشبكة: متصل بالإنترنت';
+      if (phase) phase.textContent = isEn ? 'Phase: Awaiting Stage 1' : 'المرحلة: بانتظار القرار الأول';
+      if (consoleEl) {
+        consoleEl.innerHTML = isEn ?
+          '> Incident Command Center reset.<br>> Server under active ransomware attack. Click Stage 1 to respond in order...' :
+          '> تم إعادة تعيين مركز العمليات بنجاح.<br>> السيرفر مهدد بهجوم فدية، اختر المرحلة 1 للبدء بالترتيب الهندسي الصحيح...';
+      }
+    }
+
+    // KEYBOARD NAVIGATION
+    document.addEventListener('keydown', (e) => {
+      const isEn = document.body.classList.contains('is-lang-en');
+      if ((!isEn && e.key === 'ArrowLeft') || (isEn && e.key === 'ArrowRight') || e.key === ' ' || e.key === 'PageDown') {
+        nextSlide();
+      } else if ((!isEn && e.key === 'ArrowRight') || (isEn && e.key === 'ArrowLeft') || e.key === 'PageUp' || e.key === 'Backspace') {
+        prevSlide();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      } else if (e.key === 'l' || e.key === 'L') {
+        toggleLanguage();
+      } else if (e.key === 'o' || e.key === 'O') {
+        toggleIndexModal();
+      } else if (e.key === 'Escape') {
+        closeModals();
+      }
+    });
+
+    // Close modal on click outside
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeModals();
+      });
+    });
+
+    // Init
+    updateSlide();
+  </script>
+</body>
+</html>

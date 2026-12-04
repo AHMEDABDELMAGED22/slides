@@ -1,0 +1,3219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدرس 2-2: تصميم أمان الشبكات | Network Security Design | م/ أحمد عبدالمجيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       AHMED ABDELMAGED BRAND IDENTITY SYSTEM (OFFICIAL GUIDELINES)
+       Theme: Minimal Modern Tech + Human Mentor (70% Quiet Tech / 30% Human Mentor)
+       Palette: Warm Off-White (#F5F1E8) | Ink Black (#111318) | Electric Lime (#C7F36B) | Neutral Gray (#8F939A)
+       Typography: IBM Plex Sans Arabic + JetBrains Mono
+       ========================================================= */
+    :root {
+      --bg-base: #F5F1E8;          /* Warm Off-White */
+      --bg-surface: #FFFFFF;       /* Pure clean card surface */
+      --bg-subtle: #EFEAE0;        /* Layered warm surface */
+      --ink: #111318;              /* Deep technical ink */
+      --ink-muted: #575D68;        /* Readable secondary text */
+      --gray-border: #DCD5C8;      /* Precise minimal border */
+      --lime: #C7F36B;              /* Signature Electric Lime */
+      --lime-dark: #8DB82C;        /* Contrast lime for borders/text */
+      --danger: #D9383A;           /* Alert red */
+      --blue: #1A64DB;             /* Technical blue accent */
+      --purple: #8B5CF6;           /* Accent purple */
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--bg-base);
+      color: var(--ink);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOP BRAND NAVIGATION BAR */
+    header.brand-nav {
+      height: 68px;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #000;
+      object-fit: cover;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Language Switcher Component */
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-lang {
+      font-family: var(--font-ar);
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-lang.active {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1.5px var(--ink);
+    }
+
+    /* Thinking Path Header Indicator */
+    .thinking-path-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--gray-border);
+    }
+
+    .thinking-path-nav span.step {
+      color: var(--ink-muted);
+      transition: all 0.2s ease;
+    }
+
+    .thinking-path-nav span.step.active {
+      background: var(--lime);
+      color: var(--ink);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .thinking-path-nav span.sep {
+      color: var(--gray-border);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-quiet {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--gray-border);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-quiet:hover {
+      background: var(--lime);
+      border-color: var(--ink);
+    }
+
+    /* MAIN STAGE SLIDE CONTAINER */
+    main.deck-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem 2.5rem 1.75rem;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 1.25rem 2.5rem 1.75rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 2.25rem 3.25rem;
+      display: none;
+      flex-direction: column;
+      box-shadow: 6px 6px 0px var(--ink);
+      animation: slideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TYPOGRAPHY */
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.3rem 1.1rem;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      margin-bottom: 0.75rem;
+      width: fit-content;
+    }
+
+    .slide-title {
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.5px;
+    }
+
+    .slide-title .lime-highlight {
+      background: var(--lime);
+      padding: 0 0.4rem;
+      border-radius: 4px;
+    }
+
+    .slide-desc {
+      font-size: 1.3rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      margin-bottom: 1.1rem;
+      max-width: 95%;
+    }
+
+    /* Languages (English Key Terms Tags) */
+    .term-en-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      margin: 0 0.35rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Language conditional display & typography */
+    .lang-en-only { display: none !important; }
+    body.is-lang-en .lang-en-only {
+      display: block !important;
+      direction: ltr;
+      text-align: left;
+    }
+    body.is-lang-en .lang-ar-only { display: none !important; }
+    body.is-lang-en .lang-en-inline {
+      display: inline-block !important;
+      direction: ltr;
+    }
+    body:not(.is-lang-en) .lang-en-inline { display: none !important; }
+    body:not(.is-lang-en) .lang-ar-inline { display: inline-block !important; }
+    body.is-lang-en .lang-ar-inline { display: none !important; }
+
+    /* When Languages mode is active, adjust alignment */
+    body.is-lang-en .story-character-tag {
+      right: auto;
+      left: 1.75rem;
+    }
+    body.is-lang-en .class-table th,
+    body.is-lang-en .class-table td {
+      text-align: left;
+    }
+    body.is-lang-en .def-layer-row.l1 { border-right: none; border-left: 8px solid #1A64DB; }
+    body.is-lang-en .def-layer-row.l2 { border-right: none; border-left: 8px solid #10b981; }
+    body.is-lang-en .def-layer-row.l3 { border-right: none; border-left: 8px solid #f59e0b; }
+    body.is-lang-en .def-layer-row.l4 { border-right: none; border-left: 8px solid #8b5cf6; }
+
+    /* NARRATIVE DRAMA BOXES */
+    .story-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .story-character-tag {
+      position: absolute;
+      top: -13px;
+      right: 1.75rem;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.2rem 0.9rem;
+      border-radius: 6px;
+    }
+
+    .story-text {
+      font-size: 1.35rem;
+      line-height: 1.75;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .story-text strong {
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(199, 243, 107, 0.5);
+      padding: 0 4px;
+    }
+
+    /* THINK FIRST / QUESTION BOX (UNANSWERED INITIALLY) */
+    .think-first-box {
+      background: #FFFFFF;
+      border: 2px dashed var(--ink);
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      position: relative;
+    }
+
+    .think-prompt {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+
+    .pulse-dot {
+      width: 12px;
+      height: 12px;
+      background: var(--danger);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    /* REVEAL BUTTON & CONTAINER (PEDAGOGIC MANDATE: ZERO SPOILERS) */
+    .btn-reveal {
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 0.65rem 1.5rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: all 0.15s ease;
+      margin-top: 0.75rem;
+    }
+
+    .btn-reveal:hover {
+      transform: translateY(-2px);
+      box-shadow: 5px 5px 0 var(--ink);
+      background: #bbf055;
+    }
+
+    .reveal-answer {
+      display: none;
+      margin-top: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: #f0fdf4;
+      border: 2px solid #16a34a;
+      border-radius: 12px;
+      font-size: 1.25rem;
+      line-height: 1.7;
+      color: #14532d;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .reveal-answer.visible {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* LAYOUT GRIDS & CARDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin: 0.75rem 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+      margin: 0.75rem 0;
+    }
+
+    .card-box {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: 3px 3px 0 var(--ink);
+      position: relative;
+    }
+
+    .card-box.highlight {
+      background: #faf8f3;
+      border-color: var(--ink);
+    }
+
+    .card-box h3, .card-box h4 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-box p {
+      font-size: 1.2rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .card-header-tag {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--lime);
+      padding: 0.2rem 0.65rem;
+      border-radius: 4px;
+      border: 1px solid var(--ink);
+      display: inline-block;
+      margin-bottom: 0.65rem;
+    }
+
+    /* QUESTIONS & PRACTICE STYLING */
+    .q-item {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .q-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .q-badge {
+      width: 34px;
+      height: 34px;
+      background: var(--ink);
+      color: var(--lime);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* TABLES */
+    .class-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 0.75rem 0;
+      font-size: 1.2rem;
+    }
+
+    .class-table th {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 0.85rem 1.15rem;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .class-table td {
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1.5px solid var(--gray-border);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .class-table tr:nth-child(even) td {
+      background: var(--bg-subtle);
+    }
+
+    /* DEFENSE LAYERS CARD */
+    .def-stack-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .def-layer-row {
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 0.9rem 1.4rem;
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: all 0.15s ease;
+    }
+
+    .def-layer-row:hover {
+      transform: translateX(-4px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .def-layer-row.l1 { border-right: 8px solid #1A64DB; }
+    .def-layer-row.l2 { border-right: 8px solid #10b981; }
+    .def-layer-row.l3 { border-right: 8px solid #f59e0b; }
+    .def-layer-row.l4 { border-right: 8px solid #8b5cf6; }
+
+    .def-layer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .def-layer-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .def-layer-desc {
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+    }
+
+    /* MEDIA & LIGHTBOX */
+    .slide-media-wrap {
+      margin: 0.75rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .slide-media-box {
+      position: relative;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 4px 4px 0px var(--ink);
+      cursor: zoom-in;
+      transition: transform 0.2s, box-shadow 0.2s;
+      max-height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-media-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .slide-media-box img {
+      width: 100%;
+      height: auto;
+      max-height: 330px;
+      object-fit: contain;
+      display: block;
+      background: #faf7f2;
+    }
+
+    .media-badge-tag {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: var(--ink);
+      color: var(--lime);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .media-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.35rem 0.25rem;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .media-caption-text {
+      color: var(--ink);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* FOOTER CONTROLS */
+    footer.deck-footer {
+      height: 64px;
+      background: var(--bg-base);
+      border-top: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-slide-nav {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.45rem 1.3rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s;
+    }
+
+    .btn-slide-nav:hover {
+      background: var(--lime);
+    }
+
+    .slide-index-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.15rem;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.35rem 1rem;
+      border-radius: 6px;
+    }
+
+    .signature-footer {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .signature-footer strong {
+      color: var(--ink);
+    }
+
+    /* OVERVIEW MODAL */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.85);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      padding: 3rem;
+      overflow-y: auto;
+      backdrop-filter: blur(8px);
+    }
+
+    .overview-modal.open {
+      display: flex;
+    }
+
+    .overview-content {
+      background: var(--bg-base);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .thumb-item {
+      background: var(--bg-surface);
+      border: 2px solid var(--gray-border);
+      border-radius: 10px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .thumb-item:hover, .thumb-item.active-thumb {
+      border-color: var(--ink);
+      background: var(--lime);
+      transform: translateY(-2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .thumb-num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .thumb-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Lightbox Modal */
+    .image-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.94);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+      cursor: zoom-out;
+    }
+
+    .image-lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 90vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border: 3px solid var(--lime);
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.8);
+      background: #faf7f2;
+    }
+
+    .lightbox-caption {
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 600;
+      text-align: center;
+      background: rgba(0,0,0,0.6);
+      padding: 0.5rem 1.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .btn-close-lightbox {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      width: 40px;
+      height: 40px;
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    /* SIMULATOR STYLES */
+    .sim-card {
+      background: #0f1219;
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      color: #f1f5f9;
+      padding: 1.5rem;
+      margin: 0.75rem 0;
+      box-shadow: 6px 6px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .sim-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #2a3142;
+      padding-bottom: 0.75rem;
+    }
+
+    .sim-header h3 {
+      color: var(--lime);
+      font-size: 1.35rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sim-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-sim-act {
+      background: #1e2433;
+      color: #fff;
+      border: 1.5px solid #3b445c;
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      font-family: var(--font-ar);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-sim-act:hover {
+      background: var(--lime);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .sim-stage {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 1rem;
+      background: #161b26;
+      border: 2px solid #2a3142;
+      border-radius: 12px;
+      padding: 1.25rem;
+      min-height: 220px;
+    }
+
+    .sim-zone {
+      flex: 1;
+      border: 2px dashed #3b445c;
+      border-radius: 10px;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      background: rgba(255,255,255,0.02);
+      transition: all 0.3s ease;
+    }
+
+    .sim-zone.active-zone {
+      border-color: var(--lime);
+      background: rgba(199, 243, 107, 0.08);
+    }
+
+    .sim-zone.danger-zone {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .sim-zone-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #94a3b8;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 0.35rem;
+      text-align: center;
+    }
+
+    .sim-node {
+      background: #1e2433;
+      border: 1.5px solid #475569;
+      border-radius: 8px;
+      padding: 0.65rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #e2e8f0;
+      transition: all 0.3s ease;
+    }
+
+    .sim-node.secure {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+    }
+
+    .sim-node.hacked {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      animation: pulseAlert 0.8s infinite alternate;
+    }
+
+    .sim-wall {
+      width: 42px;
+      background: #7f1d1d;
+      border: 2px solid #ef4444;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 2px;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
+      flex-shrink: 0;
+    }
+
+    .sim-wall.active-block {
+      animation: wallFlash 0.5s ease 2;
+    }
+
+    @keyframes wallFlash {
+      0%, 100% { background: #b91c1c; box-shadow: 0 0 12px rgba(239,68,68,0.4); }
+      50% { background: var(--lime); color: var(--ink); border-color: var(--ink); box-shadow: 0 0 25px var(--lime); }
+    }
+
+    @keyframes pulseAlert {
+      from { box-shadow: 0 0 5px #ef4444; }
+      to { box-shadow: 0 0 20px #ef4444; }
+    }
+
+    .sim-log-bar {
+      background: #11151f;
+      border: 1px solid #2a3142;
+      border-radius: 8px;
+      padding: 0.65rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--lime);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* Print Setup */
+    @media print {
+      body {
+        overflow: visible;
+        background: #fff;
+      }
+      header.brand-nav, footer.deck-footer, .btn-reveal, .overview-modal, .top-actions {
+        display: none !important;
+      }
+      main.deck-stage {
+        padding: 0;
+        display: block;
+      }
+      .slide {
+        display: flex !important;
+        position: relative !important;
+        inset: auto !important;
+        page-break-after: always;
+        height: 100vh;
+        width: 100vw;
+        border: 2px solid #000;
+        box-shadow: none;
+        padding: 2.5rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Brand Navigation Header -->
+  <header class="brand-nav">
+    <div class="brand-id">
+      <img src="assets/ahmed_avatar_new.png" alt="م/ أحمد عبدالمجيد" class="brand-avatar" onerror="this.src='../assets/ahmed_avatar_new.png'">
+      <div class="brand-text">
+        <h1>م/ أحمد عبدالمجيد</h1>
+        <span>Less Noise. More Thinking.</span>
+      </div>
+    </div>
+
+    <!-- Language Switcher: عربي / لغات (English) -->
+    <div class="lang-switcher">
+      <button class="btn-lang active" id="btnLangAr">عربي (عام)</button>
+      <button class="btn-lang" id="btnLangEn">اللغات (Languages)</button>
+    </div>
+
+    <!-- The 5-Step Thinking Path Motif from Guidelines -->
+    <div class="thinking-path-nav">
+      <span class="step active" id="path-question">QUESTION</span>
+      <span class="sep">→</span>
+      <span class="step" id="path-think">THINK</span>
+      <span class="sep">→</span>
+      <span class="step" id="path-explore">EXPLORE</span>
+      <span class="sep">→</span>
+      <span class="step" id="path-solve">SOLVE</span>
+      <span class="sep">→</span>
+      <span class="step" id="path-build">BUILD</span>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn-quiet" id="btnIndex">📑 الفهرس (O)</button>
+      <button class="btn-quiet" id="btnFull">⛶ الشاشة (F)</button>
+      <button class="btn-quiet" id="btnPrint">🖨️ طباعة PDF</button>
+    </div>
+  </header>
+
+  <!-- Main Stage: All 24 Slides -->
+  <main class="deck-stage">
+
+    <!-- ================= SLIDE 1: Cover / Header ================= -->
+    <div class="slide active" id="s1">
+      <div class="slide-badge">
+        <span class="lang-ar-only">الوحدة الثانية • الدرس 2-2</span>
+        <span class="lang-en-only">Unit 2 • Lesson 2-2</span>
+      </div>
+      <h1 class="slide-title" style="font-size: 2.9rem; margin-top: 0.35rem;">
+        <span class="lang-ar-only">تصميم <span class="lime-highlight">أمان الشبكات</span></span>
+        <span class="lang-en-only">Network <span class="lime-highlight">Security Design</span></span>
+        <span class="term-en-tag lang-ar-inline">Network Security Design</span>
+      </h1>
+      <p class="slide-desc" style="font-size: 1.4rem;">
+        <span class="lang-ar-only">
+          كيف تصمم شبكة مؤسسة قوية بحيث، حتى لو تم اختراق أحد الدفاعات، يظل النظام بالكامل محميًا؟
+        </span>
+        <span class="lang-en-only">
+          How can an organization design its network so that, even if one defense is breached, the system stays protected?
+        </span>
+      </p>
+
+      <div style="background: var(--bg-subtle); border: 2px solid var(--ink); border-radius: 16px; padding: 1.4rem 2rem; display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem;">
+        <div>
+          <div style="font-size: 1rem; color: var(--ink-muted); font-weight: 600;">
+            <span class="lang-ar-only">تقديم وتدريس:</span>
+            <span class="lang-en-only">Instructor:</span>
+          </div>
+          <div style="font-size: 1.65rem; font-weight: 700; color: var(--ink);">
+            <span class="lang-ar-only">م/ أحمد عبدالمجيد</span>
+            <span class="lang-en-only">Eng. Ahmed Abdelmaged</span>
+          </div>
+          <div style="font-size: 1.05rem; color: var(--ink-muted); margin-top: 0.2rem;">
+            <span class="lang-ar-only">مهندس برمجيات وتقنية معلومات • منهج بناء عقلية التفكير والتحليل</span>
+            <span class="lang-en-only">Computer Science & ICT Mentor • Less Noise. More Thinking.</span>
+          </div>
+        </div>
+        <div style="text-align: left; font-family: var(--font-mono);">
+          <div style="font-size: 0.9rem; color: var(--ink-muted);">CLASS DURATION</div>
+          <div style="font-size: 1.6rem; font-weight: 700; color: var(--ink);">90 MINS</div>
+          <div style="font-size: 1.05rem; color: var(--ink); font-weight: 700; margin-top: 0.2rem;">01552136249</div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 1.15rem;">
+        <div class="card-box" style="padding: 1.1rem;">
+          <div class="card-header-tag">PILLAR 1</div>
+          <h4 style="font-size: 1.2rem;">
+            <span class="lang-ar-only">جدار الحماية والـ VPN</span>
+            <span class="lang-en-only">Firewall & VPN</span>
+          </h4>
+          <p style="font-size: 1.05rem;">
+            <span class="lang-ar-only">مراقبة مداخل ومخارج الشبكة بقواعد مسبقة وتشفير أنفاق الاتصال عن بُعد.</span>
+            <span class="lang-en-only">Controlling entry/exit traffic with preset rules and securing remote communication tunnels.</span>
+          </p>
+        </div>
+        <div class="card-box" style="padding: 1.1rem;">
+          <div class="card-header-tag">PILLAR 2</div>
+          <h4 style="font-size: 1.2rem;">
+            <span class="lang-ar-only">المنطقة المعزولة (DMZ)</span>
+            <span class="lang-en-only">DMZ (Demilitarized Zone)</span>
+          </h4>
+          <p style="font-size: 1.05rem;">
+            <span class="lang-ar-only">فصل الخوادم العامة (الويب والبريد) تمامًا لحماية خوادم قواعد البيانات الداخلية.</span>
+            <span class="lang-en-only">Isolating public-facing servers so internal confidential databases stay protected if attacked.</span>
+          </p>
+        </div>
+        <div class="card-box" style="padding: 1.1rem;">
+          <div class="card-header-tag">PILLAR 3</div>
+          <h4 style="font-size: 1.2rem;">
+            <span class="lang-ar-only">الدفاع في العمق وانعدام الثقة</span>
+            <span class="lang-en-only">Defense in Depth & Zero Trust</span>
+          </h4>
+          <p style="font-size: 1.05rem;">
+            <span class="lang-ar-only">تكديس الإجراءات في 4 طبقات والتحقق الصارم من كل طلب وصول دون ثقة عمياء.</span>
+            <span class="lang-en-only">Layering 4 protective measures and verifying every single access request continuously.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 2: Drama Hook ================= -->
+    <div class="slide" id="s2">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🎬 الدقائق الـ 10 الأولى: خطف الانتباه وربط الواقع</span>
+        <span class="lang-en-only">🎬 Opening 10 Minutes: Real-World Hook</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">يوم الإطلاق الكبير: <span class="lime-highlight">شركة «تكنو-كيميت» تحت الهجوم!</span></span>
+        <span class="lang-en-only">Launch Day Crisis: <span class="lime-highlight">"Techno-Kemet" Under Cyber Siege!</span></span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">غرفة العمليات</span>
+          <span class="lang-en-only">Operations Center</span>
+        </div>
+        <div class="story-text">
+          <div class="lang-ar-only">
+            اليوم هو إطلاق أكبر منصة لخدمات المواطنين والشركات.. في مقر الشركة بالمعادي:<br>
+            • <strong>آلاف الزوار</strong> يدخلون لتصفح الموقع العام <span class="term-en-tag">Public Web Server</span>.<br>
+            • <strong>موظفون يعملون من منازلهم</strong> في أسيوط والإسكندرية عبر الإنترنت <span class="term-en-tag">Remote Work</span>.<br>
+            • <strong>فرع الإسكندرية</strong> يرسل تقارير مالية وسجلات سرية للمقر الرئيسي <span class="term-en-tag">Branch Connection</span>.<br>
+            وفجأة.. رصدت الشاشات <strong>«الهاكر»</strong> يشن آلاف الهجمات لاختراق قاعدة البيانات السرية <span class="term-en-tag">Confidential Database</span>!
+          </div>
+          <div class="lang-en-only">
+            An organization's network holds confidential data — customer records, financial files, and private messages. Attackers constantly look for a way in.<br>
+            Today, company "Techno-Kemet" is launching its national service portal: thousands of external users browse the public website, remote engineers connect from home, and branch offices sync financial databases.<br>
+            Suddenly, an attacker targets the infrastructure trying to seize confidential records!
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-media-wrap">
+        <div class="slide-media-box" onclick="openLightbox(this, 'شركة تكنو-كيميت: عملاء يتصفحون من الخارج، موظفون من المنازل، والهاكر يترصد أطراف الشبكة')">
+          <span class="media-badge-tag">
+            <span class="lang-ar-only">📸 مشهد القصة</span>
+            <span class="lang-en-only">📸 Story Scene</span>
+          </span>
+          <img src="assets/media/lesson02_story_startup.jpg" alt="مشهد شبكة الشركة والعمل عن بعد والهاكر" onerror="this.src='../assets/media/lesson02_story_startup.jpg'">
+        </div>
+        <div class="media-caption-bar">
+          <div class="media-caption-text">
+            <span>📍</span>
+            <span class="lang-ar-only">الشبكة الحديثة لم تعد غرفة مغلقة: فروع متباعدة، موظفون عن بُعد، وسيرفرات مكشوفة للجمهور.</span>
+            <span class="lang-en-only">Modern network reality: Remote staff, branch offices, public servers, and active threat actors.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="think-first-box">
+        <div class="think-prompt">
+          <div class="pulse-dot"></div>
+          <span class="lang-ar-only">فكر كمهندس: «قفل واحد على الباب الأمامي لا يكفي: إذا فُتح القفل، يُكشف كل شيء بالداخل!» كيف نبني حماية لا تسقط؟</span>
+          <span class="lang-en-only">Think as an Engineer: "A single lock on the front door is not enough: if it is picked, everything inside is exposed." How can we design a bulletproof network?</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 3: The Main Question & Map ================= -->
+    <div class="slide" id="s3">
+      <div class="slide-badge">
+        <span class="lang-ar-only">⭐ خريطة الدرس والسؤال الرئيسي</span>
+        <span class="lang-en-only">⭐ Lesson Roadmap & Guiding Question</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">السؤال المحوري: <span class="lime-highlight">كيف نصمم شبكة لا تسقط؟</span></span>
+        <span class="lang-en-only">Guiding Question: <span class="lime-highlight">Network Security Design</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">السؤال الاسترشادي من كتاب الوزارة (ص 39):</span>
+        <span class="lang-en-only">Official Guiding Question (Textbook p. 39):</span>
+      </p>
+
+      <div style="background: var(--bg-surface); border: 2.5px solid var(--ink); border-radius: 16px; padding: 1.4rem 2rem; box-shadow: 4px 4px 0 var(--ink); margin-bottom: 1.15rem;">
+        <div style="font-size: 1.45rem; font-weight: 700; color: var(--ink); line-height: 1.6;">
+          <span class="lang-ar-only">❓ كيف يمكن لمؤسسة أن تصمم شبكتها بحيث، حتى لو تم اختراق أحد الدفاعات، يظل النظام محميًا؟</span>
+          <span class="lang-en-only">? Guiding question: How can an organization design its network so that, even if one defense is breached, the system stays protected?</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">KEY FACT (الحقيقة الأساسية من كتاب المدرسة)</div>
+          <h3>
+            <span class="lang-ar-only">التكديس وليس الحاجز الواحد</span>
+            <span class="lang-en-only">Layering Measures, Not a Single Barrier</span>
+          </h3>
+          <p>
+            <span class="lang-ar-only">
+              يأتي أمان الشبكات القوي من <strong>تكديس الإجراءات</strong> (جدار الحماية، والـ VPN، والمنطقة المعزولة DMZ، وحماية الأجهزة الطرفية) — ومن <strong>التحقق من كل عملية وصول</strong> (نهج انعدام الثقة)، وليس من حاجز واحد.
+            </span>
+            <span class="lang-en-only">
+              Strong network security comes from layering measures — firewall, VPN, DMZ, endpoint protection — and from verifying every access (zero trust), not from a single barrier.
+            </span>
+          </p>
+        </div>
+
+        <div class="card-box">
+          <div class="card-header-tag">KEY CONCEPTS (المفاهيم الستة الأساسية)</div>
+          <ul style="padding-right: 1.25rem; font-size: 1.15rem; line-height: 1.75; color: var(--ink);">
+            <li><span class="lang-ar-inline">جدار الحماية</span> <span class="term-en-tag">firewall</span></li>
+            <li><span class="lang-ar-inline">الشبكة الافتراضية الخاصة</span> <span class="term-en-tag">VPN</span></li>
+            <li><span class="lang-ar-inline">المنطقة المعزولة</span> <span class="term-en-tag">DMZ</span></li>
+            <li><span class="lang-ar-inline">الدفاع في العمق</span> <span class="term-en-tag">defense in depth</span></li>
+            <li><span class="lang-ar-inline">نهج انعدام الثقة</span> <span class="term-en-tag">zero trust</span></li>
+            <li><span class="lang-ar-inline">المحيط الأمني</span> <span class="term-en-tag">perimeter</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 4: Station 1 - Firewall ================= -->
+    <div class="slide" id="s4">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🛡️ المحطة الأولى: خط الدفاع الأول</span>
+        <span class="lang-en-only">🛡️ Station 1: The Role of Firewalls</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">دور جدران الحماية: <span class="lime-highlight">حارس البوابة الذكي</span></span>
+        <span class="lang-en-only">1. The Role of Firewalls: <span class="lime-highlight">Traffic Gatekeeper</span></span>
+        <span class="term-en-tag lang-ar-inline">Firewall</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">المواجهة الأولى</span>
+          <span class="lang-en-only">First Line of Defense</span>
+        </div>
+        <div class="story-text">
+          <div class="lang-ar-only">
+            الهاكر حاول إرسال آلاف الطلبات المشبوهة للبحث عن ثغرة يدخل منها لمقر الشركة.. لكنه اصطدم بأول حارس واقف على الباب:<br>
+            <strong>«جدار الحماية (Firewall)»</strong>، يمسك دفتر قواعد صارم، يفحص كل حزمة بيانات (Packet) داخلة أو خارجة بناءً على قواعد محددة مسبقًا!
+          </div>
+          <div class="lang-en-only">
+            The attacker begins by scanning the organization's perimeter with malicious probes. The perimeter firewall intercepts every incoming and outgoing packet, inspecting traffic against preset security policies before granting entry.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">TEXTBOOK DEFINITION (كتاب المدرسة ص 39)</div>
+          <h3>
+            <span class="lang-ar-only">ما هو جدار الحماية (Firewall)؟</span>
+            <span class="lang-en-only">What is a Firewall?</span>
+          </h3>
+          <p>
+            <span class="lang-ar-only">
+              <strong>نظام مثبت عند نقطة دخول أو خروج الشبكة</strong>، يسمح بالاتصال أو يمنعه استنادًا إلى <strong>قواعد محددة مسبقًا</strong>.
+            </span>
+            <span class="lang-en-only">
+              A system installed at the entry/exit point of a network that allows or denies communication based on rules set in advance.
+            </span>
+          </p>
+          <div style="font-family: var(--font-mono); font-size: 0.95rem; color: var(--ink); margin-top: 0.6rem; background: var(--bg-surface); padding: 0.5rem 0.8rem; border-radius: 8px; border: 1.5px solid var(--ink);">
+            <span class="lang-ar-only">🔑 <strong>المصطلح بكتاب الوزارة:</strong> firewall — allows or denies communication at a network's entry/exit point based on preset rules.</span>
+            <span class="lang-en-only">🔑 <strong>KEY TERMS:</strong> firewall — allows or denies communication at a network's entry/exit point based on preset rules.</span>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-header-tag">TEXTBOOK EXAMPLE (مثال الوزارة الرسمي)</div>
+          <h3>
+            <span class="lang-ar-only">قاعدة الفلترة الواقعية</span>
+            <span class="lang-en-only">Preset Rule Example</span>
+          </h3>
+          <p>
+            <span class="lang-ar-only">
+              <strong>السماح (Allow):</strong> السماح بالوصول إلى <strong>خادم الويب</strong>.<br>
+              <strong>المنع (Deny):</strong> منع الوصول الخارجي المباشر إلى <strong>خادم قاعدة البيانات</strong>.
+            </span>
+            <span class="lang-en-only">
+              <strong>e.g.,</strong> Allow access to the web server, but deny direct external access to the database server.
+            </span>
+          </p>
+          <div style="background: rgba(217, 56, 58, 0.1); border: 1.5px solid var(--danger); border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 1.1rem; color: var(--danger); font-weight: 600; margin-top: 0.5rem;">
+            <span class="lang-ar-only">⛔ لا يمكن للمهاجم من الإنترنت التحدث مباشرة مع خادم قاعدة البيانات أبدًا!</span>
+            <span class="lang-en-only">⛔ External attackers cannot directly communicate with the database server from the outside!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 5: Interactive Firewall Inspector ================= -->
+    <div class="slide" id="s5">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🔍 تطبيق عملي مبسط في الفصل</span>
+        <span class="lang-en-only">🔍 Classroom Practical: Firewall Decisions</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">محاكاة قرارات جدار الحماية: <span class="lime-highlight">مسموح أم ممنوع؟</span></span>
+        <span class="lang-en-only">Firewall Rule Enforcement: <span class="lime-highlight">Allow or Deny?</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">طبق قاعدة كتاب الوزارة: <strong>«السماح بالوصول لخادم الويب، ومنع الوصول المباشر لقاعدة البيانات»</strong>:</span>
+        <span class="lang-en-only">Enforce the official rule: <strong>"Allow access to the web server, but deny direct external access to the database server."</strong></span>
+      </p>
+
+      <div style="background: var(--lime); border: 2px solid var(--ink); border-radius: 12px; padding: 0.85rem 1.4rem; font-size: 1.2rem; color: var(--ink); font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+        <span style="font-size: 1.4rem;">💡</span>
+        <span>
+          <span class="lang-ar-only"><strong>تشبيه هندسي:</strong> خادم الويب هو (شباك الاستقبال العام) للزوار.. بينما خادم قاعدة البيانات هو (الخزنة السرية) المغلقة بالداخل!</span>
+          <span class="lang-en-only"><strong>Engineering Analogy:</strong> The Web Server is the public reception desk.. while the Database is the locked vault!</span>
+        </span>
+      </div>
+
+      <div class="grid-3">
+        <!-- Case 1 -->
+        <div class="card-box" style="border-top: 6px solid #10b981;">
+          <div class="card-header-tag" style="background:#dcfce7; color:#166534;">CASE 1</div>
+          <h4 style="font-size: 1.25rem;">
+            <span class="lang-ar-only">تصفح موقع الشركة</span>
+            <span class="lang-en-only">Browsing Website</span>
+          </h4>
+          <p style="font-size: 1.1rem;">
+            <span class="lang-ar-only">مواطن عادي يريد تصفح صفحة الخدمات عبر الإنترنت (Port 443).</span>
+            <span class="lang-en-only">Regular user accessing the public company web portal via HTTPS.</span>
+          </p>
+          <button class="btn-reveal" onclick="toggleAnswer('fw-c1')">
+            <span class="lang-ar-only">قرار الحماية 👁️</span>
+            <span class="lang-en-only">Firewall Decision 👁️</span>
+          </button>
+          <div class="reveal-answer" id="fw-c1" style="background:#ecfdf5; border-color:#10b981; color:#065f46; font-size: 1.15rem;">
+            <span class="lang-ar-only">✅ <strong>سماح (Allow):</strong> حركة مرور شرعية متوافقة مع القاعدة المحددة مسبقًا.</span>
+            <span class="lang-en-only">✅ <strong>ALLOW (○):</strong> Legitimate traffic complying with preset policy for the public web server.</span>
+          </div>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="card-box" style="border-top: 6px solid var(--danger);">
+          <div class="card-header-tag" style="background:#fee2e2; color:#991b1b;">CASE 2</div>
+          <h4 style="font-size: 1.25rem;">
+            <span class="lang-ar-only">هجوم مباشر على القاعدة</span>
+            <span class="lang-en-only">Direct DB Attack</span>
+          </h4>
+          <p style="font-size: 1.1rem;">
+            <span class="lang-ar-only">مهاجم يحاول الاتصال مباشرة من الإنترنت بمنفذ قاعدة البيانات (Port 3306).</span>
+            <span class="lang-en-only">Attacker attempts a direct external connection to internal Database Server.</span>
+          </p>
+          <button class="btn-reveal" onclick="toggleAnswer('fw-c2')">
+            <span class="lang-ar-only">قرار الحماية 👁️</span>
+            <span class="lang-en-only">Firewall Decision 👁️</span>
+          </button>
+          <div class="reveal-answer" id="fw-c2" style="background:#fef2f2; border-color:#ef4444; color:#991b1b; font-size: 1.15rem;">
+            <span class="lang-ar-only">⛔ <strong>حظر ومنع فوري (Deny / Block):</strong> القاعدة تمنع صراحة أي اتصال خارجي مباشر بقاعدة البيانات!</span>
+            <span class="lang-en-only">⛔ <strong>DENY / BLOCK (×):</strong> The rule explicitly forbids direct external connections to the database!</span>
+          </div>
+        </div>
+
+        <!-- Case 3 -->
+        <div class="card-box" style="border-top: 6px solid #f59e0b;">
+          <div class="card-header-tag" style="background:#fef3c7; color:#92400e;">CASE 3</div>
+          <h4 style="font-size: 1.25rem;">
+            <span class="lang-ar-only">تسريب بيانات للخارج</span>
+            <span class="lang-en-only">Outbound Data Leak</span>
+          </h4>
+          <p style="font-size: 1.1rem;">
+            <span class="lang-ar-only">برنامج خبيث يحاول تهريب ملف حسابات سرية من داخل المؤسسة إلى الخارج!</span>
+            <span class="lang-en-only">Malware on internal device attempts unauthorized exfiltration to external server.</span>
+          </p>
+          <button class="btn-reveal" onclick="toggleAnswer('fw-c3')">
+            <span class="lang-ar-only">قرار الحماية 👁️</span>
+            <span class="lang-en-only">Firewall Decision 👁️</span>
+          </button>
+          <div class="reveal-answer" id="fw-c3" style="background:#fffbeb; border-color:#f59e0b; color:#92400e; font-size: 1.15rem;">
+            <span class="lang-ar-only">🛑 <strong>منع وحظر (Deny):</strong> جدار الحماية يراقب المداخل <strong>والمخارج</strong> معًا لمنع التسريب.</span>
+            <span class="lang-en-only">🛑 <strong>DENY / BLOCK (×):</strong> Firewalls inspect both entry and exit points, blocking unauthorized outbound data leaks.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 6: Station 2 - VPN ================= -->
+    <div class="slide" id="s6">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🚇 المحطة الثانية: النفق المشفر</span>
+        <span class="lang-en-only">🚇 Station 2: Encrypted Tunnels</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">الشبكة الافتراضية الخاصة: <span class="lime-highlight">نفق الأمان عبر الإنترنت</span></span>
+        <span class="lang-en-only">2. VPN (Virtual Private Network): <span class="lime-highlight">Encrypted Tunnel</span></span>
+        <span class="term-en-tag lang-ar-inline">VPN</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">حماية الاتصال البعيد</span>
+          <span class="lang-en-only">Remote Communications</span>
+        </div>
+        <div class="story-text">
+          <div class="lang-ar-only">
+            المهندسة شغالة من بيتها في أسيوط، ومدير الفرع في الإسكندرية يرسل تقارير المقر في المعادي عبر الإنترنت العام..<br>
+            الهاكر حاول التنصت على البيانات وسرقتها.. فكيف نضمن ألا يقرأ حرفًا واحدًا؟<br>
+            الحل هو إنشاء <strong>«نفق VPN مشفر (Encrypted Tunnel)»</strong> يحمي المحتوى من التنصت!
+          </div>
+          <div class="lang-en-only">
+            Employees connect remotely from home, and branch offices communicate over the public Internet. Using a VPN establishes an encrypted tunnel over the hostile public network, preventing eavesdropping.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">TEXTBOOK DEFINITION (ص 39)</div>
+          <h3>
+            <span class="lang-ar-only">ما هي الـ VPN؟</span>
+            <span class="lang-en-only">What is a VPN?</span>
+          </h3>
+          <p>
+            <span class="lang-ar-only">
+              <strong>تقنية تنشئ خطًا خاصًا افتراضيًا مشفرًا (نفقًا) عبر الإنترنت</strong>، مما يتيح الاتصال الآمن بالشبكة من موقع بعيد.
+            </span>
+            <span class="lang-en-only">
+              A technology that creates an encrypted virtual private line (tunnel) over the Internet, allowing safe connection to a network from a remote location.
+            </span>
+          </p>
+          <div style="background: var(--bg-surface); border: 1.5px solid var(--ink); border-radius: 8px; padding: 0.65rem 0.9rem; margin-top: 0.65rem;">
+            <span class="lang-ar-only">📶 <strong>حماية الواي فاي العام (Public Wi-Fi):</strong> نظرًا لأن محتوى الاتصال يُشفر عند استخدام VPN، تقل مخاطر التنصت حتى عند استخدام شبكة Wi-Fi عامة ومفتوحة!</span>
+            <span class="lang-en-only">📶 <strong>Public Wi-Fi Protection:</strong> Because communication content is encrypted when using a VPN, the risk of eavesdropping is reduced even when using public Wi-Fi.</span>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-header-tag">MAIN USES (الاستخدامان الرئيسيان من كتاب الوزارة)</div>
+          <h3>
+            <span class="lang-ar-only">استخدامات الـ VPN</span>
+            <span class="lang-en-only">Main Uses of VPN</span>
+          </h3>
+          <div style="display:flex; flex-direction:column; gap:0.75rem; margin-top:0.5rem;">
+            <div style="background:var(--bg-subtle); padding:0.75rem; border-radius:8px; border:1px solid var(--gray-border);">
+              <h4 style="font-size:1.15rem; color:var(--ink);">
+                <span class="lang-ar-only">① العمل عن بُعد (Remote Work)</span>
+                <span class="lang-en-only">① Remote work</span>
+              </h4>
+              <p style="font-size:1.05rem;">
+                <span class="lang-ar-only">الاتصال بأمان بشبكة المؤسسة من المنزل أو أثناء التنقل.</span>
+                <span class="lang-en-only">connecting safely to an organization's network from home or while away.</span>
+              </p>
+            </div>
+            <div style="background:var(--bg-subtle); padding:0.75rem; border-radius:8px; border:1px solid var(--gray-border);">
+              <h4 style="font-size:1.15rem; color:var(--ink);">
+                <span class="lang-ar-only">② ربط الفروع (Connecting Branches)</span>
+                <span class="lang-en-only">② Connecting branches</span>
+              </h4>
+              <p style="font-size:1.05rem;">
+                <span class="lang-ar-only">ربط مكاتب المؤسسة في مواقع مختلفة بأمان.</span>
+                <span class="lang-en-only">connecting offices in different locations safely.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 7: The Shock Scenario ================= -->
+    <div class="slide" id="s7">
+      <div class="slide-badge">
+        <span class="lang-ar-only">💥 سيناريو الصدمة في الشركة</span>
+        <span class="lang-en-only">💥 Drama Beat: Compromise & Containment</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">كارثة الثغرة الصفرية: <span class="lime-highlight">موقع الويب تم اختراقه!</span></span>
+        <span class="lang-en-only">Zero-Day Crisis: <span class="lime-highlight">Public Web Server Breached!</span></span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">أزمة غير متوقعة</span>
+          <span class="lang-en-only">Unexpected Crisis</span>
+        </div>
+        <div class="story-text">
+          <div class="lang-ar-only">
+            بعد ساعات من الإطلاق.. اكتشف الهاكر ثغرة غير معروفة في كود موقع الويب العام، ونجح في السيطرة على <strong>خادم الويب (Web Server)</strong>!<br>
+            مدير الشركة يصرخ في فزع: <strong>«كده الهاكر وصل لقاعدة بيانات العملاء وسرق أرقام الحسابات السرية؟!»</strong><br>
+            مهندس الشبكات ابتسم بثقة وقال: <strong>«مستحيل! خادم الويب موضوع في منطقة معزولة (DMZ).. هو محبوس في غرفة عزل!»</strong>
+          </div>
+          <div class="lang-en-only">
+            An attacker exploits a zero-day vulnerability in web application code and compromises the public web server.<br>
+            Executive panic: "Did the attacker access confidential customer records in our database?!"<br>
+            The network architect responds calmly: "Never! The web server is isolated in a DMZ—the internal network is protected!"
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box" style="border-color: var(--danger);">
+          <div class="card-header-tag" style="background:#fee2e2; color:#991b1b;">التصميم الكارثي الخاطئ</div>
+          <h3>
+            <span class="lang-ar-only">وضع خادم الويب داخل الشبكة الداخلية</span>
+            <span class="lang-en-only">Flawed Design: Public Server Inside LAN</span>
+          </h3>
+          <p>
+            <span class="lang-ar-only">لو وُضع خادم الويب في نفس الشبكة مع خادم قاعدة البيانات، فإن اختراقه يعني <strong>سقوط كل أسرار المؤسسة فورًا</strong>.</span>
+            <span class="lang-en-only">If a public web server sits inside the internal network, compromising it grants immediate access to confidential data.</span>
+          </p>
+        </div>
+
+        <div class="card-box highlight" style="border-color: var(--lime-dark);">
+          <div class="card-header-tag">التصميم المعماري المعتمد</div>
+          <h3>
+            <span class="lang-ar-only">المنطقة المعزولة <span class="term-en-tag">DMZ</span></span>
+            <span class="lang-en-only">Engineered Design: The DMZ</span>
+          </h3>
+          <p>
+            <span class="lang-ar-only">وضع الخوادم العامة في <strong>منطقة محايدة ومعزولة تمامًا</strong> عن الشبكة الداخلية، لمنع الضرر عن باقي النظام.</span>
+            <span class="lang-en-only">Placing public servers in a separate zone prevents attacks against public servers from damaging the internal network.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="think-first-box">
+        <div class="think-prompt">
+          <div class="pulse-dot"></div>
+          <span class="lang-ar-only">أصل المصطلح: Demilitarized Zone (المنطقة منزوعة السلاح)</span>
+          <span class="lang-en-only">Origin: Demilitarized Zone (DMZ) — Neutral buffer preventing direct conflict!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 8: Station 3 - DMZ ================= -->
+    <div class="slide" id="s8">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🏰 المحطة الثالثة: المنطقة العازلة</span>
+        <span class="lang-en-only">🏰 Station 3: Demilitarized Zone</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">المنطقة المعزولة: <span class="lime-highlight">جدار الحماية المزدوج</span></span>
+        <span class="lang-en-only">3. DMZ (Demilitarized Zone): <span class="lime-highlight">Dual Firewall Buffer</span></span>
+        <span class="term-en-tag lang-ar-inline">DMZ</span>
+      </h2>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">TEXTBOOK DEFINITION (ص 39)</div>
+          <h3>
+            <span class="lang-ar-only">ما هي المنطقة المعزولة (DMZ)؟</span>
+            <span class="lang-en-only">What is a DMZ?</span>
+          </h3>
+          <p>
+            <span class="lang-ar-only">
+              <strong>منطقة تُوضع فيها الخوادم المعرّضة للشبكة الخارجية</strong> (خوادم الويب، خوادم البريد الإلكتروني، إلخ) <strong>بشكل منفصل عن الشبكة الداخلية</strong>.
+            </span>
+            <span class="lang-en-only">
+              An area where servers exposed to the external network (web servers, mail servers, etc.) are placed separately from the internal network.
+            </span>
+          </p>
+          <div style="background: var(--bg-surface); border: 1.5px solid var(--ink); border-radius: 8px; padding: 0.65rem 0.9rem; margin-top: 0.65rem;">
+            <span class="lang-ar-only">🛡️ <strong>فائدة توفير الـ DMZ:</strong> من خلال توفير منطقة معزولة (DMZ)، حتى لو تعرض خادم مواجه للجمهور للهجوم، <strong>يمكن منع الضرر عن الشبكة الداخلية</strong>.</span>
+            <span class="lang-en-only">🛡️ <strong>Core Benefit:</strong> By providing a DMZ, even if a public-facing server is attacked, damage to the internal network can be prevented.</span>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:0.95rem; margin-top:0.5rem; background:var(--ink); color:var(--lime); padding:0.4rem 0.8rem; border-radius:6px;">
+            <span class="lang-ar-only">KEY TERMS: DMZ — منطقة للخوادم المواجهة للجمهور، مفصولة عن الشبكة الداخلية.</span>
+            <span class="lang-en-only">KEY TERMS: DMZ — a zone for public-facing servers, separated from the internal network.</span>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-header-tag">SERVER PLACEMENT (أين نضع كل خادم؟)</div>
+          <h3>
+            <span class="lang-ar-only">التوزيع الهندسي للخوادم</span>
+            <span class="lang-en-only">Architectural Server Placement</span>
+          </h3>
+          <table class="class-table" style="font-size: 1.1rem; margin: 0.4rem 0;">
+            <thead>
+              <tr>
+                <th><span class="lang-ar-only">نوع الخادم</span><span class="lang-en-only">Server Type</span></th>
+                <th><span class="lang-ar-only">مكان التثبيت</span><span class="lang-en-only">Location</span></th>
+                <th><span class="lang-ar-only">السبب والوظيفة</span><span class="lang-en-only">Rationale</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Web Server</strong></td>
+                <td><span class="term-en-tag">DMZ</span></td>
+                <td><span class="lang-ar-only">يستقبل زوار الإنترنت مباشرة</span><span class="lang-en-only">Exposed to public users</span></td>
+              </tr>
+              <tr>
+                <td><strong>Mail Server</strong></td>
+                <td><span class="term-en-tag">DMZ</span></td>
+                <td><span class="lang-ar-only">يستقبل البريد من شبكات خارجية</span><span class="lang-en-only">Receives external emails</span></td>
+              </tr>
+              <tr>
+                <td><strong>Database Server</strong></td>
+                <td><strong>Internal Network</strong></td>
+                <td><span class="lang-ar-only">يحفظ البيانات السرية للشركة</span><span class="lang-en-only">Holds confidential records</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 9: Textbook Figure 2.2.1 ================= -->
+    <div class="slide" id="s9">
+      <div class="slide-badge">
+        <span class="lang-ar-only">📐 المخطط المعتمد من كتاب الوزارة</span>
+        <span class="lang-en-only">📐 Textbook Figure 2.2.1: DMZ Configuration</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تكوين شبكة المنطقة المعزولة: <span class="lime-highlight">الشكل 2.2.1</span></span>
+        <span class="lang-en-only">DMZ Network Configuration: <span class="lime-highlight">Figure 2.2.1</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">مخطط معماري يوضح فصل الخوادم العامة بين جدارين حماية:</span>
+        <span class="lang-en-only">Official architecture diagram showing public servers separated by dual firewalls:</span>
+      </p>
+
+      <div class="slide-media-wrap">
+        <div class="slide-media-box" onclick="openLightbox(this, 'الشكل 2.2.1 من كتاب الوزارة: تكوين شبكة المنطقة المعزولة DMZ Network Configuration')">
+          <span class="media-badge-tag">
+            <span class="lang-ar-only">📊 المخطط الهندسي</span>
+            <span class="lang-en-only">📊 Architecture Diagram</span>
+          </span>
+          <img src="assets/media/lesson02_dmz_firewall.jpg" alt="مخطط تكوين شبكة المنطقة المعزولة DMZ" onerror="this.src='../assets/media/lesson02_dmz_firewall.jpg'">
+        </div>
+        <div class="media-caption-bar">
+          <div class="media-caption-text">
+            <span>💡</span>
+            <span class="lang-ar-only">التعليق الرسمي بكتاب الوزارة: <strong>«إذا تمت مهاجمة خادم عام، فإن الشبكة الداخلية لا تزال محمية.»</strong></span>
+            <span class="lang-en-only">Official Textbook Caption: <strong>"If a public server is attacked, the internal network is still protected."</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 0.5rem;">
+        <div class="card-box" style="padding: 0.9rem;">
+          <h4 style="font-size: 1.15rem; color: #1A64DB;">
+            <span class="lang-ar-only">1. الشبكة الخارجية</span>
+            <span class="lang-en-only">External Network (Internet)</span>
+          </h4>
+          <p style="font-size: 1.05rem;">
+            <span class="lang-ar-only">الإنترنت، والمستخدمون العاديون، والمهاجم (Attacker).</span>
+            <span class="lang-en-only">Internet cloud, regular users, and potential attackers.</span>
+          </p>
+        </div>
+        <div class="card-box" style="padding: 0.9rem; border: 2px solid var(--ink);">
+          <h4 style="font-size: 1.15rem; color: var(--ink);">
+            <span class="lang-ar-only">2. المنطقة المعزولة (DMZ)</span>
+            <span class="lang-en-only">DMZ (Demilitarized Zone)</span>
+          </h4>
+          <p style="font-size: 1.05rem;">
+            <span class="lang-ar-only">خادم الويب وخادم البريد (خوادم معرّضة للإنترنت مفصولة).</span>
+            <span class="lang-en-only">Web Server & Mail Server: Exposed to Internet, separated.</span>
+          </p>
+        </div>
+        <div class="card-box" style="padding: 0.9rem; background: var(--bg-subtle);">
+          <h4 style="font-size: 1.15rem; color: #065f46;">
+            <span class="lang-ar-only">3. الشبكة الداخلية</span>
+            <span class="lang-en-only">Internal Network (Organization)</span>
+          </h4>
+          <p style="font-size: 1.05rem;">
+            <span class="lang-ar-only">خادم قاعدة البيانات وأجهزة الكمبيوتر (بيانات سرية).</span>
+            <span class="lang-en-only">DB Server & PCs holding confidential organization data.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 10: Interactive DMZ Simulator ================= -->
+    <div class="slide" id="s10">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🕹️ محاكاة حية على السبورة الذكية</span>
+        <span class="lang-en-only">🕹️ Live Smartboard DMZ Simulator</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">محاكي الـ DMZ التفاعلي: <span class="lime-highlight">اختبر سيناريوهات الهجوم</span></span>
+        <span class="lang-en-only">Interactive DMZ Simulator: <span class="lime-highlight">Test Attack Scenarios</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">اضغط على الأزرار لاختبار كيف يتصرف تصميم الشبكة في حالات الهجوم المختلفة:</span>
+        <span class="lang-en-only">Click buttons below to test network behavior under real cyber attack scenarios:</span>
+      </p>
+
+      <div class="sim-card">
+        <div class="sim-header">
+          <h3>⚡ DMZ Traffic Flow Simulator</h3>
+          <div class="sim-actions">
+            <button class="btn-sim-act" onclick="runSimTraffic('normal')">
+              <span class="lang-ar-only">🌐 1. طلب ويب شرعي</span>
+              <span class="lang-en-only">🌐 1. Legitimate Web Request</span>
+            </button>
+            <button class="btn-sim-act" onclick="runSimTraffic('db_attack')" style="border-color:#ef4444; color:#fca5a5;">
+              <span class="lang-ar-only">😈 2. هجوم مباشر على قاعدة البيانات</span>
+              <span class="lang-en-only">😈 2. Direct DB Attack</span>
+            </button>
+            <button class="btn-sim-act" onclick="runSimTraffic('dmz_compromise')" style="border-color:#f59e0b; color:#fcd34d;">
+              <span class="lang-ar-only">⚠️ 3. اختراق خادم الويب بالـ DMZ</span>
+              <span class="lang-en-only">⚠️ 3. Web Server Compromise</span>
+            </button>
+            <button class="btn-sim-act" onclick="resetSim()">
+              <span class="lang-ar-only">🔄 إعادة ضبط</span>
+              <span class="lang-en-only">🔄 Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sim-stage" id="simStage">
+          <!-- Zone 1: Internet -->
+          <div class="sim-zone" id="zone-internet">
+            <div class="sim-zone-title">EXTERNAL NETWORK (INTERNET)</div>
+            <div class="sim-node" id="node-user">👤 User</div>
+            <div class="sim-node" id="node-hacker" style="border-color:#ef4444;">😈 Attacker</div>
+          </div>
+
+          <!-- Perimeter Firewall -->
+          <div class="sim-wall" id="fw1-wall">FIREWALL 1</div>
+
+          <!-- Zone 2: DMZ -->
+          <div class="sim-zone" id="zone-dmz">
+            <div class="sim-zone-title">DMZ (DEMILITARIZED ZONE)</div>
+            <div class="sim-node" id="node-web">🖥️ Web Server (Port 443)</div>
+            <div class="sim-node" id="node-mail">✉️ Mail Server</div>
+          </div>
+
+          <!-- Internal Firewall -->
+          <div class="sim-wall" id="fw2-wall">FIREWALL 2</div>
+
+          <!-- Zone 3: Internal -->
+          <div class="sim-zone" id="zone-internal">
+            <div class="sim-zone-title">INTERNAL NETWORK (ORGANIZATION)</div>
+            <div class="sim-node secure" id="node-db">🗄️ DB Server (Confidential Data)</div>
+            <div class="sim-node secure" id="node-pc">💻 Internal PCs</div>
+          </div>
+        </div>
+
+        <div class="sim-log-bar" id="simLog">
+          <span style="color:#94a3b8;">SYSTEM LOG:</span>
+          <span id="simLogText">Ready.. Select an attack scenario to begin simulation.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 11: Pause & Think (Textbook p. 40) ================= -->
+    <div class="slide" id="s11">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🤔 توقف وفكر (كتاب الوزارة ص 40)</span>
+        <span class="lang-en-only">🤔 Pause & Think (Textbook p. 40)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">لماذا نعزل خادم الويب؟ <span class="lime-highlight">نقاش هندسي في الفصل</span></span>
+        <span class="lang-en-only">Why Isolate Public Servers? <span class="lime-highlight">Architectural Rationale</span></span>
+      </h2>
+
+      <div class="think-first-box" style="padding: 1.85rem;">
+        <div class="think-prompt" style="font-size: 1.5rem;">
+          <div class="pulse-dot"></div>
+          <span class="lang-ar-only">«لماذا يكون وضع خادم ويب عام في المنطقة المعزولة (DMZ) أكثر أمانًا من وضعه داخل الشبكة الداخلية؟»</span>
+          <span class="lang-en-only">"Why is it safer to place a public web server in a DMZ rather than inside the internal network?"</span>
+        </div>
+        <p style="font-size: 1.25rem; color: var(--ink-muted); margin-top: 0.5rem;">
+          <span class="lang-ar-only">خادم الويب يتحدث مع زوار الإنترنت يوميًا.. ما الخطورة إذا كان جاره في نفس الغرفة خادم قواعد البيانات السرية؟</span>
+          <span class="lang-en-only">The web server communicates with the open Internet constantly. What catastrophic risk occurs if it shares a subnet with confidential databases?</span>
+        </p>
+
+        <div style="margin-top: 1rem;">
+          <button class="btn-reveal" onclick="toggleAnswer('pause-think-ans')">
+            <span class="lang-ar-only">طب فكر معايا .. كشف النتيجة 👁️</span>
+            <span class="lang-en-only">Reveal Official Model Answer 👁️</span>
+          </button>
+        </div>
+
+        <div class="reveal-answer" id="pause-think-ans">
+          <h4 style="font-size: 1.3rem; color: var(--ink); margin-bottom: 0.5rem;">
+            <span class="lang-ar-only">الإجابة النموذجية المعتمدة بكتاب الوزارة:</span>
+            <span class="lang-en-only">Official Model Answer:</span>
+          </h4>
+          <p style="font-size: 1.25rem; line-height: 1.7;">
+            <span class="lang-ar-only">
+              لأن خادم الويب بطبيعته <strong>مواجه للجمهور ومعرض لتهديدات واختراقات الإنترنت</strong>. فإذا وُضع داخل الشبكة الداخلية واخترق، سيتمكن المهاجم من <strong>الوصول المباشر إلى باقي موارد الشبكة وقواعد البيانات السرية</strong> دون حواجز.<br>
+              أما بوضعه في <strong>المنطقة المعزولة (DMZ)</strong>، فإنه يُفصل بجدار حماية داخلي، مما <strong>يمنع وصول الضرر إلى الشبكة الداخلية</strong> ويحصر الاختراق داخل الخادم العام فقط.
+            </span>
+            <span class="lang-en-only">
+              Because a public web server is directly exposed to external internet threats. If it were placed inside the internal network and breached, the attacker would gain immediate direct access to confidential database records and internal PCs.<br>
+              In a <strong>DMZ</strong>, it is separated by an internal firewall, so even if the public server is compromised, <strong>damage to the internal network is prevented</strong>.
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 12: Station 4 - Defense in Depth ================= -->
+    <div class="slide" id="s12">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🛡️ المحطة الرابعة: الاستراتيجية الكبرى</span>
+        <span class="lang-en-only">🛡️ Station 4: Defense in Depth</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">الدفاع في العمق: <span class="lime-highlight">فلسفة تكديس الدروع</span></span>
+        <span class="lang-en-only">4. Defense in Depth: <span class="lime-highlight">Layering Protective Measures</span></span>
+        <span class="term-en-tag lang-ar-inline">Defense in Depth</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">الحكمة الهندسية</span>
+          <span class="lang-en-only">Architectural Wisdom</span>
+        </div>
+        <div class="story-text">
+          <div class="lang-ar-only">
+            مهندس الشبكات يشرح لمهندسي المستقبل في الشركة:<br>
+            <strong>«في الأمن السيبراني.. لا يوجد درع سحري واحد لا يُخترق!»</strong><br>
+            أي حاجز منفرد قد يفشل.. لذلك الحل هو تطبيق <strong>«الدفاع في العمق (Defense in Depth)»</strong>:<br>
+            لو تم اختراق أحد الإجراءات، يظل الإجراء التالي يحمي النظام!
+          </div>
+          <div class="lang-en-only">
+            "A single lock on the front door is not enough: if it is picked, everything inside is exposed. Modern network security uses several layers, so that even when one defense is breached, the next one still protects the system."
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">TEXTBOOK DEFINITION (كتاب الوزارة ص 40)</div>
+          <h3>
+            <span class="lang-ar-only">تعريف الدفاع في العمق (Defense in Depth)</span>
+            <span class="lang-en-only">Definition of Defense in Depth</span>
+          </h3>
+          <p>
+            <span class="lang-ar-only">
+              <strong>مفهوم تكديس عدة إجراءات أمنية</strong> بحيث حتى لو تم اختراق أحد الإجراءات، يظل الإجراء التالي يحمي النظام.
+            </span>
+            <span class="lang-en-only">
+              The concept of layering multiple security measures so that, even if one measure is breached, the next can still protect the system.
+            </span>
+          </p>
+          <div style="font-family:var(--font-mono); font-size:0.95rem; margin-top:0.6rem; background:var(--ink); color:var(--lime); padding:0.4rem 0.8rem; border-radius:6px;">
+            <span class="lang-ar-only">KEY TERMS: defense in depth — تكديس الإجراءات (layering measures).</span>
+            <span class="lang-en-only">KEY TERMS: defense in depth — layering measures.</span>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-header-tag">CORE PRINCIPLE (ص 40)</div>
+          <h3>
+            <span class="lang-ar-only">شعار كتاب الوزارة</span>
+            <span class="lang-en-only">Textbook Rule</span>
+          </h3>
+          <div style="background: var(--lime); border: 2px solid var(--ink); border-radius: 12px; padding: 1.2rem; font-size: 1.35rem; font-weight: 700; color: var(--ink); text-align: center; margin-top: 0.5rem; box-shadow: 3px 3px 0 var(--ink);">
+            <span class="lang-ar-only">«الدفاع في العمق: إذا سقطت طبقة، تصمد الطبقة التالية.»</span>
+            <span class="lang-en-only">"Defense in depth: if one layer falls, the next holds."</span>
+          </div>
+          <p style="font-size: 1.1rem; color: var(--ink-muted); margin-top: 0.75rem; text-align: center;">
+            <span class="lang-ar-only">الجمع بين الجدار الناري، والـ VPN، والـ DMZ، وحماية الأجهزة يمنع وجود نقطة فشل مفردة.</span>
+            <span class="lang-en-only">Combining perimeter firewalls, VPN tunnels, DMZ isolation, and endpoint antivirus eliminates single points of failure.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 13: The 4 Defensive Layers Table ================= -->
+    <div class="slide" id="s13">
+      <div class="slide-badge">
+        <span class="lang-ar-only">📋 جدول الوزارة المعتمد ص 40</span>
+        <span class="lang-en-only">📋 Official Defense Layers Table (Textbook p. 40)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">طبقات الدفاع الأربع في أمان الشبكات: <span class="lime-highlight">أين يوضع كل إجراء؟</span></span>
+        <span class="lang-en-only">The 4 Defense Layers in Network Security: <span class="lime-highlight">Measures</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">في أمان الشبكات، يتم الجمع بين عدة إجراءات على النحو التالي (الجدول الرسمي ص 40):</span>
+        <span class="lang-en-only">In network security, multiple measures are combined as follows (Official Table p. 40):</span>
+      </p>
+
+      <div class="def-stack-grid">
+        <!-- Layer 1 -->
+        <div class="def-layer-row l1">
+          <div class="def-layer-info">
+            <div class="def-layer-name">
+              <span class="lang-ar-only">🚪 الطبقة 1: مدخل الشبكة</span>
+              <span class="lang-en-only">🚪 Layer 1: Network entry</span>
+              <span class="term-en-tag lang-ar-inline">Network entry</span>
+            </div>
+            <div class="def-layer-desc">
+              <span class="lang-ar-only">منع الاتصال غير المصرح به باستخدام <strong>جدار الحماية (firewall)</strong>.</span>
+              <span class="lang-en-only">Block unauthorized communication using a firewall.</span>
+            </div>
+          </div>
+          <div class="slide-badge" style="background:#1A64DB; color:#fff; border-color:#1A64DB; margin:0;">
+            <span class="lang-ar-only">البوابة الخارجية</span>
+            <span class="lang-en-only">Perimeter</span>
+          </div>
+        </div>
+
+        <!-- Layer 2 -->
+        <div class="def-layer-row l2">
+          <div class="def-layer-info">
+            <div class="def-layer-name">
+              <span class="lang-ar-only">🛣️ الطبقة 2: مسار الاتصال</span>
+              <span class="lang-en-only">🛣️ Layer 2: Communication path</span>
+              <span class="term-en-tag lang-ar-inline">Communication path</span>
+            </div>
+            <div class="def-layer-desc">
+              <span class="lang-ar-only">تشفير الاتصال باستخدام <strong>الشبكة الافتراضية الخاصة (VPN)</strong>.</span>
+              <span class="lang-en-only">Encrypt communication using a VPN.</span>
+            </div>
+          </div>
+          <div class="slide-badge" style="background:#10b981; color:#fff; border-color:#10b981; margin:0;">
+            <span class="lang-ar-only">النفق المشفر</span>
+            <span class="lang-en-only">Encrypted Path</span>
+          </div>
+        </div>
+
+        <!-- Layer 3 -->
+        <div class="def-layer-row l3">
+          <div class="def-layer-info">
+            <div class="def-layer-name">
+              <span class="lang-ar-only">🏢 الطبقة 3: وضع الخوادم</span>
+              <span class="lang-en-only">🏢 Layer 3: Server placement</span>
+              <span class="term-en-tag lang-ar-inline">Server placement</span>
+            </div>
+            <div class="def-layer-desc">
+              <span class="lang-ar-only">فصل الخوادم المواجهة للجمهور عن الشبكة الداخلية باستخدام <strong>المنطقة المعزولة (DMZ)</strong>.</span>
+              <span class="lang-en-only">Separate public-facing servers from the internal network using a DMZ.</span>
+            </div>
+          </div>
+          <div class="slide-badge" style="background:#f59e0b; color:#fff; border-color:#f59e0b; margin:0;">
+            <span class="lang-ar-only">العزل الوقائي</span>
+            <span class="lang-en-only">Server Isolation</span>
+          </div>
+        </div>
+
+        <!-- Layer 4 -->
+        <div class="def-layer-row l4">
+          <div class="def-layer-info">
+            <div class="def-layer-name">
+              <span class="lang-ar-only">💻 الطبقة 4: الأجهزة الطرفية</span>
+              <span class="lang-en-only">💻 Layer 4: Endpoints</span>
+              <span class="term-en-tag lang-ar-inline">Endpoints</span>
+            </div>
+            <div class="def-layer-desc">
+              <span class="lang-ar-only">تثبيت <strong>برنامج مكافحة الفيروسات (Antivirus)</strong> والحفاظ على <strong>تحديث نظام التشغيل (OS updated)</strong>.</span>
+              <span class="lang-en-only">Install antivirus software and keep the OS updated.</span>
+            </div>
+          </div>
+          <div class="slide-badge" style="background:#8b5cf6; color:#fff; border-color:#8b5cf6; margin:0;">
+            <span class="lang-ar-only">خط الدفاع الأخير</span>
+            <span class="lang-en-only">Host Defense</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 14: Station 5 - Zero Trust ================= -->
+    <div class="slide" id="s14">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🛑 المحطة الخامسة: الثورة الفكرية الحديثة</span>
+        <span class="lang-en-only">🛑 Station 5: The Concept of Zero Trust</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مفهوم انعدام الثقة: <span class="lime-highlight">لا تثق بأحد.. تحقق دائمًا!</span></span>
+        <span class="lang-en-only">5. Zero Trust: <span class="lime-highlight">Never Trust, Always Verify!</span></span>
+        <span class="term-en-tag lang-ar-inline">Zero Trust</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">سقوط أسطورة القلعة</span>
+          <span class="lang-en-only">Perimeter Myth Dispelled</span>
+        </div>
+        <div class="story-text">
+          <div class="lang-ar-only">
+            سابقًا، كان تصميم الأمان يعتمد على «المحيط الأمني»: <strong>«الداخل آمن، والخارج خطر!»</strong><br>
+            لكن مع الحوسبة السحابية، والعمل عن بُعد، واستخدام أجهزة الموظفين المحمولة، تلاشت الحدود بين الداخل والخارج!<br>
+            لذلك جاء المبدأ الحديث: <strong>«نهج انعدام الثقة (Zero Trust)»</strong>: النظام لا يثق بأي اتصال، ويتحقق في كل مرة!
+          </div>
+          <div class="lang-en-only">
+            Conventional security protected a perimeter assuming "inside is safe, outside is dangerous." With cloud services and remote work, this boundary blurred. Protecting only the perimeter is no longer sufficient.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">TEXTBOOK DEFINITION (ص 40)</div>
+          <h3>
+            <span class="lang-ar-only">مفهوم انعدام الثقة (Zero Trust)</span>
+            <span class="lang-en-only">The Concept of Zero Trust</span>
+          </h3>
+          <p>
+            <span class="lang-ar-only">
+              <strong>مفهوم أمني يعني أن النظام لا يثق بأي اتصال</strong>، بما في ذلك الاتصالات القادمة من داخل شبكة المؤسسة، <strong>ويتحقق دائمًا منه</strong>.
+            </span>
+            <span class="lang-en-only">
+              A security concept that means the system does not trust any communication, including from within the organization's network, and always verifies it.
+            </span>
+          </p>
+          <div style="background:var(--bg-surface); border:1.5px solid var(--ink); border-radius:8px; padding:0.6rem 0.85rem; margin-top:0.6rem;">
+            <span class="lang-ar-only">📍 <strong>مثال الوزارة:</strong> حتى عند الوصول من داخل المؤسسة، يتم فحص الهوية وصلاحيات الوصول في كل مرة.</span>
+            <span class="lang-en-only">📍 <strong>Textbook e.g.:</strong> Even for access from inside the organization, identity verification and access permission checks are performed every time.</span>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-header-tag">WHY PERIMETER FAILED? (ص 40)</div>
+          <h3>
+            <span class="lang-ar-only">لماذا سقط المحيط الأمني (Perimeter)؟</span>
+            <span class="lang-en-only">Why Perimeter-Only Failed</span>
+          </h3>
+          <p>
+            <span class="lang-ar-only">
+              صُمم أمان الشبكات التقليدي حول حماية «المحيط»، بافتراض أن الداخل موثوق.<br>
+              ومع <strong>انتشار الخدمات السحابية والعمل عن بعد</strong>، تلاشت الحدود بين "الداخل" و"الخارج"، وأصبحت التصاميم التي تحمي المحيط فقط غير كافية!
+            </span>
+            <span class="lang-en-only">
+              Conventional network security was designed mainly around protecting a perimeter. However, with the spread of cloud services and remote work, the boundary between "inside" and "outside" has become blurred, and perimeter-only designs became insufficient.
+            </span>
+          </p>
+          <div style="font-family:var(--font-mono); font-size:0.95rem; margin-top:0.5rem; background:var(--ink); color:var(--lime); padding:0.4rem 0.8rem; border-radius:6px;">
+            <span class="lang-ar-only">KEY TERMS: zero trust — تحقق من كل وصول (verify every access).</span>
+            <span class="lang-en-only">KEY TERMS: zero trust — verify every access.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 15: Figure 2.2.2 Comparison ================= -->
+    <div class="slide" id="s15">
+      <div class="slide-badge">
+        <span class="lang-ar-only">⚖️ مقارنة الشكل 2.2.2 من كتاب الوزارة ص 41</span>
+        <span class="lang-en-only">⚖️ Traditional vs. Zero Trust (Figure p. 41)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">الأمان التقليدي <span class="lime-highlight">مقابل نهج انعدام الثقة</span></span>
+        <span class="lang-en-only">Traditional vs. <span class="lime-highlight">Zero Trust</span></span>
+      </h2>
+
+      <div class="slide-media-wrap">
+        <div class="slide-media-box" onclick="openLightbox(this, 'مقارنة الشكل 2.2.2 من كتاب الوزارة: Traditional vs Zero Trust')">
+          <span class="media-badge-tag">
+            <span class="lang-ar-only">🏛️ نموذج القلعة مقابل التحقق المستمر</span>
+            <span class="lang-en-only">🏛️ Castle Perimeter vs. Zero Trust</span>
+          </span>
+          <img src="assets/media/lesson02_zero_trust_vs_perimeter.jpg" alt="مقارنة الأمان التقليدي مقابل نهج انعدام الثقة" onerror="this.src='../assets/media/lesson02_zero_trust_vs_perimeter.jpg'">
+        </div>
+        <div class="media-caption-bar">
+          <div class="media-caption-text">
+            <span>📌</span>
+            <span class="lang-ar-only">كتاب الوزارة ص 41: <strong>«مع تلاشي الخط الفاصل بين "الداخلي والخارجي" بسبب الحوسبة السحابية والعمل عن بعد، يتم التحقق من كل وصول.»</strong></span>
+            <span class="lang-en-only">Official Caption p. 41: <strong>"As cloud and remote work blur the 'internal/external' line, every access is verified."</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 0.5rem;">
+        <div class="card-box" style="border-right: 8px solid #94a3b8;">
+          <h4 style="font-size: 1.25rem;">
+            <span class="lang-ar-only">الأمان التقليدي (Traditional)</span>
+            <span class="lang-en-only">Traditional Architecture</span>
+          </h4>
+          <ul style="padding-right: 1.25rem; font-size: 1.1rem; line-height: 1.6; color: var(--ink-muted);">
+            <li><span class="lang-ar-only">الخارج غير موثوق به (External Untrusted).</span><span class="lang-en-only">External Untrusted (External user, Device).</span></li>
+            <li><span class="lang-ar-only">الداخل موثوق تلقائيًا دون فحص (Internal Trusted - no check).</span><span class="lang-en-only">Internal Trusted (no check) (User, PC, Data).</span></li>
+            <li><span class="lang-ar-only">إذا اخترق المهاجم المحيط، يتحرك بحرية مطلقة في الداخل!</span><span class="lang-en-only">Breaching the perimeter exposes everything inside unconditionally.</span></li>
+          </ul>
+        </div>
+
+        <div class="card-box highlight" style="border-right: 8px solid var(--lime-dark);">
+          <h4 style="font-size: 1.25rem;">
+            <span class="lang-ar-only">نهج انعدام الثقة (Zero Trust)</span>
+            <span class="lang-en-only">Zero Trust Architecture</span>
+          </h4>
+          <ul style="padding-right: 1.25rem; font-size: 1.1rem; line-height: 1.6; color: var(--ink);">
+            <li><span class="lang-ar-only">لا توجد حدود داخلية / خارجية مفترضة (No internal/external boundary).</span><span class="lang-en-only">No internal / external boundary.</span></li>
+            <li><span class="lang-ar-only">المستخدم الخارجي، الداخلي، والجهاز يُعاملون بالمثل.</span><span class="lang-en-only">External user, Internal user, Device all require proof.</span></li>
+            <li><span class="lang-ar-only"><strong>تحقق من كل عملية وصول</strong> إلى التطبيقات والبيانات عبر الأقفال الصارمة.</span><span class="lang-en-only"><strong>▼ Verify every access ▼</strong> (Locks on all app/data requests).</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 16: Zero Trust Simulator ================= -->
+    <div class="slide" id="s16">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🧪 محاكاة تفاعلية للثقة الصفرية</span>
+        <span class="lang-en-only">🧪 Interactive Zero Trust Verification Lab</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مختبر انعدام الثقة: <span class="lime-highlight">الفحص الثلاثي المستمر</span></span>
+        <span class="lang-en-only">Zero Trust Lab: <span class="lime-highlight">The 3 Continuous Checks</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">شاهد كيف يتعامل نهج انعدام الثقة مع كل طلب وصول داخل المؤسسة:</span>
+        <span class="lang-en-only">How Zero Trust enforces strict continuous authentication on every resource request:</span>
+      </p>
+
+      <div class="grid-3">
+        <div class="card-box highlight" style="border-top: 6px solid #1A64DB;">
+          <div class="card-header-tag">CHECK 1: IDENTITY</div>
+          <h3>
+            <span class="lang-ar-only">1. فحص الهوية</span>
+            <span class="lang-en-only">1. Identity Verification</span>
+          </h3>
+          <p>
+            <span class="lang-ar-only">من أنت؟ هل معك اسم مستخدم صحيح ومصادقة متعددة العوامل <span class="term-en-tag">MFA/2FA</span> تثبت هويتك الحقيقية؟</span>
+            <span class="lang-en-only">Who are you? Requires strong credentials and Multi-Factor Authentication (MFA).</span>
+          </p>
+          <div style="font-size: 1.05rem; background: var(--bg-surface); padding: 0.5rem; border-radius: 6px; border: 1px solid var(--gray-border); margin-top: 0.5rem;">
+            <span class="lang-ar-only">👤 التحقق من الموظف وليس مجرد كلمة السر.</span>
+            <span class="lang-en-only">👤 Verifying the user, not just a static password.</span>
+          </div>
+        </div>
+
+        <div class="card-box highlight" style="border-top: 6px solid #10b981;">
+          <div class="card-header-tag">CHECK 2: PERMISSIONS</div>
+          <h3>
+            <span class="lang-ar-only">2. فحص الصلاحيات</span>
+            <span class="lang-en-only">2. Access Permission Checks</span>
+          </h3>
+          <p>
+            <span class="lang-ar-only">هل مسموح لك بقراءة هذا الملف تحديدًا وفق سياسة المؤسسة ومبدأ الحد الأدنى من الصلاحيات <span class="term-en-tag">Least Privilege</span>؟</span>
+            <span class="lang-en-only">Are you authorized for this specific record under the Principle of Least Privilege?</span>
+          </p>
+          <div style="font-size: 1.05rem; background: var(--bg-surface); padding: 0.5rem; border-radius: 6px; border: 1px solid var(--gray-border); margin-top: 0.5rem;">
+            <span class="lang-ar-only">📜 موظف المبيعات لا يستطيع قراءة الرواتب!</span>
+            <span class="lang-en-only">📜 Sales reps cannot read payroll data.</span>
+          </div>
+        </div>
+
+        <div class="card-box highlight" style="border-top: 6px solid #8b5cf6;">
+          <div class="card-header-tag">CHECK 3: CONTEXT & DEVICE</div>
+          <h3>
+            <span class="lang-ar-only">3. فحص الجهاز والسياق</span>
+            <span class="lang-en-only">3. Device & Context Health</span>
+          </h3>
+          <p>
+            <span class="lang-ar-only">ما حالة الجهاز؟ هل نظام التشغيل محدث ومكافح الفيروسات يعمل؟ هل تتصل من موقع وسياق منطقي؟</span>
+            <span class="lang-en-only">Is the device updated and clean? Is the request coming from an expected time and location?</span>
+          </p>
+          <div style="font-size: 1.05rem; background: var(--bg-surface); padding: 0.5rem; border-radius: 6px; border: 1px solid var(--gray-border); margin-top: 0.5rem;">
+            <span class="lang-ar-only">📱 منع الأجهزة المصابة حتى لو كلمة السر صحيحة!</span>
+            <span class="lang-en-only">📱 Block compromised devices even with valid passwords.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 17: Worked Example 1 (Textbook p. 41) ================= -->
+    <div class="slide" id="s17">
+      <div class="slide-badge">
+        <span class="lang-ar-only">✎ مثال محلول (1) - كتاب الوزارة ص 41</span>
+        <span class="lang-en-only">✎ Worked Example (1) - Textbook p. 41</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">اختبر معلوماتك: <span class="lime-highlight">ضع علامة (○) أو (×)</span></span>
+        <span class="lang-en-only">Worked Example (1): <span class="lime-highlight">Mark ○ or ×</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">ضع علامة (○) إذا كانت العبارة صحيحة أو علامة (×) إذا كانت خاطئة (مع التعليل):</span>
+        <span class="lang-en-only">(1) Mark each statement (A–D) with ○ if true or × if false:</span>
+      </p>
+
+      <!-- Statement A -->
+      <div class="q-item">
+        <div class="q-title">
+          <span class="q-badge"><span class="lang-ar-inline">أ</span><span class="lang-en-inline">A</span></span>
+          <span class="lang-ar-only">يسمح جدار الحماية بالاتصال أو يمنعه استنادًا إلى قواعد محددة مسبقًا.</span>
+          <span class="lang-en-only">A firewall allows or denies communication based on rules set in advance.</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('we1-a')">
+          <span class="lang-ar-only">طب فكر معايا .. كشف النتيجة 👁️</span>
+          <span class="lang-en-only">Think & Reveal Answer 👁️</span>
+        </button>
+        <div class="reveal-answer" id="we1-a">
+          <div class="lang-ar-only">
+            <strong>(○) عبارة صحيحة:</strong> يتحكم جدار الحماية في الاتصال استنادًا إلى القواعد. لذلك، ○.
+          </div>
+          <div class="lang-en-only">
+            <strong>(○) True:</strong> A firewall controls communication based on rules. Therefore, ○.
+          </div>
+        </div>
+      </div>
+
+      <!-- Statement B -->
+      <div class="q-item">
+        <div class="q-title">
+          <span class="q-badge"><span class="lang-ar-inline">ب</span><span class="lang-en-inline">B</span></span>
+          <span class="lang-ar-only">يمكن أن يقلل استخدام الشبكة الافتراضية الخاصة من مخاطر التنصت حتى على شبكة Wi-Fi عامة.</span>
+          <span class="lang-en-only">Using a VPN can reduce the risk of eavesdropping even on public Wi-Fi.</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('we1-b')">
+          <span class="lang-ar-only">طب فكر معايا .. كشف النتيجة 👁️</span>
+          <span class="lang-en-only">Think & Reveal Answer 👁️</span>
+        </button>
+        <div class="reveal-answer" id="we1-b">
+          <div class="lang-ar-only">
+            <strong>(○) عبارة صحيحة:</strong> تشفر الـ VPN محتوى الاتصال، مما يقلل من مخاطر التنصت على شبكة Wi-Fi العامة. لذلك، ○.
+          </div>
+          <div class="lang-en-only">
+            <strong>(○) True:</strong> A VPN encrypts communication, reducing the risk of eavesdropping on public Wi-Fi. Therefore, ○.
+          </div>
+        </div>
+      </div>
+
+      <!-- Statement C -->
+      <div class="q-item">
+        <div class="q-title">
+          <span class="q-badge"><span class="lang-ar-inline">جـ</span><span class="lang-en-inline">C</span></span>
+          <span class="lang-ar-only">المنطقة المعزولة نظام يعرّض جميع الخوادم للخارج.</span>
+          <span class="lang-en-only">A DMZ is a system that exposes all servers to the outside.</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('we1-c')">
+          <span class="lang-ar-only">طب فكر معايا .. كشف النتيجة 👁️</span>
+          <span class="lang-en-only">Think & Reveal Answer 👁️</span>
+        </button>
+        <div class="reveal-answer" id="we1-c">
+          <div class="lang-ar-only">
+            <strong>(×) عبارة خاطئة:</strong> المنطقة المعزولة (DMZ) هي منطقة تُوضع فيها <strong>الخوادم المواجهة للجمهور فقط</strong> بشكل منفصل عن الشبكة الداخلية، وليست نظامًا يعرض جميع الخوادم (خوادم قواعد البيانات تظل محمية بالداخل). لذلك، ×.
+          </div>
+          <div class="lang-en-only">
+            <strong>(×) False:</strong> A DMZ is an area where public-facing servers are placed separately from the internal network, not a system that exposes all servers. Therefore, ×.
+          </div>
+        </div>
+      </div>
+
+      <!-- Statement D -->
+      <div class="q-item">
+        <div class="q-title">
+          <span class="q-badge"><span class="lang-ar-inline">د</span><span class="lang-en-inline">D</span></span>
+          <span class="lang-ar-only">الدفاع في العمق هو مفهوم تكديس عدة إجراءات أمنية.</span>
+          <span class="lang-en-only">Defense in depth is the concept of layering multiple security measures.</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('we1-d')">
+          <span class="lang-ar-only">طب فكر معايا .. كشف النتيجة 👁️</span>
+          <span class="lang-en-only">Think & Reveal Answer 👁️</span>
+        </button>
+        <div class="reveal-answer" id="we1-d">
+          <div class="lang-ar-only">
+            <strong>(○) عبارة صحيحة:</strong> هذا هو التعريف الدقيق للدفاع في العمق (Defense in Depth). لذلك، ○.
+          </div>
+          <div class="lang-en-only">
+            <strong>(○) True:</strong> Defense in depth is the concept of layering multiple security measures. Therefore, ○.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 18: Worked Example 2 (Textbook p. 41-42) ================= -->
+    <div class="slide" id="s18">
+      <div class="slide-badge">
+        <span class="lang-ar-only">✎ مثال محلول (2) - كتاب الوزارة ص 41-42</span>
+        <span class="lang-en-only">✎ Worked Example (2) - Textbook p. 41-42</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مطابقة المصطلحات: <span class="lime-highlight">صل كل وصف بالمصطلح الأنسب</span></span>
+        <span class="lang-en-only">Term Matching: <span class="lime-highlight">Match Descriptions (a–c)</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">طابق كل وصف (أ - جـ) بأنسب مصطلح من الخيارات: [ أ. جدار الحماية | ب. الشبكة الافتراضية الخاصة | جـ. المنطقة المعزولة ]</span>
+        <span class="lang-en-only">(2) Match each description (a–c) with the most appropriate term from the choices below: [A Firewall | B VPN | C DMZ]</span>
+      </p>
+
+      <!-- Description a -->
+      <div class="q-item">
+        <div class="q-title">
+          <span class="q-badge"><span class="lang-ar-inline">أ</span><span class="lang-en-inline">a</span></span>
+          <span class="lang-ar-only">تقنية تنشئ خطًا خاصًا افتراضيًا مشفرًا عبر الإنترنت للاتصال الآمن من موقع بعيد.</span>
+          <span class="lang-en-only">A technology that creates an encrypted virtual private line over the Internet for safe connection from a remote location.</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('we2-a')">
+          <span class="lang-ar-only">كشف المصطلح المناسب 👁️</span>
+          <span class="lang-en-only">Reveal Matching Term 👁️</span>
+        </button>
+        <div class="reveal-answer" id="we2-a">
+          <div class="lang-ar-only">
+            🎯 <strong>المصطلح: (ب) الشبكة الافتراضية الخاصة (VPN - Virtual Private Network)</strong><br>
+            السبب: لأنها تنشئ نفقًا افتراضيًا مشفرًا عبر الإنترنت لحماية الاتصال من موقع بعيد.
+          </div>
+          <div class="lang-en-only">
+            🎯 <strong>Term: B VPN (Virtual Private Network)</strong><br>
+            Reason: A technology creating an encrypted virtual tunnel over the public Internet for safe remote connections.
+          </div>
+        </div>
+      </div>
+
+      <!-- Description b -->
+      <div class="q-item">
+        <div class="q-title">
+          <span class="q-badge"><span class="lang-ar-inline">ب</span><span class="lang-en-inline">b</span></span>
+          <span class="lang-ar-only">منطقة تُوضع فيها الخوادم المعرّضة للخارج بشكل منفصل عن الشبكة الداخلية.</span>
+          <span class="lang-en-only">An area where servers exposed to the outside are placed separately from the internal network.</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('we2-b')">
+          <span class="lang-ar-only">كشف المصطلح المناسب 👁️</span>
+          <span class="lang-en-only">Reveal Matching Term 👁️</span>
+        </button>
+        <div class="reveal-answer" id="we2-b">
+          <div class="lang-ar-only">
+            🎯 <strong>المصطلح: (جـ) المنطقة المعزولة (DMZ - Demilitarized Zone)</strong><br>
+            السبب: لأنها المنطقة العازلة المخصصة لعزل الخوادم العامة وحماية الشبكة الداخلية.
+          </div>
+          <div class="lang-en-only">
+            🎯 <strong>Term: C DMZ (Demilitarized Zone)</strong><br>
+            Reason: A zone where public-facing servers are isolated separately from the internal organization network.
+          </div>
+        </div>
+      </div>
+
+      <!-- Description c -->
+      <div class="q-item">
+        <div class="q-title">
+          <span class="q-badge"><span class="lang-ar-inline">جـ</span><span class="lang-en-inline">c</span></span>
+          <span class="lang-ar-only">نظام يسمح بالاتصال أو يمنعه استنادًا إلى قواعد محددة مسبقًا.</span>
+          <span class="lang-en-only">A system that allows or denies communication based on rules set in advance.</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('we2-c')">
+          <span class="lang-ar-only">كشف المصطلح المناسب 👁️</span>
+          <span class="lang-en-only">Reveal Matching Term 👁️</span>
+        </button>
+        <div class="reveal-answer" id="we2-c">
+          <div class="lang-ar-only">
+            🎯 <strong>المصطلح: (أ) جدار الحماية (Firewall)</strong><br>
+            السبب: لأنه نظام الفحص الذي يطبق قواعد السماح والمنع عند مدخل أو مخرج الشبكة.
+          </div>
+          <div class="lang-en-only">
+            🎯 <strong>Term: A Firewall</strong><br>
+            Reason: A system installed at network entry/exit filtering packets according to preset rules.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 19: Exam-Style Question (Textbook p. 42) ================= -->
+    <div class="slide" id="s19">
+      <div class="slide-badge">
+        <span class="lang-ar-only">📝 سؤال على نمط الامتحان [6 درجات] - ص 42</span>
+        <span class="lang-en-only">📝 Exam-Style Question [6 Marks] - p. 42</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">سؤال مقالي وزاري: <span class="lime-highlight">لماذا الدفاع في العمق أفضل؟</span></span>
+        <span class="lang-en-only">Essay Question: <span class="lime-highlight">Why Defense in Depth?</span></span>
+      </h2>
+
+      <div class="think-first-box" style="padding: 1.75rem;">
+        <div class="think-prompt" style="font-size: 1.4rem; color: #b91c1c;">
+          <span class="lang-ar-only">🎯 نص السؤال من كتاب الوزارة (ص 42):</span>
+          <span class="lang-en-only">🎯 Official Curriculum Exam Prompt (p. 42):</span>
+        </div>
+        <div style="font-size: 1.4rem; font-weight: 700; color: var(--ink); line-height: 1.7;">
+          <span class="lang-ar-only">
+            «اشرح لماذا يحمي تكديس عدة إجراءات أمنية في طبقات (الدفاع في العمق) المؤسسة بشكل أفضل من الاعتماد على جدار الحماية وحده؟ [6 درجات]<br>
+            <span style="font-size: 1.15rem; color: var(--ink-muted); font-weight: 500;">(استعن بـ: ما يحدث إذا تم اختراق أحد الإجراءات).»</span>
+          </span>
+          <span class="lang-en-only">
+            "Explain why layering multiple security measures (defense in depth) protects an organization better than relying on a firewall alone? [6 Marks]<br>
+            <span style="font-size: 1.15rem; color: var(--ink-muted); font-weight: 500;">(Hint: Consider what happens if one measure is breached.)"</span>
+          </span>
+        </div>
+
+        <div style="margin-top: 1rem;">
+          <button class="btn-reveal" onclick="toggleAnswer('exam-q-ans')">
+            <span class="lang-ar-only">كشف نموذج إجابة الـ 6 درجات والتوزيع الرسمي 👁️</span>
+            <span class="lang-en-only">Reveal Official 6-Mark Rubric Model Answer 👁️</span>
+          </button>
+        </div>
+
+        <div class="reveal-answer" id="exam-q-ans">
+          <h4 style="font-size: 1.25rem; color: var(--ink); margin-bottom: 0.5rem;">
+            <span class="lang-ar-only">نموذج الإجابة وتوزيع الدرجات الكامل:</span>
+            <span class="lang-en-only">Marking Scheme Breakdown (6 Marks):</span>
+          </h4>
+          <ol style="font-size: 1.2rem; line-height: 1.8; margin-right: 1.5rem;" class="lang-ar-only">
+            <li>
+              <strong>نقطة الفشل المنفردة [درجتان]:</strong> الاعتماد على جدار الحماية وحده يجعل الشبكة تمتلك نقطة فشل مفردة (Single Point of Failure)؛ فإذا نجح المهاجم في تجاوزه (بثغرة أو تهيئة خاطئة)، يُكشف كل شيء داخل المؤسسة دون أي دفاع متبقٍ.
+            </li>
+            <li>
+              <strong>مفهوم تكديس الطبقات [درجتان]:</strong> يعمل الدفاع في العمق (Defense in Depth) على تكديس عدة إجراءات أمنية متنوعة (جدار حماية، VPN، عزل DMZ، ومكافحة فيروسات للأجهزة الطرفية).
+            </li>
+            <li>
+              <strong>الحد من أثر الاختراق [درجتان]:</strong> إذا تم اختراق أحد الإجراءات أو سقطت طبقة، تظل الطبقات التالية صامدة لحماية النظام وتقليل الخطر ومنع المهاجم من الوصول إلى الموارد الحساسة.
+            </li>
+          </ol>
+          <ol style="font-size: 1.2rem; line-height: 1.8; margin-left: 1.5rem;" class="lang-en-only">
+            <li>
+              <strong>Single Point of Failure [2 Marks]:</strong> Relying on a firewall alone creates a single point of failure; if picked or bypassed through misconfiguration/exploit, everything inside is completely exposed without remaining barriers.
+            </li>
+            <li>
+              <strong>Layered Defenses [2 Marks]:</strong> Defense in depth layers diverse security controls (firewall, encrypted VPN, DMZ server placement, endpoint antivirus & OS updates).
+            </li>
+            <li>
+              <strong>Damage Containment & Continuity [2 Marks]:</strong> If one measure is breached, subsequent layers immediately hold the line, containing the threat and protecting confidential databases from exposure.
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 20: Practice 1 (Textbook p. 42) ================= -->
+    <div class="slide" id="s20">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🏋️ تدرب (1) - كتاب الوزارة ص 42</span>
+        <span class="lang-en-only">🏋️ Practice 1 - Textbook p. 42</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">أسئلة المصطلحات والاختصارات: <span class="lime-highlight">أجب عن الأسئلة الآتية</span></span>
+        <span class="lang-en-only">Technical Term Retrieval: <span class="lime-highlight">Key Concepts</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">استرجع المفاهيم الأساسية واختبر سرعتك في استحضار المصطلحات الفنية:</span>
+        <span class="lang-en-only">Recall fundamental terminology and acronyms from the official curriculum:</span>
+      </p>
+
+      <div class="grid-2">
+        <!-- Q1 -->
+        <div class="q-item">
+          <div class="q-title">
+            <span class="q-badge">1</span>
+            <span class="lang-ar-only">ما المصطلح الذي يصف نظامًا أو برنامجًا يراقب حركة مرور الشبكة ويسمح بها أو يمنعها وفق قواعد أمنية؟</span>
+            <span class="lang-en-only">What term describes a system installed at entry/exit points that allows or denies traffic based on rules?</span>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('p1-1')">
+            <span class="lang-ar-only">كشف الإجابة 👁️</span>
+            <span class="lang-en-only">Reveal Answer 👁️</span>
+          </button>
+          <div class="reveal-answer" id="p1-1">
+            🎯 <strong><span class="lang-ar-only">جدار الحماية (Firewall)</span><span class="lang-en-only">Firewall</span></strong>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q-item">
+          <div class="q-title">
+            <span class="q-badge">2</span>
+            <span class="lang-ar-only">ما الاختصار الذي يصف تقنية تنشئ نفقًا مشفرًا يتيح الاتصال الآمن بالشبكة من موقع بعيد؟</span>
+            <span class="lang-en-only">What acronym represents an encrypted virtual private line over the Internet for safe remote connections?</span>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('p1-2')">
+            <span class="lang-ar-only">كشف الإجابة 👁️</span>
+            <span class="lang-en-only">Reveal Answer 👁️</span>
+          </button>
+          <div class="reveal-answer" id="p1-2">
+            🎯 <strong><span class="lang-ar-only">الـ VPN (Virtual Private Network)</span><span class="lang-en-only">VPN (Virtual Private Network)</span></strong>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q-item">
+          <div class="q-title">
+            <span class="q-badge">3</span>
+            <span class="lang-ar-only">ما الاختصار المكوّن من ثلاثة أحرف للمنطقة التي تُوضع فيها الخوادم المعرّضة للخارج بشكل منفصل عن الشبكة الداخلية؟</span>
+            <span class="lang-en-only">What 3-letter acronym denotes an area where public-facing servers are placed separately from internal networks?</span>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('p1-3')">
+            <span class="lang-ar-only">كشف الإجابة 👁️</span>
+            <span class="lang-en-only">Reveal Answer 👁️</span>
+          </button>
+          <div class="reveal-answer" id="p1-3">
+            🎯 <strong><span class="lang-ar-only">الـ DMZ (Demilitarized Zone)</span><span class="lang-en-only">DMZ (Demilitarized Zone)</span></strong>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="q-item">
+          <div class="q-title">
+            <span class="q-badge">4</span>
+            <span class="lang-ar-only">ما المصطلح الذي يُطلق على مفهوم تكديس عدة إجراءات أمنية بحيث لو سقط إجراء يحمي الإجراء التالي؟</span>
+            <span class="lang-en-only">What term describes the concept of layering multiple security measures?</span>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('p1-4')">
+            <span class="lang-ar-only">كشف الإجابة 👁️</span>
+            <span class="lang-en-only">Reveal Answer 👁️</span>
+          </button>
+          <div class="reveal-answer" id="p1-4">
+            🎯 <strong><span class="lang-ar-only">الدفاع في العمق (Defense in Depth)</span><span class="lang-en-only">Defense in Depth</span></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 21: Practice 2 (Textbook p. 42) ================= -->
+    <div class="slide" id="s21">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🏋️ تدرب (2) - كتاب الوزارة ص 42</span>
+        <span class="lang-en-only">🏋️ Practice 2 - Textbook p. 42</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تصنيف الإجراءات واستبعاد المشتتات: <span class="lime-highlight">تدرب 2 (1 & 2)</span></span>
+        <span class="lang-en-only">Distractor Elimination & Classification: <span class="lime-highlight">Practice 2</span></span>
+      </h2>
+
+      <!-- Part 1 -->
+      <div class="q-item">
+        <div class="q-title">
+          <span class="q-badge">2 (1)</span>
+          <span class="lang-ar-only">اختر الخيار الذي <u>لا يمثل</u> استخدامًا مناسبًا للشبكة الافتراضية الخاصة (VPN):</span>
+          <span class="lang-en-only">Which of the following is <u>NOT</u> an appropriate use of a VPN?</span>
+        </div>
+        <div style="font-size: 1.15rem; color: var(--ink); line-height: 1.7; padding-right: 1.5rem;" class="lang-ar-only">
+          أ. الاتصال بأمان من المنزل بشبكة المؤسسة.<br>
+          ب. ربط المكاتب في مواقع مختلفة بأمان.<br>
+          جـ. الحذف التلقائي للملفات المصابة بالفيروسات.<br>
+          د. تشفير محتوى الاتصال على شبكة Wi-Fi العامة.
+        </div>
+        <div style="font-size: 1.15rem; color: var(--ink); line-height: 1.7; padding-left: 1.5rem;" class="lang-en-only">
+          A. Connecting safely to an organization's network from home.<br>
+          B. Connecting offices in different locations safely.<br>
+          C. Automatically deleting infected virus files.<br>
+          D. Encrypting communication content on public Wi-Fi.
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('p2-1')">
+          <span class="lang-ar-only">كشف الخيار المستبعد 👁️</span>
+          <span class="lang-en-only">Reveal Distractor 👁️</span>
+        </button>
+        <div class="reveal-answer" id="p2-1">
+          <div class="lang-ar-only">
+            🎯 <strong>الخيار: (جـ) الحذف التلقائي للملفات المصابة بالفيروسات</strong><br>
+            التعليل: حذف الفيروسات هو وظيفة <strong>برامج مكافحة الفيروسات (Antivirus)</strong> على الأجهزة الطرفية (Layer 4)، وليس من وظائف نفق الـ VPN التي تختص بحماية وتشفير مسار الاتصال (Layer 2).
+          </div>
+          <div class="lang-en-only">
+            🎯 <strong>Choice: C (Automatically deleting infected files)</strong><br>
+            Reason: Deleting infected files is the role of <strong>Antivirus software on Endpoints (Layer 4)</strong>, not a VPN (which operates on Layer 2 to encrypt the communication path).
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 2 -->
+      <div class="q-item">
+        <div class="q-title">
+          <span class="q-badge">2 (2)</span>
+          <span class="lang-ar-only">بيّن أي طبقة من طبقات الدفاع المتعدد ينتمي إليها كل إجراء:</span>
+          <span class="lang-en-only">Indicate which layer in defense in depth each measure belongs to:</span>
+        </div>
+        <div style="font-size: 1.15rem; color: var(--ink); line-height: 1.7; margin-bottom: 0.5rem;">
+          <span class="lang-ar-only">[الطبقات: أ. مدخل الشبكة | ب. مسار الاتصال | جـ. وضع الخوادم | د. الأجهزة الطرفية]</span>
+          <span class="lang-en-only">[Layers: A. Network entry | B. Communication path | C. Server placement | D. Endpoints]</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('p2-2')">
+          <span class="lang-ar-only">كشف مطابقة الطبقات الأربع 👁️</span>
+          <span class="lang-en-only">Reveal Layer Matches 👁️</span>
+        </button>
+        <div class="reveal-answer" id="p2-2">
+          <div class="lang-ar-only">
+            • منع الاتصال غير المصرح به باستخدام جدار الحماية ➔ <strong>أ. مدخل الشبكة (Network entry)</strong><br>
+            • تشفير الاتصال باستخدام الشبكة الافتراضية الخاصة ➔ <strong>ب. مسار الاتصال (Communication path)</strong><br>
+            • فصل الخوادم المواجهة للجمهور عن الشبكة الداخلية باستخدام DMZ ➔ <strong>جـ. وضع الخوادم (Server placement)</strong><br>
+            • تثبيت برنامج مكافحة الفيروسات وتحديث نظام التشغيل ➔ <strong>د. الأجهزة الطرفية (Endpoints)</strong>
+          </div>
+          <div class="lang-en-only">
+            • Block unauthorized communication using a firewall ➔ <strong>A. Layer 1: Network entry</strong><br>
+            • Encrypt communication using a VPN ➔ <strong>B. Layer 2: Communication path</strong><br>
+            • Separate public-facing servers from internal network using a DMZ ➔ <strong>C. Layer 3: Server placement</strong><br>
+            • Install antivirus software and keep the OS updated ➔ <strong>D. Layer 4: Endpoints</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 22: Exercises (Textbook p. 43) ================= -->
+    <div class="slide" id="s22">
+      <div class="slide-badge">
+        <span class="lang-ar-only">📝 تمارين (2 & 3) - كتاب الوزارة ص 43</span>
+        <span class="lang-en-only">📝 Exercises 2 & 3 - Textbook p. 43</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تمارين الفهم والتحليل: <span class="lime-highlight">املأ الفراغات واختر الأنسب</span></span>
+        <span class="lang-en-only">Comprehensive Exercises: <span class="lime-highlight">Fill Blanks & MCQs</span></span>
+      </h2>
+
+      <!-- Exercise 2 -->
+      <div class="q-item">
+        <div class="q-title">
+          <span class="q-badge">2</span>
+          <span class="lang-ar-only">اقرأ الفقرة التالية واملأ الفراغات (أ) إلى (د):</span>
+          <span class="lang-en-only">Fill in the blanks (a) through (d):</span>
+        </div>
+        <div style="background: var(--bg-subtle); padding: 1rem; border-radius: 8px; font-size: 1.25rem; line-height: 1.7; color: var(--ink);">
+          <div class="lang-ar-only">
+            «لحماية شبكة مؤسسة، تُستخدم طبقات متعددة. يراقب <strong>( أ )</strong> حركة الشبكة ويسمح بها أو يمنعها وفق قواعد. وتوضع الخوادم العامة في <strong>( ب )</strong> منفصلة عن الشبكة الداخلية. ويُحمى الاتصال البعيد عبر <strong>( جـ )</strong>. ويسمى استخدام طبقات متعددة من الضوابط الأمنية <strong>( د )</strong>.»
+          </div>
+          <div class="lang-en-only">
+            "To protect an organization's network, multiple layers are used. A <strong>(a)</strong> monitors and allows or denies traffic based on rules. Public-facing servers are placed in a <strong>(b)</strong> separated from the internal network. Remote connections are encrypted via <strong>(c)</strong>. Layering multiple security measures is called <strong>(d)</strong>."
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('ex-2')">
+          <span class="lang-ar-only">كشف الكلمات الناقصة 👁️</span>
+          <span class="lang-en-only">Reveal Missing Terms 👁️</span>
+        </button>
+        <div class="reveal-answer" id="ex-2">
+          <div class="lang-ar-only">
+            ( أ ) = <strong>جدار الحماية (Firewall)</strong><br>
+            ( ب ) = <strong>المنطقة المعزولة (DMZ)</strong><br>
+            ( جـ ) = <strong>الشبكة الافتراضية الخاصة (VPN)</strong><br>
+            ( د ) = <strong>الدفاع في العمق (Defense in Depth)</strong>
+          </div>
+          <div class="lang-en-only">
+            (a) = <strong>Firewall</strong><br>
+            (b) = <strong>DMZ (Demilitarized Zone)</strong><br>
+            (c) = <strong>VPN (Virtual Private Network)</strong><br>
+            (d) = <strong>Defense in Depth</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercise 3 -->
+      <div class="grid-2">
+        <div class="q-item">
+          <div class="q-title">
+            <span class="q-badge">3 (1)</span>
+            <span class="lang-ar-only">السبب الأنسب لاستخدام منطقة معزولة (DMZ):</span>
+            <span class="lang-en-only">Primary purpose of a DMZ:</span>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('ex-3-1')">
+            <span class="lang-ar-only">كشف الإجابة 👁️</span>
+            <span class="lang-en-only">Reveal Answer 👁️</span>
+          </button>
+          <div class="reveal-answer" id="ex-3-1">
+            <span class="lang-ar-only">🎯 <strong>الخيار: (جـ) لمنع الضرر عن الشبكة الداخلية حتى لو تعرض خادم مواجه للجمهور للهجوم.</strong></span>
+            <span class="lang-en-only">🎯 <strong>Choice C: To prevent damage to the internal network even if a public-facing server is attacked.</strong></span>
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title">
+            <span class="q-badge">3 (2)</span>
+            <span class="lang-ar-only">الخيار الذي يصف مفهوم نهج انعدام الثقة (Zero Trust):</span>
+            <span class="lang-en-only">Best description of Zero Trust:</span>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('ex-3-2')">
+            <span class="lang-ar-only">كشف الإجابة 👁️</span>
+            <span class="lang-en-only">Reveal Answer 👁️</span>
+          </button>
+          <div class="reveal-answer" id="ex-3-2">
+            <span class="lang-ar-only">🎯 <strong>الخيار: (جـ) لا يُمنح أي اتصال ثقة تلقائية، ويتم التحقق من كل عملية وصول وفحص الهوية والصلاحيات دائمًا.</strong></span>
+            <span class="lang-en-only">🎯 <strong>Choice C: The system does not trust any communication, including from within the network, and always verifies every access.</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 23: Engineering Decisions & Challenges ================= -->
+    <div class="slide" id="s23">
+      <div class="slide-badge">
+        <span class="lang-ar-only">⚙️ فكر كمهندس + طبق ما تعلمته (ص 42-43)</span>
+        <span class="lang-en-only">⚙️ Real-World Consultations (Textbook p. 42-43)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">قرارات استشارية واقعية: <span class="lime-highlight">مكتب الشركة وسجلات المستشفى</span></span>
+        <span class="lang-en-only">Engineering Decisions: <span class="lime-highlight">Corporate & Hospital Scenarios</span></span>
+      </h2>
+
+      <div class="grid-2">
+        <!-- Part 1: Think as Engineer -->
+        <div class="card-box highlight">
+          <div class="card-header-tag">فكر كمهندس (ص 42)</div>
+          <h4>
+            <span class="lang-ar-only">شركة تعد شبكة مكتبها:</span>
+            <span class="lang-en-only">Corporate Office Network Setup:</span>
+          </h4>
+          <p style="font-size: 1.1rem;">
+            <span class="lang-ar-only">الأصول: موقع إلكتروني عام، موظفون عن بُعد، قاعدة بيانات عملاء سرية.</span>
+            <span class="lang-en-only">Assets: Public website, remote employees, confidential customer database.</span>
+          </p>
+          <button class="btn-reveal" onclick="toggleAnswer('eng-dec')">
+            <span class="lang-ar-only">كشف القرار الهندسي 👁️</span>
+            <span class="lang-en-only">Reveal Decision 👁️</span>
+          </button>
+          <div class="reveal-answer" id="eng-dec" style="font-size: 1.15rem;">
+            <div class="lang-ar-only">
+              • <strong>الموقع العام:</strong> يوضع في DMZ لمنع اختراقه من الوصول للقاعدة.<br>
+              • <strong>الموظفون عن بُعد:</strong> نفق VPN مشفر ومصادقة متعددة العوامل MFA.<br>
+              • <strong>قاعدة البيانات:</strong> في الشبكة الداخلية خلف جدار حماية داخلي.<br>
+              🎯 <strong>التوصية:</strong> تكديس الإجراءات في طبقات متعددة (الدفاع في العمق) وتطبيق نهج انعدام الثقة.
+            </div>
+            <div class="lang-en-only">
+              • <strong>Public Website:</strong> Placed in a DMZ to isolate breaches from reaching databases.<br>
+              • <strong>Remote Staff:</strong> Encrypted VPN tunnel + Multi-Factor Authentication.<br>
+              • <strong>Confidential DB:</strong> Internal Network behind secondary internal firewall.<br>
+              🎯 <strong>Recommendation:</strong> Layered defenses (defense in depth) + zero trust verification.
+            </div>
+          </div>
+        </div>
+
+        <!-- Part 2: Apply what you learned -->
+        <div class="card-box">
+          <div class="card-header-tag">طبق ما تعلمته: سحابة المستشفى (ص 43)</div>
+          <h4>
+            <span class="lang-ar-only">مستشفى ينقل سجلات مرضاه للسحابة:</span>
+            <span class="lang-en-only">Hospital Moving Records to Cloud:</span>
+          </h4>
+          <p style="font-size: 1.1rem;">
+            <span class="lang-ar-only">يسمح للأطباء بالوصول من المنزل. اقترح إجراءين وحدد خطرًا قائمًا.</span>
+            <span class="lang-en-only">Allows doctors remote access from home. Propose 2 measures and identify a residual risk.</span>
+          </p>
+          <button class="btn-reveal" onclick="toggleAnswer('hosp-cloud')">
+            <span class="lang-ar-only">كشف حل سيناريو المستشفى 👁️</span>
+            <span class="lang-en-only">Reveal Hospital Solution 👁️</span>
+          </button>
+          <div class="reveal-answer" id="hosp-cloud" style="font-size: 1.15rem;">
+            <div class="lang-ar-only">
+              1. <strong>الإجراء 1:</strong> فرض اتصال VPN مشفر + مصادقة ثنائية MFA للأطباء.<br>
+              2. <strong>الإجراء 2:</strong> تطبيق نهج انعدام الثقة بالتحقق من سلامة جهاز الطبيب وتشفير البيانات.<br>
+              ⚠️ <strong>الخطر المتبقي:</strong> سرقة جهاز الطبيب أثناء اتصاله، أو وقوع الطبيب ضحية للتصيد الاحتيالي (Phishing).
+            </div>
+            <div class="lang-en-only">
+              1. <strong>Measure 1:</strong> Mandatory encrypted VPN tunnel + Multi-Factor Authentication (MFA).<br>
+              2. <strong>Measure 2:</strong> Zero Trust device health check & end-to-end cloud encryption.<br>
+              ⚠️ <strong>Residual Risk:</strong> Theft of an active unlocked doctor laptop, or credential phishing.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Challenge -->
+      <div class="think-first-box" style="margin-top: 0.75rem;">
+        <div class="think-prompt" style="font-size: 1.25rem;">
+          <div class="pulse-dot"></div>
+          <span class="lang-ar-only">فكر وتحدّ نفسك (ص 43): ما الطبقة الدفاعية الأسهل للمهاجم لتجاوزها؟</span>
+          <span class="lang-en-only">Challenge Yourself (p. 43): Which defense layer is easiest for an attacker to bypass?</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('reflect-challenge')">
+          <span class="lang-ar-only">كشف التحليل الأمني 👁️</span>
+          <span class="lang-en-only">Reveal Security Analysis 👁️</span>
+        </button>
+        <div class="reveal-answer" id="reflect-challenge">
+          <div class="lang-ar-only">
+            💡 <strong>الطبقة 4 (الأجهزة الطرفية والمستخدم البشري):</strong> لأنها تعتمد على سلوك البشر؛ فالمستخدم قد ينقر على رابط تصيد احتيالي أو يهمل تحديث جهازه، مما يجعل الهندسة الاجتماعية (Social Engineering) أسهل طريق لاختراق الأسوار التقنية!
+          </div>
+          <div class="lang-en-only">
+            💡 <strong>Layer 4 (Endpoints & Human Element):</strong> Because humans are susceptible to social engineering, phishing emails, and delayed OS patches, making human endpoints the most commonly exploited entry vector!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 24: Conclusion & Golden Rules ================= -->
+    <div class="slide" id="s24">
+      <div class="slide-badge">
+        <span class="lang-ar-only">⭐ الخلاصة الذهبية وخاتمة الحصة</span>
+        <span class="lang-en-only">⭐ Golden Rules & Class Conclusion</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">القواعد الثلاث لأمان الشبكات: <span class="lime-highlight">انتصار المهندس</span></span>
+        <span class="lang-en-only">The 3 Golden Rules: <span class="lime-highlight">Architect's Triumph</span></span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">النهاية السعيدة للقصة</span>
+          <span class="lang-en-only">Mission Accomplished</span>
+        </div>
+        <div class="story-text">
+          <div class="lang-ar-only">
+            بفضل التصميم الهندسي الذكي: مرت هجمات الهاكر دون أن تلمس قاعدة البيانات!<br>
+            خادم الويب كان معزولاً في <strong>الـ DMZ</strong>، واتصالات الموظفين مشفرة عبر <strong>VPN</strong>، والمدخل محروس <strong>بجدار حماية</strong>، وكل حركة تم التحقق منها <strong>بنهج انعدام الثقة</strong>.<br>
+            «الشركة نجحت في إطلاق منصتها بأمان كامل.. والمهندسون انتصروا بالعلم والتخطيط!»
+          </div>
+          <div class="lang-en-only">
+            Thanks to robust architectural layering: The attack failed to compromise confidential records!<br>
+            Public servers were isolated in a DMZ, remote staff used encrypted VPN tunnels, perimeters were gated by preset firewall rules, and every access was verified via Zero Trust.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 1rem;">
+        <div class="card-box highlight" style="text-align: center;">
+          <div style="font-size: 2.2rem; margin-bottom: 0.3rem;">🧱</div>
+          <h3 style="font-size: 1.35rem;">
+            <span class="lang-ar-only">1. كدّس دفاعاتك</span>
+            <span class="lang-en-only">1. Layer Your Defenses</span>
+          </h3>
+          <p style="font-size: 1.1rem;">
+            <span class="lang-ar-only">الدفاع في العمق: إذا سقطت طبقة، تصمد الطبقات التالية لحماية قلب المؤسسة.</span>
+            <span class="lang-en-only">Defense in depth: if one layer falls, the next holds.</span>
+          </p>
+        </div>
+
+        <div class="card-box highlight" style="text-align: center;">
+          <div style="font-size: 2.2rem; margin-bottom: 0.3rem;">🚫</div>
+          <h3 style="font-size: 1.35rem;">
+            <span class="lang-ar-only">2. لا تمنح ثقة عمياء</span>
+            <span class="lang-en-only">2. Never Trust Blindly</span>
+          </h3>
+          <p style="font-size: 1.1rem;">
+            <span class="lang-ar-only">نهج انعدام الثقة: سقط المحيط الأمني التقليدي؛ تحقق دائمًا من كل وصول.</span>
+            <span class="lang-en-only">Zero trust: with blurred boundaries, verify every access.</span>
+          </p>
+        </div>
+
+        <div class="card-box highlight" style="text-align: center;">
+          <div style="font-size: 2.2rem; margin-bottom: 0.3rem;">🛡️</div>
+          <h3 style="font-size: 1.35rem;">
+            <span class="lang-ar-only">3. اعزل ما يواجه الخطر</span>
+            <span class="lang-en-only">3. Isolate Public Servers</span>
+          </h3>
+          <p style="font-size: 1.1rem;">
+            <span class="lang-ar-only">المنطقة المعزولة (DMZ): افصل الخوادم العامة لحماية البيانات السرية بالداخل.</span>
+            <span class="lang-en-only">DMZ: Separate public servers so internal assets stay protected.</span>
+          </p>
+        </div>
+      </div>
+
+      <div style="background: var(--ink); color: #fff; border-radius: 14px; padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem;">
+        <div>
+          <div style="font-size: 1.4rem; font-weight: 700; color: var(--lime);">
+            <span class="lang-ar-only">م/ أحمد عبدالمجيد</span>
+            <span class="lang-en-only">Eng. Ahmed Abdelmaged</span>
+          </div>
+          <div style="font-size: 1.05rem; color: #94a3b8;">
+            <span class="lang-ar-only">معًا لبناء عقلية هندسية واعية تفهم التكنولوجيا وتصنع المستقبل.</span>
+            <span class="lang-en-only">Empowering future engineers to understand tech deeply, not just memorize.</span>
+          </div>
+        </div>
+        <div style="font-family: var(--font-mono); font-size: 1.2rem; font-weight: 700; color: var(--lime);">
+          📞 01552136249
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER NAVIGATION BAR -->
+  <footer class="deck-footer">
+    <div class="footer-left">
+      <button class="btn-slide-nav" id="btnPrev">
+        <span>السابق</span>
+        <kbd>→</kbd>
+      </button>
+      <button class="btn-slide-nav" id="btnNext" style="background: var(--lime);">
+        <span>التالي</span>
+        <kbd>←</kbd>
+      </button>
+      <div class="slide-index-badge" id="slideIndexBadge">01 / 24</div>
+    </div>
+
+    <div class="signature-footer">
+      <span>م/ <strong>أحمد عبدالمجيد</strong> • Less Noise. More Thinking.</span>
+      <span style="font-family: var(--font-mono); color: var(--ink);">01552136249</span>
+    </div>
+  </footer>
+
+  <!-- OVERVIEW / INDEX MODAL -->
+  <div class="overview-modal" id="overviewModal" onclick="closeOverview(event)">
+    <div class="overview-content" onclick="event.stopPropagation()">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--gray-border); padding-bottom: 1rem;">
+        <h2 style="font-size: 1.8rem; font-weight: 700; color: var(--ink);">📑 فهرس شرائح الدرس (24 شريحة)</h2>
+        <button class="btn-quiet" onclick="toggleOverview()" style="font-size: 1.1rem; font-weight: 700;">✕ إغلاق</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL (BULLETPROOF) -->
+  <div class="image-lightbox" id="imageLightbox" onclick="closeLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <button class="btn-close-lightbox" onclick="closeLightbox()">✕</button>
+      <img id="lightboxImg" src="" alt="تكبير الصورة">
+      <div class="lightbox-caption" id="lightboxCap"></div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC & INTERACTIONS -->
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 24;
+
+    const thinkingSteps = [
+      { maxSlide: 3, step: 'path-question' },
+      { maxSlide: 7, step: 'path-think' },
+      { maxSlide: 13, step: 'path-explore' },
+      { maxSlide: 18, step: 'path-solve' },
+      { maxSlide: 24, step: 'path-build' }
+    ];
+
+    const slideTitles = [
+      "غلاف الدرس: تصميم أمان الشبكات (Network Security Design)",
+      "الدقائق الـ 10 الأولى: إطلاق منصة تكنو-كيميت والأزمة",
+      "خريطة الدرس والسؤال الاسترشادي والمفاهيم الستة",
+      "المحطة 1: دور جدار الحماية (Firewall Role)",
+      "تطبيق عملي: محاكاة قرارات جدار الحماية (Allow / Deny)",
+      "المحطة 2: الشبكة الافتراضية الخاصة (VPN)",
+      "سيناريو الصدمة: اختراق خادم الويب وعزله",
+      "المحطة 3: المنطقة المعزولة (DMZ)",
+      "الشكل 2.2.1 من كتاب الوزارة: تكوين شبكة الـ DMZ",
+      "محاكي الـ DMZ وجدار الحماية التفاعلي",
+      "توقف وفكر: لماذا نعزل خادم الويب؟",
+      "المحطة 4: الدفاع في العمق (Defense in Depth)",
+      "جدول طبقات الدفاع الأربع من الوزارة",
+      "المحطة 5: نهج انعدام الثقة (Zero Trust)",
+      "مقارنة الشكل 2.2.2: المحيط الأمني vs انعدام الثقة",
+      "مختبر انعدام الثقة: الفحص المستمر",
+      "مثال محلول 1: ضع علامة (○) أو (×) مع التعليل",
+      "مثال محلول 2: مطابقة المصطلحات (Firewall, VPN, DMZ)",
+      "سؤال الامتحان المقالي [6 درجات]",
+      "تدرب 1: أسئلة المصطلحات والاختصارات",
+      "تدرب 2: استبعاد الخيار وتصنيف الطبقات",
+      "تمارين الوزارة: املأ الفراغات والاختيارات",
+      "فكر كمهندس + سحابة المستشفى + التحدي",
+      "الخلاصة الذهبية وقواعد أمان الشبكات"
+    ];
+
+    function updateSlide() {
+      // Hide all slides
+      document.querySelectorAll('.slide').forEach((s, idx) => {
+        s.classList.toggle('active', (idx + 1) === currentSlide);
+      });
+
+      // Update badge
+      const numStr = currentSlide < 10 ? '0' + currentSlide : currentSlide;
+      document.getElementById('slideIndexBadge').textContent = `${numStr} / ${totalSlides}`;
+
+      // Update Thinking Path
+      document.querySelectorAll('.thinking-path-nav .step').forEach(el => el.classList.remove('active'));
+      for (const item of thinkingSteps) {
+        if (currentSlide <= item.maxSlide) {
+          const el = document.getElementById(item.step);
+          if (el) el.classList.add('active');
+          break;
+        }
+      }
+
+      // Reset scroll on active slide
+      const activeEl = document.getElementById(`s${currentSlide}`);
+      if (activeEl) activeEl.scrollTop = 0;
+    }
+
+    function goToSlide(n) {
+      if (n >= 1 && n <= totalSlides) {
+        currentSlide = n;
+        updateSlide();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    // Toggle reveal answers
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('visible');
+      }
+    }
+
+    // Language Toggle
+    const btnLangAr = document.getElementById('btnLangAr');
+    const btnLangEn = document.getElementById('btnLangEn');
+
+    function setLanguage(lang) {
+      if (lang === 'en') {
+        document.body.classList.add('is-lang-en');
+        btnLangEn.classList.add('active');
+        btnLangAr.classList.remove('active');
+      } else {
+        document.body.classList.remove('is-lang-en');
+        btnLangAr.classList.add('active');
+        btnLangEn.classList.remove('active');
+      }
+    }
+
+    btnLangAr.addEventListener('click', () => setLanguage('ar'));
+    btnLangEn.addEventListener('click', () => setLanguage('en'));
+
+    // Overview Modal
+    function toggleOverview() {
+      const modal = document.getElementById('overviewModal');
+      modal.classList.toggle('open');
+      if (modal.classList.contains('open')) {
+        renderOverviewGrid();
+      }
+    }
+
+    function closeOverview(e) {
+      document.getElementById('overviewModal').classList.remove('open');
+    }
+
+    function renderOverviewGrid() {
+      const grid = document.getElementById('overviewGrid');
+      grid.innerHTML = '';
+      slideTitles.forEach((title, idx) => {
+        const item = document.createElement('div');
+        item.className = 'thumb-item' + (idx + 1 === currentSlide ? ' active-thumb' : '');
+        item.innerHTML = `
+          <div class="thumb-num">شريحة ${idx + 1 < 10 ? '0' + (idx + 1) : idx + 1}</div>
+          <div class="thumb-title">${title}</div>
+        `;
+        item.onclick = () => {
+          goToSlide(idx + 1);
+          document.getElementById('overviewModal').classList.remove('open');
+        };
+        grid.appendChild(item);
+      });
+    }
+
+    // Lightbox
+    function openLightbox(srcOrElem, caption) {
+      const box = document.getElementById('imageLightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      let finalSrc = '';
+
+      if (srcOrElem && typeof srcOrElem === 'object' && srcOrElem.querySelector) {
+        const childImg = srcOrElem.querySelector('img');
+        if (childImg) {
+          finalSrc = childImg.currentSrc || childImg.src;
+        }
+      } else if (typeof srcOrElem === 'string') {
+        finalSrc = srcOrElem;
+        const isSubfolder = window.location.pathname.toLowerCase().indexOf('presentations') !== -1;
+        if (isSubfolder && !finalSrc.startsWith('../') && !finalSrc.startsWith('http') && !finalSrc.startsWith('/')) {
+          finalSrc = '../' + finalSrc;
+        }
+      }
+
+      lbImg.src = finalSrc;
+      lbImg.onerror = function() {
+        if (!this.src.includes('../') && !this.src.startsWith('http')) {
+          this.src = '../' + (typeof srcOrElem === 'string' ? srcOrElem : 'assets/media/lesson02_story_startup.jpg');
+        }
+      };
+
+      document.getElementById('lightboxCap').textContent = caption || '';
+      box.classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('imageLightbox').classList.remove('open');
+    }
+
+    // Interactive DMZ Simulator Logic
+    function resetSim() {
+      document.getElementById('fw1-wall').classList.remove('active-block');
+      document.getElementById('fw2-wall').classList.remove('active-block');
+      document.getElementById('zone-internet').className = 'sim-zone';
+      document.getElementById('zone-dmz').className = 'sim-zone';
+      document.getElementById('zone-internal').className = 'sim-zone';
+      document.getElementById('node-web').className = 'sim-node';
+      document.getElementById('node-db').className = 'sim-node secure';
+      document.getElementById('simLogText').textContent = 'Ready.. Select an attack scenario to begin simulation.';
+      document.getElementById('simLogText').style.color = 'var(--lime)';
+    }
+
+    function runSimTraffic(type) {
+      resetSim();
+      const log = document.getElementById('simLogText');
+      const isEn = document.body.classList.contains('is-lang-en');
+
+      if (type === 'normal') {
+        document.getElementById('zone-internet').classList.add('active-zone');
+        log.textContent = isEn ? '1. User sends legitimate HTTPS request on Port 443 to Web Server..' : '1. إرسال طلب HTTPS شرعي للمنفذ 443 لتصفح موقع الشركة..';
+        setTimeout(() => {
+          document.getElementById('fw1-wall').classList.add('active-block');
+          log.textContent = isEn ? '2. Firewall 1 inspects packet: Preset rule allows web traffic -> Forwarded!' : '2. جدار الحماية 1 يفحص الطلب: القاعدة تسمح بالوصول لخادم الويب.. يمرر الحزمة!';
+        }, 600);
+        setTimeout(() => {
+          document.getElementById('zone-dmz').classList.add('active-zone');
+          document.getElementById('node-web').classList.add('secure');
+          log.textContent = isEn ? '3. Web Server in DMZ responds safely. Internal network remained untouched!' : '3. خادم الويب في الـ DMZ يستجيب للطلب بأمان تام!';
+          log.style.color = '#10b981';
+        }, 1300);
+      }
+      else if (type === 'db_attack') {
+        document.getElementById('zone-internet').classList.add('danger-zone');
+        log.textContent = isEn ? '1. Attacker sends malicious packets aiming directly at Database Port 3306..' : '1. الهاكر يرسل حزم هجوم على المنفذ 3306 مباشرة لقاعدة البيانات..';
+        log.style.color = '#f87171';
+        setTimeout(() => {
+          document.getElementById('fw1-wall').classList.add('active-block');
+          log.textContent = isEn ? '2. Perimeter Firewall blocks traffic! (Preset rule denies direct external database access)' : '2. جدار الحماية الخارجي: حظر قاطع! (القاعدة تمنع أي اتصال خارجي بقاعدة البيانات)';
+        }, 700);
+        setTimeout(() => {
+          log.textContent = isEn ? '⛔ Attack thwarted at perimeter barrier! Neither DMZ nor Internal LAN exposed.' : '⛔ تم إحباط الهجوم عند الحدود الخارجية! لم يصل أي أثر للـ DMZ أو الشبكة الداخلية.';
+          log.style.color = '#ef4444';
+        }, 1400);
+      }
+      else if (type === 'dmz_compromise') {
+        document.getElementById('zone-dmz').classList.add('danger-zone');
+        document.getElementById('node-web').classList.add('hacked');
+        log.textContent = isEn ? '1. Attacker exploits web application flaw and breaches Web Server in DMZ!' : '1. الهاكر استغل ثغرة في تطبيق الويب ونجح في السيطرة على خادم الويب في الـ DMZ!';
+        log.style.color = '#fbbf24';
+        setTimeout(() => {
+          log.textContent = isEn ? '2. Attacker attempts lateral movement from compromised web server to internal database..' : '2. الهاكر يحاول استغلال خادم الويب للقفز واختراق قاعدة البيانات الداخلية..';
+        }, 800);
+        setTimeout(() => {
+          document.getElementById('fw2-wall').classList.add('active-block');
+          log.textContent = isEn ? '3. Internal Firewall 2 blocks the jump! Compromised server is isolated in DMZ.' : '3. جدار الحماية الداخلي 2 يقف بالمرصاد ويحظر الهجوم! خادم الويب معزول تمامًا.';
+        }, 1600);
+        setTimeout(() => {
+          document.getElementById('zone-internal').classList.add('active-zone');
+          document.getElementById('node-db').classList.add('secure');
+          log.textContent = isEn ? '🛡️ DMZ Triumph: Web server was breached, but confidential database remained 100% safe!' : '🛡️ انتصار الـ DMZ: خادم الويب تضرر لكن قاعدة البيانات والشبكة الداخلية لم تُلمس!';
+          log.style.color = '#10b981';
+        }, 2400);
+      }
+    }
+
+    // Keyboard Listeners
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowRight' || e.key === 'Backspace' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'Home') {
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        goToSlide(totalSlides);
+      } else if (e.key === 'o' || e.key === 'O' || e.key === 'خ') {
+        toggleOverview();
+      } else if (e.key === 'l' || e.key === 'L' || e.key === 'م') {
+        setLanguage(document.body.classList.contains('is-lang-en') ? 'ar' : 'en');
+      } else if (e.key === 'f' || e.key === 'F' || e.key === 'ب') {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+      } else if (e.key === 'Escape') {
+        closeLightbox();
+        document.getElementById('overviewModal').classList.remove('open');
+      }
+    });
+
+    // Button event connections
+    document.getElementById('btnNext').addEventListener('click', nextSlide);
+    document.getElementById('btnPrev').addEventListener('click', prevSlide);
+    document.getElementById('btnIndex').addEventListener('click', toggleOverview);
+    document.getElementById('btnFull').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    });
+    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+    // Init first slide
+    updateSlide();
+  </script>
+</body>
+</html>

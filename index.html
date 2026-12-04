@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوابة العروض التفاعلية | م/ أحمد عبدالمجيد — برمجة تانية ثانوي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #F5F1E8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFEAE0;
+      --ink: #111318;
+      --ink-muted: #575D68;
+      --gray-border: #DCD5C8;
+      --lime: #C7F36B;
+      --lime-dark: #8DB82C;
+      --warm: #FDE047;
+      --blue: #E0E7FF;
+      --blue-ink: #1E3A8A;
+      --shadow: 4px 4px 0px var(--ink);
+      --shadow-lg: 6px 6px 0px var(--ink);
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.is-lang-en {
+      direction: ltr;
+      text-align: left;
+    }
+
+    .lang-en-only { display: none !important; }
+    .lang-ar-only { display: block; }
+    span.lang-ar-only, strong.lang-ar-only { display: inline-block; }
+
+    body.is-lang-en .lang-ar-only { display: none !important; }
+    body.is-lang-en .lang-en-only { display: block !important; }
+    body.is-lang-en span.lang-en-only,
+    body.is-lang-en strong.lang-en-only { display: inline-block !important; }
+
+    /* TOP NAV */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 241, 232, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink);
+      padding: 0.85rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      object-fit: cover;
+      background: #000;
+    }
+
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-title span {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-pill {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.45rem 0.95rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .btn-pill:hover {
+      background: var(--lime);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* HERO BANNER */
+    .hero {
+      background: var(--bg-surface);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      padding: 2rem 2.2rem;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.25rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .hero h2 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 0.85rem;
+      text-align: center;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stat-lbl {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .spotlight-box {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 1.4rem;
+      border: 2px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .spotlight-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--lime);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .spotlight-box h3 {
+      font-size: 1.25rem;
+      line-height: 1.35;
+    }
+
+    .spotlight-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--lime);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      border: 2px solid #FFFFFF;
+      transition: transform 0.15s ease;
+    }
+
+    .spotlight-link:hover {
+      transform: translateY(-2px);
+    }
+
+    /* CONTROLS: SEARCH & FILTER TABS */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.5rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.14s ease;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--lime);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .search-wrap {
+      position: relative;
+      min-width: 280px;
+      flex: 0 1 360px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.6rem 1rem;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: var(--bg-surface);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      box-shadow: 2px 2px 0 var(--ink);
+      outline: none;
+    }
+
+    .search-input:focus {
+      background: #FFFBEB;
+    }
+
+    /* UNIT SECTIONS */
+    .unit-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .unit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 3px solid var(--ink);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .unit-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .unit-badge {
+      background: var(--ink);
+      color: var(--lime);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 8px;
+    }
+
+    .unit-header h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .deck-card {
+      background: var(--bg-surface);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .deck-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .deck-card.featured {
+      background: #F9FFF0;
+      border-color: var(--ink);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .code-tag {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--bg-subtle);
+    }
+
+    .type-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink);
+    }
+
+    .type-tag.deck { background: var(--lime); }
+    .type-tag.review { background: var(--warm); }
+    .type-tag.bank { background: var(--blue); color: var(--blue-ink); }
+    .type-tag.guide { background: #FCE7F3; color: #831843; }
+
+    .deck-card h3 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .deck-card p {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+
+    .btn-launch {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.6rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.14s ease;
+    }
+
+    .btn-launch:hover {
+      background: var(--ink);
+      color: var(--lime);
+    }
+
+    .btn-newtab {
+      text-decoration: none;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.6rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-newtab:hover {
+      background: var(--warm);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 2px solid var(--gray-border);
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--bg-surface);
+      border: 2px dashed var(--ink);
+      border-radius: 16px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand-id">
+      <img src="assets/ahmed_avatar_new.png" alt="م/ أحمد عبدالمجيد" class="brand-avatar">
+      <div class="brand-title">
+        <h1>
+          <span class="lang-ar-only">م/ أحمد عبدالمجيد — مركز عروض السبورة الذكية</span>
+          <span class="lang-en-only">Eng. Ahmed Abdelmaged — Smartboard Presentations Hub</span>
+        </h1>
+        <span>Less Noise. More Thinking. &bull; 01552136249</span>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn-pill" onclick="toggleLanguage()">
+        <span>🌐</span>
+        <span id="langBtnText">English / لغات</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="hero-badge">2ND SECONDARY &bull; PROGRAMMING &amp; AI</span>
+        <h2>
+          <span class="lang-ar-only">كل عروض الشرح والمراجعات وبنوك الأسئلة في مكان واحد 🎯</span>
+          <span class="lang-en-only">All Curriculum Slide Decks, Reviews &amp; Question Banks 🎯</span>
+        </h2>
+        <p>
+          <span class="lang-ar-only">
+            اختر الوحدة أو ابحث باسم الدرس للوصول المباشر إلى العرض التفاعلي على السبورة الذكية أو الهاتف أونلاين بضغطة واحدة.
+          </span>
+          <span class="lang-en-only">
+            Filter by unit or search any topic to immediately launch the interactive smartboard slide deck or question bank online.
+          </span>
+        </p>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num">4</div>
+            <div class="stat-lbl"><span class="lang-ar-only">وحدات دراسية</span><span class="lang-en-only">Curriculum Units</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">16</div>
+            <div class="stat-lbl"><span class="lang-ar-only">عرض وبنك تفاعلي</span><span class="lang-en-only">Interactive Decks</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">AR/EN</div>
+            <div class="stat-lbl"><span class="lang-ar-only">عربي + لغات</span><span class="lang-en-only">Bilingual Mode</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="spotlight-box">
+        <span class="spotlight-label">⚡ LATEST LESSON ADDED</span>
+        <h3>
+          <span class="lang-ar-only">الدرس 4-3: طرق تقييم المواقع الإلكترونية (مع مختبرات تفاعلية)</span>
+          <span class="lang-en-only">Lesson 4-3: Methods for Evaluating Websites (Interactive Labs)</span>
+        </h3>
+        <p style="font-size:0.9rem; color:#D1D5DB;">
+          <span class="lang-ar-only">التقييم النوعي والكمي، PV، معدل الارتداد، CVR، والتقييم الإرشادي + كل تدريبات الكتاب.</span>
+          <span class="lang-en-only">Qualitative vs Quantitative, PV, Bounce Rate, CVR, Heuristic UI Doctor + all exercises.</span>
+        </p>
+        <a href="unit4_lesson3_presentation.html" class="spotlight-link">
+          <span>🚀</span>
+          <span class="lang-ar-only">افتح الدرس 4-3 مباشرة</span>
+          <span class="lang-en-only">Launch Lesson 4-3 Now</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FILTER & SEARCH -->
+    <div class="controls-bar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab-btn active" onclick="filterUnit('all', this)">
+          <span class="lang-ar-only">الكل (16)</span>
+          <span class="lang-en-only">All (16)</span>
+        </button>
+        <button class="tab-btn" onclick="filterUnit('u1', this)">
+          <span class="lang-ar-only">الوحدة 1</span>
+          <span class="lang-en-only">Unit 1</span>
+        </button>
+        <button class="tab-btn" onclick="filterUnit('u2', this)">
+          <span class="lang-ar-only">الوحدة 2</span>
+          <span class="lang-en-only">Unit 2</span>
+        </button>
+        <button class="tab-btn" onclick="filterUnit('u3', this)">
+          <span class="lang-ar-only">الوحدة 3</span>
+          <span class="lang-en-only">Unit 3</span>
+        </button>
+        <button class="tab-btn" onclick="filterUnit('u4', this)">
+          <span class="lang-ar-only">الوحدة 4</span>
+          <span class="lang-en-only">Unit 4</span>
+        </button>
+        <button class="tab-btn" onclick="filterUnit('banks', this)">
+          <span class="lang-ar-only">المراجعات والبنوك</span>
+          <span class="lang-en-only">Reviews &amp; Banks</span>
+        </button>
+      </div>
+
+      <div class="search-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 ابحث عن درس (مثال: التشفير، الويب، CRAP، تقييم)..." oninput="applyFilters()">
+      </div>
+    </div>
+
+    <div id="emptyState" class="empty-state">
+      <span class="lang-ar-only">لا توجد عروض مطابقة لبحثك.. جرب كلمة أخرى 🔍</span>
+      <span class="lang-en-only">No matching decks found.. Try another keyword 🔍</span>
+    </div>
+
+    <!-- UNIT 4 -->
+    <section class="unit-section" data-unit="u4">
+      <div class="unit-header">
+        <div class="unit-title-group">
+          <span class="unit-badge">UNIT 04</span>
+          <h2>
+            <span class="lang-ar-only">الوحدة الرابعة: تصميم الويب والوسائط</span>
+            <span class="lang-en-only">Unit 4: Web Design &amp; Media</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="deck-card featured" data-tags="u4" data-search="4-1 وسائط خصائص التلفزيون الراديو الصحيفة موقع media types characteristics">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Lesson 4-1</span>
+              <span class="type-tag deck"><span class="lang-ar-only">عرض شرح تفاعلي</span><span class="lang-en-only">Smartboard Deck</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">الدرس 4-1: أنواع الوسائط وخصائصها</span>
+              <span class="lang-en-only">4-1: Types and Characteristics of Media</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">مقارنة الوسائط الخمس، الاتصال أحادي وثنائي الاتجاه، نقاط قوة وقيود الموقع الإلكتروني، ومزيج الوسائط.</span>
+              <span class="lang-en-only">5 media channels, one-way vs two-way communication, website strengths &amp; constraints, and media mix strategy.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="unit4_lesson1_presentation.html" class="btn-launch"><span class="lang-ar-only">🚀 ابدأ الشرح</span><span class="lang-en-only">🚀 Launch</span></a>
+            <a href="unit4_lesson1_presentation.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+
+        <article class="deck-card featured" data-tags="u4" data-search="4-2 تصميم معلومات تجربة مستخدم persona wireframe crap ucd ux">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Lesson 4-2</span>
+              <span class="type-tag deck"><span class="lang-ar-only">عرض شرح تفاعلي</span><span class="lang-en-only">Smartboard Deck</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">الدرس 4-2: تصميم المعلومات وتجربة المستخدم</span>
+              <span class="lang-en-only">4-2: Information Design &amp; User Experience</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">شخصية المستخدم (Persona)، المخطط الهيكلي (Wireframe)، مبادئ CRAP التفاعلية، والتصميم المتمحور حول المستخدم (UCD).</span>
+              <span class="lang-en-only">User Persona, Wireframe Morphing lab, interactive CRAP Design Rescue studio, and UCD cycle.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="unit4_lesson2_presentation.html" class="btn-launch"><span class="lang-ar-only">🚀 ابدأ الشرح</span><span class="lang-en-only">🚀 Launch</span></a>
+            <a href="unit4_lesson2_presentation.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+
+        <article class="deck-card featured" data-tags="u4" data-search="4-3 تقييم مواقع نوعي كمي تحليلات ويب pv cvr ارتداد إرشادي heuristic evaluation">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Lesson 4-3</span>
+              <span class="type-tag deck"><span class="lang-ar-only">عرض شرح تفاعلي</span><span class="lang-en-only">Smartboard Deck</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">الدرس 4-3: طرق تقييم المواقع الإلكترونية</span>
+              <span class="lang-en-only">4-3: Methods for Evaluating Websites</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">التقييم النوعي والكمي، مؤشرات تحليلات الويب (PV / Bounce Rate / CVR)، التقييم الإرشادي ومختبران حيان.</span>
+              <span class="lang-en-only">Qualitative vs Quantitative evaluation, Web Analytics KPIs, Heuristic UI Doctor simulator &amp; all exercises.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="unit4_lesson3_presentation.html" class="btn-launch"><span class="lang-ar-only">🚀 ابدأ الشرح</span><span class="lang-en-only">🚀 Launch</span></a>
+            <a href="unit4_lesson3_presentation.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- UNIT 3 -->
+    <section class="unit-section" data-unit="u3">
+      <div class="unit-header">
+        <div class="unit-title-group">
+          <span class="unit-badge">UNIT 03</span>
+          <h2>
+            <span class="lang-ar-only">الوحدة الثالثة: تطبيقات الويب</span>
+            <span class="lang-en-only">Unit 3: Web Applications</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="deck-card" data-tags="u3" data-search="3-1 بنية تطبيقات ويب واجهة امامية خلفية خادم عميل web architecture">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Lesson 3-1</span>
+              <span class="type-tag deck"><span class="lang-ar-only">عرض شرح تفاعلي</span><span class="lang-en-only">Smartboard Deck</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">الدرس 3-1: البنية العامة لتطبيقات الويب</span>
+              <span class="lang-en-only">3-1: Overall Structure of Web Applications</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">العلاقة بين العميل والخادم، الواجهة الأمامية والخلفية، وقاعدة البيانات.</span>
+              <span class="lang-en-only">Client-Server architecture, Frontend vs Backend roles, and Databases.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="unit3_lesson1_presentation.html" class="btn-launch"><span class="lang-ar-only">🚀 ابدأ الشرح</span><span class="lang-en-only">🚀 Launch</span></a>
+            <a href="unit3_lesson1_presentation.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+
+        <article class="deck-card" data-tags="u3" data-search="3-2 طرق اتصال ويب http api json request response communication">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Lesson 3-2</span>
+              <span class="type-tag deck"><span class="lang-ar-only">عرض شرح تفاعلي</span><span class="lang-en-only">Smartboard Deck</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">الدرس 3-2: طرق الاتصال في تطبيقات الويب</span>
+              <span class="lang-en-only">3-2: Web Application Communication Methods</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">الطلبات والاستجابات (HTTP)، واجهات برمجة التطبيقات (API)، وتنسيق البيانات JSON.</span>
+              <span class="lang-en-only">HTTP Request/Response cycle, APIs, 3-Tier architecture, and JSON data exchange.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="unit3_lesson2_presentation.html" class="btn-launch"><span class="lang-ar-only">🚀 ابدأ الشرح</span><span class="lang-en-only">🚀 Launch</span></a>
+            <a href="unit3_lesson2_presentation.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+
+        <article class="deck-card" data-tags="u3" data-search="3-3 واجهة امامية html css javascript responsive frameworks frontend">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Lesson 3-3</span>
+              <span class="type-tag deck"><span class="lang-ar-only">عرض شرح تفاعلي</span><span class="lang-en-only">Smartboard Deck</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">الدرس 3-3: أساسيات تقنية الواجهة الأمامية</span>
+              <span class="lang-en-only">3-3: Fundamentals of Frontend Technology</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">تكامل HTML و CSS و JavaScript، التصميم المتجاوب، وأطر العمل الحديثة.</span>
+              <span class="lang-en-only">HTML, CSS &amp; JS triad, semantic markup, responsive design, and frontend frameworks.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="unit3_lesson3_presentation.html" class="btn-launch"><span class="lang-ar-only">🚀 ابدأ الشرح</span><span class="lang-en-only">🚀 Launch</span></a>
+            <a href="unit3_lesson3_presentation.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+
+        <article class="deck-card" data-tags="u3 banks" data-search="بنك اسئلة الوحدة الثالثة تفاعلي unit 3 question bank">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Unit 3 Bank</span>
+              <span class="type-tag bank"><span class="lang-ar-only">بنك أسئلة تفاعلي</span><span class="lang-en-only">Question Bank</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">بنك أسئلة الوحدة الثالثة التفاعلي</span>
+              <span class="lang-en-only">Unit 3 Interactive Question Bank</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">تدريبات وتطبيقات تفاعلية شاملة على دروس تطبيقات الويب.</span>
+              <span class="lang-en-only">Comprehensive interactive practice bank covering all Unit 3 Web Apps lessons.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="unit3_interactive_question_bank.html" class="btn-launch"><span class="lang-ar-only">📝 افتح البنك</span><span class="lang-en-only">📝 Open Bank</span></a>
+            <a href="unit3_interactive_question_bank.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- UNIT 2 -->
+    <section class="unit-section" data-unit="u2">
+      <div class="unit-header">
+        <div class="unit-title-group">
+          <span class="unit-badge">UNIT 02</span>
+          <h2>
+            <span class="lang-ar-only">الوحدة الثانية: أمن الشبكات والاتصالات</span>
+            <span class="lang-en-only">Unit 2: Network Security &amp; Cryptography</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="deck-card" data-tags="u2" data-search="2-1 تشفير مصادقة متماثل غير متماثل شهادة رقمية توقيع 2fa tls encryption">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Lesson 2-1</span>
+              <span class="type-tag deck"><span class="lang-ar-only">عرض شرح تفاعلي</span><span class="lang-en-only">Smartboard Deck</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">الدرس 2-1: تقنيات التشفير والمصادقة</span>
+              <span class="lang-en-only">2-1: Encryption &amp; Authentication Technologies</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">التشفير المتماثل وغير المتماثل، TLS، الشهادات الرقمية، التوقيع الرقمي، والمصادقة الثنائية.</span>
+              <span class="lang-en-only">Symmetric/Asymmetric cryptography, TLS handshake, Digital Certificates, Signatures &amp; 2FA.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="unit2_lesson1_presentation.html" class="btn-launch"><span class="lang-ar-only">🚀 ابدأ الشرح</span><span class="lang-en-only">🚀 Launch</span></a>
+            <a href="unit2_lesson1_presentation.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+
+        <article class="deck-card" data-tags="u2" data-search="2-2 امان شبكات جدار حماية dmz zero trust network security">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Lesson 2-2</span>
+              <span class="type-tag deck"><span class="lang-ar-only">عرض شرح تفاعلي</span><span class="lang-en-only">Smartboard Deck</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">الدرس 2-2: تصميم أمان الشبكات</span>
+              <span class="lang-en-only">2-2: Network Security Design</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">الجدران النارية، المنطقة منزوعة السلاح (DMZ)، ونموذج انعدام الثقة (Zero Trust).</span>
+              <span class="lang-en-only">Firewalls, DMZ perimeter isolation, and Zero Trust security architecture.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="unit2_lesson2_presentation.html" class="btn-launch"><span class="lang-ar-only">🚀 ابدأ الشرح</span><span class="lang-en-only">🚀 Launch</span></a>
+            <a href="unit2_lesson2_presentation.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+
+        <article class="deck-card" data-tags="u2" data-search="2-3 استجابة حوادث ادارة مخاطر csirt incident response risk management">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Lesson 2-3</span>
+              <span class="type-tag deck"><span class="lang-ar-only">عرض شرح تفاعلي</span><span class="lang-en-only">Smartboard Deck</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">الدرس 2-3: الاستجابة للحوادث وإدارة المخاطر</span>
+              <span class="lang-en-only">2-3: Incident Response &amp; Risk Management</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">مراحل الاستجابة للحوادث السيبرانية، تحليل المخاطر، وخطط التعافي واستمرارية العمل.</span>
+              <span class="lang-en-only">Cyber incident response stages, risk assessment, and recovery planning.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="unit2_lesson3_presentation.html" class="btn-launch"><span class="lang-ar-only">🚀 ابدأ الشرح</span><span class="lang-en-only">🚀 Launch</span></a>
+            <a href="unit2_lesson3_presentation.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+
+        <article class="deck-card" data-tags="u2 banks" data-search="مراجعة شاملة الوحدة الثانية أمن الشبكات unit 2 master review">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Unit 2 Review</span>
+              <span class="type-tag review"><span class="lang-ar-only">مراجعة شاملة</span><span class="lang-en-only">Master Review</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">المراجعة الشاملة للوحدة الثانية</span>
+              <span class="lang-en-only">Unit 2 Master Review Presentation</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">عرض تجميعي ومقارنات مكثفة لجميع دروس الأمن السيبراني وأمان الشبكات.</span>
+              <span class="lang-en-only">Comprehensive review deck covering encryption, DMZ, Zero Trust &amp; incident response.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="unit2_master_review_presentation.html" class="btn-launch"><span class="lang-ar-only">⚡ افتح المراجعة</span><span class="lang-en-only">⚡ Launch Review</span></a>
+            <a href="unit2_master_review_presentation.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+
+        <article class="deck-card" data-tags="u2 banks" data-search="بنك اسئلة الوحدة الثانية تفاعلي مقالي unit 2 question bank">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Unit 2 Bank</span>
+              <span class="type-tag bank"><span class="lang-ar-only">بنك أسئلة تفاعلي</span><span class="lang-en-only">Question Bank</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">بنك أسئلة الوحدة الثانية الشامل</span>
+              <span class="lang-en-only">Unit 2 Interactive Question Bank</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">بنك أسئلة تفاعلي متكامل بالإجابات المخفية على دروس الوحدة الثانية.</span>
+              <span class="lang-en-only">Interactive MCQ &amp; applied scenario bank with instant answer reveal.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="unit2_question_bank_interactive.html" class="btn-launch"><span class="lang-ar-only">📝 افتح البنك</span><span class="lang-en-only">📝 Open Bank</span></a>
+            <a href="unit2_question_bank_interactive.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+
+        <article class="deck-card" data-tags="u2 banks" data-search="استوديو مراجعة 60 دقيقة مقالي الوحدة الثانية essay hub">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Essay Studio</span>
+              <span class="type-tag bank"><span class="lang-ar-only">استوديو المقالي</span><span class="lang-en-only">Essay Mastery</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">استوديو مراجعة الـ 60 دقيقة والأسئلة المقالية</span>
+              <span class="lang-en-only">60-Min Revision &amp; Essay Engineering Hub</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">تدريب مكثف على هندسة الإجابة المقالية للوحدة الثانية مع ملفات Word للتحميل.</span>
+              <span class="lang-en-only">Intensive essay answering workshop for Unit 2 with downloadable Word banks.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="unit2_essay_mastery_hub.html" class="btn-launch"><span class="lang-ar-only">🎓 افتح الاستوديو</span><span class="lang-en-only">🎓 Open Hub</span></a>
+            <a href="unit2_essay_mastery_hub.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- UNIT 1 -->
+    <section class="unit-section" data-unit="u1">
+      <div class="unit-header">
+        <div class="unit-title-group">
+          <span class="unit-badge">UNIT 01</span>
+          <h2>
+            <span class="lang-ar-only">الوحدة الأولى: تكنولوجيا المعلومات والمجتمع</span>
+            <span class="lang-en-only">Unit 1: Information Technology &amp; Society</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="deck-card" data-tags="u1" data-search="1-1 تطور تكنولوجيا المعلومات حواسيب eniac قانون مور تحول رقمي smartboard">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Lesson 1-1</span>
+              <span class="type-tag deck"><span class="lang-ar-only">سبورة ذكية تفاعلية</span><span class="lang-en-only">Smartboard App</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">الدرس 1-1: تطور تكنولوجيا المعلومات والتحول الاجتماعي</span>
+              <span class="lang-en-only">1-1: Development of IT &amp; Social Transformation</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">رحلة التطور من ENIAC إلى الحوسبة السحابية، قانون مور، والذكاء الاصطناعي والواقع المعزز.</span>
+              <span class="lang-en-only">Interactive timeline from ENIAC to Cloud, Moore's Law, Edge computing, AR/VR &amp; Quantum.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="lesson1-interactive-smartboard/index.html" class="btn-launch"><span class="lang-ar-only">🚀 ابدأ الشرح</span><span class="lang-en-only">🚀 Launch</span></a>
+            <a href="lesson1-interactive-smartboard/index.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+
+        <article class="deck-card" data-tags="u1" data-search="1-3 ذكاء اصطناعي حياة يومية صناعة دليل شرح artificial intelligence">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Lesson 1-3</span>
+              <span class="type-tag guide"><span class="lang-ar-only">دليل شرح تفاعلي</span><span class="lang-en-only">Teaching Guide</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">الدرس 1-3: الذكاء الاصطناعي في الحياة اليومية والصناعة</span>
+              <span class="lang-en-only">1-3: AI in Daily Life &amp; Industry Guide</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">دليل الشرح المبسّط وأسئلة التحليل لتطبيقات الذكاء الاصطناعي في الحياة والصناعة.</span>
+              <span class="lang-en-only">Visual teaching guide &amp; discussion prompts on AI applications in society &amp; industry.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="lesson3_teaching_guide.html" class="btn-launch"><span class="lang-ar-only">📖 افتح الدليل</span><span class="lang-en-only">📖 Open Guide</span></a>
+            <a href="lesson3_teaching_guide.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+
+        <article class="deck-card" data-tags="u1 banks" data-search="مراجعة شاملة الوحدة الأولى تكنولوجيا المعلومات المجتمع unit 1 master review">
+          <div>
+            <div class="card-top">
+              <span class="code-tag">Unit 1 Review</span>
+              <span class="type-tag review"><span class="lang-ar-only">مراجعة شاملة</span><span class="lang-en-only">Master Review</span></span>
+            </div>
+            <h3 style="margin-top:0.75rem;">
+              <span class="lang-ar-only">المراجعة الشاملة والتفصيلية للوحدة الأولى</span>
+              <span class="lang-en-only">Unit 1 Master Review Presentation</span>
+            </h3>
+            <p>
+              <span class="lang-ar-only">عرض المراجعة الكامل لدروس الوحدة الأولى وتطور تكنولوجيا المعلومات والمجتمع الرقمي.</span>
+              <span class="lang-en-only">Complete Unit 1 revision deck covering IT evolution, societal shifts &amp; exam drills.</span>
+            </p>
+          </div>
+          <div class="card-actions">
+            <a href="unit1_master_review_presentation.html" class="btn-launch"><span class="lang-ar-only">⚡ افتح المراجعة</span><span class="lang-en-only">⚡ Launch Review</span></a>
+            <a href="unit1_master_review_presentation.html" target="_blank" class="btn-newtab" title="Open in new tab">↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="lang-ar-only">م/ أحمد عبدالمجيد &bull; بوابة عروض البرمجة والذكاء الاصطناعي للصف الثاني الثانوي &bull; 01552136249</span>
+    <span class="lang-en-only">Eng. Ahmed Abdelmaged &bull; 2nd Secondary Programming &amp; AI Slides Portal &bull; 01552136249</span>
+  </footer>
+
+  <script>
+    let isLangEn = false;
+    let activeFilter = 'all';
+
+    function toggleLanguage() {
+      isLangEn = !isLangEn;
+      document.body.classList.toggle('is-lang-en', isLangEn);
+      const btnText = document.getElementById('langBtnText');
+      const search = document.getElementById('searchInput');
+      if (btnText) btnText.textContent = isLangEn ? 'العربية / Arabic' : 'English / لغات';
+      if (search) {
+        search.placeholder = isLangEn
+          ? '🔍 Search lessons (e.g., Encryption, Web, CRAP, Evaluation)...'
+          : '🔍 ابحث عن درس (مثال: التشفير، الويب، CRAP، تقييم)...';
+      }
+    }
+
+    function filterUnit(unitKey, btnEl) {
+      activeFilter = unitKey;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const cards = document.querySelectorAll('.deck-card');
+      const sections = document.querySelectorAll('.unit-section');
+      let totalVisible = 0;
+
+      cards.forEach(card => {
+        const tags = (card.getAttribute('data-tags') || '').split(' ');
+        const haystack = (card.getAttribute('data-search') + ' ' + card.textContent).toLowerCase();
+        const matchesTab = activeFilter === 'all' || tags.includes(activeFilter);
+        const matchesQuery = !q || haystack.includes(q);
+        const show = matchesTab && matchesQuery;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) totalVisible++;
+      });
+
+      sections.forEach(sec => {
+        const visibleCards = Array.from(sec.querySelectorAll('.deck-card')).filter(c => c.style.display !== 'none');
+        sec.style.display = visibleCards.length > 0 ? 'block' : 'none';
+      });
+
+      const empty = document.getElementById('emptyState');
+      if (empty) empty.style.display = totalVisible === 0 ? 'block' : 'none';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key.toLowerCase() === 'l') {
+        e.preventDefault();
+        toggleLanguage();
+      }
+    });
+  </script>
+</body>
+</html>

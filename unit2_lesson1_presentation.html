@@ -1,0 +1,3683 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدرس 2-1: تقنيات التشفير والمصادقة | م/ أحمد عبدالمجيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       AHMED ABDELMAGED BRAND IDENTITY SYSTEM (OFFICIAL GUIDELINES)
+       Theme: Minimal Modern Tech + Human Mentor (70% Quiet Tech / 30% Human Mentor)
+       Palette: Warm Off-White (#F5F1E8) | Ink Black (#111318) | Electric Lime (#C7F36B) | Neutral Gray (#8F939A)
+       Typography: IBM Plex Sans Arabic + JetBrains Mono
+       ========================================================= */
+    :root {
+      --bg-base: #F5F1E8;          /* Warm Off-White */
+      --bg-surface: #FFFFFF;       /* Pure clean card surface */
+      --bg-subtle: #EFEAE0;        /* Layered warm surface */
+      --ink: #111318;              /* Deep technical ink */
+      --ink-muted: #575D68;        /* Readable secondary text */
+      --gray-border: #DCD5C8;      /* Precise minimal border */
+      --lime: #C7F36B;              /* Signature Electric Lime */
+      --lime-dark: #8DB82C;        /* Contrast lime for borders/text */
+      --danger: #D9383A;           /* Alert red */
+      --blue: #1A64DB;             /* Technical blue accent */
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--bg-base);
+      color: var(--ink);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOP BRAND NAVIGATION BAR */
+    header.brand-nav {
+      height: 68px;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #000;
+      object-fit: cover;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Language Switcher Component */
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-lang {
+      font-family: var(--font-ar);
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-lang.active {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1.5px var(--ink);
+    }
+
+    /* Thinking Path Header Indicator */
+    .thinking-path-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--gray-border);
+    }
+
+    .thinking-path-nav span.step {
+      color: var(--ink-muted);
+    }
+
+    .thinking-path-nav span.step.active {
+      background: var(--lime);
+      color: var(--ink);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .thinking-path-nav span.sep {
+      color: var(--gray-border);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-quiet {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--gray-border);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-quiet:hover {
+      background: var(--lime);
+      border-color: var(--ink);
+    }
+
+    /* MAIN STAGE SLIDE CONTAINER */
+    main.deck-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 3rem 2rem;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 1.5rem 3rem 2rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 2.75rem 3.75rem;
+      display: none;
+      flex-direction: column;
+      box-shadow: 6px 6px 0px var(--ink);
+      animation: slideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TYPOGRAPHY */
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.3rem 1.1rem;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      margin-bottom: 0.85rem;
+      width: fit-content;
+    }
+
+    .slide-title {
+      font-size: 2.45rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 1.1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .slide-title .lime-highlight {
+      background: var(--lime);
+      padding: 0 0.4rem;
+      border-radius: 4px;
+    }
+
+    .slide-desc {
+      font-size: 1.35rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      max-width: 95%;
+    }
+
+    /* Languages (English Key Terms Tags) */
+    .term-en-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      margin: 0 0.35rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Language conditional display */
+    .lang-en-only {
+      display: none !important;
+    }
+    body.is-lang-en .lang-en-only {
+      display: block !important;
+    }
+    body.is-lang-en .lang-ar-only {
+      display: none !important;
+    }
+    body.is-lang-en .lang-en-inline {
+      display: inline-block !important;
+    }
+    .lang-en-inline {
+      display: none !important;
+    }
+
+    /* NARRATIVE DRAMA BOXES */
+    .story-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 1.85rem;
+      position: relative;
+      margin-bottom: 1.25rem;
+    }
+
+    .story-character-tag {
+      position: absolute;
+      top: -14px;
+      right: 2rem;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.2rem 1rem;
+      border-radius: 6px;
+    }
+
+    .story-text {
+      font-size: 1.45rem;
+      line-height: 1.75;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .story-text strong {
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(199, 243, 107, 0.45);
+      padding: 0 4px;
+    }
+
+    /* THINK FIRST / QUESTION BOX (UNANSWERED INITIALLY) */
+    .think-first-box {
+      background: #FFFFFF;
+      border: 2px dashed var(--ink);
+      border-radius: 16px;
+      padding: 1.6rem 2rem;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .think-prompt {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .think-prompt .pulse-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    /* REVEAL INTERACTION (The Teacher Reveals After Classroom Discussion) */
+    .reveal-answer {
+      display: none;
+      background: var(--bg-base);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 1.25rem 1.75rem;
+      font-size: 1.35rem;
+      line-height: 1.7;
+      color: var(--ink);
+      margin-top: 0.75rem;
+      animation: slideIn 0.2s ease;
+    }
+
+    .reveal-answer.visible {
+      display: block;
+    }
+
+    .btn-reveal {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: var(--font-ar);
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 0.6rem 1.6rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+      transition: all 0.15s ease;
+    }
+
+    .btn-reveal:hover {
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* GRIDS & QUESTION CARDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      align-items: stretch;
+      margin: 0.85rem 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+      margin: 0.85rem 0;
+    }
+
+    .card-box {
+      background: var(--bg-surface);
+      border: 2px solid var(--gray-border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: border-color 0.2s;
+    }
+
+    .card-box.highlight {
+      border: 2px solid var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    .card-header-tag {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    .card-box h3, .card-box h4 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-box p, .card-box li {
+      font-size: 1.25rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .card-box strong {
+      color: var(--ink);
+    }
+
+    /* Interactive Question Item (Unanswered, Clean) */
+    .q-item {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.35rem 1.75rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .q-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .q-badge {
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* STEP FLOWS */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 0.85rem;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.35rem;
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.15rem 1.6rem;
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      font-size: 1.35rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-content h4 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .step-content p {
+      font-size: 1.2rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* TABLES */
+    .class-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 0.85rem 0;
+      font-size: 1.25rem;
+    }
+
+    .class-table th {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 0.9rem 1.25rem;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .class-table td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1.5px solid var(--gray-border);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .class-table tr:nth-child(even) td {
+      background: var(--bg-subtle);
+    }
+
+    /* FOOTER CONTROLS */
+    footer.deck-footer {
+      height: 64px;
+      background: var(--bg-base);
+      border-top: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-slide-nav {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.45rem 1.3rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s;
+    }
+
+    .btn-slide-nav:hover {
+      background: var(--lime);
+    }
+
+    .slide-index-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.15rem;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.35rem 1rem;
+      border-radius: 6px;
+    }
+
+    .signature-footer {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .signature-footer strong {
+      color: var(--ink);
+    }
+
+    /* OVERVIEW MODAL */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.85);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      padding: 3rem;
+      overflow-y: auto;
+      backdrop-filter: blur(8px);
+    }
+
+    .overview-modal.open {
+      display: flex;
+    }
+
+    .overview-content {
+      background: var(--bg-base);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .thumb-item {
+      background: var(--bg-surface);
+      border: 2px solid var(--gray-border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .thumb-item:hover, .thumb-item.active-thumb {
+      border-color: var(--ink);
+      background: var(--lime);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .thumb-num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .thumb-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Print Setup */
+    @media print {
+      body {
+        overflow: visible;
+        background: #fff;
+      }
+      header.brand-nav, footer.deck-footer, .btn-reveal, .overview-modal {
+        display: none !important;
+      }
+      main.deck-stage {
+        padding: 0;
+        display: block;
+      }
+      .slide {
+        display: flex !important;
+        position: relative !important;
+        inset: auto !important;
+        page-break-after: always;
+        height: 100vh;
+        width: 100vw;
+        border: 2px solid #000;
+        box-shadow: none;
+        padding: 3rem !important;
+      }
+    }
+  
+    
+    body.is-lang-en .lang-ar-inline { display: none !important; }
+    body.is-lang-en .lang-en-inline { display: inline-flex !important; }
+    body:not(.is-lang-en) .lang-en-inline { display: none !important; }
+    body:not(.is-lang-en) .lang-ar-inline { display: inline-flex !important; }
+    
+    /* =========================================================
+       MEDIA, VIDEO THEATER & INTERACTIVE SIMULATORS EXTENSION
+       ========================================================= */
+    .slide-media-wrap {
+      margin: 0.9rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .slide-media-box {
+      position: relative;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 4px 4px 0px var(--ink);
+      cursor: zoom-in;
+      transition: transform 0.2s, box-shadow 0.2s;
+      max-height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-media-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .slide-media-box img {
+      width: 100%;
+      height: auto;
+      max-height: 350px;
+      object-fit: contain;
+      display: block;
+      background: #faf7f2;
+    }
+
+    .media-badge-tag {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: var(--ink);
+      color: var(--lime);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .media-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.4rem 0.25rem;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .media-caption-text {
+      color: var(--ink);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-open-video {
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      font-family: var(--font-ar);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.4rem 1.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-open-video:hover {
+      background: #d4f87e;
+      transform: translateY(-1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    /* Split layout: Text on one side, Diagram on the other */
+    .grid-split-media {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+      align-items: start;
+      margin: 0.85rem 0;
+    }
+
+    /* Video Theater Modal */
+    .video-theater-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .video-theater-modal.open {
+      display: flex;
+    }
+
+    .theater-container {
+      background: var(--bg-base);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 1100px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 10px 10px 0px var(--lime);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .theater-header {
+      padding: 1.25rem 2rem;
+      border-bottom: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-surface);
+      border-radius: 17px 17px 0 0;
+    }
+
+    .theater-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .theater-tabs {
+      display: flex;
+      background: var(--bg-subtle);
+      border-bottom: 2px solid var(--gray-border);
+      padding: 0.5rem 1.5rem 0;
+      gap: 0.5rem;
+      overflow-x: auto;
+    }
+
+    .theater-tab-btn {
+      background: var(--bg-surface);
+      border: 2px solid var(--gray-border);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      padding: 0.65rem 1.25rem;
+      font-family: var(--font-ar);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s;
+    }
+
+    .theater-tab-btn.active {
+      background: var(--lime);
+      border-color: var(--ink);
+      color: var(--ink);
+      box-shadow: 0 2px 0 var(--lime);
+    }
+
+    .theater-body {
+      padding: 1.75rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .video-player-frame {
+      background: #000;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    /* Interactive Motion Simulator Stage */
+    .motion-simulator-stage {
+      width: 100%;
+      height: 100%;
+      background: #0f1218;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sim-top-bar {
+      padding: 0.75rem 1.25rem;
+      background: #191c24;
+      border-bottom: 1px solid #333a48;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .sim-canvas {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 1rem 2rem;
+    }
+
+    .sim-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 2;
+    }
+
+    .sim-node-box {
+      width: 90px;
+      height: 90px;
+      background: #232733;
+      border: 2px solid #4a5166;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .sim-node.active .sim-node-box {
+      border-color: var(--lime);
+      box-shadow: 0 0 16px var(--lime);
+      transform: scale(1.06);
+    }
+
+    .sim-node-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      text-align: center;
+    }
+
+    .sim-packet {
+      position: absolute;
+      top: 48%;
+      left: 20%;
+      transform: translateY(-50%);
+      background: var(--lime);
+      color: #111318;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 2px solid #111318;
+      box-shadow: 0 0 12px rgba(199, 243, 107, 0.7);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .sim-subtitle-bar {
+      background: #141720;
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #282f3d;
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sim-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-sim-ctl {
+      background: var(--lime);
+      color: #111318;
+      border: 1.5px solid #111318;
+      border-radius: 6px;
+      font-family: var(--font-ar);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .btn-sim-ctl:hover {
+      background: #d9ff85;
+    }
+
+    /* Lightbox Modal */
+    .image-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.94);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+      cursor: zoom-out;
+    }
+
+    .image-lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 90vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border: 3px solid var(--lime);
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.8);
+      background: #faf7f2;
+    }
+
+    .lightbox-caption {
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 600;
+      text-align: center;
+      background: rgba(0,0,0,0.6);
+      padding: 0.5rem 1.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .btn-close-lightbox {
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      width: 40px;
+      height: 40px;
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    
+  
+    
+    /* =========================================================
+       HTTPS FLOW CARD CSS (PRISTINE & RESPONSIVE)
+       ========================================================= */
+    .https-flow-card {
+      background: var(--bg-surface);
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      padding: 1.75rem 2.25rem;
+      margin: 0.9rem 0;
+      box-shadow: 6px 6px 0px var(--ink);
+      width: 100%;
+    }
+
+    .flow-header-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.3px;
+    }
+
+    .endpoint-box {
+      border-radius: 12px;
+      padding: 0.75rem 1.6rem;
+      text-align: center;
+      min-width: 170px;
+    }
+
+    .endpoint-box.client-box {
+      background: var(--bg-surface);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .endpoint-box.server-box {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--lime);
+    }
+
+    .endpoint-box .ep-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .endpoint-box .ep-sub {
+      font-size: 0.95rem;
+      font-weight: 500;
+      opacity: 0.85;
+      margin-top: 0.15rem;
+    }
+
+    .stage-num {
+      width: 34px;
+      height: 34px;
+      background: var(--ink);
+      color: var(--lime);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      margin: 0 auto 0.25rem;
+    }
+
+    .stage-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .flow-stage-card {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--gray-border);
+      border-radius: 12px;
+      padding: 0.9rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: border-color 0.15s;
+    }
+
+    .flow-stage-card:hover {
+      border-color: var(--ink);
+    }
+
+    .flow-arrow-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 38px;
+    }
+
+    .flow-arrow-graphic {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 7px;
+      width: 100%;
+    }
+
+    .flow-arrow-pill {
+      position: relative;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.2rem 1.25rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      z-index: 2;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .stage-desc {
+      font-size: 1.15rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .flow-summary-bar {
+      margin-top: 1.25rem;
+      background: var(--bg-base);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.85rem 1.25rem;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .flow-summary-bar .sep {
+      color: var(--lime-dark);
+      font-weight: 700;
+    }
+
+    /* DEFENSE IN DEPTH CARD */
+    .defense-stack-card {
+      background: var(--bg-surface);
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      padding: 1.85rem 2.25rem;
+      margin: 0.9rem 0;
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .defense-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .def-badge {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.25rem 0.85rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .def-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .defense-layers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .def-layer-box {
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 1rem 1.4rem;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .def-layer-box:hover {
+      transform: translateX(-3px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .def-layer-box.layer-1 { border-right: 8px solid #1A64DB; }
+    .def-layer-box.layer-2 { border-right: 8px solid #10b981; }
+    .def-layer-box.layer-3 { border-right: 8px solid #f59e0b; }
+    .def-layer-box.layer-4 { border-right: 8px solid #8b5cf6; }
+
+    .layer-tag {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .layer-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .layer-desc {
+      font-size: 1.15rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .defense-footer-rule {
+      margin-top: 1.25rem;
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+
+  
+    /* BILINGUAL DIAGRAM OVERLAYS & CONCEPT CARDS */
+    .concept-diagram-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 1.5rem 1.85rem;
+      margin: 0.9rem 0;
+      box-shadow: 5px 5px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .concept-diagram-card .diagram-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--gray-border);
+      padding-bottom: 0.6rem;
+    }
+
+    .diag-flow-horizontal {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .diag-step-node {
+      flex: 1;
+      min-width: 150px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      text-align: center;
+      position: relative;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .diag-step-node.highlight-lime {
+      background: var(--lime);
+    }
+
+    .diag-step-node .node-icon {
+      font-size: 1.85rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .diag-step-node .node-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .diag-step-node .node-desc {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .diag-arrow-sep {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .diag-alert-box {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      border-radius: 10px;
+      padding: 0.75rem 1.25rem;
+      font-size: 1.15rem;
+      color: #991b1b;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .diag-alert-box.green {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+    }
+
+  
+    /* STAGE ARROWS (PRECISE DIRECTION & TWO-WAY ARROWS) */
+    .stage-arrow-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.35rem 0;
+      margin-bottom: 0.35rem;
+    }
+
+    .stage-arrow-line-container {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .arrow-shaft {
+      flex: 1;
+      height: 2.5px;
+      background: var(--ink);
+    }
+
+    .arrow-tip {
+      font-size: 1.35rem;
+      color: var(--ink);
+      line-height: 1;
+      user-select: none;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .arrow-tip.arrow-left {
+      margin-right: -2px;
+    }
+
+    .arrow-tip.arrow-right {
+      margin-left: -2px;
+    }
+
+    .stage-arrow-wrapper .arrow-label {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.25rem 1.2rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      z-index: 2;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Brand Navigation Header -->
+  <header class="brand-nav">
+    <div class="brand-id">
+      <img src="assets/ahmed_avatar_new.png" alt="م/ أحمد عبدالمجيد" class="brand-avatar" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <h1>م/ أحمد عبدالمجيد</h1>
+        <span>Less Noise. More Thinking.</span>
+      </div>
+    </div>
+
+    <!-- Language Switcher: عربي / لغات (English) -->
+    <div class="lang-switcher">
+      <button class="btn-lang active" id="btnLangAr">عربي (عام)</button>
+      <button class="btn-lang" id="btnLangEn">اللغات (Languages)</button>
+    </div>
+
+    <!-- The 5-Step Thinking Path Motif from Guidelines -->
+    <div class="thinking-path-nav">
+      <span class="step active" id="path-question">QUESTION</span>
+      <span class="sep">→</span>
+      <span class="step" id="path-think">THINK</span>
+      <span class="sep">→</span>
+      <span class="step" id="path-explore">EXPLORE</span>
+      <span class="sep">→</span>
+      <span class="step" id="path-solve">SOLVE</span>
+      <span class="sep">→</span>
+      <span class="step" id="path-build">BUILD</span>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn-quiet" id="btnVideoTheater" onclick="openVideoTheater()" title="شاهد فيديوهات الشرح التوضيحية (V)" style="background:var(--lime); border-color:var(--ink); font-weight:700;">
+        <span>🎬</span>
+        <span class="lang-ar-only">سينما الحصة (فيديوهات)</span>
+        <span class="lang-en-only">Video Theater</span>
+      </button>
+      <button class="btn-quiet" id="btnIndex">📑 الفهرس (O)</button>
+      <button class="btn-quiet" id="btnFull">⛶ الشاشة (F)</button>
+      <button class="btn-quiet" id="btnPrint">🖨️ PDF</button>
+    </div>
+  </header>
+
+  <!-- Main Presentation Slides Stage -->
+  <main class="deck-stage">
+
+    <!-- ================= SLIDE 1: Cover ================= -->
+    <div class="slide active" id="s1">
+      <div class="slide-badge">
+        <span class="lang-ar-only">الوحدة الثانية • الدرس 2-1</span>
+        <span class="lang-en-only">Unit 2 • Lesson 2-1: Cryptographic Technologies and Authentication</span>
+      </div>
+      <h1 class="slide-title" style="font-size: 3.1rem; margin-top: 0.5rem;">
+        تقنيات <span class="lime-highlight">التشفير والمصادقة</span>
+        <span class="term-en-tag lang-en-inline">Cryptography & Authentication</span>
+      </h1>
+      <p class="slide-desc" style="font-size: 1.55rem;">
+        كيف تعمل شبكة الإنترنت على حماية أموالك، وكلمات سرك، وبياناتك الشخصية من المتطفلين في ثوانٍ معدودة؟
+        <span class="lang-en-only" style="display:block; font-size:1.3rem; margin-top:0.4rem; color:var(--ink-muted);">
+          How do cryptography and authentication work together to keep online communication and services secure?
+        </span>
+      </p>
+
+      <div style="background: var(--bg-subtle); border: 2px solid var(--ink); border-radius: 16px; padding: 1.75rem 2.25rem; display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+        <div>
+          <div style="font-size: 1.1rem; color: var(--ink-muted); font-weight: 600;">تقديم وشرح:</div>
+          <div style="font-size: 1.7rem; font-weight: 700; color: var(--ink);">م/ أحمد عبدالمجيد</div>
+          <div style="font-size: 1.15rem; color: var(--ink-muted); margin-top: 0.25rem;">مدرس تقني • بناء عقلية التفكير الهندسي</div>
+        </div>
+        <div style="text-align: left; font-family: var(--font-mono);">
+          <div style="font-size: 1rem; color: var(--ink-muted);">CLASS DURATION</div>
+          <div style="font-size: 1.7rem; font-weight: 700; color: var(--ink);">90 MINS</div>
+          <div style="font-size: 1.1rem; color: var(--ink); font-weight: 700; margin-top: 0.25rem;">01552136249</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 2: Drama Hook (Minya Corniche) ================= -->
+    <div class="slide" id="s2">
+      <div class="slide-badge">🎬 الدقائق الـ 10 الأولى: خطف الانتباه</div>
+      <h2 class="slide-title">تخيل معايا الموقف ده.. <span class="lime-highlight">في كافيه على كورنيش النيل بالمنيا!</span></h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">أنت في الكافيه</div>
+        <div class="story-text">
+          أنت قاعد في كافيه على كورنيش النيل في المنيا، مشغل شبكة <strong>الواي فاي المجانية</strong> بتاعة الكافيه وبتشرب قهوتك.<br>
+          وفجأة.. لقيت <strong>لابتوب أحلامك</strong> اللي محتاجه لدراستك نزل عليه <strong>خصم 50% لمدة 15 دقيقة فقط!</strong><br>
+          طلعت الفيزا بتاعتك بسرعة، وكتبت الأرقام، ودُست <strong>(شراء الآن)</strong>.
+        </div>
+      </div>
+
+            <div class="slide-media-wrap">
+        <div class="slide-media-box" onclick="openLightbox('assets/media/lesson01_cafe_hacker.jpg', 'مشهد الكافيه على كورنيش النيل: الطالب متصل بشبكة واي فاي مفتوحة وغير مشفرة بينما الهاكر يرصد كل حرف يطير في الهواء')">
+          <span class="media-badge-tag"><span class="lang-ar-only">📸 مشهد القصة الدرامي</span><span class="lang-en-only">📸 Story Scene</span></span>
+          <img src="assets/media/lesson01_cafe_hacker.jpg" alt="مشهد الكافيه والهاكر على كورنيش النيل" loading="lazy">
+        </div>
+        <div class="lang-ar-only" style="display:flex; justify-content:space-around; background:var(--bg-subtle); border:2px solid var(--ink); border-radius:10px; padding:0.75rem 1rem; font-weight:700; font-size:1.15rem; margin-top:0.5rem; text-align:center; gap:0.5rem; flex-wrap:wrap;">
+          <span>👤 الطالب في كافيه النيل</span>
+          <span style="color:var(--lime-dark)">•</span>
+          <span>📶 واي فاي كافيه عام غير مشفر</span>
+          <span style="color:var(--lime-dark)">•</span>
+          <span>😈 الهاكر يرصد ويسحب بيانات الفيزا</span>
+        </div>
+        <div class="lang-en-only" dir="ltr" style="display:flex; justify-content:space-around; background:var(--bg-subtle); border:2px solid var(--ink); border-radius:10px; padding:0.75rem 1rem; font-weight:700; font-size:1.15rem; margin-top:0.5rem; text-align:center; gap:0.5rem; flex-wrap:wrap;">
+          <span>👤 Student in Nile Cafe</span>
+          <span style="color:var(--lime-dark)">•</span>
+          <span>📶 Unencrypted Public Wi-Fi</span>
+          <span style="color:var(--lime-dark)">•</span>
+          <span>😈 Hacker Intercepting Plain Text</span>
+        </div>
+        <div class="media-caption-bar">
+          <div class="media-caption-text">
+            <span>📍</span>
+            <span class="lang-ar-only">كورنيش النيل بالمنيا: بيانات بطاقة الفيزا تطير في الهواء دون تشفير عبر شبكة واي فاي عامة مفتوحة.</span>
+            <span class="lang-en-only">Minya Corniche: Credit card data transmitted unencrypted in the air over an open public Wi-Fi network.</span>
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="think-first-box">
+        <div class="think-prompt">
+          <div class="pulse-dot"></div>
+          <span>طب فكر معايا: هل البيانات بتسافر في سلك خاص بيك لوحدك؟</span>
+        </div>
+        <p style="font-size: 1.35rem; color: var(--ink-muted);">
+          أنت متصل على واي فاي عام مفتوح للجميع.. كل حرف ورقم بتبعته بيطير حرفياً في هواء الكافيه!
+        </p>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 3: The Hacker ================= -->
+    <div class="slide" id="s3">
+      <div class="slide-badge">⚠️ ظهور الخطر في القصة</div>
+      <h2 class="slide-title">على الترابيزة اللي وراك: <span class="lime-highlight">ظهور الهاكر</span></h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">المتطفل (The Attacker)</div>
+        <div class="story-text">
+          في نفس اللحظة دي، على الترابيزة اللي وراك مباشرة، قاعد واحد فاتح لابتوب أسود وشغال على برنامج بيسحب كل البيانات اللي طايرة في هوا الكافيه.. 
+          الشخص ده هو <strong>«الهاكر» (The Hacker / Eavesdropper)</strong>.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">SCENARIO A: PLAIN TEXT</div>
+          <h3>لو بعت بيانات الفيزا في "الطلق"</h3>
+          <p>
+            بياناتك مكتوبة بنص صريح <span class="term-en-tag">Plain Text</span>. الهاكر هيشوف رقم الفيزا، وتاريخ الانتهاء، والرقم السري، ويسرق فلوسك في ثواني!
+          </p>
+        </div>
+
+        <div class="card-box">
+          <div class="card-header-tag">SCENARIO B: ENCRYPTION</div>
+          <h3>الحل: التشفير <span class="term-en-tag">Encryption</span></h3>
+          <p>
+            نلخبط البيانات ونحولها لنص مشفر <span class="term-en-tag">Ciphertext</span> غير مفهوم، عشان لو الهاكر سحبها من الهوا، يلاقيها حروف ورموز عشوائية ملهاش أي معنى.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 4: Symmetric Encryption (The Box & Key) ================= -->
+    <div class="slide" id="s4">
+      <div class="slide-badge">🔐 المحطة الأولى (15 دقيقة): التشفير المتماثل</div>
+      <h2 class="slide-title">
+        لعبة الصندوق والمفتاح: 
+        <span class="lime-highlight">التشفير المتماثل</span>
+        <span class="term-en-tag lang-en-inline">Common-key / Symmetric Cryptography</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">الاتفاق مع البنك</div>
+        <div class="story-text">
+          قررت أنت والبنك تلعبوا لعبة على الهاكر. قولت للبنك:<br>
+          <strong>«أنا هحط بيانات الفيزا في صندوق حديد، وهقفله بمفتاح، وهبعتلك الصندوق مقفول».</strong><br>
+          البنك قالك: <strong>«فكرة ممتازة! ولما الصندوق يوصلي، أنا هفتحه بنفس المفتاح اللي معاك»</strong>.
+        </div>
+      </div>
+
+            <div class="slide-media-wrap">
+        <div class="slide-media-box" onclick="openLightbox('assets/media/lesson01_symmetric_safe.jpg', 'التشفير المتماثل: صندوق حديدي بمفتاح واحد مشترك ومعضلة نقل هذا المفتاح عبر الإنترنت دون أن يعترضه المتطفلون')">
+          <span class="media-badge-tag"><span class="lang-ar-only">🔐 رسم توضيحي للمفهوم</span><span class="lang-en-only">🔐 Concept Diagram</span></span>
+          <img src="assets/media/lesson01_symmetric_safe.jpg" alt="مخطط التشفير المتماثل ومعضلة المفتاح المشترك" loading="lazy">
+        </div>
+        <div class="media-caption-bar">
+          <div class="media-caption-text">
+            <span>🔑</span>
+            <span class="lang-ar-only">التشفير المتماثل (Common-Key): مفتاح واحد للقفل والفتح، وتحدي مشاركة المفتاح (Key Sharing Dilemma).</span>
+            <span class="lang-en-only">Symmetric Encryption: One shared key to lock & unlock, facing the Key Sharing Problem across the internet.</span>
+          </div>
+          
+        </div>
+      </div>
+
+            <!-- Dual-Language Concept Diagram for Symmetric Encryption -->
+      <div class="concept-diagram-card">
+        <div class="lang-ar-only">
+          <div class="diagram-title">🔐 المخطط الهيكلي: التشفير المتماثل ومعضلة المفتاح المشترك</div>
+          <div class="diag-flow-horizontal">
+            <div class="diag-step-node">
+              <div class="node-icon">💻</div>
+              <div class="node-title">المرسل (أنت في الكافيه)</div>
+              <div class="node-desc">يقفل بيانات الفيزا داخل الصندوق بالمفتاح المشترك 🔑</div>
+            </div>
+            <div class="diag-arrow-sep">➔</div>
+            <div class="diag-step-node highlight-lime">
+              <div class="node-icon">📦🔒</div>
+              <div class="node-title">صندوق مقفول يطير بالإنترنت</div>
+              <div class="node-desc">لو الهاكر اعترض الصندوق، لا يستطيع فتحه بدون المفتاح</div>
+            </div>
+            <div class="diag-arrow-sep">➔</div>
+            <div class="diag-step-node">
+              <div class="node-icon">🏦</div>
+              <div class="node-title">المستقبل (سيرفر البنك)</div>
+              <div class="node-desc">يحتاج نفس المفتاح المشترك بالضبط لفتح الصندوق 🔑</div>
+            </div>
+          </div>
+          <div class="diag-alert-box">
+            <span>⚠️</span>
+            <span><strong>معضلة نقل المفتاح (Key Sharing Dilemma):</strong> كيف ترسل نفس المفتاح للبنك عبر الإنترنت دون أن يعترضه الهاكر ويسرقه؟</span>
+          </div>
+        </div>
+
+        <div class="lang-en-only" dir="ltr" style="text-align: left;">
+          <div class="diagram-title">🔐 Structural Diagram: Symmetric Encryption & The Key Sharing Dilemma</div>
+          <div class="diag-flow-horizontal" style="direction: ltr;">
+            <div class="diag-step-node">
+              <div class="node-icon">💻</div>
+              <div class="node-title">Sender (Client)</div>
+              <div class="node-desc">Locks data inside the safe using a single shared key 🔑</div>
+            </div>
+            <div class="diag-arrow-sep">➔</div>
+            <div class="diag-step-node highlight-lime">
+              <div class="node-icon">📦🔒</div>
+              <div class="node-title">Locked Safe Across Internet</div>
+              <div class="node-desc">Eavesdropper intercepts the box but cannot open without key</div>
+            </div>
+            <div class="diag-arrow-sep">➔</div>
+            <div class="diag-step-node">
+              <div class="node-icon">🏦</div>
+              <div class="node-title">Receiver (Bank Server)</div>
+              <div class="node-desc">Requires the exact same key to decrypt & unlock the data 🔑</div>
+            </div>
+          </div>
+          <div class="diag-alert-box">
+            <span>⚠️</span>
+            <span><strong>Key Sharing Dilemma:</strong> How can the sender transmit the shared secret key safely across the public internet without third-party interception?</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">DEFINITION</div>
+          <h3>ما هو التشفير المتماثل؟</h3>
+          <p>
+            هو استخدام <strong>نفس المفتاح المشترك</strong> <span class="term-en-tag">Common Key</span> لقفل (تشفير) وفتح (فك تشفير) البيانات.
+          </p>
+          <div style="margin-top: 0.5rem; font-weight: 700; color: var(--ink);">
+            🚀 الميزة الكبرى: فائق السرعة وخفيف جداً في نقل كميات البيانات الضخمة <span class="term-en-tag">Speed & High Efficiency</span>.
+          </div>
+        </div>
+
+        <div class="think-first-box" style="margin-top: 0;">
+          <div class="think-prompt">
+            <div class="pulse-dot"></div>
+            <span>طب فكر معايا (معضلة نقل المفتاح):</span>
+          </div>
+          <p style="font-size: 1.35rem; color: var(--ink-muted);">
+            إزاي هتوصل المفتاح بتاعك للبنك لأول مرة بأمان؟
+          </p>
+          <button class="btn-reveal" onclick="toggleAnswer('r-key')">كشف المعضلة الكبرى 👁️</button>
+          <div class="reveal-answer" id="r-key">
+            💥 <strong>الكارثة:</strong> لو بعت المفتاح للبنك عبر واي فاي الكافيه، الهاكر هيسحب المفتاح، ويفتح بيه الصندوق ويسرق البيانات! إذن: <u>مشكلة التشفير المتماثل هي كيفية مشاركة المفتاح بأمان</u> <span class="term-en-tag">Key Sharing Problem</span>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 5: Asymmetric Encryption (Open Locks) ================= -->
+    <div class="slide" id="s5">
+      <div class="slide-badge">🗝️ المحطة الثانية (20 دقيقة): التشفير غير المتماثل</div>
+      <h2 class="slide-title">
+        الحل العبقري: <span class="lime-highlight">القفل المفتوح والمفتاح السري</span>
+        <span class="term-en-tag lang-en-inline">Public-Key Cryptography</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">فكرة رياضية عبقرية</div>
+        <div class="story-text">
+          علماء الرياضيات ابتكروا فكرة عبقرية لحل مشكلة نقل المفتاح:<br>
+          البنك قالك: «انسى فكرة المفتاح الواحد دي.. أنا كبنك هعمل <strong>زوجاً من المفاتيح المرتبطة ببعض رياضياً</strong> <span class="term-en-tag">Key Pair</span>»:
+        </div>
+      </div>
+
+            <div class="slide-media-wrap">
+        <div class="slide-media-box" onclick="openLightbox('assets/media/lesson01_asymmetric_padlocks.jpg', 'التشفير بالمفتاح العام: البنك يوزع أقفالاً مفتوحة للجميع، وأنت تقفل الصندوق، والمفتاح السري الوحيد للفتح محفوظ داخل الخزنة')">
+          <span class="media-badge-tag"><span class="lang-ar-only">🗝️ الحل العبقري: المفتاح العام والخاص</span><span class="lang-en-only">🗝️ Public-Key Solution</span></span>
+          <img src="assets/media/lesson01_asymmetric_padlocks.jpg" alt="مخطط الأقفال المفتوحة والمفتاح الخاص في التشفير غير المتماثل" loading="lazy">
+        </div>
+        <div class="media-caption-bar">
+          <div class="media-caption-text">
+            <span>🔓</span>
+            <span class="lang-ar-only">المفتاح العام (Public Key) كقفل مفتوح + المفتاح الخاص (Private Key) محفوظ في الخزنة للفتح فقط.</span>
+            <span class="lang-en-only">Public Key acts as an open padlock anyone can snap shut + Private Key kept in vault to unlock.</span>
+          </div>
+          
+        </div>
+      </div>
+
+            <!-- Dual-Language Concept Diagram for Asymmetric Encryption -->
+      <div class="concept-diagram-card">
+        <div class="lang-ar-only">
+          <div class="diagram-title">🗝️ المخطط الهيكلي: التشفير بالمفتاح العام (القفل المفتوح والمفتاح السري)</div>
+          <div class="diag-flow-horizontal">
+            <div class="diag-step-node highlight-lime">
+              <div class="node-icon">🔓</div>
+              <div class="node-title">1. المفتاح العام (Public Key)</div>
+              <div class="node-desc">قفل مفتوح يوزعه البنك لكل زوار الإنترنت للقفل والتشفير فقط</div>
+            </div>
+            <div class="diag-arrow-sep">➔</div>
+            <div class="diag-step-node">
+              <div class="node-icon">📦🔒</div>
+              <div class="node-title">2. الطالب يقفل الصندوق «تِك»</div>
+              <div class="node-desc">بمجرد ما اتقفل.. حتى الطالب نفسه لا يستطيع فتحه مجدداً!</div>
+            </div>
+            <div class="diag-arrow-sep">➔</div>
+            <div class="diag-step-node">
+              <div class="node-icon">🗝️🏛️</div>
+              <div class="node-title">3. المفتاح الخاص (Private Key)</div>
+              <div class="node-desc">مفتاح سري وحيد محفوظ في خزنة البنك لفك التشفير فقط</div>
+            </div>
+          </div>
+          <div class="diag-alert-box green">
+            <span>✅</span>
+            <span><strong>حل المعضلة:</strong> حتى لو سحب الهاكر القفل المفتوح من الهواء، لا يستطيع استخدامه لفتح أي صندوق مقفول!</span>
+          </div>
+        </div>
+
+        <div class="lang-en-only" dir="ltr" style="text-align: left;">
+          <div class="diagram-title">🗝️ Structural Diagram: Public-Key Cryptography (Open Padlock & Secret Key)</div>
+          <div class="diag-flow-horizontal" style="direction: ltr;">
+            <div class="diag-step-node highlight-lime">
+              <div class="node-icon">🔓</div>
+              <div class="node-title">1. Public Key (Open Lock)</div>
+              <div class="node-desc">Distributed openly to everyone on internet; used for encryption only</div>
+            </div>
+            <div class="diag-arrow-sep">➔</div>
+            <div class="diag-step-node">
+              <div class="node-icon">📦🔒</div>
+              <div class="node-title">2. Client Snaps Lock Shut</div>
+              <div class="node-desc">Once snapped shut, not even the sender can open it again!</div>
+            </div>
+            <div class="diag-arrow-sep">➔</div>
+            <div class="diag-step-node">
+              <div class="node-icon">🗝️🏛️</div>
+              <div class="node-title">3. Private Key (Secret)</div>
+              <div class="node-desc">Kept strictly in the receiver's private vault to unlock & decrypt</div>
+            </div>
+          </div>
+          <div class="diag-alert-box green">
+            <span>✅</span>
+            <span><strong>Dilemma Solved:</strong> Eavesdropper stealing the public lock cannot use it to open any encrypted safe!</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">1. المفتاح العام (PUBLIC KEY)</div>
+          <h3>ده عبارة عن «قفل مفتوح» 🔓</h3>
+          <p>
+            البنك بيكبه في الشارع، بيديه لأي حد يدخل الموقع، بيديهولك أنت.. وحتى الهاكر لو خده ميعرفش يعمل بيه أي ضرر! وظيفته: <strong>التشفير والقفل فقط</strong>.
+          </p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">2. المفتاح الخاص (PRIVATE KEY)</div>
+          <h3>ده «المفتاح الحقيقي» الوحيد 🗝️</h3>
+          <p>
+            المفتاح الوحيد في الكون اللي يقدر يفتح القفل ده! البنك بيخبيه في خزنته المشفرة تحت الأرض، ومبيطلعوش لأي مخلوق أبداً. وظيفته: <strong>فك التشفير فقط</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 6: How We Defeated the Hacker in Round 2 ================= -->
+    <div class="slide" id="s6">
+      <div class="slide-badge">🎯 كيف تمت العملية وهزمنا الهاكر؟</div>
+      <h2 class="slide-title">رحلة الصندوق بقفل البنك: <span class="lime-highlight">«تِك».. اتقفل!</span></h2>
+
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>البنك يبعتلك «القفل المفتوح» <span class="term-en-tag">Public Key</span></h4>
+            <p>القفل وصلك على الكافيه، والهاكر شافه وهو بيتبعت، بس الهاكر مش فارق معاه قفل مفتوح.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>أنت تحط بيانات الفيزا في الصندوق وتقفل القفل «تِك»</h4>
+            <p>بمجرد ما القفل اتقفل.. <strong>محدش في الكوكب كله يقدر يفتحه</strong>، ولا حتى أنت شخصياً اللي قفلته بإيدك!</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>الصندوق يطير في الهواء ويصل لخزنة البنك</h4>
+            <p>الهاكر خطف نسخة من الصندوق وهو طاير في الهوا.. قعد عاجز جنبه لأنه مستحيل يفتحه! الوحيد اللي هيفتحه هو البنك بـ <span class="term-en-tag">Private Key</span>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 7: The Problem with Asymmetric ================= -->
+    <div class="slide" id="s7">
+      <div class="slide-badge">🤔 طب فكر معايا كمهندس</div>
+      <h2 class="slide-title">طالما المفتاح العام آمن كدا.. <span class="lime-highlight">ليه منستخدموش على طول؟</span></h2>
+
+      <div class="grid-2">
+        <div class="story-card" style="margin-bottom:0;">
+          <div class="story-character-tag">معضلة هندسية</div>
+          <div class="story-text">
+            لو كان المفتاح العام آمناً تماماً، لماذا لا نشفر به كل موقع البنك وكل الفيديوهات والصور والصفحات؟
+          </div>
+        </div>
+
+        <div class="think-first-box" style="margin-top:0;">
+          <div class="think-prompt">
+            <div class="pulse-dot"></div>
+            <span>ما هي نقطة ضعف التشفير غير المتماثل؟</span>
+          </div>
+          <p style="font-size:1.35rem; color:var(--ink-muted);">
+            فكر في سرعة التصفح، وتحميل الفيديوهات، وقوة معالج السيرفر والموبايل...
+          </p>
+          <button class="btn-reveal" onclick="toggleAnswer('r-slow')">كشف السبب التقني 👁️</button>
+          <div class="reveal-answer" id="r-slow">
+            ⚠️ <strong>بطيء جداً ومعقد رياضياً:</strong> يحتاج معادلات رياضية ضخمة تستهلك طاقة المعالج وبطارية الجهاز. مينفعش نتصفح بيه موقع كامل وإحنا بننقل ميجابايتس وجيجابايتس!
+          </div>
+        </div>
+      </div>
+    </div>
+
+            <!-- ================= SLIDE 8: TLS Handshake & HTTPS Birth ================= -->
+    <div class="slide" id="s8">
+      <div class="slide-badge">🤝 المحطة الثالثة (15 دقيقة): مصافحة TLS والصلح العبقري</div>
+      <h2 class="slide-title">
+        النظامان اتصالحوا: 
+        <span class="lime-highlight">مصافحة TLS</span>
+        <span class="term-en-tag lang-en-inline">TLS Handshake & HTTPS</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">بروتوكول <strong>HTTPS</strong> يدمج بين قوة المفتاح العام (في الاتفاق) وسرعة التشفير المتماثل (في نقل البيانات):</span>
+        <span class="lang-en-only">The <strong>HTTPS</strong> protocol combines the strength of public-key cryptography (for secure agreement) with the speed of symmetric encryption (for data communication):</span>
+      </p>
+
+      <!-- Exact Ministry HTTPS Flow Diagram in Ahmed Abdelmaged Brand Identity -->
+      <div class="https-flow-card">
+        
+        <!-- ARABIC TRACK (المتصفح على اليسار وخادم الويب على اليمين) -->
+        <div class="lang-ar-only">
+          <div class="flow-header-title">تدفق الاتصال عبر HTTPS</div>
+          
+          <!-- Top Endpoints Row: Browser on Left, Web Server on Right -->
+          <div class="flow-endpoints-row" style="display:flex; justify-content:space-between; align-items:center; direction:ltr; margin-bottom:1.5rem;">
+            <div class="endpoint-box client-box" style="margin-left:5px;">
+              <div class="ep-title">المتصفح</div>
+              <div class="ep-sub">(العميل)</div>
+            </div>
+            <div class="endpoint-box server-box" style="margin-right:5px;">
+              <div class="ep-title">خادم الويب</div>
+              <div class="ep-sub">(مع المفتاح الخاص 🗝️)</div>
+            </div>
+          </div>
+
+          <!-- Flow Stages Container -->
+          <div class="flow-stages-container" style="display:flex; flex-direction:column; gap:1.15rem; direction:ltr;">
+
+            <!-- Stage 1: Arrow starts at Web Server (Right) and points into Browser (Left) -->
+            <div class="flow-stage-row" style="display:flex; align-items:center; gap:1.25rem;">
+              <div class="flow-stage-badge" style="min-width:85px; text-align:center;">
+                <div class="stage-num">1</div>
+                <div class="stage-name">مصافحة TLS</div>
+              </div>
+              <div class="flow-stage-card" style="flex:1; direction:rtl;">
+                <div class="flow-arrow-container">
+                  <div class="flow-arrow-graphic">
+                    <svg width="100%" height="24" viewBox="0 0 500 24" preserveAspectRatio="none">
+                      <!-- Base Line from Web Server (Right) to Browser (Left) -->
+                      <line x1="8" y1="12" x2="492" y2="12" stroke="#111318" stroke-width="2.5"/>
+                      <!-- Single Arrowhead pointing LEFT directly into Browser -->
+                      <path d="M 24 5 L 8 12 L 24 19" fill="none" stroke="#111318" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="flow-arrow-pill">الشهادة الرقمية والمفتاح العام 📜🔓</div>
+                </div>
+                <div class="stage-desc">
+                  أثناء المصافحة يرسل الخادم شهادته الرقمية ومفتاحه العام، ويتحقق المتصفح من صحتها وسلسلة الثقة (CA) ومطابقتها لاسم الموقع.
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 2: Two-way Arrow (رايح جاي) -->
+            <div class="flow-stage-row" style="display:flex; align-items:center; gap:1.25rem;">
+              <div class="flow-stage-badge" style="min-width:85px; text-align:center;">
+                <div class="stage-num">2</div>
+                <div class="stage-name">مصافحة TLS</div>
+              </div>
+              <div class="flow-stage-card" style="flex:1; direction:rtl;">
+                <div class="flow-arrow-container">
+                  <div class="flow-arrow-graphic">
+                    <svg width="100%" height="24" viewBox="0 0 500 24" preserveAspectRatio="none">
+                      <!-- Base Line -->
+                      <line x1="8" y1="12" x2="492" y2="12" stroke="#111318" stroke-width="2.5"/>
+                      <!-- Left Arrowhead pointing to Browser -->
+                      <path d="M 24 5 L 8 12 L 24 19" fill="none" stroke="#111318" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <!-- Right Arrowhead pointing to Web Server -->
+                      <path d="M 476 5 L 492 12 L 476 19" fill="none" stroke="#111318" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="flow-arrow-pill">معاملات تبادل المفاتيح (مفتاح الجلسة المشترك 🔑)</div>
+                </div>
+                <div class="stage-desc">
+                  ينشئ المتصفح مفتاح الجلسة المشترك ويشفره بالمفتاح العام للبنك، ويستخرجه الخادم بمفتاحه الخاص سراً دون إرسال المفتاح مكشوفاً عبر الشبكة.
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 3: Two-way Arrow (رايح جاي) -->
+            <div class="flow-stage-row" style="display:flex; align-items:center; gap:1.25rem;">
+              <div class="flow-stage-badge" style="min-width:85px; text-align:center;">
+                <div class="stage-num">3</div>
+                <div class="stage-name">تبادل البيانات</div>
+              </div>
+              <div class="flow-stage-card" style="flex:1; direction:rtl;">
+                <div class="flow-arrow-container">
+                  <div class="flow-arrow-graphic">
+                    <svg width="100%" height="24" viewBox="0 0 500 24" preserveAspectRatio="none">
+                      <!-- Base Line -->
+                      <line x1="8" y1="12" x2="492" y2="12" stroke="#111318" stroke-width="2.5"/>
+                      <!-- Left Arrowhead pointing to Browser -->
+                      <path d="M 24 5 L 8 12 L 24 19" fill="none" stroke="#111318" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <!-- Right Arrowhead pointing to Web Server -->
+                      <path d="M 476 5 L 492 12 L 476 19" fill="none" stroke="#111318" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="flow-arrow-pill">بيانات محمية بمفاتيح الجلسة 🔒⚡</div>
+                </div>
+                <div class="stage-desc">
+                  تُحمى جميع بيانات الجلسة المنقولة بالتشفير المتماثل فائق السرعة مع آليات التحقق من سلامة البيانات لمنع التنصت والتلاعب.
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Summary Bar -->
+          <div class="flow-summary-bar">
+            <span><strong>المفتاح العام:</strong> للمصادقة والاتفاق الآمن على مفاتيح الجلسة</span>
+            <span class="sep">•</span>
+            <span><strong>التشفير المتماثل:</strong> لحماية بيانات الجلسة ونقلها بسرعة فائقة</span>
+          </div>
+        </div>
+
+        <!-- ENGLISH TRACK (Languages Official Curriculum) -->
+        <div class="lang-en-only" dir="ltr" style="text-align: left;">
+          <div class="flow-header-title">HTTPS Communication Flow</div>
+          
+          <!-- Top Endpoints Row: Browser on Left, Web Server on Right -->
+          <div class="flow-endpoints-row" style="display:flex; justify-content:space-between; align-items:center; direction:ltr; margin-bottom:1.5rem;">
+            <div class="endpoint-box client-box" style="margin-left:5px;">
+              <div class="ep-title">Browser</div>
+              <div class="ep-sub">(Client)</div>
+            </div>
+            <div class="endpoint-box server-box" style="margin-right:5px;">
+              <div class="ep-title">Web Server</div>
+              <div class="ep-sub">(with private key 🗝️)</div>
+            </div>
+          </div>
+
+          <!-- Flow Stages Container -->
+          <div class="flow-stages-container" style="display:flex; flex-direction:column; gap:1.15rem; direction:ltr;">
+
+            <!-- Stage 1: Arrow starts at Web Server (Right) and points into Browser (Left) -->
+            <div class="flow-stage-row" style="display:flex; align-items:center; gap:1.25rem;">
+              <div class="flow-stage-badge" style="min-width:85px; text-align:center;">
+                <div class="stage-num">1</div>
+                <div class="stage-name">Connection</div>
+              </div>
+              <div class="flow-stage-card" style="flex:1;">
+                <div class="flow-arrow-container">
+                  <div class="flow-arrow-graphic">
+                    <svg width="100%" height="24" viewBox="0 0 500 24" preserveAspectRatio="none">
+                      <!-- Base Line from Web Server (Right) to Browser (Left) -->
+                      <line x1="8" y1="12" x2="492" y2="12" stroke="#111318" stroke-width="2.5"/>
+                      <!-- Single Arrowhead pointing LEFT directly into Browser -->
+                      <path d="M 24 5 L 8 12 L 24 19" fill="none" stroke="#111318" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="flow-arrow-pill">Cert Public key 📜🔓</div>
+                </div>
+                <div class="stage-desc">
+                  Server sends certificate & public key; browser verifies authenticity via trusted CA list and domain match.
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 2: Two-way Arrow -->
+            <div class="flow-stage-row" style="display:flex; align-items:center; gap:1.25rem;">
+              <div class="flow-stage-badge" style="min-width:85px; text-align:center;">
+                <div class="stage-num">2</div>
+                <div class="stage-name">Key Exchange</div>
+              </div>
+              <div class="flow-stage-card" style="flex:1;">
+                <div class="flow-arrow-container">
+                  <div class="flow-arrow-graphic">
+                    <svg width="100%" height="24" viewBox="0 0 500 24" preserveAspectRatio="none">
+                      <!-- Base Line -->
+                      <line x1="8" y1="12" x2="492" y2="12" stroke="#111318" stroke-width="2.5"/>
+                      <!-- Left Arrowhead pointing to Browser -->
+                      <path d="M 24 5 L 8 12 L 24 19" fill="none" stroke="#111318" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <!-- Right Arrowhead pointing to Web Server -->
+                      <path d="M 476 5 L 492 12 L 476 19" fill="none" stroke="#111318" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="flow-arrow-pill">Common key 🔑</div>
+                </div>
+                <div class="stage-desc">
+                  Browser creates a shared common key, encrypts it with the server's public key, and sends it safely.
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 3: Two-way Arrow -->
+            <div class="flow-stage-row" style="display:flex; align-items:center; gap:1.25rem;">
+              <div class="flow-stage-badge" style="min-width:85px; text-align:center;">
+                <div class="stage-num">3</div>
+                <div class="stage-name">Data Transfer</div>
+              </div>
+              <div class="flow-stage-card" style="flex:1;">
+                <div class="flow-arrow-container">
+                  <div class="flow-arrow-graphic">
+                    <svg width="100%" height="24" viewBox="0 0 500 24" preserveAspectRatio="none">
+                      <!-- Base Line -->
+                      <line x1="8" y1="12" x2="492" y2="12" stroke="#111318" stroke-width="2.5"/>
+                      <!-- Left Arrowhead pointing to Browser -->
+                      <path d="M 24 5 L 8 12 L 24 19" fill="none" stroke="#111318" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <!-- Right Arrowhead pointing to Web Server -->
+                      <path d="M 476 5 L 492 12 L 476 19" fill="none" stroke="#111318" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="flow-arrow-pill">Common key 🔒⚡</div>
+                </div>
+                <div class="stage-desc">
+                  High-speed encrypted data transfer using the shared common key with message integrity verification.
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Summary Bar -->
+          <div class="flow-summary-bar">
+            <span><strong>Public-key cryptography:</strong> For safe key exchange</span>
+            <span class="sep">•</span>
+            <span><strong>Common-key cryptography:</strong> For fast high-volume data communication</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ================= SLIDE 9: The Hacker's Trick (Impersonation) ================= -->
+    <div class="slide" id="s9">
+      <div class="slide-badge">😈 المحطة الرابعة (15 دقيقة): خدعة انتحال الهوية</div>
+      <h2 class="slide-title">
+        استنوا.. <span class="lime-highlight">الهاكر فكر في خدعة خبيثة جداً!</span>
+        <span class="term-en-tag lang-en-inline">Impersonation Threat</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">مكيدة انتحال الموقع</div>
+        <div class="story-text">
+          الهاكر قال: «أنا مش قادر أفتح صندوق البنك المقفول.. بسيطة! لما الطالب يطلب يفتح موقع البنك، أنا هعترض الاتصال، وهرميله <strong>قفل مفتوح خاص بيا أنا (مفتاح عام للهاكر)</strong> وأقوله: اتفضل يا فندم أنا البنك الأهلي!».<br><br>
+          لو أنت صدقت وقفلت الصندوق بقفل الهاكر.. الهاكر هيفتحه بمفتاحه الخاص ويسرق كل فلوسك!
+        </div>
+      </div>
+
+      <div class="think-first-box">
+        <div class="think-prompt">
+          <div class="pulse-dot"></div>
+          <span>السؤال الخطير: إزاي المتصفح بتاعك يعرف إن القفل ده بتاع البنك الحقيقي مش قفل الهاكر المزور؟</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('r-cert')">كشف طوق النجاة 👁️</button>
+        <div class="reveal-answer" id="r-cert">
+          📜 <strong>الحل هو: الشهادة الرقمية <span class="term-en-tag">Digital Certificate</span>.</strong> البنك مبيبعتش القفل حاف في الهواء؛ بيبعته مختوم وموثق من جهة عالمية موثوقة <span class="term-en-tag">Certificate Authority (CA)</span>!
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 10: Digital Certificate ================= -->
+    <div class="slide" id="s10">
+      <div class="slide-badge">📜 الشهادة الرقمية (Digital Certificate)</div>
+      <h2 class="slide-title">
+        زي بطاقة الرقم القومي.. <span class="lime-highlight">أو ختم النسر!</span>
+        <span class="term-en-tag lang-en-inline">Digital Certificate & CA</span>
+      </h2>
+
+            <div class="slide-media-wrap">
+        <div class="slide-media-box" onclick="openLightbox('assets/media/lesson01_digital_certificate_ca.jpg', 'الشهادة الرقمية وسلطة الشهادات CA: ختم الثقة الرقمي الذي يربط المفتاح العام بالنطاق ويحمي من المواقع المزيفة والانتحال')">
+          <span class="media-badge-tag"><span class="lang-ar-only">📜 جواز السفر الرقمي</span><span class="lang-en-only">📜 Digital Passport</span></span>
+          <img src="assets/media/lesson01_digital_certificate_ca.jpg" alt="الشهادة الرقمية وسلطة الشهادات المعتمدة" loading="lazy">
+        </div>
+        <div class="media-caption-bar">
+          <div class="media-caption-text">
+            <span>🏛️</span>
+            <span class="lang-ar-only">سلطة الشهادات (CA) تفحص هوية الموقع، وتصدر الشهادة، والمتصفح يظهر القفل الأخضر أو يحظر الموقع فوراً.</span>
+            <span class="lang-en-only">Certificate Authority (CA) verifies domain identity, browser displays green padlock or blocks fake sites.</span>
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">WHAT IS IT?</div>
+          <h3>وثيقة إثبات الهوية الرقمية</h3>
+          <p>
+            شهادة إلكترونية صادرة من جهة إصدار معتمدة عالمياً <span class="term-en-tag">CA</span>، تثبت أن هذا المفتاح العام يرتبط فعلاً باسم النطاق (Domain) الخاص بالبنك الحقيقي وليس موقعاً مزيفاً.
+          </p>
+        </div>
+
+        <div class="card-box">
+          <div class="card-header-tag">HOW BROWSER CHECKS IT</div>
+          <h3>ماذا يفحص المتصفح عند المصافحة؟</h3>
+          <ul style="margin: 0.5rem 1.5rem; line-height: 1.7; font-size: 1.25rem;">
+            <li>صلاحية الشهادة وتاريخ الانتهاء.</li>
+            <li>سلسلة الثقة المعتمدة <span class="term-en-tag">Trust Chain</span>.</li>
+            <li>مطابقة اسم الموقع الحقيقي مع اسم الشهادة.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="background: var(--bg-subtle); border: 2px solid var(--ink); border-radius: 12px; padding: 1.25rem; margin-top: 1rem; font-size: 1.35rem; font-weight: 600;">
+        💡 <strong>لو الهاكر حاول يبعت قفله المزور:</strong> المتصفح هيطلعلك فوراً شاشة حمراء: <em>«تحذير: هذا الموقع غير آمن، الشهادة الرقمية غير مطابقة!»</em>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 11: Digital Signature & Tampering ================= -->
+    <div class="slide" id="s11">
+      <div class="slide-badge">✍️ التوقيع الرقمي (Digital Signature)</div>
+      <h2 class="slide-title">
+        ماذا لو حاول الهاكر <span class="lime-highlight">تعديل رسالة التحويل في السكة؟</span>
+        <span class="term-en-tag lang-en-inline">Tampering & Non-Repudiation</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">محاولة تلاعب الهاكر</div>
+        <div class="story-text">
+          تخيل أنك باعت أمر للبنك: <strong>«حوّل لحساب الكلية 1,000 جنيه»</strong>.<br>
+          الهاكر معرفش يقرأ الرسالة كاملة، بس قرر يلعب في البايتات ويبوظها وخلاها: <strong>«100,000 جنيه»</strong>!<br>
+          إزاي البنك يعرف إن الرسالة اتلعب فيها في السكة؟
+        </div>
+      </div>
+
+            <div class="slide-media-wrap">
+        <div class="slide-media-box" onclick="openLightbox('assets/media/lesson01_digital_signature_seal.jpg', 'التوقيع الرقمي: الختم الرقمي بالمفتاح الخاص للمرسل، وعند محاولة الهاكر تعديل 100 جنيه إلى 10,000 جنيه ينكسر الختم فوراً')">
+          <span class="media-badge-tag"><span class="lang-ar-only">✍️ الختم الرقمي وكشف التلاعب</span><span class="lang-en-only">✍️ Digital Signature & Tamper Seal</span></span>
+          <img src="assets/media/lesson01_digital_signature_seal.jpg" alt="التوقيع الرقمي وكشف التلاعب بالبيانات" loading="lazy">
+        </div>
+        <div class="media-caption-bar">
+          <div class="media-caption-text">
+            <span>🚨</span>
+            <span class="lang-ar-only">سلامة البيانات وعدم التنصل: أي تغيير طفيف في محتوى الرسالة يكسر الختم الرقمي وينبه النظام بالتلاعب فوراً!</span>
+            <span class="lang-en-only">Data Integrity & Non-Repudiation: Any bit change breaks the digital seal, triggering an instant tamper alert!</span>
+          </div>
+          
+        </div>
+      </div>
+
+            <!-- Dual-Language Concept Diagram for Digital Signature & Tamper Detection -->
+      <div class="concept-diagram-card">
+        <div class="lang-ar-only">
+          <div class="diagram-title">✍️ المخطط الهيكلي: كشف التلاعب وعدم التنصل بالتوقيع الرقمي</div>
+          <div class="diag-flow-horizontal">
+            <div class="diag-step-node">
+              <div class="node-icon">📄✍️</div>
+              <div class="node-title">المرسل يوقع بمفتاحه الخاص</div>
+              <div class="node-desc">أمر تحويل: <strong>100 جنيه</strong> ➔ توليد ختم رقمي رياضي فريد (Hash)</div>
+            </div>
+            <div class="diag-arrow-sep">➔</div>
+            <div class="diag-step-node highlight-lime">
+              <div class="node-icon">🔏✅</div>
+              <div class="node-title">الرسالة الأصلية سليمة</div>
+              <div class="node-desc">المتلقي يتحقق بالمفتاح العام ➔ الختم مطابق 100% وتثبت هوية الراسل</div>
+            </div>
+            <div class="diag-arrow-sep">➔</div>
+            <div class="diag-step-node" style="border-color:#ef4444; background:#fef2f2;">
+              <div class="node-icon">😈💥</div>
+              <div class="node-title">لو حاول الهاكر التلاعب</div>
+              <div class="node-desc">تعديل المبلغ إلى <strong>10,000 ج</strong> ➔ ينكسر الختم الرياضي فوراً ويرفض البنك الأمر!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lang-en-only" dir="ltr" style="text-align: left;">
+          <div class="diagram-title">✍️ Structural Diagram: Digital Signature & Tamper Detection</div>
+          <div class="diag-flow-horizontal" style="direction: ltr;">
+            <div class="diag-step-node">
+              <div class="node-icon">📄✍️</div>
+              <div class="node-title">Sender Signs with Private Key</div>
+              <div class="node-desc">Transfer: <strong>100 EGP</strong> ➔ Computes unique cryptographic digital wax seal (Hash)</div>
+            </div>
+            <div class="diag-arrow-sep">➔</div>
+            <div class="diag-step-node highlight-lime">
+              <div class="node-icon">🔏✅</div>
+              <div class="node-title">Original Message Valid</div>
+              <div class="node-desc">Receiver verifies using Public Key ➔ Seal matches 100%, proving authenticity</div>
+            </div>
+            <div class="diag-arrow-sep">➔</div>
+            <div class="diag-step-node" style="border-color:#ef4444; background:#fef2f2;">
+              <div class="node-icon">😈💥</div>
+              <div class="node-title">If Attacker Alters Data</div>
+              <div class="node-desc">Altering to <strong>10,000 EGP</strong> breaks seal instantly ➔ Server flags TAMPERING DETECTED!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">PURPOSE 1: DATA INTEGRITY</div>
+          <h3>سلامة البيانات (Data Integrity)</h3>
+          <p>
+            التوقيع الرقمي يُنتج شفرة تحقق رياضية فريدة. لو تغير حرف أو صفر واحد في الطريق، التوقيع ينكسر فوراً ويعرف البنك أن الرسالة تعرضت للتلاعب <span class="term-en-tag">Tampering</span> فيرفضها!
+          </p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">PURPOSE 2: NON-REPUDIATION</div>
+          <h3>عدم التنصل (Non-Repudiation)</h3>
+          <p>
+            يُثبت قطعاً أن الرسالة خرجت منك أنت شخصياً باستخدام مفتاحك الخاص، فلا يمكنك بعد ذلك أن تنكر وتقول للبنك: «مش أنا اللي طلبت التحويل ده!».
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 12: Password Stealing & The Mobile Shock ================= -->
+    <div class="slide" id="s12">
+      <div class="slide-badge">👀 المحطة الخامسة (10 دقائق): الهاكر بالطريقة البلدي</div>
+      <h2 class="slide-title">الهاكر جاب آخره.. <span class="lime-highlight">وقرر يراقب الكيبورد!</span></h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">حيلة الهاكر الأخيرة</div>
+        <div class="story-text">
+          الهاكر لقى التشفير مستحيل كسره، والشهادة مستحيل تزويرها.. فقرر يشتغل بطريقة بلدي!<br>
+          وقف وراك وبص على صوابعك وأنت بتكتب الباسورد على الكيبورد، وحفظه في مخه.<br>
+          تاني يوم، الهاكر فتح لابتوبه، كتب اسم المستخدم والباسورد، وقعد يضحك باستهزاء: <em>«أخيراً الحساب بقى في إيدي!»</em>...
+        </div>
+      </div>
+
+      <div class="think-first-box">
+        <div class="think-prompt">
+          <div class="pulse-dot"></div>
+          <span>فجأة الموقع طلّع للهاكر رسالة وقفت شعر راسه.. ماذا ظهر له؟</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('r-2fa')">شاهد صدمة الهاكر 👁️</button>
+        <div class="reveal-answer" id="r-2fa">
+          📱 <strong>الرسالة:</strong> <em>«تم إرسال رمز تحقق سري مكون من 6 أرقام (OTP) إلى هاتفك المحمول.. برجاء إدخاله للمتابعة».</em><br>
+          الهاكر انهار وعيط.. لأن الموبايل في جيبك أنت في البيت، مش مع الهاكر!
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 13: 2FA & The 3 Factors ================= -->
+    <div class="slide" id="s13">
+      <div class="slide-badge">🛡️ المصادقة الثنائية (2FA - Two-Factor Authentication)</div>
+      <h2 class="slide-title">
+        القاعدة الذهبية: <span class="lime-highlight">فئتان مختلفتان تماماً!</span>
+        <span class="term-en-tag lang-en-inline">Multi-Factor Authentication (MFA)</span>
+      </h2>
+
+            <div class="slide-media-wrap">
+        <div class="slide-media-box" onclick="openLightbox('assets/media/lesson01_mfa_three_factors.jpg', 'فئات المصادقة الثلاث: المعرفة، الحيازة، والسمات الحيوية - مع التحذير الوزاري من فخ كلمتي المرور')">
+          <span class="media-badge-tag"><span class="lang-ar-only">🛡️ منظومة المصادقة المتعددة</span><span class="lang-en-only">🛡️ MFA System</span></span>
+          <img src="assets/media/lesson01_mfa_three_factors.jpg" alt="فئات المصادقة الثلاث وفخاخ الأسئلة الامتحانية" loading="lazy">
+        </div>
+        <div class="lang-ar-only" style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1rem 1.4rem; font-size:1.15rem; margin-top:0.5rem; line-height:1.6;">
+          <div style="font-weight:700; color:var(--ink); margin-bottom:0.4rem;">🛡️ الفئات الثلاث المستقلة للمصادقة:</div>
+          <div style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+            <span><strong>1. المعرفة:</strong> كلمة المرور / رمز PIN 🔑</span>
+            <span><strong>2. الحيازة:</strong> هاتف محمول ورمز OTP 📱</span>
+            <span><strong>3. السمات الحيوية:</strong> بصمة الإصبع أو الوجه 👤</span>
+          </div>
+          <div style="margin-top:0.6rem; color:#b91c1c; font-weight:700; background:#fef2f2; padding:0.4rem 0.8rem; border-radius:6px; border:1px solid #f87171;">
+            ⚠️ فخ امتحانات الثانوية: تعيين كلمتي مرور يتبعان نفس فئة المعرفة = ليست مصادقة ثنائية (2FA)!
+          </div>
+        </div>
+        <div class="lang-en-only" dir="ltr" style="text-align:left; background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1rem 1.4rem; font-size:1.15rem; margin-top:0.5rem; line-height:1.6;">
+          <div style="font-weight:700; color:var(--ink); margin-bottom:0.4rem;">🛡️ The Three Independent Authentication Factors:</div>
+          <div style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+            <span><strong>1. Knowledge:</strong> Password / PIN 🔑</span>
+            <span><strong>2. Possession:</strong> Smartphone & OTP 📱</span>
+            <span><strong>3. Biometrics:</strong> Fingerprint / Face ID 👤</span>
+          </div>
+          <div style="margin-top:0.6rem; color:#b91c1c; font-weight:700; background:#fef2f2; padding:0.4rem 0.8rem; border-radius:6px; border:1px solid #f87171;">
+            ⚠️ Exam Trap: Setting two passwords combines the same knowledge factor = NOT 2FA!
+          </div>
+        </div>
+        <div class="media-caption-bar">
+          <div class="media-caption-text">
+            <span>⚠️</span>
+            <span class="lang-ar-only">المعرفة (Password) + الحيازة (هاتف وOTP) + السمات الحيوية (بصمة)، وفخ: كلمتي مرور = فئة واحدة وليست 2FA!</span>
+            <span class="lang-en-only">Knowledge (Password) + Possession (Phone OTP) + Biometrics (Fingerprint). Warning: 2 passwords = single category!</span>
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card-box highlight">
+          <div class="card-header-tag">FACTOR 1: KNOWLEDGE</div>
+          <h3>1. المعرفة (Knowledge)</h3>
+          <div style="font-weight:700; color:var(--ink);">شيء أنت تعرفه فقط</div>
+          <p>زي كلمة المرور <span class="term-en-tag">Password</span>، أو رمز الـ PIN السري اللي الهاكر شافه.</p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">FACTOR 2: POSSESSION</div>
+          <h3>2. الحيازة (Possession)</h3>
+          <div style="font-weight:700; color:var(--ink);">شيء أنت تملكه في جيبك</div>
+          <p>زي هاتفك المحمول (SMS / OTP)، أو بطاقة ذكية IC، أو مفتاح أمان مادي.</p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">FACTOR 3: BIOMETRIC</div>
+          <h3>3. السمات الحيوية (Biometric)</h3>
+          <div style="font-weight:700; color:var(--ink);">شيء جزء من جسدك</div>
+          <p>زي بصمة الإصبع <span class="term-en-tag">Fingerprint</span>، أو بصمة الوجه <span class="term-en-tag">Face ID</span>.</p>
+        </div>
+      </div>
+
+      <div class="think-first-box">
+        <div class="think-prompt">
+          <div class="pulse-dot"></div>
+          <span>سؤال ذكاء للطلبة في الفصل: لو عملت باسوردين لحسابي، هل دي مصادقة ثنائية (2FA)؟</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('r-trap')">كشف إجابة الفخ 👁️</button>
+        <div class="reveal-answer" id="r-trap">
+          ❌ <strong>إطلاقاً!</strong> لأن الباسوردين يتبعان نفس الفئة بالظبط (المعرفة). الـ 2FA تشترط الجمع بين فئتين مختلفتين (مثلاً: معرفة + حيازة).
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 14: Real-world Services Table (Both Curriculums) ================= -->
+    <div class="slide" id="s14">
+      <div class="slide-badge">📋 جدول الخدمات الفعلية من كتاب الوزارة (عربي ولغات)</div>
+      <h2 class="slide-title">
+        تطبيقات المصادقة في <span class="lime-highlight">حياتنا اليومية</span>
+        <span class="term-en-tag lang-en-inline">Real Services Examples</span>
+      </h2>
+
+      <!-- Arabic Table -->
+      <table class="class-table lang-ar-only">
+        <thead>
+          <tr>
+            <th>الخدمة المستخدمة</th>
+            <th>العوامل المستخدمة للتحقق</th>
+            <th>تصنيف الفئات</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>الخدمات المصرفية عبر الإنترنت</strong></td>
+            <td>كلمة المرور + كلمة مرور لمرة واحدة (OTP على الهاتف)</td>
+            <td><strong>المعرفة + الحيازة</strong></td>
+          </tr>
+          <tr>
+            <td><strong>تسجيل الدخول لوسائل التواصل الاجتماعي</strong></td>
+            <td>كلمة المرور + رسالة نصية قصيرة SMS</td>
+            <td><strong>المعرفة + الحيازة</strong></td>
+          </tr>
+          <tr>
+            <td><strong>الدخول إلى مبنى مؤمّن ومختبرات</strong></td>
+            <td>بطاقة دخول ممغنطة + بصمة إصبع الموظف</td>
+            <td><strong>الحيازة + السمات الحيوية</strong></td>
+          </tr>
+          <tr>
+            <td><strong>التسوق الإلكتروني</strong></td>
+            <td>كلمة مرور الحساب + التحقق من ملكية بطاقة الائتمان</td>
+            <td><strong>المعرفة + الحيازة</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- English Table (From Official Languages Textbook page 35) -->
+      <table class="class-table lang-en-only" dir="ltr" style="text-align: left;">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Examples of authentication used</th>
+            <th>Factors Combined</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Online banking</strong></td>
+            <td>Password (knowledge) + one-time password (possession)</td>
+            <td><strong>Knowledge + Possession</strong></td>
+          </tr>
+          <tr>
+            <td><strong>SNS login</strong></td>
+            <td>Password (knowledge) + SMS authentication (possession)</td>
+            <td><strong>Knowledge + Possession</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Company laptop / Secure building login</strong></td>
+            <td>Smart card (possession) + fingerprint authentication (biometric)</td>
+            <td><strong>Possession + Biometric</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Online shopping</strong></td>
+            <td>Password (knowledge) + one-time code from 3-D Secure (possession)</td>
+            <td><strong>Knowledge + Possession</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ================= SLIDE 15: Security Stacks ================= -->
+    <div class="slide" id="s15">
+      <div class="slide-badge">🧱 تركيبات تقنيات الأمان (مصفوفة الدفاع)</div>
+      <h2 class="slide-title">
+        الأمان ليس تقنية واحدة.. <span class="lime-highlight">بل فريق متكامل!</span>
+        <span class="term-en-tag lang-en-inline">Combinations of Security Technologies</span>
+      </h2>
+
+                  <!-- Defense in Depth / Layered Security in Official Brand Identity -->
+      <div class="defense-stack-card">
+        
+        <!-- Arabic Track -->
+        <div class="lang-ar-only">
+          <div class="defense-header">
+            <span class="def-badge">مصفوفة الدفاع في العمق (Defense in Depth)</span>
+            <div class="def-title">تكامل تقنيات الأمان الأربعة في التجارة الإلكترونية والخدمات الواقعية</div>
+          </div>
+
+          <div class="defense-layers-grid">
+            <div class="def-layer-box layer-1">
+              <div class="layer-tag">الطبقة الأولى • السرية (Confidentiality)</div>
+              <div class="layer-name">تشفير الاتصال (HTTPS & TLS Encryption)</div>
+              <div class="layer-desc">يمنع التنصت (Eavesdropping) ويحمي بيانات البطاقة والحساب أثناء مرورها عبر الشبكات العامة.</div>
+            </div>
+
+            <div class="def-layer-box layer-2">
+              <div class="layer-tag">الطبقة الثانية • إثبات الهوية (Authentication)</div>
+              <div class="layer-name">الشهادة الرقمية وسلطة CA (Digital Certificate)</div>
+              <div class="layer-desc">تمنع المواقع المزيفة وانتحال الشخصية (Impersonation) بربط المفتاح العام باسم النطاق الموثق.</div>
+            </div>
+
+            <div class="def-layer-box layer-3">
+              <div class="layer-tag">الطبقة الثالثة • التحكم بالوصول (Access Control)</div>
+              <div class="layer-name">المصادقة متعددة العوامل (Multi-Factor Authentication - 2FA)</div>
+              <div class="layer-desc">تمنع تسجيل الدخول غير المصرح به (Unauthorized Login) حتى في حال تسرب كلمة المرور أو رصد الكيبورد.</div>
+            </div>
+
+            <div class="def-layer-box layer-4">
+              <div class="layer-tag">الطبقة الرابعة • سلامة البيانات وعدم التنصل (Integrity & Non-Repudiation)</div>
+              <div class="layer-name">التوقيع الرقمي (Digital Signature)</div>
+              <div class="layer-desc">يكتشف أي تلاعب (Tampering) في تفاصيل أمر الشراء أو المبالغ المالية، ويثبت قطعاً صدوره من المشتري.</div>
+            </div>
+          </div>
+
+          <div class="defense-footer-rule">
+            🎯 <strong>القاعدة الذهبية:</strong> الأمان الفعّال لا يعتمد على أداة واحدة، بل على تكامل طبقات الحماية الأربعة معاً لسد كل الثغرات.
+          </div>
+        </div>
+
+        <!-- English Track -->
+        <div class="lang-en-only" dir="ltr" style="text-align: left;">
+          <div class="defense-header">
+            <span class="def-badge">Defense in Depth Matrix</span>
+            <div class="def-title">Combining Security Technologies in Real-World Services (E-Commerce)</div>
+          </div>
+
+          <div class="defense-layers-grid">
+            <div class="def-layer-box layer-1">
+              <div class="layer-tag">Layer 1 • Confidentiality</div>
+              <div class="layer-name">HTTPS & TLS Encryption</div>
+              <div class="layer-desc">Blocks eavesdropping by encrypting communication content across public and open networks.</div>
+            </div>
+
+            <div class="def-layer-box layer-2">
+              <div class="layer-tag">Layer 2 • Identity Verification</div>
+              <div class="layer-name">Digital Certificate & CA</div>
+              <div class="layer-desc">Blocks fake sites and impersonation by verifying that the server is genuine via trusted Certificate Authorities.</div>
+            </div>
+
+            <div class="def-layer-box layer-3">
+              <div class="layer-tag">Layer 3 • Access Control</div>
+              <div class="layer-name">Multi-Factor Authentication (2FA)</div>
+              <div class="layer-desc">Blocks unauthorized logins by requiring knowledge (password) + possession (SMS/OTP), stopping stolen credential abuse.</div>
+            </div>
+
+            <div class="def-layer-box layer-4">
+              <div class="layer-tag">Layer 4 • Integrity & Non-Repudiation</div>
+              <div class="layer-name">Digital Signature</div>
+              <div class="layer-desc">Blocks tampering by verifying order data integrity and ensures non-repudiation so transactions cannot be denied.</div>
+            </div>
+          </div>
+
+          <div class="defense-footer-rule">
+            🎯 <strong>Core Takeaway:</strong> Security is achieved not by a single silver bullet, but by layered integration across the stack.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="grid-2">
+        <div class="step-list" style="margin-top:0;">
+          <div class="step-item">
+            <div class="step-num" style="background:var(--lime);">1</div>
+            <div class="step-content">
+              <h4>التشفير <span class="term-en-tag">Encryption</span></h4>
+              <p>يمنع المتطفلين من قراءة محتوى الاتصال والتنصت عليه <span class="term-en-tag">Eavesdropping</span>.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num" style="background:var(--lime);">2</div>
+            <div class="step-content">
+              <h4>الشهادة الرقمية <span class="term-en-tag">Digital Certificate</span></h4>
+              <p>تثبت هوية البنك وتربطه باسم النطاق لمنع انتحال الهاكر للموقع <span class="term-en-tag">Impersonation</span>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-list" style="margin-top:0;">
+          <div class="step-item">
+            <div class="step-num" style="background:var(--lime);">3</div>
+            <div class="step-content">
+              <h4>التوقيع الرقمي <span class="term-en-tag">Digital Signature</span></h4>
+              <p>يكتشف تلاعب الهاكر بالرسائل ويوفر عدم التنصل <span class="term-en-tag">Tampering & Non-repudiation</span>.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num" style="background:var(--lime);">4</div>
+            <div class="step-content">
+              <h4>المصادقة الثنائية <span class="term-en-tag">Multi-factor Authentication</span></h4>
+              <p>تحمي حسابك من الدخول غير المصرح به حتى لو سُرقت كلمة المرور <span class="term-en-tag">Unauthorized Login</span>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: var(--ink); color: var(--lime); border-radius: 12px; padding: 1.25rem 2rem; font-size: 1.35rem; font-weight: 700; text-align: center; margin-top: 1rem;">
+        ⚡ القاعدة الوزارية الأساسية: لا يوجد أمان مطلق 100%.. بل هي طبقات متكاملة تقلل المخاطر لأقصى درجة ممكنة!
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 16: Worked Example 1: True / False (All Unanswered Initially) ================= -->
+    <div class="slide" id="s16">
+      <div class="slide-badge">✎ المثال المحلول (1) - كتاب الوزارة (Worked Example 1)</div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">ضع علامة ○ أمام العبارة الصحيحة، وعلامة × أمام العبارة الخاطئة:</span>
+        <span class="lang-en-only">Mark each statement with ○ if true or × if false:</span>
+      </h2>
+
+      <!-- Arabic Version -->
+      <div class="lang-ar-only">
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">أ</span> يستخدم اتصال HTTPS كلاً من التشفير بالمفتاح العام والتشفير المتماثل.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('tf-ar-a')">طب فكر معايا .. كشف النتيجة 👁️</button>
+          <div class="reveal-answer" id="tf-ar-a">
+            ✅ <strong>( ○ صحيحة ):</strong> يستخدم المفتاح العام للمصافحة وتبادل المفاتيح بأمان، ثم التشفير المتماثل لنقل البيانات بكفاءة.
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">ب</span> يتبادل اتصال HTTPS جميع البيانات باستخدام التشفير بالمفتاح العام.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('tf-ar-b')">طب فكر معايا .. كشف النتيجة 👁️</button>
+          <div class="reveal-answer" id="tf-ar-b">
+            ❌ <strong>( × خاطئة ):</strong> لأن تبادل جميع البيانات بالمفتاح العام سيكون بطيئاً جداً، لذا يُستخدم التشفير المتماثل لتبادل البيانات.
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">جـ</span> المصادقة الثنائية (2FA) تستخدم عاملين مستقلين من فئتين مختلفتين لإثبات الهوية.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('tf-ar-c')">طب فكر معايا .. كشف النتيجة 👁️</button>
+          <div class="reveal-answer" id="tf-ar-c">
+            ✅ <strong>( ○ صحيحة ):</strong> هذا هو التعريف الدقيق للمصادقة الثنائية.
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">د</span> من أمثلة المصادقة الثنائية (2FA)، تعيين كلمتي مرور.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('tf-ar-d')">طب فكر معايا .. كشف النتيجة 👁️</button>
+          <div class="reveal-answer" id="tf-ar-d">
+            ❌ <strong>( × خاطئة ):</strong> حتى لو تم تعيين كلمتي مرور، فإن كلتيهما من عامل "المعرفة"؛ وبالتالي لا يشكل ذلك مصادقة ثنائية باستخدام عاملين مختلفين.
+          </div>
+        </div>
+      </div>
+
+      <!-- English Version -->
+      <div class="lang-en-only" dir="ltr" style="text-align: left;">
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">A</span> HTTPS communication uses both public-key cryptography and common-key cryptography.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('tf-en-a')">Think First .. Reveal Answer 👁️</button>
+          <div class="reveal-answer" id="tf-en-a">
+            ✅ <strong>( ○ True ):</strong> It uses public-key for key exchange and common-key for data communication.
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">B</span> HTTPS communication exchanges all data using public-key cryptography.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('tf-en-b')">Think First .. Reveal Answer 👁️</button>
+          <div class="reveal-answer" id="tf-en-b">
+            ❌ <strong>( × False ):</strong> Exchanging all data using public-key cryptography would be slow, so common-key is used for data communication.
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">C</span> Multi-factor authentication is a method that combines two or more of the three factors of authentication.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('tf-en-c')">Think First .. Reveal Answer 👁️</button>
+          <div class="reveal-answer" id="tf-en-c">
+            ✅ <strong>( ○ True ):</strong> Correct definition of multi-factor authentication.
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">D</span> An example of multi-factor authentication is setting two passwords.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('tf-en-d')">Think First .. Reveal Answer 👁️</button>
+          <div class="reveal-answer" id="tf-en-d">
+            ❌ <strong>( × False ):</strong> Even if two passwords are set, both are "knowledge" factors (it is two-step authentication using the same factor).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 17: Worked Example 2: Threat Matching (Unanswered Initially) ================= -->
+    <div class="slide" id="s17">
+      <div class="slide-badge">✎ المثال المحلول (2) - كتاب الوزارة (Threat Matching)</div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">طابق كل تهديد بأنسب تقنية أمان: <span class="lime-highlight">[أ التشفير | ب التوقيع الرقمي | جـ الشهادة الرقمية]</span></span>
+        <span class="lang-en-only">Match each threat with the most appropriate technology: <span class="lime-highlight">[A Encryption | B Digital signature | C Digital certificate]</span></span>
+      </h2>
+
+      <!-- Arabic Version -->
+      <div class="lang-ar-only">
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">أ</span> أريد منع قراءة محتوى الاتصال من قِبل أطراف ثالثة.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('m-ar-a')">طب فكر معايا .. كشف التقنية 👁️</button>
+          <div class="reveal-answer" id="m-ar-a">
+            🔒 <strong>التقنية المناسبة: أ) التشفير (Encryption)</strong> — يحفظ سرية وخصوصية المحتوى من التنصت.
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">ب</span> أريد التحقق من أن رسالة موقعة لم يتم تعديلها، وأنها صدرت عن الموقع المزعوم.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('m-ar-b')">طب فكر معايا .. كشف التقنية 👁️</button>
+          <div class="reveal-answer" id="m-ar-b">
+            ✍️ <strong>التقنية المناسبة: ب) التوقيع الرقمي (Digital Signature)</strong> — يتحقق من سلامة البيانات ويثبت هوية الموقع ويوفر عدم التنصل.
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">جـ</span> أريد التحقق من أن الطرف المقابل في الاتصال حقيقي.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('m-ar-c')">طب فكر معايا .. كشف التقنية 👁️</button>
+          <div class="reveal-answer" id="m-ar-c">
+            📜 <strong>التقنية المناسبة: جـ) الشهادة الرقمية (Digital Certificate)</strong> — تثبت أن الخادم هو الطرف الحقيقي وتربطه باسم النطاق المعتمد.
+          </div>
+        </div>
+      </div>
+
+      <!-- English Version -->
+      <div class="lang-en-only" dir="ltr" style="text-align: left;">
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">a</span> I want to prevent communication content from being read by third parties.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('m-en-a')">Think First .. Reveal Technology 👁️</button>
+          <div class="reveal-answer" id="m-en-a">
+            🔒 <strong>Answer: A. Encryption</strong> — Prevents third-party eavesdropping and keeps content private.
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">b</span> I want to verify that data has not been altered during communication.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('m-en-b')">Think First .. Reveal Technology 👁️</button>
+          <div class="reveal-answer" id="m-en-b">
+            ✍️ <strong>Answer: B. Digital signature</strong> — Detects tampering and verifies authenticity (non-repudiation).
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">c</span> I want to verify that the communication partner is authentic.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('m-en-c')">Think First .. Reveal Technology 👁️</button>
+          <div class="reveal-answer" id="m-en-c">
+            📜 <strong>Answer: C. Digital certificate</strong> — Verifies that the communication partner/server is authentic via CA.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 18: Exam-Style Question [6 Marks] ================= -->
+    <div class="slide" id="s18">
+      <div class="slide-badge">📝 سؤال على نمط الامتحان [6 درجات] (Exam-Style Question)</div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">السؤال الوزاري المقالي: <span class="lime-highlight">الأمان والكفاءة</span></span>
+        <span class="lang-en-only">Exam Question: <span class="lime-highlight">Security and Speed</span></span>
+      </h2>
+
+      <div class="think-first-box">
+        <div class="think-prompt">
+          <div class="pulse-dot"></div>
+          <span class="lang-ar-only">اشرح لماذا يستخدم TLS آليات المفتاح العام للمصادقة والاتفاق الآمن على مفاتيح الجلسة، ثم يستخدم التشفير المتماثل لحماية بيانات الجلسة؟ [6 درجات - استعن بـ: الأمان والكفاءة]</span>
+          <span class="lang-en-only" dir="ltr" style="text-align: left;">Explain why HTTPS uses public-key cryptography to share the key but common-key cryptography to exchange the data. [6 marks - Refer to: security and speed]</span>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('r-exam-ans')">طب فكر معايا .. كشف نموذج الإجابة الرسمي للدرجة النهائية 👁️</button>
+        
+        <div class="reveal-answer" id="r-exam-ans">
+          <div class="lang-ar-only">
+            <div style="margin-bottom: 0.75rem;">
+              <strong>1. الأمان (التشفير بالمفتاح العام):</strong> يُستخدم في بداية الاتصال (المصافحة) للتحقق من هوية الخادم عبر الشهادة الرقمية، وللاتفاق الآمن على أسرار الجلسة عبر شبكة عامة دون إرسال المفتاح السري نفسه عبر الشبكة.
+            </div>
+            <div>
+              <strong>2. الكفاءة والسرعة (التشفير المتماثل):</strong> بعد اكتمال الاتفاق، يُستخدم التشفير المتماثل لأن تشفير ملايين البيانات والملفات بالمفتاح العام سيكون بطيئاً جداً ومكلفاً لمعالج الأجهزة، بينما التشفير المتماثل فائق السرعة وخفيف الكفاءة.
+            </div>
+          </div>
+          <div class="lang-en-only" dir="ltr" style="text-align: left;">
+            <div style="margin-bottom: 0.75rem;">
+              <strong>1. Security (Public-key cryptography):</strong> Used during the TLS handshake to safely share session keys and authenticate the web server via its digital certificate without transmitting private keys over an open network.
+            </div>
+            <div>
+              <strong>2. Speed & Efficiency (Common-key cryptography):</strong> Exchanging all website data using public-key cryptography would be very slow and computationally heavy. Common-key cryptography exchanges large amounts of data quickly and efficiently once the key is shared.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 19: Try 1 & Try 2 (Textbook Page 35 / 37) ================= -->
+    <div class="slide" id="s19">
+      <div class="slide-badge">🎯 تدرب (1) و (2) - كتاب الوزارة (Practice 1 & 2)</div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تدريبات كتاب المدرسة: <span class="lime-highlight">تدرب 1 وتدرب 2</span></span>
+        <span class="lang-en-only">Textbook Exercises: <span class="lime-highlight">Try 1 & Try 2</span></span>
+      </h2>
+
+      <!-- Arabic Version -->
+      <div class="lang-ar-only">
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">تدرب 1.1</span> ما دور الشهادة الرقمية وآليات المفتاح العام في بدء اتصال TLS آمن؟</div>
+          <button class="btn-reveal" onclick="toggleAnswer('tr-ar-1')">كشف الإجابة 👁️</button>
+          <div class="reveal-answer" id="tr-ar-1">
+            التحقق من هوية الخادم والتأكد من ملاءمته لاسم الموقع، والاتفاق الآمن على أسرار مشتركة تُشتق منها مفاتيح الجلسة دون إرسال المفتاح نفسه عبر الشبكة.
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">تدرب 1.2</span> ما نوع التشفير المستخدم لحماية بيانات الجلسة بعد إنشاء مفاتيحها؟</div>
+          <button class="btn-reveal" onclick="toggleAnswer('tr-ar-2')">كشف الإجابة 👁️</button>
+          <div class="reveal-answer" id="tr-ar-2">
+            التشفير المتماثل (Symmetric Cryptography / Common-key).
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">تدرب 1.3</span> اشرح باختصار كيف يستخدم HTTPS الشهادات وآليات المفتاح العام لبدء اتصال آمن، ثم يستخدم مفاتيح جلسة متماثلة لحماية البيانات.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('tr-ar-3')">كشف الإجابة 👁️</button>
+          <div class="reveal-answer" id="tr-ar-3">
+            تُستخدم الشهادات وآليات المفتاح العام للمصادقة والاتفاق الآمن على مفاتيح الجلسة، وبعد إنشاء المفاتيح يُستخدم التشفير المتماثل لحماية البيانات بسرعة وكفاءة.
+          </div>
+        </div>
+      </div>
+
+      <!-- English Version -->
+      <div class="lang-en-only" dir="ltr" style="text-align: left;">
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">Try 1.1</span> In HTTPS communication, what cryptographic method is used so that the browser and server can safely share a common key?</div>
+          <button class="btn-reveal" onclick="toggleAnswer('tr-en-1')">Reveal Answer 👁️</button>
+          <div class="reveal-answer" id="tr-en-1">
+            Public-key cryptography (using the server's public key and digital certificate).
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">Try 1.2</span> In HTTPS communication, what cryptographic method is used for data communication after the common key has been shared?</div>
+          <button class="btn-reveal" onclick="toggleAnswer('tr-en-2')">Reveal Answer 👁️</button>
+          <div class="reveal-answer" id="tr-en-2">
+            Common-key (symmetric-key) cryptography.
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">Try 1.3</span> Briefly explain the reason for combining the cryptographic methods in (1) and (2), based on the characteristics of each method.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('tr-en-3')">Reveal Answer 👁️</button>
+          <div class="reveal-answer" id="tr-en-3">
+            Public-key cryptography is used to "share keys safely", and common-key cryptography is used to "exchange large amounts of data quickly". This achieves both security and communication speed.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 20: Factor Combinations (Try 2.1 & 2.2) ================= -->
+    <div class="slide" id="s20">
+      <div class="slide-badge">🎯 تدرب (2): تصنيف عوامل المصادقة والاختيارات (Try 2)</div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تدرب 2: <span class="lime-highlight">بيّن أي مجموعة من عوامل المصادقة تُستخدم</span></span>
+        <span class="lang-en-only">Try 2: <span class="lime-highlight">Indicate combination of authentication factors</span></span>
+      </h2>
+
+      <!-- Arabic Version -->
+      <div class="lang-ar-only">
+        <p style="font-size: 1.25rem; font-weight:700; margin-bottom:0.75rem;">
+          الخيارات: [ أ المعرفة + الحيازة | ب المعرفة + السمات الحيوية | جـ السمات الحيوية + الحيازة ]
+        </p>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">أ</span> كلمة مرور + كلمة مرور لمرة واحدة ➔ <span style="color:var(--ink-muted);">ما هي المجموعة؟</span></div>
+          <button class="btn-reveal" onclick="toggleAnswer('fc-ar-a')">كشف 👁️</button>
+          <div class="reveal-answer" id="fc-ar-a"><strong>أ) المعرفة + الحيازة</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">ب</span> كلمة مرور + مصادقة ببصمة الإصبع ➔ <span style="color:var(--ink-muted);">ما هي المجموعة؟</span></div>
+          <button class="btn-reveal" onclick="toggleAnswer('fc-ar-b')">كشف 👁️</button>
+          <div class="reveal-answer" id="fc-ar-b"><strong>ب) المعرفة + السمات الحيوية</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">جـ</span> كلمة مرور + مصادقة عبر الرسائل القصيرة SMS ➔ <span style="color:var(--ink-muted);">ما هي المجموعة؟</span></div>
+          <button class="btn-reveal" onclick="toggleAnswer('fc-ar-c')">كشف 👁️</button>
+          <div class="reveal-answer" id="fc-ar-c"><strong>أ) المعرفة + الحيازة</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">د</span> التعرف على الوجه + بطاقة IC ➔ <span style="color:var(--ink-muted);">ما هي المجموعة؟</span></div>
+          <button class="btn-reveal" onclick="toggleAnswer('fc-ar-d')">كشف 👁️</button>
+          <div class="reveal-answer" id="fc-ar-d"><strong>جـ) السمات الحيوية + الحيازة</strong></div>
+        </div>
+      </div>
+
+      <!-- English Version -->
+      <div class="lang-en-only" dir="ltr" style="text-align: left;">
+        <p style="font-size: 1.25rem; font-weight:700; margin-bottom:0.75rem;">
+          Choices: [ A Knowledge + possession | B Knowledge + biometric | C Biometric + possession ]
+        </p>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">a</span> Password + one-time password ➔ <span style="color:var(--ink-muted);">Which combination?</span></div>
+          <button class="btn-reveal" onclick="toggleAnswer('fc-en-a')">Reveal 👁️</button>
+          <div class="reveal-answer" id="fc-en-a"><strong>A) Knowledge + possession</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">b</span> Password + fingerprint authentication ➔ <span style="color:var(--ink-muted);">Which combination?</span></div>
+          <button class="btn-reveal" onclick="toggleAnswer('fc-en-b')">Reveal 👁️</button>
+          <div class="reveal-answer" id="fc-en-b"><strong>B) Knowledge + biometric</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">c</span> Password + SMS authentication ➔ <span style="color:var(--ink-muted);">Which combination?</span></div>
+          <button class="btn-reveal" onclick="toggleAnswer('fc-en-c')">Reveal 👁️</button>
+          <div class="reveal-answer" id="fc-en-c"><strong>A) Knowledge + possession</strong></div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">d</span> Face recognition + smart card ➔ <span style="color:var(--ink-muted);">Which combination?</span></div>
+          <button class="btn-reveal" onclick="toggleAnswer('fc-en-d')">Reveal 👁️</button>
+          <div class="reveal-answer" id="fc-en-d"><strong>C) Biometric + possession</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 21: Passage Comprehension (Page 37 / 39) ================= -->
+    <div class="slide" id="s21">
+      <div class="slide-badge">📖 تمارين (2): قراءة الفقرة واستخراج الخطوات (Exercise 2)</div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تمارين كتاب المدرسة: <span class="lime-highlight">اقرأ الفقرة وأجب عن الأسئلة</span></span>
+        <span class="lang-en-only">Exercise 2: <span class="lime-highlight">Read the passage and answer each question</span></span>
+      </h2>
+
+      <!-- Arabic Version -->
+      <div class="lang-ar-only">
+        <div class="story-card" style="margin-bottom:1rem; padding:1.35rem;">
+          <div class="story-text" style="font-size:1.25rem;">
+            «عند بدء اتصال HTTPS ينفذ الطرفان مصافحة TLS. وفي أثنائها يرسل الخادم شهادته الرقمية إلى المتصفح، فيتحقق المتصفح من صلاحيتها وملاءمتها لاسم الموقع. ثم يتفق الطرفان — في المصافحة نفسها — على إعدادات الحماية وتُشتق مفاتيح الجلسة. وبعد اكتمال المصافحة تُحمى بيانات الجلسة بالتشفير المتماثل وآليات سلامة البيانات.»
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">س1</span> استخرج من الفقرة ثلاث خطوات مرتبة لإنشاء اتصال HTTPS آمن.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('ex2-ar-1')">كشف الخطوات الثلاث 👁️</button>
+          <div class="reveal-answer" id="ex2-ar-1">
+            1. يرسل الخادم شهادته الرقمية للمتصفح ليتحقق من صلاحيتها وملاءمتها لاسم الموقع.<br>
+            2. يتفق الطرفان على إعدادات الحماية وتُشتق مفاتيح الجلسة المشتركة.<br>
+            3. بعد اكتمال المصافحة تُحمى بيانات الجلسة بالتشفير المتماثل وآليات سلامة البيانات.
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">س2</span> اشرح بإيجاز سبب استخدام مفاتيح جلسة متماثلة لحماية كميات البيانات المتبادلة بعد المصافحة.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('ex2-ar-2')">كشف السبب 👁️</button>
+          <div class="reveal-answer" id="ex2-ar-2">
+            لأن التشفير المتماثل فائق السرعة وخفيف الكفاءة في معالجة ونقل البيانات الضخمة، بينما التشفير بالمفتاح العام بطيء جداً ومعقد حسابياً.
+          </div>
+        </div>
+      </div>
+
+      <!-- English Version -->
+      <div class="lang-en-only" dir="ltr" style="text-align: left;">
+        <div class="story-card" style="margin-bottom:1rem; padding:1.35rem;">
+          <div class="story-text" style="font-size:1.25rem;">
+            "HTTPS communication, used to access websites safely, combines multiple cryptographic technologies. First, the web server sends a ( a ) and a public key to the browser. The browser verifies whether the server is authentic through ( b ). Next, the browser creates a ( c ) for communication and encrypts it with the server's public key before sending. After this, all data communication is encrypted using this ( c )."
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">Q1</span> Fill in the blanks (a)–(c).</div>
+          <button class="btn-reveal" onclick="toggleAnswer('ex2-en-1')">Reveal Blanks (a)-(c) 👁️</button>
+          <div class="reveal-answer" id="ex2-en-1">
+            <strong>( a )</strong> = digital certificate<br>
+            <strong>( b )</strong> = certificate authority (CA)<br>
+            <strong>( c )</strong> = common key (session key)
+          </div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">Q2</span> Briefly explain the reason for using common-key cryptography rather than public-key cryptography for data communication.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('ex2-en-2')">Reveal Reason 👁️</button>
+          <div class="reveal-answer" id="ex2-en-2">
+            Because common-key cryptography exchanges large amounts of data quickly and efficiently, whereas public-key cryptography is computationally expensive and slow for bulk data transfer.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 22: Threat Identification & 2FA Distractors (Page 37 / 40) ================= -->
+    <div class="slide" id="s22">
+      <div class="slide-badge">📝 تمارين (3): تحديد التقنية لمعالجة التهديد (Exercise 3)</div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تمارين 3: <span class="lime-highlight">بيّن التقنية المستخدمة أساساً لمعالجة كل تهديد</span></span>
+        <span class="lang-en-only">Exercise 3: <span class="lime-highlight">Technology primarily used for each threat</span></span>
+      </h2>
+
+      <!-- Arabic Version -->
+      <div class="lang-ar-only">
+        <p style="font-size: 1.25rem; font-weight:700; margin-bottom:0.75rem;">
+          الخيارات: [ أ التشفير | ب التوقيع الرقمي | جـ الشهادة الرقمية | د المصادقة الثنائية (2FA) ]
+        </p>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">أ</span> تسربت كلمة مرور وحدث تسجيل دخول غير مصرح به.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('ex3-ar-a')">كشف التقنية 👁️</button>
+          <div class="reveal-answer" id="ex3-ar-a"><strong>د) المصادقة الثنائية (2FA)</strong> — تحمي الحساب حتى لو تسربت كلمة المرور.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">ب</span> تم تعديل البيانات أثناء الاتصال.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('ex3-ar-b')">كشف التقنية 👁️</button>
+          <div class="reveal-answer" id="ex3-ar-b"><strong>ب) التوقيع الرقمي</strong> — يكتشف التلاعب في البيانات ويوفر عدم التنصل.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">جـ</span> تم توجيه مستخدم إلى موقع إلكتروني مزيف.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('ex3-ar-c')">كشف التقنية 👁️</button>
+          <div class="reveal-answer" id="ex3-ar-c"><strong>جـ) الشهادة الرقمية</strong> — تساعد المتصفح على التحقق من هوية الخادم الحقيقي.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">د</span> تم اعتراض محتوى الاتصال من قِبل طرف ثالث.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('ex3-ar-d')">كشف التقنية 👁️</button>
+          <div class="reveal-answer" id="ex3-ar-d"><strong>أ) التشفير</strong> — يمنع قراءة محتوى الاتصال من قِبل المتطفلين.</div>
+        </div>
+      </div>
+
+      <!-- English Version -->
+      <div class="lang-en-only" dir="ltr" style="text-align: left;">
+        <p style="font-size: 1.25rem; font-weight:700; margin-bottom:0.75rem;">
+          Choices: [ A Encryption | B Digital signature | C Digital certificate | D Multi-factor authentication ]
+        </p>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">a</span> A password is leaked and unauthorized login occurs.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('ex3-en-a')">Reveal Technology 👁️</button>
+          <div class="reveal-answer" id="ex3-en-a"><strong>D) Multi-factor authentication</strong> — Blocks login even if password leaks.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">b</span> Data is altered during communication.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('ex3-en-b')">Reveal Technology 👁️</button>
+          <div class="reveal-answer" id="ex3-en-b"><strong>B) Digital signature</strong> — Detects data tampering.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">c</span> A user is led to a fake website.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('ex3-en-c')">Reveal Technology 👁️</button>
+          <div class="reveal-answer" id="ex3-en-c"><strong>C) Digital certificate</strong> — Verifies server authenticity.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title"><span class="q-badge">d</span> Communication content is intercepted by a third party.</div>
+          <button class="btn-reveal" onclick="toggleAnswer('ex3-en-d')">Reveal Technology 👁️</button>
+          <div class="reveal-answer" id="ex3-en-d"><strong>A) Encryption</strong> — Prevents reading of content.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 23: Think as an Engineer & Challenge (Page 36 / 38 / 39) ================= -->
+    <div class="slide" id="s23">
+      <div class="slide-badge">⚙️ فكّر كمهندس وتحدّ نفسك (Think as an Engineer & Challenge)</div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">الأنشطة التطبيقية: <span class="lime-highlight">بوابة المدرسة + متجر صغير + التحدي</span></span>
+        <span class="lang-en-only">Applied Activities: <span class="lime-highlight">School Portal + Small Shop + Challenge</span></span>
+      </h2>
+
+      <!-- Arabic Version -->
+      <div class="lang-ar-only">
+        <div class="grid-2">
+          <div class="card-box highlight">
+            <div class="card-header-tag">⚙️ فكّر كمهندس: بوابة المدرسة</div>
+            <h4>بوابة المدرسة (درجات ورسوم): ما الخيار الأفضل؟</h4>
+            <p style="font-size:1.15rem;">☐ كلمة مرور فقط &nbsp;&nbsp;&nbsp;&nbsp; ☑ كلمة مرور + OTP للهاتف</p>
+            <button class="btn-reveal" style="font-size:0.95rem; padding:0.35rem 1rem;" onclick="toggleAnswer('eng-ar-1')">كشف التحليل الهندسي 👁️</button>
+            <div class="reveal-answer" id="eng-ar-1" style="font-size:1.15rem;">
+              <strong>القرار الصائب:</strong> كلمة مرور + OTP لحماية الرسوم والدرجات. وللطلاب بدون هواتف: توفير بطاقة IC مدرسية أو تطبيق على حاسوب المنزل.
+            </div>
+          </div>
+
+          <div class="card-box">
+            <div class="card-header-tag">🌍 طبّق ما تعلمته: متجر صغير</div>
+            <h4>متجر يريد تأمين الدخول والدفع: سمّ تقنيتين وتهديداً باقياً</h4>
+            <button class="btn-reveal" style="font-size:0.95rem; padding:0.35rem 1rem;" onclick="toggleAnswer('eng-ar-2')">كشف التحليل 👁️</button>
+            <div class="reveal-answer" id="eng-ar-2" style="font-size:1.15rem;">
+              1. <strong>المصادقة الثنائية (2FA)</strong> لتأمين تسجيل دخول العملاء.<br>
+              2. <strong>تشفير TLS وشهادة رقمية</strong> لحماية بيانات الدفع وبطاقات الائتمان.<br>
+              • <strong>تهديد باقٍ:</strong> الهندسة الاجتماعية (Social Engineering) أو تصيد العميل (Phishing) لإعطاء رمزه طوعاً!
+            </div>
+          </div>
+        </div>
+
+        <div class="think-first-box" style="margin-top:0.5rem;">
+          <div class="think-prompt">
+            <div class="pulse-dot"></div>
+            <span>⭐ فكّر وتحدّ نفسك: اقترح إجراء أمان إضافياً لمتجر إلكتروني، وتهديداً سيظل غير مُزال:</span>
+          </div>
+          <button class="btn-reveal" style="font-size:0.95rem; padding:0.35rem 1rem;" onclick="toggleAnswer('eng-ar-3')">كشف 👁️</button>
+          <div class="reveal-answer" id="eng-ar-3" style="font-size:1.15rem;">
+            • إجراء إضافي: التحقق البيومتري (بصمة الإصبع أو الوجه) أو أقفال مفاتيح الأمان FIDO.<br>
+            • التهديد الباقي: البرمجيات الخبيثة (Malware) على جهاز المستخدم نفسه التي قد تسجل ضغطات الشاشة.
+          </div>
+        </div>
+      </div>
+
+      <!-- English Version -->
+      <div class="lang-en-only" dir="ltr" style="text-align: left;">
+        <div class="grid-2">
+          <div class="card-box highlight">
+            <div class="card-header-tag">⚙️ Think as an Engineer: School Portal</div>
+            <h4>School portal (grades & fees): Best choice?</h4>
+            <p style="font-size:1.15rem;">☐ Password only &nbsp;&nbsp;&nbsp;&nbsp; ☑ Password + OTP to phone</p>
+            <button class="btn-reveal" style="font-size:0.95rem; padding:0.35rem 1rem;" onclick="toggleAnswer('eng-en-1')">Reveal Engineering Decision 👁️</button>
+            <div class="reveal-answer" id="eng-en-1" style="font-size:1.15rem;">
+              <strong>Best choice:</strong> Password + OTP to prevent fee theft. For students without smartphones: provide smart cards or home PC authenticator.
+            </div>
+          </div>
+
+          <div class="card-box">
+            <div class="card-header-tag">🌍 In a New Context: Small Online Shop</div>
+            <h4>Secure customer login and payment: Name 2 technologies & 1 remaining threat</h4>
+            <button class="btn-reveal" style="font-size:0.95rem; padding:0.35rem 1rem;" onclick="toggleAnswer('eng-en-2')">Reveal Analysis 👁️</button>
+            <div class="reveal-answer" id="eng-en-2" style="font-size:1.15rem;">
+              1. <strong>Multi-factor authentication (2FA)</strong> for customer login.<br>
+              2. <strong>HTTPS / TLS encryption with digital certificate</strong> for payment details.<br>
+              • <strong>Remaining threat:</strong> Phishing / Social engineering tricking the user into sharing codes.
+            </div>
+          </div>
+        </div>
+
+        <div class="think-first-box" style="margin-top:0.5rem;">
+          <div class="think-prompt">
+            <div class="pulse-dot"></div>
+            <span>⭐ Reflect & Challenge: Suggest one extra security measure and one threat it will not remove:</span>
+          </div>
+          <button class="btn-reveal" style="font-size:0.95rem; padding:0.35rem 1rem;" onclick="toggleAnswer('eng-en-3')">Reveal 👁️</button>
+          <div class="reveal-answer" id="eng-en-3" style="font-size:1.15rem;">
+            • Extra measure: Biometric authentication or hardware security keys (WebAuthn).<br>
+            • Unremoved threat: Malware / Keylogger on the customer's own compromised machine.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 24: Summary & Final Takeaway ================= -->
+    <div class="slide" id="s24">
+      <div class="slide-badge">🏁 المحطة السادسة: الخلاصة والختام</div>
+      <h2 class="slide-title">الدرس المستفاد: <span class="lime-highlight">الهاكر فشل.. وأنت في أمان!</span></h2>
+
+      <div class="story-card" style="margin-bottom:1.25rem;">
+        <div class="story-character-tag">نهاية القصة</div>
+
+      <div class="slide-media-wrap">
+        <div class="slide-media-box" onclick="openLightbox('assets/media/lesson01_timeline.webp', 'المسار القصصي الكامل للحصة: من خطر شبكة واي فاي الكافيه بالمنيا وحتى إحكام منظومة الأمان المتكاملة وهزيمة الهاكر')">
+          <span class="media-badge-tag"><span class="lang-ar-only">🗺️ خريطة رحلة الحصة (Timeline)</span><span class="lang-en-only">🗺️ Lesson Timeline</span></span>
+          <img src="assets/media/lesson01_timeline.webp" alt="المسار القصصي الكامل للحصة وهزيمة الهاكر" loading="lazy">
+        </div>
+        <div class="media-caption-bar">
+          <div class="media-caption-text">
+            <span>🏆</span>
+            <span class="lang-ar-only">رحلة الـ 90 دقيقة: محطات التحدي الخمسة وكيف نجح الطالب والبنك في إحباط كل محاولات المتطفلين.</span>
+            <span class="lang-en-only">The 90-minute journey: 5 tactical challenges and how layered defenses thwarted the hacker completely.</span>
+          </div>
+          
+        </div>
+      </div>
+        <div class="story-text">
+          في النهاية يا شباب، <strong>الهاكر فشل فشلاً ذريعاً</strong>، وقفل لابتوبه ومشي زعلان من الكافيه.. وأنت اشتريت لابتوب أحلامك بالخصم وفلوسك وبياناتك في أمان تام! 🎉
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card-box highlight">
+          <div class="card-header-tag">TAKEAWAY 1</div>
+          <h3>المفتاح العام + المتماثل</h3>
+          <p>المفتاح العام للاتفاق والمصافحة، والمتماثل لنقل البيانات بسرعة وكفاءة.</p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">TAKEAWAY 2</div>
+          <h3>الشهادة + التوقيع</h3>
+          <p>الشهادة تثبت هوية الموقع، والتوقيع الرقمي يمنع التلاعب ويثبت صدور الرسالة.</p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">TAKEAWAY 3</div>
+          <h3>المصادقة الثنائية 2FA</h3>
+          <p>فئتان مختلفتان تحميان حسابك حتى لو سرق الهاكر كلمة مرورك.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--gray-border); padding-top: 1.25rem;">
+        <div>
+          <div style="font-size: 1.35rem; font-weight: 700; color: var(--ink);">مش بس تتعلم... اتعلم إزاي تفكر.</div>
+          <div style="font-size: 1.05rem; color: var(--ink-muted);">م/ أحمد عبدالمجيد • 01552136249</div>
+        </div>
+        <div style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; background: var(--lime); padding: 0.4rem 1.25rem; border-radius: 8px; border: 2px solid var(--ink);">
+          QUESTION → THINK → EXPLORE → SOLVE → BUILD
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Navigation Footer -->
+  <footer class="deck-footer">
+    <div class="footer-left">
+      <button class="btn-slide-nav" id="btnPrev">◀ السابق</button>
+      <div class="slide-index-badge" id="slideBadge">01 / 24</div>
+      <button class="btn-slide-nav" id="btnNext">التالي ▶</button>
+    </div>
+
+    <div class="signature-footer">
+      <span>طب فكر معايا • مسار التفكير المنظم</span>
+      <span>|</span>
+      <span>مفاتيح التنقل: <strong style="font-family:var(--font-mono)">←</strong> / <strong style="font-family:var(--font-mono)">→</strong> أو <strong style="font-family:var(--font-mono)">Space</strong></span>
+    </div>
+  </footer>
+
+  <!-- Index / Overview Modal -->
+  <div class="overview-modal" id="overviewModal">
+    <div class="overview-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--gray-border); padding-bottom:1rem;">
+        <h2 style="font-size:1.8rem; font-weight:700; color:var(--ink);">📑 فهرس شرائح الحصة (24 شريحة شاملة كل أسئلة الكتاب)</h2>
+        <button class="btn-quiet" id="btnCloseIndex">✕ إغلاق</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const total = slides.length;
+    let current = 0;
+
+    const badge = document.getElementById('slideBadge');
+    const btnNext = document.getElementById('btnNext');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnIndex = document.getElementById('btnIndex');
+    const btnCloseIndex = document.getElementById('btnCloseIndex');
+    const overviewModal = document.getElementById('overviewModal');
+    const overviewGrid = document.getElementById('overviewGrid');
+    const btnFull = document.getElementById('btnFull');
+    const btnPrint = document.getElementById('btnPrint');
+
+    // Language Toggle logic
+    const btnLangAr = document.getElementById('btnLangAr');
+    const btnLangEn = document.getElementById('btnLangEn');
+
+    function setLanguage(lang) {
+      if (lang === 'en') {
+        document.body.classList.add('is-lang-en');
+        btnLangEn.classList.add('active');
+        btnLangAr.classList.remove('active');
+      } else {
+        document.body.classList.remove('is-lang-en');
+        btnLangAr.classList.add('active');
+        btnLangEn.classList.remove('active');
+      }
+    }
+
+    btnLangAr.addEventListener('click', () => setLanguage('ar'));
+    btnLangEn.addEventListener('click', () => setLanguage('en'));
+
+    // Thinking path step elements
+    const pathQuestion = document.getElementById('path-question');
+    const pathThink = document.getElementById('path-think');
+    const pathExplore = document.getElementById('path-explore');
+    const pathSolve = document.getElementById('path-solve');
+    const pathBuild = document.getElementById('path-build');
+    const pathSteps = [pathQuestion, pathThink, pathExplore, pathSolve, pathBuild];
+
+    function updatePath(slideIdx) {
+      pathSteps.forEach(s => s.classList.remove('active'));
+      if (slideIdx <= 2) pathQuestion.classList.add('active');
+      else if (slideIdx <= 7) pathThink.classList.add('active');
+      else if (slideIdx <= 15) pathExplore.classList.add('active');
+      else if (slideIdx <= 22) pathSolve.classList.add('active');
+      else pathBuild.classList.add('active');
+    }
+
+    function goTo(idx) {
+      if (idx < 0 || idx >= total) return;
+      slides[current].classList.remove('active');
+      current = idx;
+      slides[current].classList.add('active');
+
+      badge.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      btnPrev.disabled = current === 0;
+      btnNext.disabled = current === total - 1;
+      btnPrev.style.opacity = current === 0 ? '0.4' : '1';
+      btnNext.style.opacity = current === total - 1 ? '0.4' : '1';
+
+      updatePath(current);
+    }
+
+    btnNext.addEventListener('click', () => goTo(current + 1));
+    btnPrev.addEventListener('click', () => goTo(current - 1));
+
+    // RTL Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (overviewModal.classList.contains('open')) {
+        if (e.key === 'Escape' || e.key === 'o' || e.key === 'O') {
+          overviewModal.classList.remove('open');
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') {
+        e.preventDefault();
+        goTo(current + 1);
+      } else if (e.key === 'ArrowRight' || e.key === 'Backspace' || e.key === 'PageUp') {
+        e.preventDefault();
+        goTo(current - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goTo(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goTo(total - 1);
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      } else if (e.key === 'o' || e.key === 'O') {
+        openIndex();
+      } else if (e.key === 'l' || e.key === 'L') {
+        // Toggle language via L key
+        setLanguage(document.body.classList.contains('is-lang-en') ? 'ar' : 'en');
+      }
+    });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    btnFull.addEventListener('click', toggleFullscreen);
+    btnPrint.addEventListener('click', () => window.print());
+
+    // Overview generation
+    function openIndex() {
+      overviewGrid.innerHTML = '';
+      slides.forEach((s, i) => {
+        const titleEl = s.querySelector('.slide-title');
+        const badgeEl = s.querySelector('.slide-badge');
+        const item = document.createElement('div');
+        item.className = `thumb-item ${i === current ? 'active-thumb' : ''}`;
+        item.innerHTML = `
+          <div class="thumb-num">شريحة ${String(i + 1).padStart(2, '0')} • ${badgeEl ? badgeEl.innerText.split('•')[0] : ''}</div>
+          <div class="thumb-title">${titleEl ? titleEl.innerText.replace(/\n/g, ' ').substring(0, 45) + '...' : ''}</div>
+        `;
+        item.addEventListener('click', () => {
+          goTo(i);
+          overviewModal.classList.remove('open');
+        });
+        overviewGrid.appendChild(item);
+      });
+      overviewModal.classList.add('open');
+    }
+
+    btnIndex.addEventListener('click', openIndex);
+    btnCloseIndex.addEventListener('click', () => overviewModal.classList.remove('open'));
+
+    // Reveal function for interactive smartboard
+    window.toggleAnswer = function(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('visible');
+    };
+
+    goTo(0);
+  </script>
+
+  <!-- ================= VIDEO THEATER MODAL (CINEMA SCREEN) ================= -->
+  <div class="video-theater-modal" id="videoTheaterModal">
+    <div class="theater-container">
+      <div class="theater-header">
+        <div class="theater-title">
+          <span>🎬</span>
+          <span class="lang-ar-only">سينما الحصة الذكية: فيديوهات توضيحية ومحاكيات حركية</span>
+          <span class="lang-en-only">Smart Classroom Theater: Interactive Explainer Videos</span>
+        </div>
+        <button class="btn-quiet" onclick="closeVideoTheater()" style="font-weight:700; font-size:1.1rem; padding:0.4rem 1rem;">✕ إغلاق (Esc)</button>
+      </div>
+
+      <!-- Video Navigation Tabs -->
+      <div class="theater-tabs">
+        <button class="theater-tab-btn active" onclick="switchTheaterTab('tls')">
+          <span>🤝</span>
+          <span>1. مصافحة TLS وHTTPS</span>
+        </button>
+        <button class="theater-tab-btn" onclick="switchTheaterTab('crypto')">
+          <span>🗝️</span>
+          <span>2. التشفير المتماثل وغير المتماثل</span>
+        </button>
+        <button class="theater-tab-btn" onclick="switchTheaterTab('cert')">
+          <span>📜</span>
+          <span>3. الشهادة الرقمية وسلطة CA</span>
+        </button>
+        <button class="theater-tab-btn" onclick="switchTheaterTab('sig')">
+          <span>✍️</span>
+          <span>4. التوقيع الرقمي وكشف التلاعب</span>
+        </button>
+        <button class="theater-tab-btn" onclick="switchTheaterTab('mfa')">
+          <span>🛡️</span>
+          <span>5. المصادقة الثنائية 2FA</span>
+        </button>
+      </div>
+
+      <!-- Theater Body with Animated Simulators & Explainer Video Players -->
+      <div class="theater-body">
+
+        <!-- TAB 1: TLS HANDSHAKE -->
+        <div class="theater-pane" id="pane-tls">
+          <div class="video-player-frame">
+            <div class="motion-simulator-stage" id="tlsSimStage">
+              <div class="sim-top-bar">
+                <span>SIMULATOR: TLS 1.3 / HTTPS SECURE HANDSHAKE</span>
+                <span id="tlsSimStepBadge" style="color:var(--lime); font-weight:700;">المرحلة: 1 من 4</span>
+              </div>
+              <div class="sim-canvas">
+                <div class="sim-node" id="tlsNodeClient">
+                  <div class="sim-node-box">💻</div>
+                  <div class="sim-node-label">طالب المنيا (المتصفح)</div>
+                </div>
+
+                <div class="sim-node" id="tlsNodeCA">
+                  <div class="sim-node-box">🏛️</div>
+                  <div class="sim-node-label">سلطة الشهادات (CA)</div>
+                </div>
+
+                <div class="sim-node" id="tlsNodeServer">
+                  <div class="sim-node-box">🏦</div>
+                  <div class="sim-node-label">سيرفر البنك الآمن</div>
+                </div>
+
+                <div class="sim-packet" id="tlsPacket" style="left: 20%;">
+                  <span>📩</span>
+                  <span id="tlsPacketLabel">Client Hello</span>
+                </div>
+              </div>
+              <div class="sim-subtitle-bar">
+                <div id="tlsSubtitles" style="font-weight:600; max-width:70%;">
+                  1. المتصفح يبدأ الاتصال: «أهلاً، أريد إنشاء اتصال آمن وطلب المفتاح العام للبنك».
+                </div>
+                <div class="sim-controls">
+                  <button class="btn-sim-ctl" onclick="playTlsStep()">
+                    <span>▶️</span>
+                    <span>الخطوة التالية</span>
+                  </button>
+                  <button class="btn-sim-ctl" onclick="resetTlsSim()" style="background:#fff;">
+                    <span>🔄</span>
+                    <span>إعادة التشغيل</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.25rem; font-size:1.15rem; line-height:1.6;">
+            <strong>💡 النقاط الذهبية للشرح على الشاشة الذكية:</strong>
+            <ul style="margin:0.5rem 1.5rem;">
+              <li>المصافحة تجمع بين التشفير غير المتماثل (لتبادل مفتاح الجلسة بأمان) والتشفير المتماثل (لنقل البيانات بسرعة فائقة).</li>
+              <li>التحقق من الشهادة الرقمية عبر سلطة الشهادات CA يضمن عدم وجود وسيط متطفل (Man-in-the-Middle).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- TAB 2: CRYPTO KEYS -->
+        <div class="theater-pane" id="pane-crypto" style="display:none;">
+          <div class="video-player-frame">
+            <div class="motion-simulator-stage">
+              <div class="sim-top-bar">
+                <span>SIMULATOR: SYMMETRIC VS ASYMMETRIC CRYPTOGRAPHY</span>
+                <span style="color:var(--lime); font-weight:700;">SPEED VS SAFE KEY EXCHANGE</span>
+              </div>
+              <div class="sim-canvas">
+                <div class="sim-node">
+                  <div class="sim-node-box" style="border-color:var(--lime);">🔑</div>
+                  <div class="sim-node-label">المفتاح المشترك (سريع جداً)</div>
+                </div>
+                <div style="font-size:2.5rem; color:var(--lime);">⚡ VS 🛡️</div>
+                <div class="sim-node">
+                  <div class="sim-node-box" style="border-color:#38bdf8;">🔓🗝️</div>
+                  <div class="sim-node-label">زوج المفاتيح (قفل عام + مفتاح خاص)</div>
+                </div>
+              </div>
+              <div class="sim-subtitle-bar">
+                <div style="font-weight:600;">
+                  التشفير المتماثل فائق السرعة ولكنه يعاني من معضلة نقل المفتاح. التشفير غير المتماثل يحل معضلة النقل بتوزيع الأقفال المفتوحة!
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.25rem; font-size:1.15rem; line-height:1.6;">
+            <strong>💡 السؤال الامتحاني المكرر:</strong> لماذا لا نعتمد كلياً على التشفير غير المتماثل؟<br>
+            <em>الجواب: لأنه معقد رياضياً ويستهلك طاقة معالجة عالية ويبطئ تصفح الإنترنت ونقل الملفات الضخمة.</em>
+          </div>
+        </div>
+
+        <!-- TAB 3: DIGITAL CERTIFICATE -->
+        <div class="theater-pane" id="pane-cert" style="display:none;">
+          <div class="video-player-frame">
+            <div class="motion-simulator-stage">
+              <div class="sim-top-bar">
+                <span>SIMULATOR: DIGITAL CERTIFICATE & CA TRUST CHAIN</span>
+                <span style="color:var(--lime); font-weight:700;">IDENTITY VERIFICATION</span>
+              </div>
+              <div class="sim-canvas">
+                <div class="sim-node">
+                  <div class="sim-node-box">🏛️</div>
+                  <div class="sim-node-label">سلطة الشهادات المعتمدة</div>
+                </div>
+                <div style="font-size:2rem; color:var(--lime);">➔ [ختم رسمي موثق] ➔</div>
+                <div class="sim-node">
+                  <div class="sim-node-box" style="border-color:var(--lime);">🔒</div>
+                  <div class="sim-node-label">القفل الأخضر واسم النطاق المعتمد</div>
+                </div>
+              </div>
+              <div class="sim-subtitle-bar">
+                <div style="font-weight:600;">
+                  الشهادة الرقمية تثبت أن المفتاح العام يخص فعلاً البنك المعلن، والمتصفح يرفض أي موقع مزيف لا يحمل شهادة صالحة.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: DIGITAL SIGNATURE -->
+        <div class="theater-pane" id="pane-sig" style="display:none;">
+          <div class="video-player-frame">
+            <div class="motion-simulator-stage" id="sigSimStage">
+              <div class="sim-top-bar">
+                <span>SIMULATOR: DIGITAL SIGNATURE & TAMPER DETECTION</span>
+                <span id="sigStatusBadge" style="color:var(--lime); font-weight:700;">الحالة: الرسالة سليمة والختم صالح ✅</span>
+              </div>
+              <div class="sim-canvas" style="flex-direction:column; gap:1.5rem;">
+                <div style="display:flex; align-items:center; gap:2rem; width:100%; justify-content:center;">
+                  <div style="background:#1e2430; border:2px solid #4a5568; border-radius:10px; padding:1rem 1.5rem; text-align:center;">
+                    <div style="font-size:0.85rem; color:#94a3b8;">محتوى أمر التحويل:</div>
+                    <div id="sigAmountText" style="font-size:1.6rem; font-weight:700; color:var(--lime); font-family:var(--font-mono);">
+                      تحويل مبلغ: 100 جنيه
+                    </div>
+                  </div>
+                  <div id="sigSealBox" style="background:#283142; border:2px solid var(--lime); border-radius:10px; padding:1rem 1.5rem; text-align:center; transition:all 0.3s;">
+                    <div style="font-size:0.85rem; color:#94a3b8;">شفرة الختم الرقمي (Hash):</div>
+                    <div id="sigHashText" style="font-size:1.2rem; font-family:var(--font-mono); color:#fff;">
+                      SHA256: 7F4A...B91E ✅
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="sim-subtitle-bar">
+                <div id="sigSubText" style="font-weight:600; max-width:65%;">
+                  الرسالة موقعة بالمفتاح الخاص للمرسل، والختم الرياضي يطابق محتوى الرسالة بدقة 100%.
+                </div>
+                <div class="sim-controls">
+                  <button class="btn-sim-ctl" id="btnTamperAction" onclick="toggleTamperDemo()" style="background:#ef4444; color:#fff;">
+                    <span>⚡</span>
+                    <span>تلاعب بالرسالة (10,000 ج)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: 2FA & MFA -->
+        <div class="theater-pane" id="pane-mfa" style="display:none;">
+          <div class="video-player-frame">
+            <div class="motion-simulator-stage">
+              <div class="sim-top-bar">
+                <span>SIMULATOR: 2FA DUAL-FACTOR AUTHENTICATION</span>
+                <span style="color:var(--lime); font-weight:700;">KNOWLEDGE + POSSESSION</span>
+              </div>
+              <div class="sim-canvas">
+                <div class="sim-node">
+                  <div class="sim-node-box">🔑</div>
+                  <div class="sim-node-label">عامل 1: المعرفة (الباسورد)</div>
+                </div>
+                <div style="font-size:2rem; color:var(--lime);">+</div>
+                <div class="sim-node">
+                  <div class="sim-node-box" style="border-color:var(--lime);">📱</div>
+                  <div class="sim-node-label">عامل 2: الحيازة (رمز OTP بالهاتف)</div>
+                </div>
+                <div style="font-size:2rem; color:var(--lime);">=</div>
+                <div class="sim-node">
+                  <div class="sim-node-box" style="border-color:#22c55e;">🛡️</div>
+                  <div class="sim-node-label">دخول آمن تماماً!</div>
+                </div>
+              </div>
+              <div class="sim-subtitle-bar">
+                <div style="font-weight:600;">
+                  حتى لو نجح الهاكر في سرقة كلمة المرور عبر مراقبة الكيبورد، فلن يتمكن من الدخول بدون هاتف الضحية لإدخال رمز OTP!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= IMAGE LIGHTBOX MODAL ================= -->
+  <div class="image-lightbox" id="imageLightboxModal" onclick="closeLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <button class="btn-close-lightbox" onclick="closeLightbox()">✕</button>
+      <img id="lightboxImg" src="" alt="عرض مكبر">
+      <div class="lightbox-caption" id="lightboxCap">وصف الصورة</div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المراجعة الشاملة والتفصيلية للوحدة الأولى: تكنولوجيا المعلومات والمجتمع | م/ أحمد عبدالمجيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #F5F1E8;          /* Warm Off-White */
+      --bg-surface: #FFFFFF;       /* Pure clean card surface */
+      --bg-subtle: #EFEAE0;        /* Secondary warm surface */
+      --ink: #111318;              /* Deep technical ink */
+      --ink-muted: #575D68;        /* Readable secondary text */
+      --gray-border: #DCD5C8;      /* Precise minimal border */
+      --lime: #C7F36B;              /* Signature Electric Lime */
+      --lime-dark: #8DB82C;        /* Contrast lime for borders */
+      --danger: #D9383A;
+      --blue: #1A64DB;
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--bg-base);
+      color: var(--ink);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOP BRAND NAVIGATION BAR */
+    header.brand-nav {
+      height: 68px;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .brand-id { display: flex; align-items: center; gap: 0.85rem; }
+    .brand-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 2px solid var(--ink); background: #000; object-fit: cover;
+    }
+    .brand-text h1 { font-size: 1.15rem; font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .brand-text span { font-size: 0.85rem; font-weight: 500; color: var(--ink-muted); }
+
+    /* Lesson Filter Tabs in Nav */
+    .lesson-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-tab {
+      font-family: var(--font-ar);
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-tab.active {
+      background: var(--ink);
+      color: var(--lime);
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .btn-lang {
+      font-family: var(--font-ar);
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn-lang.active { background: var(--lime); color: var(--ink); }
+
+    /* Thinking Path Indicator */
+    .thinking-path-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--gray-border);
+    }
+    .thinking-path-nav span.step { color: var(--ink-muted); }
+    .thinking-path-nav span.step.active {
+      background: var(--lime); color: var(--ink); padding: 0.15rem 0.5rem; border-radius: 999px;
+    }
+    .thinking-path-nav span.sep { color: var(--gray-border); }
+
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .btn-quiet {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--gray-border);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+    .btn-quiet:hover { background: var(--lime); border-color: var(--ink); }
+
+    /* MAIN STAGE SLIDE CONTAINER */
+    main.deck-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem 2.5rem 1.75rem;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 1.25rem 2.5rem 1.75rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 2.5rem 3.5rem;
+      display: none;
+      flex-direction: column;
+      box-shadow: 6px 6px 0px var(--ink);
+      animation: slideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      overflow-y: auto;
+    }
+    .slide.active { display: flex; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TYPOGRAPHY */
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.3rem 1.1rem;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      margin-bottom: 0.75rem;
+      width: fit-content;
+    }
+
+    .slide-title {
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.5px;
+    }
+    .slide-title .lime-highlight { background: var(--lime); padding: 0 0.4rem; border-radius: 4px; }
+    .slide-desc { font-size: 1.35rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1.15rem; }
+
+    /* Languages Tags & Conditional Display */
+    .term-en-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      margin: 0 0.35rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .lang-en-only { display: none !important; }
+    body.is-lang-en .lang-en-only { display: block !important; }
+    body.is-lang-en .lang-ar-only { display: none !important; }
+    body.is-lang-en .lang-en-inline { display: inline-block !important; }
+    .lang-en-inline { display: none !important; }
+
+    /* DRAMA & STORY CARDS */
+    .story-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 1.75rem;
+      position: relative;
+      margin-bottom: 1.25rem;
+    }
+    .story-tag {
+      position: absolute;
+      top: -14px;
+      right: 2rem;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.2rem 1rem;
+      border-radius: 6px;
+    }
+    .story-text { font-size: 1.45rem; line-height: 1.75; color: var(--ink); font-weight: 500; }
+    .story-text strong { font-weight: 700; background: rgba(199, 243, 107, 0.45); padding: 0 4px; }
+
+    /* QUESTION & INTERACTIVE BOXES (CLEAN UNANSWERED) */
+    .think-first-box {
+      background: #FFFFFF;
+      border: 2px dashed var(--ink);
+      border-radius: 16px;
+      padding: 1.5rem 1.85rem;
+      margin-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .think-prompt {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .pulse-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--lime); border: 2px solid var(--ink); flex-shrink: 0;
+    }
+
+    .q-item {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.25rem 1.6rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .q-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .q-badge {
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* REVEAL BUTTONS & ANSWERS */
+    .reveal-answer {
+      display: none;
+      background: var(--bg-base);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 1.2rem 1.6rem;
+      font-size: 1.3rem;
+      line-height: 1.7;
+      color: var(--ink);
+      margin-top: 0.5rem;
+      animation: slideIn 0.2s ease;
+    }
+    .reveal-answer.visible { display: block; }
+
+    .btn-reveal {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: var(--font-ar);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.55rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+      transition: all 0.15s ease;
+    }
+    .btn-reveal:hover {
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* GRIDS & CARDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: stretch;
+      margin: 0.75rem 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 0.75rem 0;
+    }
+
+    .card-box {
+      background: var(--bg-surface);
+      border: 2px solid var(--gray-border);
+      border-radius: 14px;
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: border-color 0.2s;
+    }
+    .card-box.highlight {
+      border: 2px solid var(--ink);
+      background: var(--bg-subtle);
+    }
+    .card-header-tag {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+    .card-box h3, .card-box h4 { font-size: 1.45rem; font-weight: 700; color: var(--ink); }
+    .card-box p, .card-box li { font-size: 1.2rem; color: var(--ink-muted); line-height: 1.6; }
+    .card-box strong { color: var(--ink); }
+
+    /* STEP FLOWS */
+    .step-list { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 0.75rem; }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.1rem 1.5rem;
+    }
+    .step-num {
+      width: 40px; height: 40px; background: var(--lime); border: 2px solid var(--ink);
+      border-radius: 50%; font-size: 1.3rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-content h4 { font-size: 1.35rem; font-weight: 700; color: var(--ink); margin-bottom: 0.25rem; }
+    .step-content p { font-size: 1.18rem; color: var(--ink-muted); line-height: 1.55; }
+
+    /* TABLES */
+    .class-table {
+      width: 100%; border-collapse: collapse; border: 2px solid var(--ink);
+      border-radius: 12px; overflow: hidden; margin: 0.75rem 0; font-size: 1.2rem;
+    }
+    .class-table th { background: var(--ink); color: #FFFFFF; padding: 0.85rem 1.15rem; text-align: right; font-weight: 700; }
+    .class-table td { padding: 0.95rem 1.15rem; border-bottom: 1.5px solid var(--gray-border); color: var(--ink); line-height: 1.55; }
+    .class-table tr:nth-child(even) td { background: var(--bg-subtle); }
+
+    /* FOOTER CONTROLS */
+    footer.deck-footer {
+      height: 64px;
+      background: var(--bg-base);
+      border-top: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+    .footer-left { display: flex; align-items: center; gap: 0.85rem; }
+    .btn-slide-nav {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.45rem 1.3rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s;
+    }
+    .btn-slide-nav:hover { background: var(--lime); }
+    .slide-index-badge {
+      font-family: var(--font-mono); font-weight: 700; font-size: 1.15rem;
+      background: var(--ink); color: var(--lime); padding: 0.35rem 1rem; border-radius: 6px;
+    }
+    .signature-footer {
+      font-size: 0.95rem; color: var(--ink-muted); font-weight: 600; display: flex; align-items: center; gap: 1.25rem;
+    }
+    .signature-footer strong { color: var(--ink); }
+
+    /* OVERVIEW MODAL */
+    .overview-modal {
+      position: fixed; inset: 0; background: rgba(17, 19, 24, 0.85); z-index: 1000;
+      display: none; flex-direction: column; padding: 2.5rem; overflow-y: auto; backdrop-filter: blur(8px);
+    }
+    .overview-modal.open { display: flex; }
+    .overview-content {
+      background: var(--bg-base); border: 3px solid var(--ink); border-radius: 16px;
+      padding: 2.25rem; max-width: 1250px; margin: 0 auto; width: 100%;
+    }
+    .overview-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.15rem; margin-top: 1.25rem;
+    }
+    .thumb-item {
+      background: var(--bg-surface); border: 2px solid var(--gray-border);
+      border-radius: 10px; padding: 1.15rem; cursor: pointer; transition: all 0.15s;
+    }
+    .thumb-item:hover, .thumb-item.active-thumb {
+      border-color: var(--ink); background: var(--lime); box-shadow: 4px 4px 0 var(--ink);
+    }
+    .thumb-num { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 0.3rem; }
+    .thumb-title { font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+
+    @media print {
+      body { overflow: visible; background: #fff; }
+      header.brand-nav, footer.deck-footer, .btn-reveal, .overview-modal { display: none !important; }
+      main.deck-stage { padding: 0; display: block; }
+      .slide {
+        display: flex !important; position: relative !important; inset: auto !important;
+        page-break-after: always; height: 100vh; width: 100vw; border: 2px solid #000;
+        box-shadow: none; padding: 2.5rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Brand Navigation Header -->
+  <header class="brand-nav">
+    <div class="brand-id">
+      <img src="assets/ahmed_avatar_new.png" alt="م/ أحمد عبدالمجيد" class="brand-avatar" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <h1>م/ أحمد عبدالمجيد</h1>
+        <span>Less Noise. More Thinking.</span>
+      </div>
+    </div>
+
+    <!-- Lesson Fast Jump Tabs -->
+    <div class="lesson-tabs">
+      <button class="btn-tab active" onclick="jumpToLesson('all')">الوحدة الأولى كاملة</button>
+      <button class="btn-tab" onclick="jumpToLesson('1-1')">الدرس 1-1</button>
+      <button class="btn-tab" onclick="jumpToLesson('1-2')">الدرس 1-2 (قصة المزرعة)</button>
+      <button class="btn-tab" onclick="jumpToLesson('1-3')">الدرس 1-3</button>
+      <button class="btn-tab" onclick="jumpToLesson('1-4')">الدرس 1-4 (قصة المحكمة)</button>
+    </div>
+
+    <!-- Language Switcher: عربي / Languages -->
+    <div class="lang-switcher">
+      <button class="btn-lang active" id="btnLangAr">عربي</button>
+      <button class="btn-lang" id="btnLangEn">Languages</button>
+    </div>
+
+    <!-- 5-Step Thinking Path -->
+    <div class="thinking-path-nav">
+      <span class="step active" id="path-question">QUESTION</span>
+      <span class="sep">→</span>
+      <span class="step" id="path-think">THINK</span>
+      <span class="sep">→</span>
+      <span class="step" id="path-explore">EXPLORE</span>
+      <span class="sep">→</span>
+      <span class="step" id="path-solve">SOLVE</span>
+      <span class="sep">→</span>
+      <span class="step" id="path-build">BUILD</span>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn-quiet" id="btnIndex">📑 الفهرس (O)</button>
+      <button class="btn-quiet" id="btnFull">⛶ الشاشة (F)</button>
+      <button class="btn-quiet" id="btnPrint">🖨️ PDF</button>
+    </div>
+  </header>
+
+  <!-- Main Slides Deck Stage -->
+  <main class="deck-stage">
+
+    <!-- ================= SLIDE 1: Cover ================= -->
+    <div class="slide active" id="s1" data-lesson="intro">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المراجعة الشاملة والتفصيلية • الوحدة الأولى</span>
+        <span class="lang-en-only">Unit 1 Master Review • Information Technology and Society</span>
+      </div>
+      <h1 class="slide-title" style="font-size: 3.1rem; margin-top: 0.35rem;">
+        تكنولوجيا المعلومات <span class="lime-highlight">والمجتمع</span>
+        <span class="term-en-tag lang-en-inline">IT & Society</span>
+      </h1>
+      <p class="slide-desc" style="font-size: 1.55rem;">
+        مراجعة تفاعلية شاملة وتفصيلية تغطي جميع موضوعات ونقاط وأسئلة الدروس الأربعة في كتاب الوزارة (عربي ولغات).
+      </p>
+
+      <div class="grid-4" style="margin-top: 1rem;">
+        <div class="card-box highlight">
+          <div class="card-header-tag">LESSON 1-1</div>
+          <h4 style="font-size:1.25rem;">تطور IT والتحول الاجتماعي</h4>
+          <p style="font-size:1.05rem;">مراحل الحاسوب، قانون مور وتحدياته، الحوسبة الكمومية، والتحولات الخمسة.</p>
+        </div>
+        <div class="card-box highlight" style="border: 2px solid var(--lime-dark);">
+          <div class="card-header-tag" style="color:var(--lime-dark);">LESSON 1-2 ★ STORY</div>
+          <h4 style="font-size:1.25rem;">كيف يعمل الذكاء الاصطناعي</h4>
+          <p style="font-size:1.05rem;">قصة مزرعة العم مغاوري: AI ثم ML ثم DL ثم GenAI والهلوسة.</p>
+        </div>
+        <div class="card-box highlight">
+          <div class="card-header-tag">LESSON 1-3</div>
+          <h4 style="font-size:1.25rem;">AI في الحياة والصناعة</h4>
+          <p style="font-size:1.05rem;">الخدمات الأربع، والقطاعات الصناعية الأربعة، وحدود التدخل البشري.</p>
+        </div>
+        <div class="card-box highlight" style="border: 2px solid var(--lime-dark);">
+          <div class="card-header-tag" style="color:var(--lime-dark);">LESSON 1-4 ★ STORY</div>
+          <h4 style="font-size:1.25rem;">قضايا الأخلاقيات والمساءلة</h4>
+          <p style="font-size:1.05rem;">قصة شركة فيوتشر تك: التحيز، الخصوصية، XAI، والمسؤولية vs المساءلة.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 2: Lesson 1-1 Detailed Timeline ================= -->
+    <div class="slide" id="s2" data-lesson="1-1">
+      <div class="slide-badge">الدرس 1-1 • المحطة الأولى: تطور IT</div>
+      <h2 class="slide-title">
+        المراحل الخمس لتطور تكنولوجيا المعلومات بالتفصيل
+        <span class="term-en-tag lang-en-inline">IT Evolution Timeline</span>
+      </h2>
+      <p class="slide-desc">من الصمامات المفرغة الضخمة إلى الحوسبة السحابية اللحظية (جدول الكتاب المدرسي صفحة 5 و 6):</p>
+
+      <table class="class-table">
+        <thead>
+          <tr>
+            <th style="width:22%;">الفترة الزمنية</th>
+            <th style="width:40%;">التقنيات والأحداث الرئيسية</th>
+            <th style="width:38%;">التأثير المباشر على المجتمع</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>الأربعينيات – الستينيات</strong></td>
+            <td>ظهور الحواسيب الإلكترونية الأولى (مثل <strong>ENIAC</strong>) باستخدام <strong>الصمامات المفرغة (Vacuum Tubes)</strong>.</td>
+            <td>اقتصر استخدامها على <strong>الأغراض العسكرية والحسابات العلمية المتخصصة</strong> بسبب كبر حجمها واستهلاكها الهائل للطاقة.</td>
+          </tr>
+          <tr>
+            <td><strong>السبعينيات – الثمانينيات</strong></td>
+            <td>اختراع <strong>المعالجات الدقيقة</strong> وظهور <strong>الحواسيب الشخصية (PCs)</strong>.</td>
+            <td>بداية استخدام الحواسيب من قِبل <strong>الأفراد في المنازل والمكاتب</strong>، وكسر احتكار المؤسسات العملاقة.</td>
+          </tr>
+          <tr>
+            <td><strong>التسعينيات</strong></td>
+            <td>إتاحة شبكة الإنترنت للاستخدام التجاري، وظهور <strong>شبكة الويب (WWW)</strong> والبريد الإلكتروني.</td>
+            <td>انتشار <strong>الوصول العالمي للمعلومات</strong>، وسهولة تداول الأبحاث والتواصل الدولي الفوري.</td>
+          </tr>
+          <tr>
+            <td><strong>العقد الأول من الألفية (2000s)</strong></td>
+            <td>ظهور <strong>الهواتف الذكية (مثل آيفون)</strong> وانتشار شبكات الجيل الثالث والرابع.</td>
+            <td>انتشار سريع وواسع للإنترنت في كل مكان، وأصبح الاتصال مستمراً ومحمولاً في جيوب الأفراد.</td>
+          </tr>
+          <tr>
+            <td><strong>من 2010 فصاعداً</strong></td>
+            <td>انتشار <strong>الحوسبة السحابية (Cloud Computing)</strong> وتدريب نماذج الذكاء الاصطناعي.</td>
+            <td>تقديم موارد IT كـ <strong>خدمات سحابية (ITaaS)</strong>، ومعالجة وتحليل البيانات الضخمة (Big Data).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ================= SLIDE 3: Lesson 1-1 Moore's Law & Physical Challenges ================= -->
+    <div class="slide" id="s3" data-lesson="1-1">
+      <div class="slide-badge">الدرس 1-1 • المحطة الثانية: قانون مور وتحديات الفيزياء</div>
+      <h2 class="slide-title">
+        قانون مور والتحديات الهندسية والفيزيائية
+        <span class="term-en-tag lang-en-inline">Moore's Law & Physics Limits</span>
+      </h2>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">MOORE'S LAW (1965)</div>
+          <h3>ما هو نص قانون مور؟</h3>
+          <p>
+            ملاحظة تجريبية تاريخية صاغها جوردون مور تنص على أن: <em>«عدد الترانزستورات في الدوائر المتكاملة يتضاعف تقريباً كل عامين»</em>.
+          </p>
+          <div style="background:var(--bg-base); border:1.5px solid var(--ink); border-radius:10px; padding:0.9rem; margin-top:0.4rem;">
+            ⚠️ <strong>تنبيه كتاب الوزارة:</strong> هو <u>ليس قانوناً فيزيائياً حتمياً</u> كقوانين الجاذبية، بل كان دليلاً ومؤشراً هندسياً قاد صناعة أشباه الموصلات لعقود.
+          </div>
+        </div>
+
+        <div class="card-box" style="border:2px solid var(--danger);">
+          <div class="card-header-tag" style="color:var(--danger);">PHYSICAL CHALLENGES</div>
+          <h3>لماذا يتباطأ قانون مور الآن؟</h3>
+          <p>وصلت أبعاد الترانزستور لمقاييس ذرية متناهية الصغر، فظهرت عقبات فيزيائية:</p>
+          <ul style="margin:0.3rem 1.25rem; font-size:1.15rem; line-height:1.6;">
+            <li><strong>تيارات التسرب الكهربائي (Leakage Current):</strong> هروب الإلكترونات وتوليد حرارة هائلة.</li>
+            <li><strong>تأثيرات فيزياء الكم (Quantum Tunneling):</strong> اختراق الإلكترونات للحواجز العازلة الصغيرة.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="think-first-box" style="margin-top:0.5rem;">
+        <div class="think-prompt">
+          <div class="pulse-dot"></div>
+          <span>كيف يواصل المهندسون زيادة الأداء رغم توقف تصغير الترانزستور؟ (نص كتاب الوزارة)</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('r-moore-sol')">كشف البدائل الهندسية من كتاب الوزارة 👁️</button>
+        <div class="reveal-answer" id="r-moore-sol">
+          ينص كتاب الوزارة (صفحة 6) نصاً على أن تحسين الأداء يعتمد أيضاً على ثلاثة حلول أساسية:<br>
+          1. <strong>تعدد الأنوية (Multi-core Processors):</strong> وضع عدة أنوية/معالجات على الشريحة لتوزيع أحمال الحوسبة والمهام.<br>
+          2. <strong>المعالجة المتوازية (Parallel Processing):</strong> تنفيذ عدة أجزاء من البرنامج الحسابي في نفس اللحظة.<br>
+          3. <strong>تصميمات متخصصة (Specialized Designs):</strong> الاعتماد على تصميمات وبنيات عتادية مخصصة لمهام محددة لرفع كفاءة المعالجة بدلاً من الاعتماد على تصغير الترانزستور وحده.
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 4: Lesson 1-1 Quantum Computing ================= -->
+    <div class="slide" id="s4" data-lesson="1-1">
+      <div class="slide-badge">الدرس 1-1 • المحطة الثالثة: الحوسبة الكمومية</div>
+      <h2 class="slide-title">
+        الحوسبة الكمومية: <span class="lime-highlight">البت الكلاسيكي مقابل الكيوبت (Qubit)</span>
+        <span class="term-en-tag lang-en-inline">Quantum Computing & Qubit</span>
+      </h2>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">CLASSICAL BIT (0 OR 1)</div>
+          <h3>البت التقليدي (Classical Bit)</h3>
+          <p>
+            الوحدة الأساسية في الحواسيب التقليدية الحالية. يعتمد على وجود تيار كهربائي أو عدمه.<br>
+            <strong>القاعدة:</strong> يحمل <u>حالة واحدة فقط ومحددة في كل وقت</u>: إما (0) فقط، أو (1) فقط!
+          </p>
+        </div>
+
+        <div class="card-box highlight" style="border:2px solid var(--lime-dark);">
+          <div class="card-header-tag" style="color:var(--lime-dark);">QUBIT (SUPERPOSITION)</div>
+          <h3>الكيوبت الكمومي (Qubit)</h3>
+          <p>
+            الوحدة الأساسية في الحوسبة الكمومية. يعتمد على جسيمات ذرية (كالفوتونات والإلكترونات).<br>
+            <strong>المبدأ العبقري:</strong> يستخدم مبدأ <strong>التراكب الكمومي (Superposition)</strong>، فيكون مزيجاً من <u>(0 و 1 معاً في نفس الوقت)</u>!
+          </p>
+        </div>
+      </div>
+
+      <div class="think-first-box">
+        <div class="think-prompt">
+          <div class="pulse-dot"></div>
+          <span>سؤال امتحان متكرر: هل الحوسبة الكمومية بديل عام لكل الحواسيب التقليدية وستسرع تشغيل الألعاب والإنترنت؟</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('r-quant-ans')">كشف إجابة كتاب الوزارة الدقيقة 👁️</button>
+        <div class="reveal-answer" id="r-quant-ans">
+          ❌ <strong>إطلاقاً (ليست بديلاً عاماً):</strong> كتاب الوزارة ينص نصاً على أن: <em>«الحوسبة الكمومية نهج مختلف قد يوفر تفوقاً وسرعة هائلة في <u>فئات محددة من المسائل المعقدة</u> (مثل كسر التشفير، والمحاكاة الجزيئية للأدوية، وتصميم المواد الجديدة)، لكنها <u>لا تسرع جميع أنواع الحسابات العادية</u> ولن تحل محل حاسوبك الشخصي»</em>.
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 5: Lesson 1-1 The 5 Transformations ================= -->
+    <div class="slide" id="s5" data-lesson="1-1">
+      <div class="slide-badge">الدرس 1-1 • المحطة الرابعة: التحولات الاجتماعية</div>
+      <h2 class="slide-title">
+        خمسة تحولات مجتمعية جذرية <span class="lime-highlight">أحدثتها تكنولوجيا المعلومات</span>
+        <span class="term-en-tag lang-en-inline">Social Transformations</span>
+      </h2>
+
+      <div class="grid-3">
+        <div class="card-box highlight">
+          <div class="card-header-tag">1. SOCIAL NETWORKING</div>
+          <h4>شبكات التواصل الاجتماعي (SNS)</h4>
+          <p>منصات تتيح للأفراد التواصل الفوري، نشر ومشاركة المحتوى والآراء عالمياً بسرعة فائقة وتكوين مجتمعات رقمية.</p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">2. E-COMMERCE</div>
+          <h4>التجارة الإلكترونية (E-commerce)</h4>
+          <p>بيع وشراء السلع والخدمات عبر الإنترنت (أمازون، إيباي)، مما قلل الحاجة للمتاجر الفيزيائية وخفض تكاليف التشغيل.</p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">3. REMOTE WORK</div>
+          <h4>العمل عن بُعد (Remote Work)</h4>
+          <p>نمط عمل يؤدي فيه الموظف مهامه من المنزل أو أي مكان بعيد باستخدام أدوات السحابة ومؤتمرات الفيديو.</p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">4. ONLINE LEARNING</div>
+          <h4>التعلم عبر الإنترنت</h4>
+          <p>تقديم الدروس والمواد والمحاضرات والاختبارات تفاعلياً عبر المنصات الرقمية دون اشتراط التواجد في قاعة الدرس.</p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">5. CASHLESS PAYMENT</div>
+          <h4>الدفع غير النقدي</h4>
+          <p>دفع قيمة السلع بالبطاقات المصرفية، محافظ الهاتف الذكي، ومسح رموز QR دون استخدام الأوراق النقدية.</p>
+        </div>
+
+        <div class="think-first-box" style="margin-top:0; justify-content:center;">
+          <div class="think-prompt" style="font-size:1.2rem;">
+            <div class="pulse-dot"></div>
+            <span>سؤال توقف وفكر: أيهما أصعب في التخلي عنه ولماذا؟</span>
+          </div>
+          <button class="btn-reveal" style="font-size:0.95rem; padding:0.4rem 1rem;" onclick="toggleAnswer('r-trans-ans')">كشف 👁️</button>
+          <div class="reveal-answer" id="r-trans-ans" style="font-size:1.15rem;">
+            تختلف الآراء ولكن معظم المعاملات ترتكز الآن على <strong>الدفع غير النقدي وشبكات التواصل</strong>؛ فبدونهما تتوقف التجارة والتعليم والخدمات البنكية اليومية.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 6: Lesson 1-1 Edge Computing, AR vs VR ================= -->
+    <div class="slide" id="s6" data-lesson="1-1">
+      <div class="slide-badge">الدرس 1-1 • المحطة الخامسة: تقنيات ناشئة بارزة</div>
+      <h2 class="slide-title">
+        الحوسبة الطرفية، القيادة الذاتية، <span class="lime-highlight">والواقع المعزز مقابل الافتراضي</span>
+        <span class="term-en-tag lang-en-inline">Edge Computing & AR vs VR</span>
+      </h2>
+
+      <div class="grid-2">
+        <div class="card-box highlight" style="border:2px solid var(--ink);">
+          <div class="card-header-tag">CRITICAL CONCEPT: EDGE COMPUTING</div>
+          <h3>الحوسبة الطرفية (Edge Computing) والسيارات الذكية</h3>
+          <p>
+            تعتمد السيارة ذاتية القيادة على كاميرات ورادارات لإدراك محيطها. لمعالجة البيانات واتخاذ قرار الفرملة الفورية:
+          </p>
+          <div style="background:var(--bg-base); border:1.5px solid var(--ink); border-radius:10px; padding:0.9rem; margin-top:0.4rem; font-size:1.25rem;">
+            ❓ <strong>لماذا لا نرسل البيانات للسحابة؟</strong><br>
+            لأن التأخير الزمني في الشبكة (Latency) حتى لو كان ثانية واحدة، قد يتسبب في حادث مميت! لذلك <strong>تُعالج البيانات فورياً على متن المركبة محلياً (الحوسبة الطرفية)</strong> دون انتظار السحابة!
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-header-tag">AUGMENTED VS VIRTUAL REALITY</div>
+          <h3>الواقع المعزز (AR) مقابل الواقع الافتراضي (VR)</h3>
+          <table class="class-table" style="margin-top:0.5rem;">
+            <thead>
+              <tr><th>وجه المقارنة</th><th>الواقع المعزز (AR)</th><th>الواقع الافتراضي (VR)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>العالم الحقيقي</strong></td>
+                <td>يظل مرئياً ومحورياً أمام عينيك.</td>
+                <td>يُحجب تماماً ويُستبدل ببيئة مصممة.</td>
+              </tr>
+              <tr>
+                <td><strong>العناصر المضافة</strong></td>
+                <td>يضيف معلومات وبيانات رقمية فوق الواقع.</td>
+                <td>يغمر المستخدم داخل فضاء افتراضي رقمي بالكامل.</td>
+              </tr>
+              <tr>
+                <td><strong>أمثلة</strong></td>
+                <td>فلاتر الكاميرا، ملاحة الخرائط على الزجاج.</td>
+                <td>نظارات الألعاب والمحاكاة الجراحية المغلقة.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 7: Lesson 1-1 Complete Exam & Exercise Bank ================= -->
+    <div class="slide" id="s7" data-lesson="1-1">
+      <div class="slide-badge">الدرس 1-1 • بنك أسئلة وتدريبات كتاب الوزارة كاملة</div>
+      <h2 class="slide-title">أسئلة وتدريبات الدرس 1-1 <span class="lime-highlight">(محلولة بكشف الإجابة)</span></h2>
+
+      <div class="grid-2">
+        <div>
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">المثال المحلول 1</span> رتّب مراحل تطور IT بالترتيب الزمني الصحيح:</div>
+            <p style="font-size:1.15rem; color:var(--ink-muted);">[أ: بداية الحاسب ➔ الهواتف ➔ تسويق الإنترنت ➔ السحابية | ب: بداية الحاسب ➔ تسويق الإنترنت ➔ الهواتف ➔ السحابية]</p>
+            <button class="btn-reveal" onclick="toggleAnswer('ex1-1-ans')">كشف الحل 👁️</button>
+            <div class="reveal-answer" id="ex1-1-ans">
+              ✅ <strong>الخيار (ب) هو الصحيح:</strong> بداية ظهور الحاسب (الأربعينيات-الستينيات) ➔ تسويق الإنترنت تجارياً (التسعينيات) ➔ ظهور الهواتف الذكية (العقد الأول) ➔ انتشار الحوسبة السحابية (من 2010 فصاعداً).
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">المثال المحلول 2</span> صح أم خطأ: التجارة الإلكترونية تعني شراء السلع من المتاجر الفعلية نقداً.</div>
+            <button class="btn-reveal" onclick="toggleAnswer('ex1-2-ans')">كشف الحل 👁️</button>
+            <div class="reveal-answer" id="ex1-2-ans">
+              ❌ <strong>(خطأ):</strong> التجارة الإلكترونية تعني بيع وشراء السلع والخدمات <u>عبر شبكة الإنترنت</u>.
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">تدرب 2</span> اختر الخيار الذي لا يُعد وصفاً مناسباً لتقنية ناشئة:</div>
+            <p style="font-size:1.15rem; color:var(--ink-muted);">[أ: القيادة الذاتية تستخدم AI | ب: الواقع المعزز يضيف معلومات رقمية | جـ: الواقع الافتراضي يحسن سرعة معالجة الحاسب | د: الحوسبة الكمومية تسرع الحسابات الصعبة]</p>
+            <button class="btn-reveal" onclick="toggleAnswer('ex1-3-ans')">كشف الخيار غير المناسب 👁️</button>
+            <div class="reveal-answer" id="ex1-3-ans">
+              ✅ <strong>الخيار (جـ):</strong> الواقع الافتراضي هو بيئة انغماسية للمستخدم، وليس تقنية تسريع معالجات الحاسوب!
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">تدرب 1</span> ما اسم الملاحظة التجريبية القائلة إن عدد الترانزستورات يتضاعف تقريباً كل عامين؟</div>
+            <button class="btn-reveal" onclick="toggleAnswer('ex1-4-ans')">كشف 👁️</button>
+            <div class="reveal-answer" id="ex1-4-ans">
+              ✅ <strong>قانون مور (Moore's Law).</strong>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">تدرب 1.5</span> ما المصطلح الذي يشير للتقنية التي تستخدم الذكاء الاصطناعي لقيادة مركبة بأقل تدخل بشري؟</div>
+            <button class="btn-reveal" onclick="toggleAnswer('ex1-5-ans')">كشف 👁️</button>
+            <div class="reveal-answer" id="ex1-5-ans">
+              ✅ <strong>القيادة الذاتية (Autonomous Driving).</strong>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">سؤال نمط الامتحان [6 درجات]</span> حلل كيف غيّر انتشار الحوسبة السحابية طريقة استخدام IT؟</div>
+            <button class="btn-reveal" onclick="toggleAnswer('ex1-6-ans')">كشف نموذج الإجابة للدرجة النهائية 👁️</button>
+            <div class="reveal-answer" id="ex1-6-ans">
+              1. <strong>تكنولوجيا المعلومات كخدمة (ITaaS):</strong> أصبح بإمكان الشركات والأفراد استئجار الخوادم والمساحات التخزينية عبر الإنترنت دون شراء معدات فيزيائية باهظة.<br>
+              2. <strong>البيانات الضخمة والذكاء الاصطناعي:</strong> وفرت السحابة البنية التحتية الجبارة القادرة على تخزين وتحليل ملايين البيانات وتدريب النماذج العصبية الضخمة في أي وقت ومن أي مكان.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 8: Lesson 1-2 STORY SCENE 1 (Professor Mark & Uncle Maghawry) ================= -->
+    <div class="slide" id="s8" data-lesson="1-2">
+      <div class="slide-badge">الدرس 1-2 ★ حكاية المزرعة • المشهد الأول: أزمة المزرعة</div>
+      <h2 class="slide-title">
+        مزرعة أستاذ مارك.. <span class="lime-highlight">ولغز كسل «العم مغاوري»!</span>
+        <span class="term-en-tag lang-en-inline">Mark's Farm & The Crisis</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-tag">👨‍🌾 حكاية المستر الافتتاحية</div>
+        <div class="story-text">
+          «هحكي لكم حكاية صغيرة، والحكاية دي في الآخر هتخلينا نفهم إيه هو الذكاء الاصطناعي وأنواعه، والتسلسل اللي بينهم...<br>
+          كان فيه مزرعة كبيرة جداً، وصاحب المزرعة كان اسمه <strong>أستاذ مارك 👨‍🌾</strong>. وكان مشغّل عنده واحد اسمه <strong>عم مغاوري 👨‍🌾</strong>.<br>
+          عم مغاوري كان مزارع شاطر.. بس المشكلة إنه كان كسول شوية! كل ما أستاذ مارك يقوله: <em>"يا عم مغاوري، عدّلي المحصول وشوف الدنيا ماشية إزاي"</em>، عم مغاوري يرد: <em>"حاضر يا أستاذ مارك، اديني أسبوع وهعدهالك!"</em>.<br>
+          يعدي الأسبوع، مارك يتصل: <em>"ها يا عم مغاوري؟ عدلت المحصول؟"</em>.. يرد مغاوري: <em>"والله لسه يا أستاذ مارك!"</em>.. والمحصول يتأخر ويبوظ في الشمس!»
+        </div>
+      </div>
+
+      <div class="think-first-box">
+        <div class="think-prompt">
+          <div class="pulse-dot"></div>
+          <span>سؤال تفاعلي للفصل: يا شباب، إيه المشكلة الحقيقية هنا؟</span>
+        </div>
+        <div style="display:flex; gap:0.75rem; margin:0.6rem 0; flex-wrap:wrap;">
+          <div style="background:var(--bg-surface); border:1.5px solid var(--ink); border-radius:8px; padding:0.5rem 1rem; font-weight:600; font-size:1.15rem;">[أ] المزرعة مساحتها صغيرة</div>
+          <div style="background:var(--bg-surface); border:1.5px solid var(--ink); border-radius:8px; padding:0.5rem 1rem; font-weight:600; font-size:1.15rem;">[ب] مفيش زبائن يشتروا الفاكهة</div>
+          <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:8px; padding:0.5rem 1rem; font-weight:700; font-size:1.15rem; background:rgba(199,243,107,0.35);">[ج] عم مغاوري بيتأخر في الشغل والمهمة بتتعطل، ومحتاجين طريقة تساعدنا ننجزها بشكل أسرع وأدق!</div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('r-l2-p1')">كشف تشخيص المشكلة 👁️</button>
+        <div class="reveal-answer" id="r-l2-p1">
+          ✅ <strong>الخيار (ج) هو الصحيح:</strong> المشكلة إن المهمة اليدوية بتتأخر جداً والمحصول بيتعطل، وإحنا محتاجين حل تقني مؤتمت يساعدنا ننجزها بكفاءة وموثوقية عالية دون كسل بشري!
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 9: Lesson 1-2 STORY SCENE 2 (Farm Goal & AI) ================= -->
+    <div class="slide" id="s9" data-lesson="1-2">
+      <div class="slide-badge">الدرس 1-2 ★ حكاية المزرعة • المشهد الثاني: الهدف والذكاء الاصطناعي</div>
+      <h2 class="slide-title">
+        هدف المزرعة.. <span class="lime-highlight">وبداية فكرة الذكاء الاصطناعي (AI)</span>
+        <span class="term-en-tag lang-en-inline">Farm Goal & AI Vision</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-tag">🎯 قرار أستاذ مارك</div>
+        <div class="story-text">
+          «مارك قال: خلاص، أنا مش هعتمد على عم مغاوري! أنا عايز <strong>نظام ذكي</strong> يدخل المزرعة، يتابع المحصول، ويفهم اللي قدامه.<br>
+          والمزرعة مفهاش غير نوعين اتنين بس من المحاصيل: <strong>موز 🍌 ومانجة 🥭</strong>!<br>
+          وفي الآخر أنا عايز تقرير تنفيذي واضح ومحدد يقولي: <strong>كام موز؟ كام مانجة؟ إيه اللي استوى وجاهز للحصاد؟ وإيه اللي لسه مش جاهز؟</strong>»
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box" style="background:#111318; color:#fff; border:2px solid var(--ink);">
+          <div class="card-header-tag" style="background:var(--lime); color:var(--ink);">FARM REPORT TARGET</div>
+          <h3 style="color:var(--lime); font-size:1.45rem;">المطلوب في تقرير المزرعة (الهدف النهائي):</h3>
+          <div style="font-family:var(--font-mono); font-size:1.35rem; line-height:2.1; margin-top:0.6rem;">
+            🍌 Bananas Count: <span style="background:#334155; padding:2px 10px; border-radius:6px; color:#facc15;">[ ? ]</span><br>
+            🥭 Mangoes Count: <span style="background:#334155; padding:2px 10px; border-radius:6px; color:#fb923c;">[ ? ]</span><br>
+            ✅ Ready to Harvest: <span style="background:#334155; padding:2px 10px; border-radius:6px; color:#4ade80;">[ ? ]</span><br>
+            ⏳ Not Ready Yet: <span style="background:#334155; padding:2px 10px; border-radius:6px; color:#94a3b8;">[ ? ]</span>
+          </div>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">THE BIG UMBRELLA</div>
+          <h3>المفهوم الأول: الذكاء الاصطناعي (AI)</h3>
+          <p style="font-size:1.3rem; line-height:1.8;">
+            مارك راح للمبرمجين وقالهم: <em>«أنا عايز نظام يقدر يعمل المهمة دي بشكل ذكي.. يعني يشوف، ويفهم، ويقرر، ويوصل لنتيجة مفيدة تحاكي السلوك البشري الذكي!»</em>.<br><br>
+            🤖 <strong>الذكاء الاصطناعي (AI):</strong> المظلة الشاملة لكل الأنظمة والبرمجيات القادرة على تنفيذ مهام تتطلب سلوكاً ذكياً يحاكي عقل وقدرات الإنسان.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 10: Lesson 1-2 STORY SCENE 3 (Edge Vehicle & Classification) ================= -->
+    <div class="slide" id="s10" data-lesson="1-2">
+      <div class="slide-badge">الدرس 1-2 ★ حكاية المزرعة • المشهد الثالث: دخول العربية وتحدي التصنيف</div>
+      <h2 class="slide-title">
+        دخول العربية المزرعة (الحوسبة الطرفية) <span class="lime-highlight">ولغز التصنيف!</span>
+        <span class="term-en-tag lang-en-inline">Edge Computing & Classification Challenge</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-tag">🚗 ربط عملي بالدرس 1-1</div>
+        <div class="story-text">
+          «المبرمجين قالوا: هنجيب عربية ذكية ذاتية القيادة مجهزة بكاميرات تدخل المزرعة وتصور المحصول.<br>
+          وهنا افتكرنا حاجة عبقرية من <strong>الدرس اللي فات</strong>: العربية بتعتمد على <strong>الحوسبة الطرفية (Edge Computing)</strong> عشان تعالج بيانات الكاميرات فورياً على متنها وتتحرك بدون ما تستنى السحابة، لتفادي التأخير الزمني والاصطدام بالشجر!»
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight" style="border:2px solid var(--ink);">
+          <div class="card-header-tag">EDGE COMPUTING WORKFLOW</div>
+          <h3>مسار المعالجة الطرفية في المزرعة</h3>
+          <div style="font-size:1.3rem; font-weight:700; line-height:2.2; margin-top:0.5rem;">
+            📸 الكاميرات ترصد الثمار على الأشجار<br>
+            ⬇️ نقل البيانات لمعالج العربية محلياً<br>
+            ⚡ معالجة فورية فائقة السرعة (Edge)<br>
+            🚗 اتخاذ قرار الحركة والالتقاط
+          </div>
+        </div>
+
+        <div class="card-box" style="border:2px solid var(--danger);">
+          <div class="card-header-tag" style="color:var(--danger);">THE CORE CHALLENGE</div>
+          <h3 style="color:var(--danger); font-size:1.4rem;">المأزق الكبير: ورطة التصنيف!</h3>
+          <p style="font-size:1.35rem; line-height:1.8;">
+            العربية دخلت بين شجر المزرعة.. ووقفت قدام شجرة.. الكاميرا شافت شيء أصفر قدامها..<br><br>
+            <strong style="font-size:1.65rem; color:var(--ink); background:var(--lime); padding:0.2rem 0.6rem; border-radius:6px;">هتعرف منين دي 🍌 موز ولا 🥭 مانجة؟</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 11: Lesson 1-2 STORY SCENE 4 (Rules Failure -> Machine Learning) ================= -->
+    <div class="slide" id="s11" data-lesson="1-2">
+      <div class="slide-badge">الدرس 1-2 ★ حكاية المزرعة • المشهد الرابع: ولادة التعلم الآلي</div>
+      <h2 class="slide-title">
+        فشل القواعد الصريحة.. <span class="lime-highlight">ولادة التعلم الآلي (Machine Learning)</span>
+        <span class="term-en-tag lang-en-inline">Rules vs Machine Learning</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-tag">💡 ورطة المبرمجين والحل العبقري</div>
+        <div class="story-text">
+          «المبرمج فكر يكتب قواعد برمجية صريحة (Explicit Rules - If/Else) بإيده: <em>"لو الشيء لونه أصفر ومقوّس يبقى موز، ولو لونه أصفر وبيضاوي يبقى مانجة"</em>.<br>
+          لكن في الطبيعة حدثت كارثة! المانجو درجات ألوانها بتتغير (أخضر، أصفر، برتقالي، أحمر)، والموز أحجامه مختلفة، وفشلت كتابة كل الشروط اليدوية تماماً!»
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight" style="border:2px solid var(--lime-dark);">
+          <div class="card-header-tag" style="color:var(--lime-dark);">MACHINE LEARNING (ML)</div>
+          <h3>الحل: التعلم الآلي (Machine Learning)</h3>
+          <p style="font-size:1.25rem; line-height:1.7;">
+            «المبرمجين قالوا: بدل ما نكتب له كل احتمال وقاعدة بنفسنا، تعال ندي النظام <strong>أمثلة وبيانات (Data / Examples)</strong>، وهو بنفسه يتعلم <strong>الأنماط (Patterns)</strong> اللي تساعده يفرق بين الموز والمانجة!»
+          </p>
+          <div style="background:var(--bg-base); border:2px solid var(--ink); border-radius:10px; padding:0.75rem; margin-top:0.6rem; font-weight:700; font-size:1.15rem; text-align:center;">
+            بيانات وأمثلة ➔ استخراج الأنماط ➔ بناء النموذج ➔ التوقع والتصنيف
+          </div>
+        </div>
+
+        <div class="think-first-box" style="margin-top:0;">
+          <div class="think-prompt">
+            <div class="pulse-dot"></div>
+            <span>تفاعل صفي: الـ Machine Learning هنا بيتعلم من إيه؟</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.4rem; margin:0.5rem 0;">
+            <div style="background:var(--bg-surface); border:1.5px solid var(--ink); padding:0.4rem 0.8rem; border-radius:8px; font-weight:600; font-size:1.1rem;">[أ] أمثلة وبيانات (Examples & Data)</div>
+            <div style="background:var(--bg-surface); border:1.5px solid var(--ink); padding:0.4rem 0.8rem; border-radius:8px; font-weight:600; font-size:1.1rem;">[ب] اسم الفاكهة فقط دون صور</div>
+            <div style="background:var(--bg-surface); border:1.5px solid var(--ink); padding:0.4rem 0.8rem; border-radius:8px; font-weight:600; font-size:1.1rem;">[ج] كتابة الشروط اليدوية مسبقاً</div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('r-l2-ml-int')">كشف إجابة التعلم الآلي 👁️</button>
+          <div class="reveal-answer" id="r-l2-ml-int">
+            ✅ <strong>الخيار [أ] أمثلة وبيانات:</strong> التعلم الآلي يستخرج الأنماط إحصائياً من كميات البيانات والأمثلة السابقة، ولا يعتمد على كتابة كل شرط يدوياً!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 12: Lesson 1-2 STORY SCENE 5 (First Attempt & Diversity) ================= -->
+    <div class="slide" id="s12" data-lesson="1-2">
+      <div class="slide-badge">الدرس 1-2 ★ حكاية المزرعة • المشهد الخامس: الحالات غير المألوفة وتنوع البيانات</div>
+      <h2 class="slide-title">
+        المحاولة الأولى.. <span class="lime-highlight">وصدمة الحالات غير المألوفة (Unseen Cases)!</span>
+        <span class="term-en-tag lang-en-inline">Unseen Cases & Training Diversity</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-tag">⚠️ ما حدث في التجربة الميدانية</div>
+        <div class="story-text">
+          «دربنا الموديل ودخلنا العربية المزرعة.. مشت وصورت: 🍌 موز أصفر ➔ موز ✅ | 🥭 مانجة حمراء مدورة ➔ مانجة ✅..<br>
+          وفجأة شافت: <strong>مانجة صفراء شبه الموز، وموز أخضر لسه نايم</strong>! العربية اتلخبطت واعتبرت المانجة موزة واعتبرت الموز خيار! وخرجت العربية والمهندسين لقوا أخطاء كتير!»
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box" style="border:2px solid var(--danger);">
+          <div class="card-header-tag" style="color:var(--danger);">WHY DID IT FAIL?</div>
+          <h3 style="color:var(--danger);">لماذا فشل النموذج البسيط؟</h3>
+          <p style="font-size:1.25rem; line-height:1.75;">
+            لأن بيانات التدريب والأمثلة اللي اتدرب عليها الموديل ما كانتش بتغطي تنوع كافي، ففشل في التعامل مع <strong>الحالات غير المألوفة أو المختلفة (Unseen Cases)</strong> وتفاصيل الملمس والحواف المعقدة!
+          </p>
+        </div>
+
+        <div class="card-box highlight" style="border:2px solid var(--ink);">
+          <div class="card-header-tag">DATASET DIVERSITY MATTERS</div>
+          <h3>قضية تنوع البيانات (Dataset Diversity)</h3>
+          <div style="font-size:1.15rem; line-height:1.65;">
+            <strong>مجموعة (أ) ضعيفة:</strong> 10 صور متطابقة لموز أصفر مثالي في إضاءة واحدة فقط!<br>
+            <strong>مجموعة (ب) قوية ومتنوعة:</strong> صور لموز أخضر وأصفر، وبقع، وزوايا وإضاءات مختلفة، ومانجو بألوان وأشكال متنوعة.<br>
+            <div style="background:var(--bg-base); border:1.5px solid var(--ink); border-radius:8px; padding:0.6rem; margin-top:0.4rem; font-weight:700; font-size:1.15rem;">
+              📌 القاعدة الذهبية: ليس المهم كثرة الصور فقط؛ بل الأهم أن تغطي البيانات تنوعاً كافياً ومناسباً من الحالات الواقعية!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 13: Lesson 1-2 STORY SCENE 6 (Deep Learning & Weights) ================= -->
+    <div class="slide" id="s13" data-lesson="1-2">
+      <div class="slide-badge">الدرس 1-2 ★ حكاية المزرعة • المشهد السادس: التعلم العميق والأوزان</div>
+      <h2 class="slide-title">
+        الحل الأعمق: <span class="lime-highlight">التعلم العميق (Deep Learning) وسر الأوزان (Weights)</span>
+        <span class="term-en-tag lang-en-inline">Deep Learning & Weights</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-tag">🧠 الترقية إلى الشبكات العصبية متعددة الطبقات</div>
+        <div class="story-text">
+          «المهندسون قالوا: محتاجين ناخد التعلم لمستوى أعمق! مش مجرد تعلم آلي سطحي.. هنستخدم <strong>التعلم العميق (Deep Learning)</strong>، وهو نوع وتخصص من التعلم الآلي يعتمد على <strong>شبكات عصبية اصطناعية (Artificial Neural Networks - ANN)</strong> ذات طبقات متعددة!»
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">MULTI-LAYER NEURAL NETWORK</div>
+          <h3>بنية الشبكة العصبية متعددة الطبقات</h3>
+          <ul style="margin:0.3rem 1.25rem; font-size:1.2rem; line-height:1.75;">
+            <li><strong>طبقة الدخل (Input Layer):</strong> تستقبل بكسلات الصورة الملتقطة بالكاميرا.</li>
+            <li><strong>الطبقات الخفية المتعددة (Hidden Layers):</strong> تستخرج ميزات وأنماط مركبة طبقة وراء طبقة (الحواف ➔ الزوايا ➔ الملمس والانحناء).</li>
+            <li><strong>طبقة الخرج (Output Layer):</strong> تعطي التوقع النهائي بنسب احتمالية دقيقة.</li>
+          </ul>
+        </div>
+
+        <div class="card-box highlight" style="border:2px solid var(--lime-dark);">
+          <div class="card-header-tag" style="color:var(--lime-dark);">SECRET OF TRAINING: WEIGHTS</div>
+          <h3>سر التدريب: تعديل الأوزان (Weights)</h3>
+          <p style="font-size:1.2rem; line-height:1.75;">
+            «الشبكة موجودة بروابطها من البداية. سر التعلم والتحسن المستمر هو <strong>الـ Weight (الوزن)</strong>:<br>
+            <strong>الـ Weight:</strong> قيمة تؤثر في مدى تأثير الإشارة القادمة عبر الوصلة في الحسابات التالية.<br>
+            مع كل خطأ ترتكبه الشبكة في صورة مانجة صفراء، تُعدّل الأوزان آلياً في التدريب حتى تنخفض الأخطاء وتصبح النتيجة مذهلة!»
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 14: Lesson 1-2 STORY SCENE 7 (Farm Report & GenAI + Hallucination) ================= -->
+    <div class="slide" id="s14" data-lesson="1-2">
+      <div class="slide-badge">الدرس 1-2 ★ حكاية المزرعة • المشهد السابع: التقرير البشري والهلوسة</div>
+      <h2 class="slide-title">
+        أزمة التقرير الجاف.. <span class="lime-highlight">ولادة الذكاء التوليدي (GenAI) وفخ الهلوسة!</span>
+        <span class="term-en-tag lang-en-inline">Generative AI & Hallucination</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-tag">📊 أزمة أستاذ مارك مع الأرقام الجافة</div>
+        <div class="story-text">
+          «بعد التعلم العميق، العربية نجحت في تصنيف كل المحصول بدقة 99%! المهندسون راحوا لمارك بفرحة وقالوله: خلصنا! طلعنا لك الأرقام: <code>Bananas: 128 | Mangoes: 93 | Ready: 76</code>!<br>
+          مارك قالهم: <em>"أنا صاحب مزرعة مش مهندس برمجة! أنا مش عايز أرقام وجداول صماء.. أنا عايز <strong>تقرير نصي بشري راقي ومكتوب بلغة مفهومة</strong> يلخصلي حالة المزرعة وموعد الحصاد والتوصيات!"</em>»
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight" style="border:2px solid var(--lime-dark);">
+          <div class="card-header-tag" style="color:var(--lime-dark);">GENERATIVE AI (GenAI)</div>
+          <h3>1. الذكاء الاصطناعي التوليدي</h3>
+          <p style="font-size:1.2rem; line-height:1.7;">
+            نظام يولد <strong>محتوى جديداً بالكامل (نصوص، تقارير، صور)</strong> اعتماداً على البيانات المتاحة.<br>
+            <strong>تقرير المزرعة الناتج:</strong> <em>«تقرير المزرعة اليومي: نلفت نظر سيادتكم إلى وجود 128 ثمرة موز و 93 ثمرة مانجو، منها 76 ثمرة ناضجة وجاهزة للحصاد اليوم...»</em>
+          </p>
+        </div>
+
+        <div class="card-box" style="border:2px solid var(--danger);">
+          <div class="card-header-tag" style="color:var(--danger);">HALLUCINATION WARNING</div>
+          <h3>2. فخ الهلوسة (Hallucination) ⚠️</h3>
+          <p style="font-size:1.15rem; line-height:1.65;">
+            فجأة مارك لقى في التقرير جملة: <em>«تم حصاد 500 كجم من البطيخ الأزرق الفضائي!»</em> ومزرعته مفهاش بطيخ أصلاً!<br>
+            💡 <strong>الهلوسة:</strong> توليد معلومات تبدو مقنعة وفصيحة ظاهرياً ولكنها مختلقة وخاطئة تماماً!<br>
+            🚨 <strong>قاعدة كتاب الوزارة:</strong> مخرجات الذكاء التوليدي <strong>يجب دائماً مراجعتها وتدقيقها بشرياً (Human Verification)</strong>!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 15: Lesson 1-2 The Concentric Model ================= -->
+    <div class="slide" id="s15" data-lesson="1-2">
+      <div class="slide-badge">الدرس 1-2 • خريطة المفهوم والنموذج الذهني (الشكل 1.2.1)</div>
+      <h2 class="slide-title">
+        خريطة المفهوم: <span class="lime-highlight">دوائر الاحتواء الأربعة</span>
+        <span class="term-en-tag lang-en-inline">AI > ML > DL > GenAI</span>
+      </h2>
+      <p class="slide-desc">النموذج الذهني الذي لخص رحلة مزرعة مارك وكتاب الوزارة (صفحة 14):</p>
+
+      <div class="grid-2">
+        <div style="background:#0e1e32; color:#fff; border-radius:16px; padding:1.75rem; border:2px solid var(--ink);">
+          <div style="border:2px dashed var(--lime); padding:0.9rem; border-radius:12px; margin-bottom:0.75rem;">
+            <strong style="color:var(--lime); font-size:1.3rem;">1. الذكاء الاصطناعي (AI):</strong>
+            <p style="font-size:1.15rem; color:#cbd5e1;">المظلة الكبرى لكل الأنظمة التي تنفذ مهاماً تحاكي الذكاء البشري (فرز المزرعة).</p>
+            <div style="border:2px solid #38bdf8; padding:0.85rem; border-radius:10px; margin-top:0.6rem; background:rgba(56,189,248,0.1);">
+              <strong style="color:#38bdf8; font-size:1.25rem;">2. التعلم الآلي (Machine Learning - ML):</strong>
+              <p style="font-size:1.1rem; color:#e2e8f0;">فرع داخل AI يتعلم الأنماط من البيانات دون برمجة صريحة لكل قاعدة (صور الفاكهة).</p>
+              <div style="border:2px solid #a855f7; padding:0.75rem; border-radius:8px; margin-top:0.5rem; background:rgba(168,85,247,0.15);">
+                <strong style="color:#c084fc; font-size:1.2rem;">3. التعلم العميق (Deep Learning - DL):</strong>
+                <p style="font-size:1.05rem; color:#f1f5f9;">أسلوب داخل ML يعتمد على شبكات عصبية متعددة الطبقات (ANN) للحالات المعقدة.</p>
+                <div style="border:2px solid #f59e0b; padding:0.65rem; border-radius:6px; margin-top:0.4rem; background:rgba(245,158,11,0.2);">
+                  <strong style="color:#fbbf24; font-size:1.15rem;">4. التوليدي (GenAI):</strong>
+                  <p style="font-size:1rem; color:#fff;">ينشئ محتوى جديد كلياً (تقرير المزرعة البشري) مع الحذر من الهلوسة.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">CORE TAKEAWAY FROM TEXTBOOK</div>
+          <h3>الفكرة الرئيسية في كتاب الوزارة (نصاً)</h3>
+          <p style="font-size:1.25rem; line-height:1.8;">
+            «الذكاء الاصطناعي مجال واسع يضم التعلم الآلي والتعلم العميق كفئات متداخلة، وتعتمد غالبية أنظمة الذكاء الاصطناعي التوليدي الحالية على نماذج التعلم العميق — من الفكرة الأوسع (AI) إلى الأكثر تخصصاً (GenAI). وهذه علاقة تعليمية مبسطة لا تسلسل احتواء صارم في كل حالة».
+          </p>
+          <div style="background:var(--bg-base); border:1.5px solid var(--ink); border-radius:10px; padding:0.8rem; margin-top:0.75rem; font-size:1.15rem;">
+            📌 <strong>تنبيه المستر للطلبة:</strong> السهم هنا بيساعدنا نفتكر التسلسل في القصة والعلاقة من الأوسع للأخص، مش معناه إن كل نظام لازم يمر بالمراحل الأربع بالترتيب!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 16: Lesson 1-2 Exam Questions (All Unanswered) ================= -->
+    <div class="slide" id="s16" data-lesson="1-2">
+      <div class="slide-badge">الدرس 1-2 • بنك أسئلة وتدريبات كتاب الوزارة كاملة</div>
+      <h2 class="slide-title">أسئلة وتدريبات الدرس 1-2 <span class="lime-highlight">(محلولة بكشف الإجابة)</span></h2>
+
+      <div class="grid-2">
+        <div>
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">المثال المحلول</span> صح أم خطأ: التعلم العميق تقنية مختلفة تماماً عن التعلم الآلي.</div>
+            <button class="btn-reveal" onclick="toggleAnswer('ex2-1-ans')">كشف النتيجة 👁️</button>
+            <div class="reveal-answer" id="ex2-1-ans">
+              ❌ <strong>(خطأ):</strong> التعلم العميق هو نوع وأسلوب متقدم من ضمن أساليب التعلم الآلي (وليس تقنية مختلفة عنه).
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">المثال المحلول 2</span> طابق: تقنية ذكاء اصطناعي تولد بيانات جديدة مثل النصوص والصور.</div>
+            <button class="btn-reveal" onclick="toggleAnswer('ex2-2-ans')">كشف 👁️</button>
+            <div class="reveal-answer" id="ex2-2-ans">
+              ✅ <strong>الذكاء الاصطناعي التوليدي (Generative AI - GenAI).</strong>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">تدرب 2</span> اختر الخيار الذي لا يُعد مثالاً مناسباً على الذكاء الاصطناعي التوليدي:</div>
+            <p style="font-size:1.15rem; color:var(--ink-muted);">[ أ: ChatGPT | ب: توليد الصور | جـ: مرشح الرسائل المزعجة Spam | د: توليد الصوت ]</p>
+            <button class="btn-reveal" onclick="toggleAnswer('ex2-3-ans')">كشف 👁️</button>
+            <div class="reveal-answer" id="ex2-3-ans">
+              ✅ <strong>الخيار (جـ) مرشح الرسائل المزعجة:</strong> هو تطبيق تصنيف تعلم آلي تقليدي ولا يولد محتوى جديداً.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">تدرب 1.3</span> ما المصطلح الذي يصف أسلوب التعلم الآلي المعتمد على شبكات عصبية متعددة الطبقات؟</div>
+            <button class="btn-reveal" onclick="toggleAnswer('ex2-4-ans')">كشف 👁️</button>
+            <div class="reveal-answer" id="ex2-4-ans">
+              ✅ <strong>التعلم العميق (Deep Learning).</strong>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">سؤال نمط الامتحان [6 درجات]</span> حلل العلاقة بين AI و ML و DL و GenAI مستخدماً فكرة الفئات المتداخلة:</div>
+            <button class="btn-reveal" onclick="toggleAnswer('ex2-5-ans')">كشف نموذج الإجابة 👁️</button>
+            <div class="reveal-answer" id="ex2-5-ans">
+              • <strong>الذكاء الاصطناعي (AI):</strong> هو المجال الأوسع الشامل لكل الأنظمة الذكية (مثل فرز المزرعة).<br>
+              • <strong>التعلم الآلي (ML):</strong> فرع داخل AI يتعلم من الأنماط والبيانات (مثل تصنيف الفاكهة).<br>
+              • <strong>التعلم العميق (DL):</strong> أسلوب داخل ML يستخدم شبكات عصبية متعددة الطبقات (للحالات المعقدة).<br>
+              • <strong>التوليدي (GenAI):</strong> تطبيقات مبنية على نماذج DL لإنشاء محتوى جديد (مثل تقرير المزرعة).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 17: Lesson 1-3 Daily Life AI Services ================= -->
+    <div class="slide" id="s17" data-lesson="1-3">
+      <div class="slide-badge">الدرس 1-3 • المحطة الأولى: AI في الحياة اليومية</div>
+      <h2 class="slide-title">
+        أربع خدمات رئيسية للذكاء الاصطناعي في حياتنا
+        <span class="term-en-tag lang-en-inline">AI in Daily Services</span>
+      </h2>
+      <p class="slide-desc">كيف نستخدم الذكاء الاصطناعي في خلفية أجهزتنا دون أن نشعر؟ (جدول صفحة 19 و 20):</p>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">1. RECOMMENDATION SYSTEMS</div>
+          <h3>أنظمة التوصية (Recommendation Systems)</h3>
+          <p>
+            أنظمة تتنبأ بتفضيلات المستخدم بناءً على بيانات سلوكه ومشترياته وتاريخ تصفحه السابق، وتعرض مقاطع أو منتجات مخصصة.<br>
+            <strong>أمثلة:</strong> يوتيوب، أمازون، سبوتيفاي، نتفليكس.
+          </p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">2. VOICE ASSISTANTS</div>
+          <h3>المساعدات الصوتية الذكية</h3>
+          <p>
+            تتعرف على الصوت البشري، تفهم الأوامر عبر معالجة اللغة الطبيعية، وتنفذها (مثل ضبط المنبه، البحث، وإجراء المكالمات).<br>
+            <strong>أمثلة:</strong> سيري (Siri)، مساعد جوجل (Google Assistant)، أليكسا.
+          </p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">3. MACHINE TRANSLATION</div>
+          <h3>الترجمة الآلية (Machine Translation)</h3>
+          <p>
+            ترجمة النصوص والكلام تلقائياً بين عشرات اللغات الأجنبية واللغة الأم مع فهم السياق الدلالي.<br>
+            <strong>أمثلة:</strong> Google Translate, DeepL.
+          </p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">4. FACIAL RECOGNITION</div>
+          <h3>التعرف على الوجه (Facial Recognition)</h3>
+          <p>
+            الكشف عن وجوه الأشخاص في الكاميرات والصور، ومطابقتها بهوية صاحب الجهاز تلقائياً.<br>
+            <strong>أمثلة:</strong> فتح قفل الهاتف الذكي (Face ID)، تصنيف الصور في المعرض.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 18: Lesson 1-3 AI in 4 Major Industries ================= -->
+    <div class="slide" id="s18" data-lesson="1-3">
+      <div class="slide-badge">الدرس 1-3 • المحطة الثانية: الذكاء الاصطناعي في الصناعة</div>
+      <h2 class="slide-title">
+        الذكاء الاصطناعي في أربعة قطاعات صناعية
+        <span class="term-en-tag lang-en-inline">AI Across 4 Industries</span>
+      </h2>
+
+      <div class="grid-4">
+        <div class="card-box highlight">
+          <div style="font-size:2.2rem;">🏥</div>
+          <h4>الرعاية الصحية</h4>
+          <p style="font-size:1.15rem;">
+            التشخيص بالصور للأشعة السينية والتصوير المقطعي، والمساعدة في اكتشاف وتطوير الأدوية الجديدة.
+          </p>
+        </div>
+
+        <div class="card-box highlight">
+          <div style="font-size:2.2rem;">🌾</div>
+          <h4>الزراعة الحديثة</h4>
+          <p style="font-size:1.15rem;">
+            التنبؤ بموعد الحصاد المناسب، والكشف المبكر عن الآفات وأمراض المحاصيل عبر صور الدرونز.
+          </p>
+        </div>
+
+        <div class="card-box highlight">
+          <div style="font-size:2.2rem;">🏭</div>
+          <h4>التصنيع والإنتاج</h4>
+          <p style="font-size:1.15rem;">
+            أتمتة فحص جودة المنتجات، والصيانة التنبؤية (Predictive Maintenance) للآلات قبل تعطلها.
+          </p>
+        </div>
+
+        <div class="card-box highlight">
+          <div style="font-size:2.2rem;">🚚</div>
+          <h4>الخدمات اللوجستية</h4>
+          <p style="font-size:1.15rem;">
+            تحسين وتخطيط مسارات سيارات وشاحنات الشحن والتوصيل لتقليل زمن النقل وتوفير الوقود.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 19: Lesson 1-3 What AI Excels At vs Human Caution ================= -->
+    <div class="slide" id="s19" data-lesson="1-3">
+      <div class="slide-badge">الدرس 1-3 • المحطة الثالثة: ما يبرع فيه وما يتطلب الحذر</div>
+      <h2 class="slide-title">
+        حدود الذكاء الاصطناعي: <span class="lime-highlight">الصندوق الأسود وحتمية الإشراف البشري</span>
+      </h2>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">STRENGTHS</div>
+          <h3>ما يبرع فيه الذكاء الاصطناعي 🟢</h3>
+          <p>
+            1. إيجاد وتصنيف الأنماط في البيانات المعقدة (صور، نصوص، قياسات).<br>
+            2. التعرف السريع على ملامح الوجوه والأصوات بدقة وموثوقية.<br>
+            3. الاستدلال الاحتمالي والتنبؤ من كميات هائلة من البيانات تعجز العقول عن استيعابها في ثوانٍ.
+          </p>
+        </div>
+
+        <div class="card-box" style="border:2px solid var(--danger);">
+          <div class="card-header-tag" style="color:var(--danger);">CAUTION AREAS</div>
+          <h3>ما يتطلب الحذر الشديد والإشراف البشري 🔴</h3>
+          <p>
+            1. <strong>القرارات ذات البعد الأخلاقي:</strong> التي قد تؤدي إلى تمييز جائر ضد فئة معينة.<br>
+            2. <strong>التعامل مع البيانات الشخصية الحساسة:</strong> مخاوف انتهاك الخصوصية والتجسس.<br>
+            3. <strong>القرارات عالية الأثر:</strong> كالعمليات الجراحية، الطيران، والأحكام القضائية.
+          </p>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.1rem; margin-top:0.75rem; font-size:1.3rem;">
+        💡 <strong>قاعدة المستشفى (Human-in-the-Loop):</strong> لا يجوز أبداً ترك تقرير الأشعة لـ AI وحده، بل يجب أن يؤكده طبيب بشري؛ لأن الذكاء الاصطناعي لا يضمن صحة النتيجة أو عدالتها، والمسؤولية الطبية تقع على عاتق الطبيب.
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 20: Lesson 1-3 Exam Questions (All Unanswered) ================= -->
+    <div class="slide" id="s20" data-lesson="1-3">
+      <div class="slide-badge">الدرس 1-3 • بنك أسئلة وتدريبات كتاب الوزارة كاملة</div>
+      <h2 class="slide-title">أسئلة وتدريبات الدرس 1-3 <span class="lime-highlight">(محلولة بكشف الإجابة)</span></h2>
+
+      <div class="grid-2">
+        <div>
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">المثال المحلول</span> صح أم خطأ: لا بأس بترك الأحكام الأخلاقية بالكامل للذكاء الاصطناعي.</div>
+            <button class="btn-reveal" onclick="toggleAnswer('ex3-1-ans')">كشف النتيجة 👁️</button>
+            <div class="reveal-answer" id="ex3-1-ans">
+              ❌ <strong>(خطأ):</strong> قد تؤدي أحكام AI إلى التمييز أو التحيز، لذا <u>لا ينبغي أبداً</u> ترك الأحكام الأخلاقية بالكامل للذكاء الاصطناعي.
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">تدرب 2</span> في أي صناعة تُستخدم أنظمة AI للتشخيص بالصور واكتشاف الأدوية؟</div>
+            <button class="btn-reveal" onclick="toggleAnswer('ex3-2-ans')">كشف 👁️</button>
+            <div class="reveal-answer" id="ex3-2-ans">
+              ✅ <strong>صناعة الرعاية الصحية (Healthcare).</strong>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">تدرب 2.4</span> في التصنيع، ما المصطلح الذي يصف استخدام البيانات للتنبؤ بأعطال الآلات قبل وقوعها؟</div>
+            <button class="btn-reveal" onclick="toggleAnswer('ex3-3-ans')">كشف 👁️</button>
+            <div class="reveal-answer" id="ex3-3-ans">
+              ✅ <strong>الصيانة التنبؤية (Predictive Maintenance).</strong>
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">سؤال نمط الامتحان [6 درجات]</span> علل: لماذا يناسب الذكاء الاصطناعي بعض المهام بينما يتطلب الحذر في مهام أخرى؟</div>
+            <button class="btn-reveal" onclick="toggleAnswer('ex3-4-ans')">كشف نموذج الإجابة 👁️</button>
+            <div class="reveal-answer" id="ex3-4-ans">
+              يناسب المهام التي تعتمد على <strong>استخراج الأنماط الإحصائية والتنبؤات السريعة من بيانات ضخمة</strong> (كالتوصيات والترجمة). ويتطلب الحذر في <strong>القرارات الأخلاقية والقرارات المصيرية التي لا يمكن تبريرها بوضوح (الصندوق الأسود)</strong> وتتعامل مع معلومات شخصية حساسة.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 21: Lesson 1-4 THE STORY HOOK (FutureTech) ================= -->
+    <div class="slide" id="s21" data-lesson="1-4">
+      <div class="slide-badge">الدرس 1-4 • قصة الحصة المشوقة: المحطة الافتتاحية</div>
+      <h2 class="slide-title">
+        منحة شركة «فيوتشر تك».. <span class="lime-highlight">والرفض الصادم في 5 ثوانٍ!</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-tag">سيناريو القصة</div>
+        <div class="story-text">
+          تخيلوا معايا الموقف ده يا شباب.. أنت كطالب شاطر جداً في الكلية من <strong>المنيا</strong>، لقيت إعلان عن منحة تدريب صيفي بمرتب بالدولار في أكبر شركة تكنولوجيا في العالم اسمها <strong>(فيوتشر تك - FutureTech)</strong>.<br>
+          الشركة جالها ملايين الطلبات، فقررت تستغني عن موظفي الـ HR، واشترت نظام <strong>ذكاء اصطناعي (AI)</strong> يفرز السير الذاتية ويعمل المقابلات ويقرر القبول والرفض.<br><br>
+          قدمت وكنت واثق جداً من نفسك.. لكن بعد <strong>5 ثوانٍ بالظبط</strong> جالك إيميل: <em>(نأسف، تم رفض طلبك)!</em><br>
+          وفي نفس اللحظة، زميلك اللي مهاراته أقل بكتير، جاله إيميل: <em>(تم قبولك للمقابلة)!</em>
+        </div>
+      </div>
+
+      <div class="think-first-box">
+        <div class="think-prompt">
+          <div class="pulse-dot"></div>
+          <span>طب فكر معايا: هل الذكاء الاصطناعي بيكرهك؟ أم أن هناك كارثة في الكواليس؟</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('story-h1')">كشف اللغز 👁️</button>
+        <div class="reveal-answer" id="story-h1">
+          ⚖️ هنا تبدأ رحلتنا في <strong>القضايا الأخلاقية للذكاء الاصطناعي</strong>: هل القرارات الآلية عادلة دائماً؟ ومن المسؤول إذا دمر النظام مستقبلك؟
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 22: Lesson 1-4 Algorithmic Bias & Training Data ================= -->
+    <div class="slide" id="s22" data-lesson="1-4">
+      <div class="slide-badge">الدرس 1-4 • المحطة الأولى: التحيز الخوارزمي وبيانات التدريب</div>
+      <h2 class="slide-title">
+        الفضيحة: <span class="lime-highlight">التحيز الخوارزمي وبيانات التدريب</span>
+        <span class="term-en-tag lang-en-inline">Algorithmic Bias & Training Data</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-tag">تطور القصة</div>
+        <div class="story-text">
+          قدمت شكوى لإدارة شركة فيوتشر تك.. فلما فحصوا النظام اكتشفوا فضيحة!<br>
+          المبرمجين دربوا الذكاء الاصطناعي على ملفات الموظفين المقبولين في الشركة آخر 20 سنة. ولأن 95% منهم كانوا من محافظة معينة، النظام <strong>"فهم غلط"</strong> واعتبر أن أي متقدم من محافظة المنيا أو مدارس معينة غير مناسب للوظيفة تلقائياً!
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">DEFINITION FROM CURRICULUM</div>
+          <h3>ما هو التحيز الخوارزمي؟</h3>
+          <p>
+            انحراف أو نمط في مخرجات الذكاء الاصطناعي يؤدي إلى <strong>نتائج غير عادلة أو ضارة</strong> ضد فئة معينة.
+          </p>
+          <div style="margin-top:0.4rem; font-weight:700;">
+            • أسبابه: بيانات تدريب غير كافية أو متحيزة، أو طريقة تصميم النظام، أو سياق الاستخدام البشري.
+          </div>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">GOLDEN RULE OF TRAINING DATA</div>
+          <h3>القاعدة الذهبية لبيانات التدريب</h3>
+          <p>
+            <strong>بيانات التدريب (Training Data):</strong> هي الأمثلة التي يتعلم منها نظام الذكاء الاصطناعي أنماطه قبل استخدامه.
+          </p>
+          <div style="background:var(--bg-base); border:2px solid var(--ink); border-radius:10px; padding:0.9rem; margin-top:0.4rem; font-size:1.25rem;">
+            📌 <em>«كلما قل تمثيل فئة معينة في بيانات التدريب، زاد احتمال تحيز مخرجات الذكاء الاصطناعي ضدها».</em>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 23: Lesson 1-4 Privacy Issues ================= -->
+    <div class="slide" id="s23" data-lesson="1-4">
+      <div class="slide-badge">الدرس 1-4 • المحطة الثانية: قضايا الخصوصية والمراقبة</div>
+      <h2 class="slide-title">
+        المقابلة المرعبة: <span class="lime-highlight">قضايا الخصوصية والمراقبة الجماعية</span>
+        <span class="term-en-tag lang-en-inline">Privacy & Mass Data Collection</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-tag">تطور القصة</div>
+        <div class="story-text">
+          زميلك اللي اتقبل دخل المقابلة.. لكنه اتفاجأ بحاجة مرعبة!<br>
+          الذكاء الاصطناعي طلب صلاحية الدخول على كل حساباته الشخصية، وشغل الكاميرا وبدأ يحلل <strong>نظرات عينيه ونبرة صوته وحركات وجهه</strong> ليتنبأ بحالته النفسية وشخصيته!
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">PRIVACY ISSUE 1: FACIAL RECOGNITION</div>
+          <h3>المراقبة عبر تقنية التعرف على الوجه</h3>
+          <p>
+            تستطيع الكاميرات في الأماكن العامة التعرف على الأفراد وتتبع تحركاتهم لحظياً. ورغم أنها تحسن السلامة، إلا أنها تثير مخاوف حادة بشأن <strong>انتهاك الخصوصية والحرية الشخصية</strong>.
+          </p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">PRIVACY ISSUE 2: MASS DATA COLLECTION</div>
+          <h3>الجمع الجماعي للبيانات الشخصية</h3>
+          <p>
+            تُجمع وتُحلل كميات هائلة من بيانات سلوك المستخدمين على الإنترنت دون وعيهم الكامل، لاستنتاج اهتماماتهم وتوجيه سلوكهم.
+          </p>
+          <div style="font-weight:700; color:var(--ink); margin-top:0.4rem;">
+            💡 تعريف الخصوصية: حق الفرد في التحكم في معلوماته الشخصية التي تتم مشاركتها.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 24: Lesson 1-4 Black Box & XAI ================= -->
+    <div class="slide" id="s24" data-lesson="1-4">
+      <div class="slide-badge">الدرس 1-4 • المحطة الثالثة: الصندوق الأسود والـ XAI</div>
+      <h2 class="slide-title">
+        في مكتب المدير: <span class="lime-highlight">الصندوق الأسود والـ XAI</span>
+        <span class="term-en-tag lang-en-inline">Black Box & Explainable AI</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-tag">تطور القصة</div>
+        <div class="story-text">
+          ذهبت لمدير شركة فيوتشر تك وسألته: <em>«أنا اترفضت ليه؟ اشرحلي السبب!»</em>.<br>
+          المدير قالك بقلة حيلة: <em>«والله ما أعرف! الذكاء الاصطناعي هو اللي رفضك ومقاليش السبب.. النظام ده عامل زي <strong>الصندوق الأسود</strong>، بنديله بيانات، بيطلع قرار، ومحدش فينا عارف هو فكر إزاي!»</em>.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box" style="border:2px solid var(--danger);">
+          <div class="card-header-tag" style="color:var(--danger);">THE PROBLEM: BLACK BOX</div>
+          <h3>مشكلة الصندوق الأسود (Black Box)</h3>
+          <p>
+            عندما تكون آلية اتخاذ القرار داخل النموذج العصبي غير واضحة ومعقدة، يعجز البشر عن فهم كيف توصل النظام للنتيجة، مما يجعل من المستحيل تقييم القرار أو تصحيح أخطائه.
+          </p>
+        </div>
+
+        <div class="card-box highlight" style="border:2px solid var(--lime-dark);">
+          <div class="card-header-tag" style="color:var(--lime-dark);">THE SOLUTION: EXPLAINABLE AI (XAI)</div>
+          <h3>الذكاء الاصطناعي القابل للتفسير (XAI)</h3>
+          <p>
+            أساليب وتقنيات تساعد البشر على <strong>فهم العوامل والأسباب</strong> التي جعلت النظام يصل إلى قرار أو مخرج معين.
+          </p>
+          <div style="margin-top:0.4rem; font-weight:700;">
+            🚀 الأهمية: تمكين البشر من فحص القرارات، اكتشاف التحيز، وبناء الثقة في النظام.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 25: Lesson 1-4 Responsibility vs Accountability (THE COURT) ================= -->
+    <div class="slide" id="s25" data-lesson="1-4">
+      <div class="slide-badge">الدرس 1-4 • المحطة الرابعة: جلسة المحكمة الكبرى</div>
+      <h2 class="slide-title">
+        أمام القاضي: <span class="lime-highlight">المسؤولية مقابل المساءلة بالتفصيل</span>
+        <span class="term-en-tag lang-en-inline">Responsibility vs. Accountability</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-tag">في قاعة المحكمة</div>
+        <div class="story-text">
+          وصلت القضية للمحكمة.. القاضي سأل سؤالاً حاسماً: <strong>«مين هيتحاسب ويدفع ثمن هذا الظلم؟»</strong>.<br>
+          هل هو المبرمج؟ أم مدير الشركة؟ أم موظف الـ HR؟ أم نظام الذكاء الاصطناعي نفسه؟
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-box highlight">
+          <div class="card-header-tag">QUESTION: "مين دوره يعمل إيه؟"</div>
+          <h3>1. المسؤولية (Responsibility)</h3>
+          <p>
+            هي <strong>تحديد أدوار وواجبات</strong> كل الأطراف المرتبطة بتطوير وتشغيل واستخدام النظام:
+          </p>
+          <ul style="margin:0.3rem 1.25rem; font-size:1.15rem; line-height:1.6;">
+            <li><strong>المطور (المبرمج):</strong> واجبه كتابة كود سليم واختيار بيانات تدريب نزيهة.</li>
+            <li><strong>المشغل (الشركة):</strong> واجبها اختبار النظام جيداً قبل تطبيقه.</li>
+            <li><strong>المستخدم (الـ HR):</strong> واجبه مراجعة القرارات وعدم الاعتماد الأعمى.</li>
+          </ul>
+          <div style="font-size:1.1rem; color:var(--ink-muted); margin-top:0.3rem;">
+            📌 <em>لا يوجد توزيع واحد للمسؤولية يصلح لكل المواقف؛ بل يختلف باختلاف السياق والاتفاق.</em>
+          </div>
+        </div>
+
+        <div class="card-box highlight" style="border:2px solid var(--ink);">
+          <div class="card-header-tag">QUESTION: "مين اللي هيقف قدام القاضي ويتحاسب؟"</div>
+          <h3>2. المساءلة (Accountability)</h3>
+          <p>
+            هي <strong>تحديد الجهات المسؤولة عن النظام وقراراته وآثاره، وإمكان محاسبتها ومعاقبتها</strong> وفقاً لأدوارها.
+          </p>
+          <div style="background:var(--bg-base); border:2px solid var(--ink); border-radius:10px; padding:0.9rem; margin-top:0.4rem; font-size:1.2rem;">
+            ⚖️ المدير لا يستطيع أن يقول للقاضي: «عاقبوا الذكاء الاصطناعي أو الموظف الصغير!».<br>
+            <strong>المساءلة لا يمكن التهرب منها؛ فالشركة المشغلة هي من تتحمل العواقب وتدفع التعويض!</strong>
+          </div>
+          <div style="font-size:1.1rem; color:var(--danger); font-weight:700; margin-top:0.4rem;">
+            ⚠️ تنبيه امتحان: المساءلة ليست شرح القرار (الشرح وظيفة XAI)، بل تحديد من يُعاقب ويُحاسب!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 26: Lesson 1-4 The Four Ethical Pillars ================= -->
+    <div class="slide" id="s26" data-lesson="1-4">
+      <div class="slide-badge">الدرس 1-4 • المحطة الخامسة: الدعائم الأربع</div>
+      <h2 class="slide-title">
+        الدعائم الأربع الأساسية <span class="lime-highlight">لأخلاقيات الذكاء الاصطناعي</span>
+        <span class="term-en-tag lang-en-inline">The Four Ethical Pillars</span>
+      </h2>
+      <p class="slide-desc">المبادئ الأربعة الملزمة التي أقرتها المحكمة والمجتمع الدولي لاستخدام AI بمسؤولية:</p>
+
+      <div class="grid-4">
+        <div class="card-box highlight" style="text-align:center;">
+          <div style="font-size:2.4rem;">⚖️</div>
+          <h3>1. العدالة</h3>
+          <div class="card-header-tag">FAIRNESS</div>
+          <p style="font-size:1.15rem;">عدم التمييز ظلماً ضد أي شخص أو مجموعة بعينها (بسبب المحافظة أو الجنس أو اللون).</p>
+        </div>
+
+        <div class="card-box highlight" style="text-align:center;">
+          <div style="font-size:2.4rem;">🔍</div>
+          <h3>2. الشفافية</h3>
+          <div class="card-header-tag">TRANSPARENCY</div>
+          <p style="font-size:1.15rem;">إتاحة معلومات واضحة ومناسبة عن النظام واستخدامه وحدوده وعملية اتخاذ القرار.</p>
+        </div>
+
+        <div class="card-box highlight" style="text-align:center;">
+          <div style="font-size:2.4rem;">🛡️</div>
+          <h3>3. حماية الخصوصية</h3>
+          <div class="card-header-tag">PRIVACY</div>
+          <p style="font-size:1.15rem;">التعامل مع المعلومات الشخصية بشكل مناسب وقانوني وعدم التجسس دون إذن.</p>
+        </div>
+
+        <div class="card-box highlight" style="text-align:center;">
+          <div style="font-size:2.4rem;">📋</div>
+          <h3>4. المساءلة</h3>
+          <div class="card-header-tag">ACCOUNTABILITY</div>
+          <p style="font-size:1.15rem;">تحديد الجهات المسؤولة عن نتائج النظام وقراراته وإمكانية محاسبتها ومعاقبتها.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 27: Lesson 1-4 Exam Questions (All Unanswered) ================= -->
+    <div class="slide" id="s27" data-lesson="1-4">
+      <div class="slide-badge">الدرس 1-4 • بنك أسئلة وتدريبات كتاب الوزارة كاملة</div>
+      <h2 class="slide-title">أسئلة وتدريبات الدرس 1-4 <span class="lime-highlight">(محلولة بكشف الإجابة)</span></h2>
+
+      <div class="grid-2">
+        <div>
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">المثال المحلول</span> صح أم خطأ: حتى لو كانت عملية اتخاذ القرار في AI غير واضحة، لا توجد مشكلة طالما النتيجة صحيحة.</div>
+            <button class="btn-reveal" onclick="toggleAnswer('ex4-1-ans')">كشف النتيجة 👁️</button>
+            <div class="reveal-answer" id="ex4-1-ans">
+              ❌ <strong>(خطأ):</strong> عندما تكون العملية غير واضحة، يصعب تقييمها واكتشاف التحيز أو الأخطاء الكارثية الخفية.
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">المثال المحلول 2</span> طابق: إتاحة معلومات واضحة ومناسبة عن النظام واستخدامه وعملية اتخاذ القرار.</div>
+            <button class="btn-reveal" onclick="toggleAnswer('ex4-2-ans')">كشف المبدأ 👁️</button>
+            <div class="reveal-answer" id="ex4-2-ans">
+              ✅ <strong>الشفافية (Transparency).</strong>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">تدرب 2</span> أيٌّ من الخيارات التالية ليس سبباً للتحيز الخوارزمي؟</div>
+            <p style="font-size:1.15rem; color:var(--ink-muted);">[ بيانات تدريب متحيزة | نزعات تمييزية سابقة | سرعة معالجة الحاسوب بطيئة | بيانات غير كافية ]</p>
+            <button class="btn-reveal" onclick="toggleAnswer('ex4-3-ans')">كشف 👁️</button>
+            <div class="reveal-answer" id="ex4-3-ans">
+              ✅ <strong>سرعة معالجة الحاسوب بطيئة:</strong> مشكلة أداء عتاد حاسوبي، ولا علاقة لها بالتحيز الإحصائي للبيانات!
+            </div>
+          </div>
+
+          <div class="q-item">
+            <div class="q-title"><span class="q-badge">سؤال نمط الامتحان [6 درجات]</span> حلل كيف ينشأ التحيز الخوارزمي في نظام ذكاء اصطناعي، وكيف يمكن تقليله؟</div>
+            <button class="btn-reveal" onclick="toggleAnswer('ex4-4-ans')">كشف نموذج الإجابة 👁️</button>
+            <div class="reveal-answer" id="ex4-4-ans">
+              <strong>1. أسباب النشأة:</strong> ينشأ من بيانات تدريب غير كافية أو متحيزة لفئة دون أخرى، أو اختيار غير مناسب للمتغيرات، أو انعكاس للتمييز البشري التاريخي.<br>
+              <strong>2. طرق التقليله:</strong> تطبيق مبدأ <strong>العدالة</strong> بفحص توازن بيانات التدريب، ومبدأ <strong>الشفافية و XAI</strong> لإتاحة تفسير القرارات، وإخضاع النظام للتدقيق والمراجعة البشرية المستمرة.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 28: Engineering Decisions Across Unit 1 ================= -->
+    <div class="slide" id="s28" data-lesson="summary">
+      <div class="slide-badge">⚙️ فكّر كمهندس: تحديات الواقع عبر الوحدة الأولى</div>
+      <h2 class="slide-title">
+        مواقف هندسية وقرارات حاسمة: <span class="lime-highlight">ماذا تفعل في الواقع؟</span>
+      </h2>
+
+      <div class="grid-3">
+        <div class="card-box highlight">
+          <div class="card-header-tag">DECISION 1 • LESSON 1-1</div>
+          <h4>مجتمع خالي من النقد (Cashless)</h4>
+          <p style="font-size:1.15rem;">
+            <strong>الميزة:</strong> سرعة فائقة في المعاملات وتقليل السرقات.<br>
+            <strong>مصدر القلق:</strong> انقطاع شبكة الإنترنت أو استبعاد كبار السن الذين لا يملكون هواتف ذكية.
+          </p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">DECISION 2 • LESSON 1-3</div>
+          <h4>المزرعة الذكية (Smart Farming)</h4>
+          <p style="font-size:1.15rem;">
+            <strong>الميزة:</strong> توفير 40% من المياه واكتشاف الآفات مبكراً.<br>
+            <strong>مصدر القلق:</strong> تلف مستشعرات التربة أو انخفاض دقة النموذج بسبب تغيرات مناخية غير متوقعة.
+          </p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">DECISION 3 • LESSON 1-4</div>
+          <h4>كاميرات التعرف على الوجه بالمدرسة</h4>
+          <p style="font-size:1.15rem;">
+            <strong>الميزة:</strong> تسجيل حضور وانصراف آمن وسريع ومنع دخول الغرباء.<br>
+            <strong>مصدر القلق ومسألة الخطأ:</strong> انتهاك خصوصية الطلاب، وإذا أخطأت الكاميرا في طالب فالإدارة المدرسية هي من تقع تحت طائلة المساءلة!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SLIDE 29: Grand Finale ================= -->
+    <div class="slide" id="s29" data-lesson="summary">
+      <div class="slide-badge">🏆 الخلاصة الذهبية الشاملة للوحدة الأولى</div>
+      <h2 class="slide-title">4 قواعد ذهبية لا تنساها في امتحان تكنولوجيا المعلومات!</h2>
+
+      <div class="grid-4" style="margin-top:1rem;">
+        <div class="card-box highlight">
+          <div class="card-header-tag">RULE 1 • IT</div>
+          <h4>الحوسبة الطرفية</h4>
+          <p style="font-size:1.15rem;">معالجة البيانات محلياً على الجهاز فوراً (دون انتظار السحابة) لحماية الأرواح في القيادة الذاتية.</p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">RULE 2 • AI HIERARCHY</div>
+          <h4>ترتيب الاحتواء</h4>
+          <p style="font-size:1.15rem;">AI يشمل ML، و ML يشمل DL، و GenAI هو الجيل الأحدث لإنتاج المحتوى مع الحذر من الهلوسة.</p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">RULE 3 • INDUSTRY</div>
+          <h4>حدود الأتمتة</h4>
+          <p style="font-size:1.15rem;">الذكاء الاصطناعي يبرع في استخراج الأنماط، لكن القرارات الأخلاقية والطبية تتطلب حتماً إشرافاً بشرياً.</p>
+        </div>
+
+        <div class="card-box highlight">
+          <div class="card-header-tag">RULE 4 • ETHICS</div>
+          <h4>المسؤولية vs المساءلة</h4>
+          <p style="font-size:1.15rem;">المسؤولية هي "توزيع الأدوار"، والمساءلة هي "تحديد من يدفع الثمن ويُحاسب أمام القانون".</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--gray-border); padding-top: 1.25rem;">
+        <div>
+          <div style="font-size: 1.35rem; font-weight: 700; color: var(--ink);">مش بس تتعلم... اتعلم إزاي تفكر.</div>
+          <div style="font-size: 1.05rem; color: var(--ink-muted);">م/ أحمد عبدالمجيد • 01552136249</div>
+        </div>
+        <div style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; background: var(--lime); padding: 0.4rem 1.25rem; border-radius: 8px; border: 2px solid var(--ink);">
+          QUESTION → THINK → EXPLORE → SOLVE → BUILD
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Navigation Footer -->
+  <footer class="deck-footer">
+    <div class="footer-left">
+      <button class="btn-slide-nav" id="btnPrev">◀ السابق</button>
+      <div class="slide-index-badge" id="slideBadge">01 / 29</div>
+      <button class="btn-slide-nav" id="btnNext">التالي ▶</button>
+    </div>
+
+    <div class="signature-footer">
+      <span>مراجعة شاملة • الوحدة الأولى</span>
+      <span>|</span>
+      <span>مفاتيح التنقل: <strong style="font-family:var(--font-mono)">←</strong> / <strong style="font-family:var(--font-mono)">→</strong> أو <strong style="font-family:var(--font-mono)">Space</strong> | <strong style="font-family:var(--font-mono)">L</strong> لغات</span>
+    </div>
+  </footer>
+
+  <!-- Overview Modal -->
+  <div class="overview-modal" id="overviewModal">
+    <div class="overview-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--gray-border); padding-bottom:1rem;">
+        <h2 style="font-size:1.8rem; font-weight:700; color:var(--ink);">📑 فهرس شرائح المراجعة الشاملة (29 شريحة تفصيلية)</h2>
+        <button class="btn-quiet" id="btnCloseIndex">✕ إغلاق</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const total = slides.length;
+    let current = 0;
+
+    const badge = document.getElementById('slideBadge');
+    const btnNext = document.getElementById('btnNext');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnIndex = document.getElementById('btnIndex');
+    const btnCloseIndex = document.getElementById('btnCloseIndex');
+    const overviewModal = document.getElementById('overviewModal');
+    const overviewGrid = document.getElementById('overviewGrid');
+    const btnFull = document.getElementById('btnFull');
+    const btnPrint = document.getElementById('btnPrint');
+
+    // Language Toggle
+    const btnLangAr = document.getElementById('btnLangAr');
+    const btnLangEn = document.getElementById('btnLangEn');
+
+    function setLanguage(lang) {
+      if (lang === 'en') {
+        document.body.classList.add('is-lang-en');
+        btnLangEn.classList.add('active');
+        btnLangAr.classList.remove('active');
+      } else {
+        document.body.classList.remove('is-lang-en');
+        btnLangAr.classList.add('active');
+        btnLangEn.classList.remove('active');
+      }
+    }
+    btnLangAr.addEventListener('click', () => setLanguage('ar'));
+    btnLangEn.addEventListener('click', () => setLanguage('en'));
+
+    // Thinking path step elements
+    const pathQuestion = document.getElementById('path-question');
+    const pathThink = document.getElementById('path-think');
+    const pathExplore = document.getElementById('path-explore');
+    const pathSolve = document.getElementById('path-solve');
+    const pathBuild = document.getElementById('path-build');
+    const pathSteps = [pathQuestion, pathThink, pathExplore, pathSolve, pathBuild];
+
+    function updatePath(slideIdx) {
+      pathSteps.forEach(s => s.classList.remove('active'));
+      if (slideIdx <= 6) pathQuestion.classList.add('active');
+      else if (slideIdx <= 15) pathThink.classList.add('active');
+      else if (slideIdx <= 19) pathExplore.classList.add('active');
+      else if (slideIdx <= 26) pathSolve.classList.add('active');
+      else pathBuild.classList.add('active');
+    }
+
+    function goTo(idx) {
+      if (idx < 0 || idx >= total) return;
+      slides[current].classList.remove('active');
+      current = idx;
+      slides[current].classList.add('active');
+
+      badge.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      btnPrev.disabled = current === 0;
+      btnNext.disabled = current === total - 1;
+      btnPrev.style.opacity = current === 0 ? '0.4' : '1';
+      btnNext.style.opacity = current === total - 1 ? '0.4' : '1';
+
+      updatePath(current);
+      updateTabHighlight(slides[current].dataset.lesson);
+    }
+
+    function updateTabHighlight(lessonTag) {
+      document.querySelectorAll('.btn-tab').forEach(b => b.classList.remove('active'));
+      if (!lessonTag || lessonTag === 'all' || lessonTag === 'intro') {
+        document.querySelectorAll('.btn-tab')[0].classList.add('active');
+      } else {
+        const match = Array.from(document.querySelectorAll('.btn-tab')).find(b => b.textContent.includes(lessonTag));
+        if (match) match.classList.add('active');
+      }
+    }
+
+    window.jumpToLesson = function(tag) {
+      if (tag === 'all') {
+        goTo(0);
+        return;
+      }
+      const targetIdx = slides.findIndex(s => s.dataset.lesson === tag);
+      if (targetIdx !== -1) goTo(targetIdx);
+    };
+
+    btnNext.addEventListener('click', () => goTo(current + 1));
+    btnPrev.addEventListener('click', () => goTo(current - 1));
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (overviewModal.classList.contains('open')) {
+        if (e.key === 'Escape' || e.key === 'o' || e.key === 'O') {
+          overviewModal.classList.remove('open');
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') {
+        e.preventDefault();
+        goTo(current + 1);
+      } else if (e.key === 'ArrowRight' || e.key === 'Backspace' || e.key === 'PageUp') {
+        e.preventDefault();
+        goTo(current - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goTo(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goTo(total - 1);
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      } else if (e.key === 'o' || e.key === 'O') {
+        openIndex();
+      } else if (e.key === 'l' || e.key === 'L') {
+        setLanguage(document.body.classList.contains('is-lang-en') ? 'ar' : 'en');
+      }
+    });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    btnFull.addEventListener('click', toggleFullscreen);
+    btnPrint.addEventListener('click', () => window.print());
+
+    // Overview generation
+    function openIndex() {
+      overviewGrid.innerHTML = '';
+      slides.forEach((s, i) => {
+        const titleEl = s.querySelector('.slide-title');
+        const badgeEl = s.querySelector('.slide-badge');
+        const item = document.createElement('div');
+        item.className = `thumb-item ${i === current ? 'active-thumb' : ''}`;
+        item.innerHTML = `
+          <div class="thumb-num">شريحة ${String(i + 1).padStart(2, '0')} • ${badgeEl ? badgeEl.innerText.split('•')[0] : ''}</div>
+          <div class="thumb-title">${titleEl ? titleEl.innerText.replace(/\n/g, ' ').substring(0, 42) + '...' : ''}</div>
+        `;
+        item.addEventListener('click', () => {
+          goTo(i);
+          overviewModal.classList.remove('open');
+        });
+        overviewGrid.appendChild(item);
+      });
+      overviewModal.classList.add('open');
+    }
+
+    btnIndex.addEventListener('click', openIndex);
+    btnCloseIndex.addEventListener('click', () => overviewModal.classList.remove('open'));
+
+    // Reveal function for interactive smartboard
+    window.toggleAnswer = function(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('visible');
+    };
+
+    goTo(0);
+  </script>
+</body>
+</html>

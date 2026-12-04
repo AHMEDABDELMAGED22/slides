@@ -1,0 +1,3607 @@
+{
+  "schema_version": "1.0",
+  "assets_base_path": "./",
+  "release": {
+    "title_ar": "البرمجة والذكاء الاصطناعي - الصف الثاني الثانوي"
+  },
+  "unit": {
+    "id": "unit_1_artificial_intelligence",
+    "title_ar": "الذكاء الاصطناعي والتعلم الآلي والتعلم العميق والذكاء التوليدي",
+    "order_index": 1
+  },
+  "lesson": {
+    "id": "lesson_2_how_ai_works",
+    "title_ar": "درس 2: كيف يعمل الذكاء الاصطناعي؟",
+    "order_index": 1,
+    "estimated_duration": 90,
+    "language": "ar-eg",
+    "tone": "عامية مصرية مع المصطلحات العلمية الإنجليزية",
+    "interaction_flow": {
+      "start_content_item_id": "story_01_intro",
+      "start_question_id": "story_story_03_problem",
+      "question_bank_start_id": "bank_mcq_01",
+      "quiz_id": "quiz_1",
+      "completion_question_id": "story_story_21_reconstruction",
+      "on_correct": "اعرض feedback الصحيح وانتقل للخطوة التالية.",
+      "on_incorrect": "اعرض تلميحًا قصيرًا واسمح بمحاولة أخرى قبل كشف الشرح."
+    },
+    "content_items": [
+      {
+        "id": "story_01_intro",
+        "stage_id": "ai_story_intro",
+        "step": 1,
+        "type": "explanation",
+        "content_ar": "أهلًا يا شباب 👋 النهارده هنفهم AI وMachine Learning وDeep Learning وGenerative AI من خلال حكاية واحدة. مش هنحفظ أسماء وخلاص؛ هنشوف مشكلة، وبيانات، وتجربة، ونتيجة.",
+        "next_item_id": "story_02_farm"
+      },
+      {
+        "id": "story_02_farm",
+        "stage_id": "farm_setup",
+        "step": 2,
+        "type": "explanation",
+        "content_ar": "في مزرعة فيها موز ومانجو، صاحب المزرعة عايز يتابع المحصول بسرعة ويعرف أي ثمرة سليمة وأي ثمرة محتاجة فحص. عندنا كاميرات وصور، لكن لسه محتاجين نفهم هنستخدمها إزاي.",
+        "next_item_id": "story_03_problem"
+      },
+      {
+        "id": "story_03_problem",
+        "stage_id": "uncle_maghawry_problem",
+        "step": 3,
+        "type": "interactive_explanation",
+        "content_ar": "المشكلة إن عمّ مخاوري مشغول وبيأجل متابعة المحصول، فصاحب المزرعة محتاج نظام يساعده في قراءة الصور واتخاذ قرار أسرع.",
+        "next_item_id": "story_04_goal",
+        "question": {
+          "id": "story_story_03_problem",
+          "type": "mcq",
+          "mode": "branching",
+          "question_text_ar": "إيه المشكلة الأساسية اللي عطّلت المزرعة؟",
+          "explanation_ar": "صح. المشكلة هي تأخير المتابعة؛ لذلك نحتاج نظامًا يساعد في قراءة البيانات واتخاذ قرار أسرع.",
+          "hint_ar": "اختار السبب الذي يوضح لماذا نحتاج النظام أصلًا.",
+          "options": [
+            {
+              "text_ar": "المزرعة صغيرة ومفيهاش محصول",
+              "is_correct": false
+            },
+            {
+              "text_ar": "مفيش حد بيتابع المحصول في الوقت المناسب",
+              "is_correct": true
+            },
+            {
+              "text_ar": "المزرعة لا تحتاج أي قرار",
+              "is_correct": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "story_04_goal",
+        "stage_id": "farm_goal",
+        "step": 4,
+        "type": "explanation",
+        "content_ar": "قبل ما نقول اسم التقنية، نحدد الهدف: صور من الكاميرا ← بيانات ← تحليل ← قرار يساعد الإنسان. النظام ممكن يميز بين موز ومانجو أو يشير إلى ثمرة محتاجة فحص.",
+        "next_item_id": "story_05_ai"
+      },
+      {
+        "id": "story_05_ai",
+        "stage_id": "ai_solution",
+        "step": 5,
+        "type": "explanation",
+        "content_ar": "Artificial Intelligence أو AI هو المجال الأوسع الذي يجعل النظام ينفذ مهام تبدو ذكية، مثل التعرف أو التنبؤ أو اتخاذ قرار. AI مش معناه طريقة واحدة، ومش لازم كل نظام AI يتعلم بنفس الأسلوب.",
+        "next_item_id": "story_06_edge"
+      },
+      {
+        "id": "story_06_edge",
+        "stage_id": "edge_vehicle",
+        "step": 6,
+        "type": "explanation",
+        "content_ar": "في عربية ذاتية القيادة، الكاميرات والمستشعرات تنتج بيانات لحظية. Edge Computing يعالج البيانات قريبًا من العربية بدل انتظار إرسال كل شيء للسحابة، لأن القرار السريع مهم للسلامة.",
+        "next_item_id": "story_07_ml"
+      },
+      {
+        "id": "story_07_ml",
+        "stage_id": "machine_learning",
+        "step": 7,
+        "type": "interactive_explanation",
+        "content_ar": "Machine Learning هو أسلوب يتعلم فيه النظام أنماطًا من الأمثلة والبيانات بدل كتابة كل قاعدة يدويًا. بعد التعلم يستخدم الأنماط في Prediction أو Classification أو Recommendation.",
+        "next_item_id": "story_08_patterns",
+        "question": {
+          "id": "story_story_07_ml",
+          "type": "mcq",
+          "mode": "branching",
+          "question_text_ar": "Machine Learning بيتعلم أساسًا من إيه؟",
+          "explanation_ar": "بالضبط. الأمثلة والبيانات تساعد النظام على اكتشاف أنماط يستخدمها مع حالة جديدة.",
+          "hint_ar": "اسأل: من أين عرف النظام الفرق بين الحالات؟",
+          "options": [
+            {
+              "text_ar": "من أمثلة وبيانات",
+              "is_correct": true
+            },
+            {
+              "text_ar": "من اسم البرنامج فقط",
+              "is_correct": false
+            },
+            {
+              "text_ar": "من تغيير لون الشاشة",
+              "is_correct": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "story_08_patterns",
+        "stage_id": "patterns",
+        "step": 8,
+        "type": "explanation",
+        "content_ar": "النظام لا يحفظ اسم الثمرة فقط؛ هو يبحث عن أنماط في اللون والشكل والحجم وغير ذلك من البيانات الموجودة في أمثلة التدريب. النمط هو علاقة يتعلمها النموذج، وليس قاعدة واحدة مكتوبة يدويًا.",
+        "next_item_id": "story_09_first_attempt"
+      },
+      {
+        "id": "story_09_first_attempt",
+        "stage_id": "ml_first_attempt",
+        "step": 9,
+        "type": "explanation",
+        "content_ar": "درّبنا النظام على صور واضحة ومتقاربة جدًا. في الأمثلة المعروفة ظهرت توقعات صحيحة، لكن النجاح داخل الأمثلة المشابهة لا يثبت أن النظام سيفهم كل حالة جديدة.",
+        "next_item_id": "story_10_failure"
+      },
+      {
+        "id": "story_10_failure",
+        "stage_id": "ml_failure",
+        "step": 10,
+        "type": "explanation",
+        "content_ar": "ظهرت مانجو صفراء مختلفة عن أمثلة التدريب، فصنّفها النظام خطأ. السبب المحتمل أن البيانات لم تكن متنوعة بما يكفي، فتعلم النظام نمطًا ضيقًا ولم يعمم جيدًا. ده لا يعني إن كل ML يفشل مع الجديد.",
+        "next_item_id": "story_11_dl"
+      },
+      {
+        "id": "story_11_dl",
+        "stage_id": "deep_learning",
+        "step": 11,
+        "type": "explanation",
+        "content_ar": "لما الأنماط بقت أعقد، استخدمنا Deep Learning. هو نوع من Machine Learning يعتمد على Neural Network متعددة الطبقات، فتساعد الطبقات على تمثيل أنماط أكثر تعقيدًا.",
+        "next_item_id": "story_12_ann"
+      },
+      {
+        "id": "story_12_ann",
+        "stage_id": "neural_network",
+        "step": 12,
+        "type": "explanation",
+        "content_ar": "Artificial Neural Network نموذج حاسوبي مبسط مستوحى من فكرة الترابط: وحدات حسابية مترابطة في طبقات. تدخل البيانات، تمر خلال طبقات مخفية، ثم يظهر مخرج مثل Banana أو Mango.",
+        "next_item_id": "story_13_training"
+      },
+      {
+        "id": "story_13_training",
+        "stage_id": "training_cards",
+        "step": 13,
+        "type": "explanation",
+        "content_ar": "دلوقتي جرّب التصنيف: لكل صورة ثمرة، اختار Banana أو Mango. بعد كل إجابة نراجع النتيجة، ثم نفهم أن التدريب يضبط قيمًا على الوصلات بدل ما يكتب قاعدة منفصلة لكل صورة.",
+        "next_item_id": "story_14_weights"
+      },
+      {
+        "id": "story_14_weights",
+        "stage_id": "weights",
+        "step": 14,
+        "type": "explanation",
+        "content_ar": "الـWeight هو قيمة على وصلة بين وحدتين حسابيتين، وتؤثر في قوة الإشارة التي تدخل في الحساب التالي. أثناء التدريب تتغير Weights حتى تستجيب الشبكة للأنماط بصورة أفضل؛ والوزن الأكبر لا يعني دائمًا أنه الأهم في كل موقف.",
+        "next_item_id": "story_15_dataset"
+      },
+      {
+        "id": "story_15_dataset",
+        "stage_id": "dataset_diversity",
+        "step": 15,
+        "type": "explanation",
+        "content_ar": "لو عندنا عشر صور شبه متطابقة، قد يتعلم النموذج تفاصيل ضيقة. أما البيانات المتنوعة في اللون والشكل والإضاءة والحالات، فتساعده على التعامل مع حالات جديدة. المهم جودة التمثيل والتنوع، مش العدد وحده.",
+        "next_item_id": "story_16_second_attempt"
+      },
+      {
+        "id": "story_16_second_attempt",
+        "stage_id": "second_attempt",
+        "step": 16,
+        "type": "explanation",
+        "content_ar": "أضفنا أمثلة متنوعة وأعدنا التدريب، فبقى النظام أقدر على التعامل مع المانجو الصفراء الجديدة. التحسن لا يعني الكمال؛ لازم نختبر على حالات جديدة لم تدخل في التدريب.",
+        "next_item_id": "story_17_report"
+      },
+      {
+        "id": "story_17_report",
+        "stage_id": "report_problem",
+        "step": 17,
+        "type": "explanation",
+        "content_ar": "صاحب المزرعة لا يريد أرقامًا خامًا فقط؛ يريد تقريرًا مفهومًا يقول ماذا حدث وما الذي يحتاج متابعة. هنا تظهر حاجة مختلفة: إنشاء صياغة جديدة من نتائج موجودة.",
+        "next_item_id": "story_18_genai"
+      },
+      {
+        "id": "story_18_genai",
+        "stage_id": "generative_ai",
+        "step": 18,
+        "type": "explanation",
+        "content_ar": "Generative AI قدرة على إنشاء محتوى جديد اعتمادًا على المعلومات والسياق، مثل تحويل نتائج المزرعة إلى تقرير مفهوم. لكنه قد ينتج نصًا يبدو مقنعًا ويحتوي معلومة غير صحيحة، لذلك نراجع الناتج.",
+        "next_item_id": "story_19_resolution"
+      },
+      {
+        "id": "story_19_resolution",
+        "stage_id": "story_resolution",
+        "step": 19,
+        "type": "explanation",
+        "content_ar": "في حكاية المزرعة: AI حدّد المجال، ML تعلّم من الأمثلة والأنماط، DL استخدم طبقات وشبكة عصبية للتعامل مع أنماط أعقد، وGenerative AI ساعد في صياغة تقرير جديد. وعمّ مخاوري بطل يأجل المتابعة… بس التقرير مش هيأجله هو كمان 😄",
+        "next_item_id": "story_20_relationship"
+      },
+      {
+        "id": "story_20_relationship",
+        "stage_id": "relationship_summary",
+        "step": 20,
+        "type": "explanation",
+        "content_ar": "نستخدم AI → ML → DL → Generative AI كخريطة تذكّر للقصة، وليس كخط إنتاج إلزامي لكل نظام. AI هو المظلة الأوسع، ML مجموعة فرعية منه، DL مجموعة فرعية من ML، وهناك أساليب AI أخرى. Generative AI قدرة أو فئة بارزة من قدرات AI، وكثير من الأنظمة الحديثة يستخدم DL لبنائها.",
+        "next_item_id": "story_21_reconstruction"
+      },
+      {
+        "id": "story_21_reconstruction",
+        "stage_id": "final_interactive_quiz",
+        "step": 21,
+        "type": "explanation",
+        "content_ar": "ركّب القصة بنفسك: رتّب البطاقات AI ثم ML ثم DL ثم Generative AI، وبعدها أجب عن أسئلة قصيرة: لماذا يحتاج ML إلى أمثلة؟ ما معنى Weight؟ ولماذا نراجع ناتج Generative AI؟",
+        "next_item_id": "textbook_01_ai"
+      },
+      {
+        "id": "textbook_01_ai",
+        "stage_id": "textbook_explanation",
+        "step": 22,
+        "type": "explanation",
+        "content_ar": "الذكاء الاصطناعي AI هو المجال العام الذي يضم أنظمة حاسوبية تستطيع تنفيذ مهام مثل التعرف والتنبؤ والتعلم من البيانات وتوليد المحتوى. قد يعمل AI باستخدام Machine Learning، وقد يستخدم أساليب أخرى.",
+        "next_item_id": "textbook_02_ml"
+      },
+      {
+        "id": "textbook_02_ml",
+        "stage_id": "textbook_explanation",
+        "step": 23,
+        "type": "explanation",
+        "content_ar": "Machine Learning هو أسلوب تتعلم فيه النماذج الأنماط من البيانات بدل برمجة قاعدة صريحة لكل موقف. من أمثلته Classification للرسائل المزعجة وRecommendation للمنتجات وPrediction اعتمادًا على بيانات سابقة.",
+        "next_item_id": "textbook_03_dl"
+      },
+      {
+        "id": "textbook_03_dl",
+        "stage_id": "textbook_explanation",
+        "step": 24,
+        "type": "explanation",
+        "content_ar": "Deep Learning أسلوب من أساليب Machine Learning يعتمد على شبكات عصبية متعددة الطبقات، ويمكنه تعلم تمثيلات وأنماط معقدة من البيانات. لذلك قد يستخدم في تحليل الصور أو التعرف على الكلام.",
+        "next_item_id": "textbook_04_ann"
+      },
+      {
+        "id": "textbook_04_ann",
+        "stage_id": "textbook_explanation",
+        "step": 25,
+        "type": "explanation",
+        "content_ar": "الشبكة العصبية الاصطناعية ANN نموذج حاسوبي مبسط يتكون من وحدات مترابطة. أثناء التدريب تتغير Weights على الوصلات، فتتغير استجابة الشبكة للأنماط التي تراها في البيانات.",
+        "next_item_id": "textbook_05_genai"
+      },
+      {
+        "id": "textbook_05_genai",
+        "stage_id": "textbook_explanation",
+        "step": 26,
+        "type": "explanation",
+        "content_ar": "Generative AI ينشئ محتوى جديدًا مثل النصوص أو الصور أو الأصوات اعتمادًا على الأنماط التي تعلمها من بيانات التدريب. إنشاء المحتوى يختلف عن Classification الذي يضع المثال في فئة مناسبة.",
+        "next_item_id": "textbook_06_hallucination"
+      },
+      {
+        "id": "textbook_06_hallucination",
+        "stage_id": "textbook_explanation",
+        "step": 27,
+        "type": "explanation",
+        "content_ar": "قد ينتج Generative AI إجابة تبدو معقولة لكنها غير صحيحة، وهذا يسمى Hallucination أو الهلوسة. لا تعتمد على الناتج كما هو؛ قارنه بالكتاب والمصادر وراجع المعلومات المهمة.",
+        "next_item_id": "textbook_07_relation"
+      },
+      {
+        "id": "textbook_07_relation",
+        "stage_id": "textbook_explanation",
+        "step": 28,
+        "type": "explanation",
+        "content_ar": "العلاقة بين المفاهيم مفيدة كفئات متداخلة: AI أوسع، وML يقع داخله، وDL أسلوب من ML. لا نفهم الرسم على أنه تسلسل صارم لكل نظام، ولا نقول إن كل AI يستخدم DL.",
+        "next_item_id": "textbook_08_application"
+      },
+      {
+        "id": "textbook_08_application",
+        "stage_id": "textbook_application",
+        "step": 29,
+        "type": "explanation",
+        "content_ar": "مثال كتابي: لو نريد التمييز بين محاصيل سليمة ومصابة، نحتاج صورًا متنوعة للفئتين معًا. قد يخطئ النظام إذا كانت فئة ناقصة أو إذا كانت الصور الجديدة مختلفة عن ظروف التدريب.",
+        "next_item_id": "textbook_09_engineer"
+      },
+      {
+        "id": "textbook_09_engineer",
+        "stage_id": "textbook_application",
+        "step": 30,
+        "type": "explanation",
+        "content_ar": "فكّر كمهندس: قبل بناء النظام اسأل ما المهمة المطلوبة؟ ما البيانات التي تمثل الحالات التي سيقابلها؟ وكيف سنختبر النتيجة على بيانات جديدة؟ لا يكفي أن ينجح النظام على صور التدريب نفسها.",
+        "next_item_id": "textbook_10_summary"
+      },
+      {
+        "id": "textbook_10_summary",
+        "stage_id": "textbook_summary",
+        "step": 31,
+        "type": "explanation",
+        "content_ar": "الخلاصة: AI مجال واسع، ML يتعلم الأنماط من البيانات، DL يعتمد على شبكات عصبية متعددة الطبقات، وGenerative AI ينشئ محتوى جديدًا. افهم العلاقة والموقف والبيانات والنتيجة، ولا تكتفِ بحفظ المصطلح."
+      }
+    ],
+    "questions": [
+      {
+        "id": "bank_mcq_01",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "نظام يقترح منتجات للمستخدم اعتمادًا على سجل مشترياته، ونظام آخر ينشئ صورة جديدة من وصف نصي. كيف نصنف النظامين؟",
+        "explanation_ar": "النظام الأول يتعلم تفضيلات المستخدم من سجل المشتريات، أما النظام الثاني فينشئ محتوى جديدًا.",
+        "options": [
+          {
+            "text_ar": "الأول يستخدم Generative AI للتوصية، والثاني يستخدم ML للتصنيف.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "كلاهما Generative AI لأنهما يعتمدان على البيانات.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "الأول Machine Learning، والثاني Generative AI.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "الأول يعمل بقواعد ثابتة، والثاني لا يحتاج إلى بيانات.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_02",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "ما الفكرة الأساسية التي تميز Machine Learning عن النظام التقليدي القائم على القواعد؟",
+        "explanation_ar": "يعتمد Machine Learning على اكتشاف الأنماط الموجودة في البيانات بدل الاعتماد على القواعد الثابتة فقط.",
+        "options": [
+          {
+            "text_ar": "أنه يستخدم شاشة أكبر من النظام التقليدي.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "أنه ينفذ الأوامر بسرعة أعلى دائمًا.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "أنه يعمل دون بيانات سابقة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "أنه يتعلم الأنماط من البيانات بدل الاعتماد على القواعد فقط.",
+            "is_correct": true
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_03",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "يريد طالب تصنيف صور الأشعة إلى سليمة وغير سليمة باستخدام شبكة عصبية متعددة الطبقات. أي تقنية تناسب هذه المهمة أكثر؟",
+        "explanation_ar": "يعتمد Deep Learning على شبكات عصبية متعددة الطبقات.",
+        "options": [
+          {
+            "text_ar": "Classification باستخدام قواعد ثابتة فقط.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "Deep Learning.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "Generative AI لإنشاء صور جديدة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "Recommendation System.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_04",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "أي موقف يوضح استخدام Generative AI؟",
+        "explanation_ar": "إنشاء قصة جديدة من وصف قصير يمثل توليد محتوى جديد.",
+        "options": [
+          {
+            "text_ar": "إنشاء قصة جديدة بناءً على وصف قصير.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "ترتيب الرسائل حسب درجة الخطورة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "تحديد ما إذا كانت الصورة تحتوي على مرض.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "مقارنة كلمة المرور بالبيانات المحفوظة.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_05",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "أي ترتيب يوضح العلاقة التعليمية العامة بين المفاهيم الآتية؟",
+        "explanation_ar": "يمثل AI المجال الأوسع، وML إحدى طرقه، بينما يعتمد DL على شبكات عصبية متعددة الطبقات.",
+        "options": [
+          {
+            "text_ar": "ML هو المجال الأوسع، وDL لا يعتمد على الشبكات العصبية.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "Generative AI يشمل كل أنواع AI.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "ML لا يحتاج إلى بيانات تدريب.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "AI هو المجال الأوسع، وML إحدى طرقه، وDL يعتمد على شبكات عصبية متعددة الطبقات.",
+            "is_correct": true
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_06",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "أثناء تدريب شبكة عصبية، تتغير قيم Weights بين الوحدات. ماذا يعني ذلك؟",
+        "explanation_ar": "تغير Weights يساعد الشبكة العصبية على تعلم الأنماط بصورة أفضل.",
+        "options": [
+          {
+            "text_ar": "أن الشبكة تحولت إلى قاعدة بيانات.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "أن النظام أصبح قادرًا على كل المهام.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "أن النظام يتعلم الأنماط بصورة أفضل.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "أن النظام توقف عن استخدام البيانات.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_07",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "يعرض متجر إلكتروني منتجات مختلفة لكل مستخدم بناءً على المنتجات التي شاهدها أو اشتراها سابقًا. ما التفسير الأدق؟",
+        "explanation_ar": "يستخدم المتجر تصرفات المستخدم السابقة لاكتشاف أنماط تفضيلاته.",
+        "options": [
+          {
+            "text_ar": "النظام يكتشف أنماط تفضيلات المستخدم من تصرفاته السابقة.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "النظام ينشئ منتجًا جديدًا لكل مستخدم.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "النظام يعمل دون الحاجة إلى بيانات سابقة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "النظام يؤدي وظيفة معالجة الصور فقط.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_08",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "ما الذي يجعل Deep Learning مختلفًا عن بعض أساليب Machine Learning الأخرى؟",
+        "explanation_ar": "الفرق الأساسي هو اعتماد Deep Learning على شبكات عصبية متعددة الطبقات.",
+        "options": [
+          {
+            "text_ar": "أنه مخصص لأنظمة التوصية فقط.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "أنه يستخدم البيانات النصية دون تدريب.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "أنه لا يحتاج إلى بيانات حتى يعمل.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "أنه يعتمد على شبكات عصبية متعددة الطبقات.",
+            "is_correct": true
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_09",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "ظهرت إجابة من نظام ذكاء اصطناعي بأسلوب مقنع، لكن عند مراجعتها تبين أن معلوماتها غير صحيحة. ماذا يسمى هذا؟",
+        "explanation_ar": "الإجابة المقنعة ولكن الخاطئة تسمى AI Hallucination.",
+        "options": [
+          {
+            "text_ar": "Data Cleaning.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "AI Hallucination.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "Image Recognition.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "Cloud Storage.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_10",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "صممت شركة نظامًا يستطيع اكتشاف الرسائل المزعجة فقط، ولا يستطيع ترجمة النصوص أو التعرف على الصور. ماذا نستنتج؟",
+        "explanation_ar": "النظام الذي يؤدي مهمة واحدة محددة يعد Narrow AI.",
+        "options": [
+          {
+            "text_ar": "أنه نظام General AI متعدد الاستخدامات.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "أنه لا يستخدم أي نوع من التعلم.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "أنه Narrow AI متخصص في مهمة محددة.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "أنه Generative AI بالضرورة.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_11",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "ما القاسم المشترك بين نظام فلترة الرسائل المزعجة ونظام اقتراح المنتجات؟",
+        "explanation_ar": "كلا النظامين يتعلم أنماطًا من بيانات سابقة.",
+        "options": [
+          {
+            "text_ar": "كلاهما يتعلم أنماطًا من بيانات سابقة.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "كلاهما ينشئ صورًا ونصوصًا جديدة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "كلاهما يعمل دون تحديد هدف واضح.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "كلاهما يعتمد على قواعد ثابتة فقط.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_12",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "قال طالب: «كل نظام AI يجب أن يستخدم Deep Learning». أي عبارة تصحح فهمه؟",
+        "explanation_ar": "Deep Learning إحدى طرق Machine Learning، لكنه ليس ضروريًا لكل أنظمة AI.",
+        "options": [
+          {
+            "text_ar": "كل أنظمة AI تستخدم شبكات متعددة الطبقات.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "بعض أنظمة AI تستخدم أساليب أخرى، وDL إحدى طرق ML.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "Generative AI هو الأسلوب الوحيد في AI.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "ML لا يعتمد على أمثلة أو بيانات.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_13",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "دُرّب نظام للتعرف على المحاصيل باستخدام صور كثيرة لمحاصيل سليمة، ثم عُرضت عليه صورة لمحصول مصاب. لماذا قد يخطئ النظام؟",
+        "explanation_ar": "بيانات التدريب لم تمثل المحاصيل المصابة بصورة كافية.",
+        "options": [
+          {
+            "text_ar": "لأن الصور السليمة لا يمكن تخزينها.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "لأن Deep Learning لا يتعامل مع الصور.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "لأن بيانات التدريب لم تمثل الفئة المصابة بصورة كافية.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "لأن كل أنظمة AI تنتج نصوصًا فقط.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_14",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "أرادت مدرسة إنشاء نظام يحدد نجاح الطالب وفق قاعدة ثابتة: إذا كان المجموع 50 أو أكثر فالنتيجة «ناجح». ما طبيعة هذا النظام؟",
+        "explanation_ar": "تحديد النجاح عند درجة معينة يعتمد على قاعدة ثابتة.",
+        "options": [
+          {
+            "text_ar": "نظام Generative AI.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "نظام يتعلم الأنماط تلقائيًا.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "نظام لتوليد الصور.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "نظام قائم على قاعدة محددة.",
+            "is_correct": true
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_15",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "استخدم طالب إجابة أنشأها Generative AI في تقريره دون مراجعة المصادر. ما المشكلة الأساسية؟",
+        "explanation_ar": "جودة الكتابة لا تثبت صحة المعلومات.",
+        "options": [
+          {
+            "text_ar": "استخدام Generative AI لا ينتج نصوصًا.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "قد توجد معلومات غير صحيحة رغم أن الصياغة تبدو مقنعة.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "كل إجابات AI قصيرة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "استخدام البيانات يمنع إنشاء المحتوى.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_16",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "يريد مزارع تدريب نظام يميز بين المحاصيل السليمة والمصابة. أي مجموعة بيانات تساعده أكثر؟",
+        "explanation_ar": "يجب توفير أمثلة متنوعة للمحاصيل السليمة والمصابة معًا.",
+        "options": [
+          {
+            "text_ar": "صور متنوعة للمحاصيل السليمة والمصابة معًا.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "صور سليمة فقط.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "صور مصابة فقط.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "أسماء المستخدمين وأنواع أجهزتهم.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_17",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "أي اختيار يوضح الفرق بين Recommendation System وGenerative AI؟",
+        "explanation_ar": "نظام التوصية يختار بدائل مناسبة، بينما Generative AI ينتج محتوى جديدًا.",
+        "options": [
+          {
+            "text_ar": "كلاهما يعتمد على قواعد ثابتة فقط.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "الأول ينتج نصوصًا، والثاني يقيس سرعة الجهاز.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "الأول يختار بدائل مناسبة، والثاني ينتج محتوى جديدًا.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "لا يستخدم أي منهما بيانات سابقة.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_18",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "استخدم مدرس الرسم التالي لتبسيط العلاقة بين AI وML وDL وGenerative AI:",
+        "explanation_ar": "الرسم نموذج تعليمي مفيد، وليس مسارًا صارمًا لكل نظام.",
+        "options": [
+          {
+            "text_ar": "يعني أن كل نظام يمر بالمراحل نفسها دون استثناء.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "هو تبسيط تعليمي مفيد، وليس مسارًا صارمًا لكل نظام.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "يعني أن Generative AI لا يحتاج إلى بيانات.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "يعني أن DL لا يعتمد على الشبكات العصبية.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_19",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "نظام يستطيع التعرف على الوجوه فقط، لكنه لا يستطيع فهم النصوص أو قيادة السيارة. ما الذي يوضحه ذلك؟",
+        "explanation_ar": "التعرف على الوجوه فقط يمثل مهمة محدودة النطاق.",
+        "options": [
+          {
+            "text_ar": "أن النظام متخصص في نطاق ضيق.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "أن النظام ذكاء اصطناعي عام.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "أن النظام لا يعتمد على التدريب.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "أن النظام ينتج محتوى جديدًا دائمًا.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_20",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "طلب طالب من Generative AI إنشاء صورة لمشهد لم يره النظام من قبل. كيف يمكن للنظام إنتاج الصورة؟",
+        "explanation_ar": "ينتج النظام الصورة اعتمادًا على أنماط تعلمها من أمثلة وبيانات سابقة.",
+        "options": [
+          {
+            "text_ar": "بتصوير المشهد الحقيقي مباشرة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "بالاعتماد على قواعد دون تدريب.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "باستخدام أنماط تعلمها من أمثلة وبيانات سابقة.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "بتحويل الصورة إلى رسالة إلكترونية.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_21",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "نظامان يستخدمان بيانات سابقة: الأول يتوقع المنتجات التي قد يشتريها المستخدم، والثاني ينشئ وصفًا جديدًا لمنتج. ما الفرق بين الهدفين؟",
+        "explanation_ar": "النظام الأول يتنبأ باختيار، بينما النظام الثاني ينشئ Content جديدًا.",
+        "options": [
+          {
+            "text_ar": "الأول ينشئ Content، والثاني يعمل دون ML.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "الأول يتنبأ باختيار، والثاني ينشئ Content جديدًا.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "كلاهما يكتفي بتخزين البيانات.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "الأول يصنف الصور، والثاني يكتشف الرسائل المزعجة.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_22",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "إذا كانت بيانات تدريب نظام تصنيف الصور تحتوي على صور لسيارات نهارًا فقط، فما الحالة التي قد تكشف ضعف النظام؟",
+        "explanation_ar": "اختلاف الإضاءة يختبر تنوع أمثلة التدريب.",
+        "options": [
+          {
+            "text_ar": "عرض صورة سيارة في ظروف إضاءة مختلفة.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "عرض الصورة نفسها بالإضاءة نفسها.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "زيادة عدد أسماء الملفات.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "تغيير لغة واجهة النظام.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_23",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "ما النتيجة الأكثر منطقية إذا كانت أمثلة التدريب غير متنوعة؟",
+        "explanation_ar": "قد ينجح النظام في الأمثلة المشابهة ويفشل عند مواجهة حالات جديدة.",
+        "options": [
+          {
+            "text_ar": "قد ينجح النظام في الأمثلة المشابهة ويفشل في حالات جديدة.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "يصبح النظام قادرًا على كل مهام AI.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "لا يحتاج النظام إلى اختبار.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "يتحول تلقائيًا إلى Generative AI.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_24",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "يريد متجر إرسال اقتراحات مختلفة للعملاء، بينما يريد قسم التصميم إنشاء صور إعلانية جديدة. أي ربط صحيح؟",
+        "explanation_ar": "الاقتراحات غالبًا تستخدم ML، أما الصور الإعلانية الجديدة فتستخدم Generative AI.",
+        "options": [
+          {
+            "text_ar": "الاقتراحات غالبًا تعتمد على ML، والصور الجديدة تعتمد على Generative AI.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "الاقتراحات تعتمد على Generative AI فقط، والصور على قواعد ثابتة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "المهمتان لا تحتاجان إلى بيانات.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "المهمتان تمثلان Image Recognition.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_25",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "لاحظ طالب أن نظامًا يتعرف على الكلام في التسجيلات، ونظامًا آخر يكتب قصة جديدة. أي استنتاج صحيح؟",
+        "explanation_ar": "التعرف على الكلام وتوليد قصة مهمتان مختلفتان.",
+        "options": [
+          {
+            "text_ar": "كلاهما نظام قواعد ثابتة بالضرورة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "التوليد والتعرف يمثلان المهمة نفسها.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "الأول قد يستخدم DL للتعرف، والثاني يستخدم Generative AI للتوليد.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "الأول لا يتعامل مع بيانات، والثاني لا يحتاج إلى تدريب.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_26",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "في نظام للتعرف على النباتات، كانت معظم صور التدريب لأوراق خضراء سليمة، ثم فشل النظام أمام أوراق صفراء مريضة. ما السبب الأقرب؟",
+        "explanation_ar": "الحالات المصابة لم تكن ممثلة بشكل كافٍ في بيانات التدريب.",
+        "options": [
+          {
+            "text_ar": "استخدام الصور بدل النصوص.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "لأن أنظمة AI لا تقارن بين الصور.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "الحالات المصابة لم تمثل بشكل كافٍ في بيانات التدريب.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "لأن عدد الصور السليمة كان كبيرًا فقط.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_27",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "أي موقف يوضح أن الذكاء الاصطناعي لا يعني دائمًا Generative AI؟",
+        "explanation_ar": "اكتشاف الرسائل المزعجة لا يعني إنشاء محتوى جديد.",
+        "options": [
+          {
+            "text_ar": "نظام يكتشف الرسائل المزعجة دون إنشاء رسائل جديدة.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "نظام يكتب قصيدة من فكرة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "نظام ينشئ صورة من وصف.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "نظام يؤلف موسيقى جديدة وفق طلب.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_28",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "قدّم نظام ذكاء اصطناعي إجابة صحيحة في معظم الحالات، لكنه أخطأ في حالة لم تظهر في بيانات التدريب. ماذا نتعلم من ذلك؟",
+        "explanation_ar": "تعتمد النتيجة على مناسبة بيانات التدريب وتنوعها.",
+        "options": [
+          {
+            "text_ar": "النظام لا يستخدم التعلم.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "كل أنظمة AI عامة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "الخطأ يثبت أن النظام لا يعالج البيانات.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "تعتمد جودة النتيجة على مناسبة بيانات التدريب وتنوعها.",
+            "is_correct": true
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_29",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "ما الحالة التي تمثل استخدامًا أقرب إلى Traditional Rules من Machine Learning؟",
+        "explanation_ar": "رفض كلمة مرور قصيرة يمثل استخدامًا لقاعدة ثابتة.",
+        "options": [
+          {
+            "text_ar": "برنامج يقترح فيديوهات من سجل المشاهدة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "برنامج يرفض كلمة مرور أقل من ثمانية أحرف.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "برنامج يتعرف على حيوان من صور كثيرة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "برنامج يتعلم تفضيلات المستخدم من مشترياته.",
+            "is_correct": true
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_30",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "لماذا لا يكفي أن تكون إجابة Generative AI مكتوبة بطريقة منظمة؟",
+        "explanation_ar": "تنظيم الكتابة لا يثبت أن المعلومات صحيحة.",
+        "options": [
+          {
+            "text_ar": "لأن Generative AI يستخدم الصور فقط.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "لأن تنظيم الكتابة لا يثبت أن المعلومات صحيحة.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "لأن النظام لا يستطيع كتابة جمل مفهومة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "لأن كل المعلومات الناتجة تكون خاطئة.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_31",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "إذا تغيرت أوزان شبكة عصبية أثناء التدريب، فما الذي يتغير فعليًا؟",
+        "explanation_ar": "تغير Weights يغير طريقة استجابة الشبكة للأنماط الموجودة في البيانات.",
+        "options": [
+          {
+            "text_ar": "عدد المستخدمين المتصلين بالنظام.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "اسم المهمة التي صُمم النظام لها.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "طريقة استجابة الشبكة للأنماط الموجودة في البيانات.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "حجم الشاشة التي يعمل عليها النظام.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_32",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "نظامان يستخدمان Deep Learning؛ الأول يتعرف على الكلام، والثاني يحلل الصور. ماذا نستنتج؟",
+        "explanation_ar": "يمكن للطريقة نفسها خدمة مهام مختلفة حسب البيانات والهدف.",
+        "options": [
+          {
+            "text_ar": "يمكن للطريقة نفسها خدمة مهام مختلفة حسب البيانات والهدف.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "Deep Learning مخصص للصور فقط.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "النظامان Generative AI بالضرورة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "اختلاف المهمة يعني اختلاف مجال AI تمامًا.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_33",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "تلقى نظام اقتراح المنتجات بيانات عن مشتريات المستخدم، لكنه لم يتلقَ بيانات عن المنتجات التي رفضها المستخدم. ما الأثر المحتمل؟",
+        "explanation_ar": "عدم معرفة المنتجات التي رفضها المستخدم قد يقلل دقة التوصيات.",
+        "options": [
+          {
+            "text_ar": "قد تكون التوصيات أقل دقة في فهم تفضيلات المستخدم.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "سيصبح النظام قادرًا على إنشاء صور.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "لن يحتاج النظام إلى تدريب.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "سيتحول النظام إلى قواعد ثابتة.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_34",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "أي حالة تجمع بين Classification وبيانات تدريب واضحة؟",
+        "explanation_ar": "التدريب على صور مصنفة ثم تصنيف صورة جديدة يمثل Classification.",
+        "options": [
+          {
+            "text_ar": "مطالبة النظام بكتابة قصة عن حيوان.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "حفظ أسماء الصور داخل مجلد.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "مطالبة النظام برسم منظر خيالي.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "تدريبه على صور قطط وكلاب ثم تصنيف صورة جديدة.",
+            "is_correct": true
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_35",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "لماذا يعد نظام اكتشاف الرسائل المزعجة مثالًا على Narrow AI؟",
+        "explanation_ar": "اكتشاف الرسائل المزعجة مهمة محددة داخل نطاق معين.",
+        "options": [
+          {
+            "text_ar": "لأنه لا يستخدم أي بيانات.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "لأنه ينفذ معظم المهام البشرية.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "لأنه يؤدي مهمة محددة داخل نطاق صُمم له.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "لأنه يولد رسائل جديدة للمستخدمين.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_36",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "استخدم طالب أداة Generative AI لإنشاء ملخص، ثم قارن الملخص بالمصدر الأصلي. ما السلوك الأفضل؟",
+        "explanation_ar": "يجب مقارنة الملخص بالمصدر الأصلي قبل الاعتماد عليه.",
+        "options": [
+          {
+            "text_ar": "قبول الملخص لأنه منظم.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "حذف المصدر الأصلي.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "اعتبار كل جملة صحيحة تلقائيًا.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "التحقق من المحتوى بمقارنته بالمصدر قبل الاعتماد عليه.",
+            "is_correct": true
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_37",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "إذا دُرّب نظام على بيانات تمثل فئة واحدة فقط، فما السؤال الأهم قبل استخدامه؟",
+        "explanation_ar": "يجب التأكد من قدرة النظام على التعامل مع الحالات الأخرى التي سيقابلها.",
+        "options": [
+          {
+            "text_ar": "هل يستطيع التعامل مع الحالات الأخرى التي سيقابلها؟",
+            "is_correct": true
+          },
+          {
+            "text_ar": "هل يحتوي اسمه على كلمة AI؟",
+            "is_correct": false
+          },
+          {
+            "text_ar": "هل واجهته ملونة؟",
+            "is_correct": false
+          },
+          {
+            "text_ar": "هل يمكنه إنشاء صورة؟",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_38",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "يريد طالب معرفة ما إذا كانت أداة معينة تستخدم ML أم مجرد قواعد ثابتة. أي دليل أقوى؟",
+        "explanation_ar": "التعلم من أمثلة وبيانات ثم الاستجابة للأنماط دليل على استخدام ML.",
+        "options": [
+          {
+            "text_ar": "هل يحتوي على زر تشغيل؟",
+            "is_correct": false
+          },
+          {
+            "text_ar": "هل يعمل على جهاز حديث؟",
+            "is_correct": false
+          },
+          {
+            "text_ar": "هل يتعلم من أمثلة وبيانات ويستجيب للأنماط؟",
+            "is_correct": true
+          },
+          {
+            "text_ar": "هل يستخدم شاشة ملونة؟",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_39",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "نظام يتنبأ بأن طالبًا قد يحتاج إلى مراجعة درس معين اعتمادًا على أخطائه السابقة. ما نوع المهمة الأقرب؟",
+        "explanation_ar": "استخدام أخطاء الطالب السابقة لتوقع حاجته للمراجعة يمثل Prediction.",
+        "options": [
+          {
+            "text_ar": "إنشاء صورة جديدة.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "Prediction باستخدام أنماط من البيانات.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "تشغيل قاعدة ثابتة دون مدخلات.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "ضغط الملفات.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_mcq_40",
+        "type": "mcq",
+        "mode": "graded",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "أرادت مدرسة استخدام AI لتحليل صور إجابات الطلاب. ما التسلسل الأكثر منطقية؟",
+        "explanation_ar": "الترتيب المنطقي هو جمع أمثلة مناسبة، تدريب النظام، اختباره، ثم مراجعة دقته.",
+        "options": [
+          {
+            "text_ar": "تشغيل النظام مباشرة دون بيانات أو اختبار.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "جمع أمثلة مناسبة، تدريب النظام، اختباره، ثم مراجعة دقته.",
+            "is_correct": true
+          },
+          {
+            "text_ar": "استخدام صورة واحدة وتعميم نتيجتها.",
+            "is_correct": false
+          },
+          {
+            "text_ar": "تحديد شكل الإجابة دون تحديد الهدف.",
+            "is_correct": false
+          }
+        ]
+      },
+      {
+        "id": "bank_essay_01",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "ما العلاقة بين الذكاء الاصطناعي، التعلم الآلي، التعلم العميق، والذكاء التوليدي، مستخدمًا فكرة الفئات المتداخلة؟",
+        "expected_answer_ar": "الذكاء الاصطناعي AI هو المجال الأوسع. ويعد Machine Learning إحدى طرق بناء أنظمة AI، بينما Deep Learning طريقة تعتمد على شبكات عصبية متعددة الطبقات، ويقوم Generative AI بإنشاء محتوى جديد من الأنماط التي تعلمها. وقد تتداخل هذه المفاهيم، لكنها ليست مراحل ثابتة يجب أن يمر بها كل نظام.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_02",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "يريد مزارع استخدام نظام ذكاء اصطناعي للتمييز بين المحاصيل السليمة والمصابة بالأمراض. اشرح نوع البيانات التي يحتاجها، وحدد عاملًا قد يجعله يتنبأ بشكل خاطئ.",
+        "expected_answer_ar": "يحتاج المزارع إلى صور متنوعة للمحاصيل السليمة والمصابة معًا. وقد يعطي النظام تنبؤًا خاطئًا إذا كانت إحدى الفئتين غير موجودة أو ممثلة بعدد قليل، أو إذا اختلفت الصور الجديدة كثيرًا عن أمثلة التدريب.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_03",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "توقف وفكر: مرشحات الرسائل المزعجة وتوصيات المنتجات كلاهما مثالان على التعلم الآلي. اشرح ما تشترك فيه هاتان الأداتان.",
+        "expected_answer_ar": "تشترك الأداتان في أنهما تتعلمان أنماطًا من بيانات سابقة. يتعلم مرشح الرسائل المزعجة شكل الرسائل غير المرغوبة، بينما يتعلم نظام التوصية المنتجات التي قد تناسب المستخدم.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_04",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "يكتب الذكاء التوليدي إجابة نصية تبدو معقولة لكنها غير صحيحة، وهذا يسمى «الهلوسة». اشرح لماذا قد يكون استخدامه كإجابة لتقرير مدرسي كما هي أمرًا خطيرًا، وماذا تفعل بدلًا من ذلك؟",
+        "expected_answer_ar": "قد تحتوي الإجابة على Hallucination، أي معلومات تبدو صحيحة لكنها غير صحيحة. لذلك يجب مقارنة الإجابة بالكتاب أو بالمصادر الموثوقة وتصحيحها قبل استخدامها.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_05",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "كثيرًا ما يعتمد التعلم العميق على بيانات كبيرة كي يتعلم أنماطًا موثوقة. لماذا قد يواجه صعوبة مع شيء نادرًا ما رآه في بياناته؟",
+        "expected_answer_ar": "لأن النظام لم يرَ عددًا كافيًا من الأمثلة لهذه الحالة، فقد لا يتعلم نمطًا موثوقًا. لذلك قد ينجح مع الأمثلة المألوفة ويفشل عند مواجهة حالة جديدة.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_06",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "تستخدم مدرسة نظامًا يقترح للطالب دروسًا يراجعها اعتمادًا على أخطائه السابقة، وتستخدم أداة أخرى لإنشاء شرح جديد للدرس. حدد نوع التقنية الأقرب لكل أداة، ووضح الفرق بين وظيفتيهما.",
+        "expected_answer_ar": "الأداة الأولى أقرب إلى Machine Learning لأنها تستخدم أخطاء الطالب السابقة لعمل تنبؤ. أما الأداة الثانية فهي أقرب إلى Generative AI لأنها تنشئ محتوى جديدًا مثل الشرح.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_07",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "تلقى طالب تقريرًا أنشأه Generative AI، فوجد أن أسلوبه ممتاز، لكنه يتضمن معلومة غير موجودة في الكتاب. ما الذي يكشفه هذا الموقف عن العلاقة بين جودة الصياغة وصحة المعلومات؟",
+        "expected_answer_ar": "جودة الكتابة لا تعني أن المعلومات صحيحة. فقد ينتج Generative AI إجابة واضحة تحتوي على هلوسة، ولذلك يجب مراجعتها ومقارنتها بالكتاب أو بالمصادر.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_08",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "دُرّب نظام على صور لأوراق نباتات سليمة في ضوء النهار، ثم فشل في التعرف على أوراق مريضة صُورت ليلًا. حلل سبب الخطأ، واربطه بجودة بيانات التدريب وتنوعها.",
+        "expected_answer_ar": "بيانات التدريب لا تحتوي على تنوع كافٍ؛ فهي تعرض أوراقًا سليمة في ضوء النهار ولا تعرض أوراقًا مريضة ليلًا. لذلك قد يفشل النظام عندما تكون الصورة الجديدة مختلفة عن أمثلة التدريب.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_09",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "لدى نظام زراعي 1000 صورة تدريب، منها 990 صورة لمحاصيل سليمة و10 صور فقط لمحاصيل مصابة. هل يكفي العدد الكبير من الصور لضمان دقة النظام؟ وضح.",
+        "expected_answer_ar": "لا. فمعظم الصور تمثل المحاصيل السليمة، وعدد الصور المصابة قليل جدًا. يحتاج النظام إلى أمثلة واضحة ومتنوعة للفئتين معًا.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_10",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "يقوم برنامج مدرسي بكتابة «ناجح» إذا كانت الدرجة 50 أو أكثر، بينما يتعلم نظام آخر من درجات الطلاب السابقة ليتوقع من يحتاج إلى دعم إضافي. قارن بين طبيعة النظامين.",
+        "expected_answer_ar": "البرنامج الأول يستخدم قاعدة ثابتة: إذا كانت الدرجة 50 أو أكثر فالطالب ناجح. أما النظام الثاني فيتعلم أنماطًا من درجات سابقة ليتوقع الطلاب الذين قد يحتاجون إلى دعم إضافي.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_11",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "قال طالب: «إذا كان النظام يستخدم Deep Learning، فإنه يصبح قادرًا على فهم أي مشكلة». ناقش الخطأ في هذه العبارة، مستعينًا بمفهوم Narrow AI.",
+        "expected_answer_ar": "العبارة خاطئة؛ لأن Narrow AI يصمم لمهمة محددة. واستخدام Deep Learning لا يجعل النظام قادرًا على فهم كل المشكلات.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_12",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "تغيرت قيم Weights داخل شبكة عصبية أثناء التدريب. اشرح كيف يمكن أن يؤدي هذا التغير إلى تحسين قدرة النظام على التعرف على الصور أو الكلام.",
+        "expected_answer_ar": "تغير Weights يغير قوة تأثير الوحدات في بعضها. وأثناء التدريب يساعد ذلك الشبكة على الاستجابة بصورة أدق للأنماط الموجودة في الصور أو الكلام.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_13",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "تعلم نظام التعرف على الكلام من تسجيلات باللغة العربية الفصحى فقط، ثم استخدمه طلاب يتحدثون بلهجات مختلفة. توقّع المشكلة، وفسر سبب حدوثها.",
+        "expected_answer_ar": "قد يعمل النظام بدقة أقل لأن بيانات التدريب لم تتضمن اللهجات المختلفة. ويحتاج النظام إلى أمثلة تمثل الكلام الذي سيسمعه فعلًا.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_14",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "يقترح متجر كتب عناوين مناسبة لكل عميل من خلال مشترياته السابقة، بينما تنشئ أداة أخرى غلافًا جديدًا لكتاب من وصف مكتوب. ما الفرق بين النظامين من حيث المدخلات والنتائج؟",
+        "expected_answer_ar": "يقترح متجر الكتب عنوانًا موجودًا اعتمادًا على أنماط المشتريات السابقة. أما الأداة الثانية فتنشئ غلافًا جديدًا من وصف مكتوب، ولذلك تكون نتيجتها محتوى جديدًا.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_15",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "دُرّب نظام للتعرف على أنواع الهواتف القديمة، ثم عُرض عليه هاتف حديث لم يظهر في بيانات التدريب. لماذا قد تكون النتيجة غير دقيقة؟ وما علاقة ذلك بالتعميم؟",
+        "expected_answer_ar": "الهاتف الجديد مختلف عن الأمثلة التي استخدمت في التدريب، ولذلك قد لا يكون النظام قد تعلم النمط اللازم للتعرف عليه بدقة.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_16",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "تريد مدرسة استخدام AI للتعرف على الإجابات المكتوبة بخط اليد. اذكر نوعين من الأمثلة التي ينبغي توفيرها في بيانات التدريب، ووضح لماذا لا تكفي أمثلة قليلة متشابهة.",
+        "expected_answer_ar": "يجب أن تتضمن البيانات نماذج لخطوط مختلفة وإجابات صحيحة متنوعة. فالأمثلة القليلة المتشابهة لا تمثل كل الحالات التي سيقابلها النظام.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_17",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "هل العبارة الآتية صحيحة أم تحتاج إلى تصحيح؟ «كل نظام AI يستخدم Machine Learning، وكل نظام Machine Learning يستخدم Deep Learning». اشرح إجابتك من خلال العلاقة العامة بين هذه المفاهيم.",
+        "expected_answer_ar": "العبارة تحتاج إلى تصحيح؛ فقد يستخدم AI طرقًا غير Machine Learning، كما أن Machine Learning لا يستخدم Deep Learning في كل الحالات.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_18",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "يقوم نظام باكتشاف الرسائل المزعجة، بينما يقوم نظام آخر بإنشاء رسالة جديدة بناءً على طلب المستخدم. قارن بين نوع النتيجة التي ينتجها كل نظام، وليس بين اسمي النظامين فقط.",
+        "expected_answer_ar": "ينتج النظام الأول قرارًا أو تصنيفًا للرسالة: مزعجة أو غير مزعجة. أما النظام الثاني فينشئ رسالة جديدة، ولذلك ترتبط مهمته بالتوليد.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_19",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "استخدم طالب Generative AI في إعداد بحث، ثم نقل الإجابة دون مراجعة أو مقارنة بالمصادر. حلل خطوتين كان يجب عليه القيام بهما قبل تسليم البحث.",
+        "expected_answer_ar": "كان يجب على الطالب مقارنة الإجابة بالمصادر الأصلية ومراجعة المعلومات المهمة. كما يجب عليه تصحيح أو حذف أي معلومة غير مدعومة قبل تسليم البحث.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_20",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "صمّم تصورًا مبسطًا لنظام يميز بين صور المحاصيل السليمة والمصابة، موضحًا العلاقة بين: بيانات التدريب، التعلم، النموذج، والتنبؤ.",
+        "expected_answer_ar": "يستخدم النظام بيانات تدريب مصنفة، مثل صور المحاصيل السليمة وصور المحاصيل المصابة. يتعلم النموذج الأنماط من هذه الأمثلة، ثم يستخدمها لإصدار تنبؤ عن صورة جديدة.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_21",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "تريد مدرسة إنشاء نظام يقترح لكل طالب الدروس التي يحتاج إلى مراجعتها. حدد نوع البيانات التي يمكن جمعها، وما النتيجة التي ينتجها النظام.",
+        "expected_answer_ar": "يمكن جمع بيانات مثل درجات الطالب، الأخطاء التي يكررها، والدروس التي لم يتقنها. وينتج النظام اقتراحًا بالدروس التي يحتاج الطالب إلى مراجعتها.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_22",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "صمّم خطة بسيطة لاختبار نظام يتعرف على المحاصيل المصابة. ما الأمثلة التي تختبرها بعد التدريب، ولماذا لا تستخدم أمثلة التدريب نفسها فقط؟",
+        "expected_answer_ar": "أختبر النظام بصور جديدة لم يستخدمها أثناء التدريب، وتشمل حالات مختلفة في اللون والإضاءة وشكل النبات. لا أستخدم صور التدريب نفسها فقط حتى أتأكد من أنه تعلم أنماطًا وليس حفظ الأمثلة.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_23",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "يقترح متجر إلكتروني منتجات لا علاقة لها باهتمامات العميل. اذكر احتمالين متعلقين بالبيانات قد يفسران المشكلة، واقترح تحسينًا واحدًا.",
+        "expected_answer_ar": "قد تكون البيانات غير مناسبة أو قديمة أو لا تمثل تفضيلات العميل، وقد تكون قليلة التنوع. ويمكن تحسين النظام بجمع بيانات أكثر تنوعًا ومراجعة النتائج والتفضيلات الجديدة.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_24",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "يريد مدير مدرسة استخدام نظام AI لقبول إجابات الطلاب تلقائيًا. ما السؤال الذي يجب تحديده أولًا؟ وما البيانات التي يحتاج إليها النظام؟",
+        "expected_answer_ar": "يجب أولًا تحديد المقصود بالإجابة الصحيحة أو المقبولة. ثم يحتاج النظام إلى أمثلة مصنفة، مثل إجابات صحيحة وأخرى غير صحيحة أو جزئية، حتى يتعلم التمييز بينها.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_25",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "قارن في موقف عملي بين استخدام قاعدة ثابتة للحكم على النجاح واستخدام ML لتوقع الطلاب الذين يحتاجون إلى دعم. متى يكون كل اختيار مناسبًا؟",
+        "expected_answer_ar": "تكون القاعدة الثابتة مناسبة عندما يكون الشرط واضحًا ومستقرًا، مثل النجاح عند درجة",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_26",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "استخدم Generative AI طالبًا في كتابة جزء من بحث، ثم اكتشف معلومة غير موجودة في الكتاب. اكتب خطوات التعامل مع المشكلة قبل تسليم البحث.",
+        "expected_answer_ar": "يجب مقارنة الإجابة بالمصدر الأصلي ومراجعة الحقائق المهمة. ثم تُحذف أو تُصحح أي معلومة غير مدعومة قبل تسليم البحث.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_27",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "تدرب نظام التعرف على الكلام على تسجيلات واضحة فقط، لكنه سيستخدم في فصل به ضوضاء. ما الخطر؟ وكيف تعدل بيانات التدريب؟",
+        "expected_answer_ar": "قد يفشل النظام بسبب الضوضاء أو اختلاف الأصوات عن أمثلة التدريب. لذلك يجب أن تتضمن البيانات تسجيلات متنوعة، مثل أصوات مختلفة ومستويات ضوضاء ولهجات مناسبة.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_28",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "فكر كمهندس: قبل بناء نظام AI للتعرف على الصور، ما ثلاثة أسئلة يجب الإجابة عنها حول الهدف والبيانات والنتيجة؟",
+        "expected_answer_ar": "أسأل: ما المهمة التي يجب أن يؤديها النظام؟ وما البيانات التي تمثل الحالات التي سيقابلها؟ وما النتيجة التي سيخرج بها النظام وكيف سأتحقق من صحتها؟",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_29",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "صمّم مثالًا يوضح لماذا لا يعني استخدام Deep Learning أن النظام قادر على أداء كل المهام. اذكر المهمة المحددة وحدود النظام.",
+        "expected_answer_ar": "يمكن تصميم نظام Narrow AI لاكتشاف الرسائل المزعجة فقط. قد يستخدم Deep Learning في هذه المهمة، لكنه لا يصبح قادرًا بذلك على فهم الصور أو أداء كل المهام الأخرى.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      },
+      {
+        "id": "bank_essay_30",
+        "type": "essay",
+        "mode": "teacher_review",
+        "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+        "question_text_ar": "أنشأت المدرسة نموذجًا أوليًا لنظام يتوقع احتياج الطالب للمراجعة. اقترح طريقة لمراجعة النتائج والتأكد من أن التنبؤات مفيدة قبل الاعتماد عليها.",
+        "expected_answer_ar": "أستخدم بيانات جديدة ومصنفة لم يرها النظام أثناء التدريب، وأقارن تنبؤاته بالنتائج الصحيحة. ثم أراجع الحالات التي أخطأ فيها قبل الاعتماد على النموذج.",
+        "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+        "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+      }
+    ],
+    "quizzes": [
+      "quiz_1"
+    ],
+    "glossary": [
+      [
+        "AI",
+        "الذكاء الاصطناعي"
+      ],
+      [
+        "ML",
+        "التعلم الآلي"
+      ],
+      [
+        "DL",
+        "التعلم العميق"
+      ],
+      [
+        "ANN",
+        "الشبكة العصبية الاصطناعية"
+      ],
+      [
+        "Generative AI",
+        "الذكاء الاصطناعي التوليدي"
+      ],
+      [
+        "Hallucination",
+        "الهلوسة"
+      ],
+      [
+        "Weight",
+        "وزن الوصلة داخل الشبكة"
+      ]
+    ]
+  },
+  "course": {
+    "title_ar": "البرمجة والذكاء الاصطناعي - الصف الثاني الثانوي",
+    "description_ar": "رحلة تفاعلية تفهمك إزاي الذكاء الاصطناعي بيتعلم من البيانات، وإزاي Machine Learning وDeep Learning وGenerative AI يرتبطوا ببعض من خلال قصة المزرعة وأمثلة الدرس."
+  },
+  "lessons": [
+    {
+      "id": "lesson_2_how_ai_works",
+      "title_ar": "درس 2: كيف يعمل الذكاء الاصطناعي؟",
+      "order_index": 1,
+      "estimated_duration": 90,
+      "language": "ar-eg",
+      "tone": "عامية مصرية مع المصطلحات العلمية الإنجليزية",
+      "interaction_flow": {
+        "start_content_item_id": "story_01_intro",
+        "start_question_id": "story_story_03_problem",
+        "question_bank_start_id": "bank_mcq_01",
+        "quiz_id": "quiz_1",
+        "completion_question_id": "story_story_21_reconstruction",
+        "on_correct": "اعرض feedback الصحيح وانتقل للخطوة التالية.",
+        "on_incorrect": "اعرض تلميحًا قصيرًا واسمح بمحاولة أخرى قبل كشف الشرح."
+      },
+      "content_items": [
+        {
+          "id": "story_01_intro",
+          "stage_id": "ai_story_intro",
+          "step": 1,
+          "type": "explanation",
+          "content_ar": "أهلًا يا شباب 👋 النهارده هنفهم AI وMachine Learning وDeep Learning وGenerative AI من خلال حكاية واحدة. مش هنحفظ أسماء وخلاص؛ هنشوف مشكلة، وبيانات، وتجربة، ونتيجة.",
+          "next_item_id": "story_02_farm"
+        },
+        {
+          "id": "story_02_farm",
+          "stage_id": "farm_setup",
+          "step": 2,
+          "type": "explanation",
+          "content_ar": "في مزرعة فيها موز ومانجو، صاحب المزرعة عايز يتابع المحصول بسرعة ويعرف أي ثمرة سليمة وأي ثمرة محتاجة فحص. عندنا كاميرات وصور، لكن لسه محتاجين نفهم هنستخدمها إزاي.",
+          "next_item_id": "story_03_problem"
+        },
+        {
+          "id": "story_03_problem",
+          "stage_id": "uncle_maghawry_problem",
+          "step": 3,
+          "type": "interactive_explanation",
+          "content_ar": "المشكلة إن عمّ مخاوري مشغول وبيأجل متابعة المحصول، فصاحب المزرعة محتاج نظام يساعده في قراءة الصور واتخاذ قرار أسرع.",
+          "next_item_id": "story_04_goal",
+          "question": {
+            "id": "story_story_03_problem",
+            "type": "mcq",
+            "mode": "branching",
+            "question_text_ar": "إيه المشكلة الأساسية اللي عطّلت المزرعة؟",
+            "explanation_ar": "صح. المشكلة هي تأخير المتابعة؛ لذلك نحتاج نظامًا يساعد في قراءة البيانات واتخاذ قرار أسرع.",
+            "hint_ar": "اختار السبب الذي يوضح لماذا نحتاج النظام أصلًا.",
+            "options": [
+              {
+                "text_ar": "المزرعة صغيرة ومفيهاش محصول",
+                "is_correct": false
+              },
+              {
+                "text_ar": "مفيش حد بيتابع المحصول في الوقت المناسب",
+                "is_correct": true
+              },
+              {
+                "text_ar": "المزرعة لا تحتاج أي قرار",
+                "is_correct": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "story_04_goal",
+          "stage_id": "farm_goal",
+          "step": 4,
+          "type": "explanation",
+          "content_ar": "قبل ما نقول اسم التقنية، نحدد الهدف: صور من الكاميرا ← بيانات ← تحليل ← قرار يساعد الإنسان. النظام ممكن يميز بين موز ومانجو أو يشير إلى ثمرة محتاجة فحص.",
+          "next_item_id": "story_05_ai"
+        },
+        {
+          "id": "story_05_ai",
+          "stage_id": "ai_solution",
+          "step": 5,
+          "type": "explanation",
+          "content_ar": "Artificial Intelligence أو AI هو المجال الأوسع الذي يجعل النظام ينفذ مهام تبدو ذكية، مثل التعرف أو التنبؤ أو اتخاذ قرار. AI مش معناه طريقة واحدة، ومش لازم كل نظام AI يتعلم بنفس الأسلوب.",
+          "next_item_id": "story_06_edge"
+        },
+        {
+          "id": "story_06_edge",
+          "stage_id": "edge_vehicle",
+          "step": 6,
+          "type": "explanation",
+          "content_ar": "في عربية ذاتية القيادة، الكاميرات والمستشعرات تنتج بيانات لحظية. Edge Computing يعالج البيانات قريبًا من العربية بدل انتظار إرسال كل شيء للسحابة، لأن القرار السريع مهم للسلامة.",
+          "next_item_id": "story_07_ml"
+        },
+        {
+          "id": "story_07_ml",
+          "stage_id": "machine_learning",
+          "step": 7,
+          "type": "interactive_explanation",
+          "content_ar": "Machine Learning هو أسلوب يتعلم فيه النظام أنماطًا من الأمثلة والبيانات بدل كتابة كل قاعدة يدويًا. بعد التعلم يستخدم الأنماط في Prediction أو Classification أو Recommendation.",
+          "next_item_id": "story_08_patterns",
+          "question": {
+            "id": "story_story_07_ml",
+            "type": "mcq",
+            "mode": "branching",
+            "question_text_ar": "Machine Learning بيتعلم أساسًا من إيه؟",
+            "explanation_ar": "بالضبط. الأمثلة والبيانات تساعد النظام على اكتشاف أنماط يستخدمها مع حالة جديدة.",
+            "hint_ar": "اسأل: من أين عرف النظام الفرق بين الحالات؟",
+            "options": [
+              {
+                "text_ar": "من أمثلة وبيانات",
+                "is_correct": true
+              },
+              {
+                "text_ar": "من اسم البرنامج فقط",
+                "is_correct": false
+              },
+              {
+                "text_ar": "من تغيير لون الشاشة",
+                "is_correct": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "story_08_patterns",
+          "stage_id": "patterns",
+          "step": 8,
+          "type": "explanation",
+          "content_ar": "النظام لا يحفظ اسم الثمرة فقط؛ هو يبحث عن أنماط في اللون والشكل والحجم وغير ذلك من البيانات الموجودة في أمثلة التدريب. النمط هو علاقة يتعلمها النموذج، وليس قاعدة واحدة مكتوبة يدويًا.",
+          "next_item_id": "story_09_first_attempt"
+        },
+        {
+          "id": "story_09_first_attempt",
+          "stage_id": "ml_first_attempt",
+          "step": 9,
+          "type": "explanation",
+          "content_ar": "درّبنا النظام على صور واضحة ومتقاربة جدًا. في الأمثلة المعروفة ظهرت توقعات صحيحة، لكن النجاح داخل الأمثلة المشابهة لا يثبت أن النظام سيفهم كل حالة جديدة.",
+          "next_item_id": "story_10_failure"
+        },
+        {
+          "id": "story_10_failure",
+          "stage_id": "ml_failure",
+          "step": 10,
+          "type": "explanation",
+          "content_ar": "ظهرت مانجو صفراء مختلفة عن أمثلة التدريب، فصنّفها النظام خطأ. السبب المحتمل أن البيانات لم تكن متنوعة بما يكفي، فتعلم النظام نمطًا ضيقًا ولم يعمم جيدًا. ده لا يعني إن كل ML يفشل مع الجديد.",
+          "next_item_id": "story_11_dl"
+        },
+        {
+          "id": "story_11_dl",
+          "stage_id": "deep_learning",
+          "step": 11,
+          "type": "explanation",
+          "content_ar": "لما الأنماط بقت أعقد، استخدمنا Deep Learning. هو نوع من Machine Learning يعتمد على Neural Network متعددة الطبقات، فتساعد الطبقات على تمثيل أنماط أكثر تعقيدًا.",
+          "next_item_id": "story_12_ann"
+        },
+        {
+          "id": "story_12_ann",
+          "stage_id": "neural_network",
+          "step": 12,
+          "type": "explanation",
+          "content_ar": "Artificial Neural Network نموذج حاسوبي مبسط مستوحى من فكرة الترابط: وحدات حسابية مترابطة في طبقات. تدخل البيانات، تمر خلال طبقات مخفية، ثم يظهر مخرج مثل Banana أو Mango.",
+          "next_item_id": "story_13_training"
+        },
+        {
+          "id": "story_13_training",
+          "stage_id": "training_cards",
+          "step": 13,
+          "type": "explanation",
+          "content_ar": "دلوقتي جرّب التصنيف: لكل صورة ثمرة، اختار Banana أو Mango. بعد كل إجابة نراجع النتيجة، ثم نفهم أن التدريب يضبط قيمًا على الوصلات بدل ما يكتب قاعدة منفصلة لكل صورة.",
+          "next_item_id": "story_14_weights"
+        },
+        {
+          "id": "story_14_weights",
+          "stage_id": "weights",
+          "step": 14,
+          "type": "explanation",
+          "content_ar": "الـWeight هو قيمة على وصلة بين وحدتين حسابيتين، وتؤثر في قوة الإشارة التي تدخل في الحساب التالي. أثناء التدريب تتغير Weights حتى تستجيب الشبكة للأنماط بصورة أفضل؛ والوزن الأكبر لا يعني دائمًا أنه الأهم في كل موقف.",
+          "next_item_id": "story_15_dataset"
+        },
+        {
+          "id": "story_15_dataset",
+          "stage_id": "dataset_diversity",
+          "step": 15,
+          "type": "explanation",
+          "content_ar": "لو عندنا عشر صور شبه متطابقة، قد يتعلم النموذج تفاصيل ضيقة. أما البيانات المتنوعة في اللون والشكل والإضاءة والحالات، فتساعده على التعامل مع حالات جديدة. المهم جودة التمثيل والتنوع، مش العدد وحده.",
+          "next_item_id": "story_16_second_attempt"
+        },
+        {
+          "id": "story_16_second_attempt",
+          "stage_id": "second_attempt",
+          "step": 16,
+          "type": "explanation",
+          "content_ar": "أضفنا أمثلة متنوعة وأعدنا التدريب، فبقى النظام أقدر على التعامل مع المانجو الصفراء الجديدة. التحسن لا يعني الكمال؛ لازم نختبر على حالات جديدة لم تدخل في التدريب.",
+          "next_item_id": "story_17_report"
+        },
+        {
+          "id": "story_17_report",
+          "stage_id": "report_problem",
+          "step": 17,
+          "type": "explanation",
+          "content_ar": "صاحب المزرعة لا يريد أرقامًا خامًا فقط؛ يريد تقريرًا مفهومًا يقول ماذا حدث وما الذي يحتاج متابعة. هنا تظهر حاجة مختلفة: إنشاء صياغة جديدة من نتائج موجودة.",
+          "next_item_id": "story_18_genai"
+        },
+        {
+          "id": "story_18_genai",
+          "stage_id": "generative_ai",
+          "step": 18,
+          "type": "explanation",
+          "content_ar": "Generative AI قدرة على إنشاء محتوى جديد اعتمادًا على المعلومات والسياق، مثل تحويل نتائج المزرعة إلى تقرير مفهوم. لكنه قد ينتج نصًا يبدو مقنعًا ويحتوي معلومة غير صحيحة، لذلك نراجع الناتج.",
+          "next_item_id": "story_19_resolution"
+        },
+        {
+          "id": "story_19_resolution",
+          "stage_id": "story_resolution",
+          "step": 19,
+          "type": "explanation",
+          "content_ar": "في حكاية المزرعة: AI حدّد المجال، ML تعلّم من الأمثلة والأنماط، DL استخدم طبقات وشبكة عصبية للتعامل مع أنماط أعقد، وGenerative AI ساعد في صياغة تقرير جديد. وعمّ مخاوري بطل يأجل المتابعة… بس التقرير مش هيأجله هو كمان 😄",
+          "next_item_id": "story_20_relationship"
+        },
+        {
+          "id": "story_20_relationship",
+          "stage_id": "relationship_summary",
+          "step": 20,
+          "type": "explanation",
+          "content_ar": "نستخدم AI → ML → DL → Generative AI كخريطة تذكّر للقصة، وليس كخط إنتاج إلزامي لكل نظام. AI هو المظلة الأوسع، ML مجموعة فرعية منه، DL مجموعة فرعية من ML، وهناك أساليب AI أخرى. Generative AI قدرة أو فئة بارزة من قدرات AI، وكثير من الأنظمة الحديثة يستخدم DL لبنائها.",
+          "next_item_id": "story_21_reconstruction"
+        },
+        {
+          "id": "story_21_reconstruction",
+          "stage_id": "final_interactive_quiz",
+          "step": 21,
+          "type": "explanation",
+          "content_ar": "ركّب القصة بنفسك: رتّب البطاقات AI ثم ML ثم DL ثم Generative AI، وبعدها أجب عن أسئلة قصيرة: لماذا يحتاج ML إلى أمثلة؟ ما معنى Weight؟ ولماذا نراجع ناتج Generative AI؟",
+          "next_item_id": "textbook_01_ai"
+        },
+        {
+          "id": "textbook_01_ai",
+          "stage_id": "textbook_explanation",
+          "step": 22,
+          "type": "explanation",
+          "content_ar": "الذكاء الاصطناعي AI هو المجال العام الذي يضم أنظمة حاسوبية تستطيع تنفيذ مهام مثل التعرف والتنبؤ والتعلم من البيانات وتوليد المحتوى. قد يعمل AI باستخدام Machine Learning، وقد يستخدم أساليب أخرى.",
+          "next_item_id": "textbook_02_ml"
+        },
+        {
+          "id": "textbook_02_ml",
+          "stage_id": "textbook_explanation",
+          "step": 23,
+          "type": "explanation",
+          "content_ar": "Machine Learning هو أسلوب تتعلم فيه النماذج الأنماط من البيانات بدل برمجة قاعدة صريحة لكل موقف. من أمثلته Classification للرسائل المزعجة وRecommendation للمنتجات وPrediction اعتمادًا على بيانات سابقة.",
+          "next_item_id": "textbook_03_dl"
+        },
+        {
+          "id": "textbook_03_dl",
+          "stage_id": "textbook_explanation",
+          "step": 24,
+          "type": "explanation",
+          "content_ar": "Deep Learning أسلوب من أساليب Machine Learning يعتمد على شبكات عصبية متعددة الطبقات، ويمكنه تعلم تمثيلات وأنماط معقدة من البيانات. لذلك قد يستخدم في تحليل الصور أو التعرف على الكلام.",
+          "next_item_id": "textbook_04_ann"
+        },
+        {
+          "id": "textbook_04_ann",
+          "stage_id": "textbook_explanation",
+          "step": 25,
+          "type": "explanation",
+          "content_ar": "الشبكة العصبية الاصطناعية ANN نموذج حاسوبي مبسط يتكون من وحدات مترابطة. أثناء التدريب تتغير Weights على الوصلات، فتتغير استجابة الشبكة للأنماط التي تراها في البيانات.",
+          "next_item_id": "textbook_05_genai"
+        },
+        {
+          "id": "textbook_05_genai",
+          "stage_id": "textbook_explanation",
+          "step": 26,
+          "type": "explanation",
+          "content_ar": "Generative AI ينشئ محتوى جديدًا مثل النصوص أو الصور أو الأصوات اعتمادًا على الأنماط التي تعلمها من بيانات التدريب. إنشاء المحتوى يختلف عن Classification الذي يضع المثال في فئة مناسبة.",
+          "next_item_id": "textbook_06_hallucination"
+        },
+        {
+          "id": "textbook_06_hallucination",
+          "stage_id": "textbook_explanation",
+          "step": 27,
+          "type": "explanation",
+          "content_ar": "قد ينتج Generative AI إجابة تبدو معقولة لكنها غير صحيحة، وهذا يسمى Hallucination أو الهلوسة. لا تعتمد على الناتج كما هو؛ قارنه بالكتاب والمصادر وراجع المعلومات المهمة.",
+          "next_item_id": "textbook_07_relation"
+        },
+        {
+          "id": "textbook_07_relation",
+          "stage_id": "textbook_explanation",
+          "step": 28,
+          "type": "explanation",
+          "content_ar": "العلاقة بين المفاهيم مفيدة كفئات متداخلة: AI أوسع، وML يقع داخله، وDL أسلوب من ML. لا نفهم الرسم على أنه تسلسل صارم لكل نظام، ولا نقول إن كل AI يستخدم DL.",
+          "next_item_id": "textbook_08_application"
+        },
+        {
+          "id": "textbook_08_application",
+          "stage_id": "textbook_application",
+          "step": 29,
+          "type": "explanation",
+          "content_ar": "مثال كتابي: لو نريد التمييز بين محاصيل سليمة ومصابة، نحتاج صورًا متنوعة للفئتين معًا. قد يخطئ النظام إذا كانت فئة ناقصة أو إذا كانت الصور الجديدة مختلفة عن ظروف التدريب.",
+          "next_item_id": "textbook_09_engineer"
+        },
+        {
+          "id": "textbook_09_engineer",
+          "stage_id": "textbook_application",
+          "step": 30,
+          "type": "explanation",
+          "content_ar": "فكّر كمهندس: قبل بناء النظام اسأل ما المهمة المطلوبة؟ ما البيانات التي تمثل الحالات التي سيقابلها؟ وكيف سنختبر النتيجة على بيانات جديدة؟ لا يكفي أن ينجح النظام على صور التدريب نفسها.",
+          "next_item_id": "textbook_10_summary"
+        },
+        {
+          "id": "textbook_10_summary",
+          "stage_id": "textbook_summary",
+          "step": 31,
+          "type": "explanation",
+          "content_ar": "الخلاصة: AI مجال واسع، ML يتعلم الأنماط من البيانات، DL يعتمد على شبكات عصبية متعددة الطبقات، وGenerative AI ينشئ محتوى جديدًا. افهم العلاقة والموقف والبيانات والنتيجة، ولا تكتفِ بحفظ المصطلح."
+        }
+      ],
+      "questions": [
+        {
+          "id": "bank_mcq_01",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "نظام يقترح منتجات للمستخدم اعتمادًا على سجل مشترياته، ونظام آخر ينشئ صورة جديدة من وصف نصي. كيف نصنف النظامين؟",
+          "explanation_ar": "النظام الأول يتعلم تفضيلات المستخدم من سجل المشتريات، أما النظام الثاني فينشئ محتوى جديدًا.",
+          "options": [
+            {
+              "text_ar": "الأول يستخدم Generative AI للتوصية، والثاني يستخدم ML للتصنيف.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "كلاهما Generative AI لأنهما يعتمدان على البيانات.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "الأول Machine Learning، والثاني Generative AI.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "الأول يعمل بقواعد ثابتة، والثاني لا يحتاج إلى بيانات.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_02",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "ما الفكرة الأساسية التي تميز Machine Learning عن النظام التقليدي القائم على القواعد؟",
+          "explanation_ar": "يعتمد Machine Learning على اكتشاف الأنماط الموجودة في البيانات بدل الاعتماد على القواعد الثابتة فقط.",
+          "options": [
+            {
+              "text_ar": "أنه يستخدم شاشة أكبر من النظام التقليدي.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "أنه ينفذ الأوامر بسرعة أعلى دائمًا.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "أنه يعمل دون بيانات سابقة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "أنه يتعلم الأنماط من البيانات بدل الاعتماد على القواعد فقط.",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_03",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "يريد طالب تصنيف صور الأشعة إلى سليمة وغير سليمة باستخدام شبكة عصبية متعددة الطبقات. أي تقنية تناسب هذه المهمة أكثر؟",
+          "explanation_ar": "يعتمد Deep Learning على شبكات عصبية متعددة الطبقات.",
+          "options": [
+            {
+              "text_ar": "Classification باستخدام قواعد ثابتة فقط.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "Deep Learning.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "Generative AI لإنشاء صور جديدة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "Recommendation System.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_04",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "أي موقف يوضح استخدام Generative AI؟",
+          "explanation_ar": "إنشاء قصة جديدة من وصف قصير يمثل توليد محتوى جديد.",
+          "options": [
+            {
+              "text_ar": "إنشاء قصة جديدة بناءً على وصف قصير.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "ترتيب الرسائل حسب درجة الخطورة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "تحديد ما إذا كانت الصورة تحتوي على مرض.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "مقارنة كلمة المرور بالبيانات المحفوظة.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_05",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "أي ترتيب يوضح العلاقة التعليمية العامة بين المفاهيم الآتية؟",
+          "explanation_ar": "يمثل AI المجال الأوسع، وML إحدى طرقه، بينما يعتمد DL على شبكات عصبية متعددة الطبقات.",
+          "options": [
+            {
+              "text_ar": "ML هو المجال الأوسع، وDL لا يعتمد على الشبكات العصبية.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "Generative AI يشمل كل أنواع AI.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "ML لا يحتاج إلى بيانات تدريب.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "AI هو المجال الأوسع، وML إحدى طرقه، وDL يعتمد على شبكات عصبية متعددة الطبقات.",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_06",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "أثناء تدريب شبكة عصبية، تتغير قيم Weights بين الوحدات. ماذا يعني ذلك؟",
+          "explanation_ar": "تغير Weights يساعد الشبكة العصبية على تعلم الأنماط بصورة أفضل.",
+          "options": [
+            {
+              "text_ar": "أن الشبكة تحولت إلى قاعدة بيانات.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "أن النظام أصبح قادرًا على كل المهام.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "أن النظام يتعلم الأنماط بصورة أفضل.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "أن النظام توقف عن استخدام البيانات.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_07",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "يعرض متجر إلكتروني منتجات مختلفة لكل مستخدم بناءً على المنتجات التي شاهدها أو اشتراها سابقًا. ما التفسير الأدق؟",
+          "explanation_ar": "يستخدم المتجر تصرفات المستخدم السابقة لاكتشاف أنماط تفضيلاته.",
+          "options": [
+            {
+              "text_ar": "النظام يكتشف أنماط تفضيلات المستخدم من تصرفاته السابقة.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "النظام ينشئ منتجًا جديدًا لكل مستخدم.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "النظام يعمل دون الحاجة إلى بيانات سابقة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "النظام يؤدي وظيفة معالجة الصور فقط.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_08",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "ما الذي يجعل Deep Learning مختلفًا عن بعض أساليب Machine Learning الأخرى؟",
+          "explanation_ar": "الفرق الأساسي هو اعتماد Deep Learning على شبكات عصبية متعددة الطبقات.",
+          "options": [
+            {
+              "text_ar": "أنه مخصص لأنظمة التوصية فقط.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "أنه يستخدم البيانات النصية دون تدريب.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "أنه لا يحتاج إلى بيانات حتى يعمل.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "أنه يعتمد على شبكات عصبية متعددة الطبقات.",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_09",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "ظهرت إجابة من نظام ذكاء اصطناعي بأسلوب مقنع، لكن عند مراجعتها تبين أن معلوماتها غير صحيحة. ماذا يسمى هذا؟",
+          "explanation_ar": "الإجابة المقنعة ولكن الخاطئة تسمى AI Hallucination.",
+          "options": [
+            {
+              "text_ar": "Data Cleaning.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "AI Hallucination.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "Image Recognition.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "Cloud Storage.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_10",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "صممت شركة نظامًا يستطيع اكتشاف الرسائل المزعجة فقط، ولا يستطيع ترجمة النصوص أو التعرف على الصور. ماذا نستنتج؟",
+          "explanation_ar": "النظام الذي يؤدي مهمة واحدة محددة يعد Narrow AI.",
+          "options": [
+            {
+              "text_ar": "أنه نظام General AI متعدد الاستخدامات.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "أنه لا يستخدم أي نوع من التعلم.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "أنه Narrow AI متخصص في مهمة محددة.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "أنه Generative AI بالضرورة.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_11",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "ما القاسم المشترك بين نظام فلترة الرسائل المزعجة ونظام اقتراح المنتجات؟",
+          "explanation_ar": "كلا النظامين يتعلم أنماطًا من بيانات سابقة.",
+          "options": [
+            {
+              "text_ar": "كلاهما يتعلم أنماطًا من بيانات سابقة.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "كلاهما ينشئ صورًا ونصوصًا جديدة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "كلاهما يعمل دون تحديد هدف واضح.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "كلاهما يعتمد على قواعد ثابتة فقط.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_12",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "قال طالب: «كل نظام AI يجب أن يستخدم Deep Learning». أي عبارة تصحح فهمه؟",
+          "explanation_ar": "Deep Learning إحدى طرق Machine Learning، لكنه ليس ضروريًا لكل أنظمة AI.",
+          "options": [
+            {
+              "text_ar": "كل أنظمة AI تستخدم شبكات متعددة الطبقات.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "بعض أنظمة AI تستخدم أساليب أخرى، وDL إحدى طرق ML.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "Generative AI هو الأسلوب الوحيد في AI.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "ML لا يعتمد على أمثلة أو بيانات.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_13",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "دُرّب نظام للتعرف على المحاصيل باستخدام صور كثيرة لمحاصيل سليمة، ثم عُرضت عليه صورة لمحصول مصاب. لماذا قد يخطئ النظام؟",
+          "explanation_ar": "بيانات التدريب لم تمثل المحاصيل المصابة بصورة كافية.",
+          "options": [
+            {
+              "text_ar": "لأن الصور السليمة لا يمكن تخزينها.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "لأن Deep Learning لا يتعامل مع الصور.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "لأن بيانات التدريب لم تمثل الفئة المصابة بصورة كافية.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "لأن كل أنظمة AI تنتج نصوصًا فقط.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_14",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "أرادت مدرسة إنشاء نظام يحدد نجاح الطالب وفق قاعدة ثابتة: إذا كان المجموع 50 أو أكثر فالنتيجة «ناجح». ما طبيعة هذا النظام؟",
+          "explanation_ar": "تحديد النجاح عند درجة معينة يعتمد على قاعدة ثابتة.",
+          "options": [
+            {
+              "text_ar": "نظام Generative AI.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "نظام يتعلم الأنماط تلقائيًا.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "نظام لتوليد الصور.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "نظام قائم على قاعدة محددة.",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_15",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "استخدم طالب إجابة أنشأها Generative AI في تقريره دون مراجعة المصادر. ما المشكلة الأساسية؟",
+          "explanation_ar": "جودة الكتابة لا تثبت صحة المعلومات.",
+          "options": [
+            {
+              "text_ar": "استخدام Generative AI لا ينتج نصوصًا.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "قد توجد معلومات غير صحيحة رغم أن الصياغة تبدو مقنعة.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "كل إجابات AI قصيرة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "استخدام البيانات يمنع إنشاء المحتوى.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_16",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "يريد مزارع تدريب نظام يميز بين المحاصيل السليمة والمصابة. أي مجموعة بيانات تساعده أكثر؟",
+          "explanation_ar": "يجب توفير أمثلة متنوعة للمحاصيل السليمة والمصابة معًا.",
+          "options": [
+            {
+              "text_ar": "صور متنوعة للمحاصيل السليمة والمصابة معًا.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "صور سليمة فقط.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "صور مصابة فقط.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "أسماء المستخدمين وأنواع أجهزتهم.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_17",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "أي اختيار يوضح الفرق بين Recommendation System وGenerative AI؟",
+          "explanation_ar": "نظام التوصية يختار بدائل مناسبة، بينما Generative AI ينتج محتوى جديدًا.",
+          "options": [
+            {
+              "text_ar": "كلاهما يعتمد على قواعد ثابتة فقط.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "الأول ينتج نصوصًا، والثاني يقيس سرعة الجهاز.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "الأول يختار بدائل مناسبة، والثاني ينتج محتوى جديدًا.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "لا يستخدم أي منهما بيانات سابقة.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_18",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "استخدم مدرس الرسم التالي لتبسيط العلاقة بين AI وML وDL وGenerative AI:",
+          "explanation_ar": "الرسم نموذج تعليمي مفيد، وليس مسارًا صارمًا لكل نظام.",
+          "options": [
+            {
+              "text_ar": "يعني أن كل نظام يمر بالمراحل نفسها دون استثناء.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "هو تبسيط تعليمي مفيد، وليس مسارًا صارمًا لكل نظام.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "يعني أن Generative AI لا يحتاج إلى بيانات.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "يعني أن DL لا يعتمد على الشبكات العصبية.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_19",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "نظام يستطيع التعرف على الوجوه فقط، لكنه لا يستطيع فهم النصوص أو قيادة السيارة. ما الذي يوضحه ذلك؟",
+          "explanation_ar": "التعرف على الوجوه فقط يمثل مهمة محدودة النطاق.",
+          "options": [
+            {
+              "text_ar": "أن النظام متخصص في نطاق ضيق.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "أن النظام ذكاء اصطناعي عام.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "أن النظام لا يعتمد على التدريب.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "أن النظام ينتج محتوى جديدًا دائمًا.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_20",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "طلب طالب من Generative AI إنشاء صورة لمشهد لم يره النظام من قبل. كيف يمكن للنظام إنتاج الصورة؟",
+          "explanation_ar": "ينتج النظام الصورة اعتمادًا على أنماط تعلمها من أمثلة وبيانات سابقة.",
+          "options": [
+            {
+              "text_ar": "بتصوير المشهد الحقيقي مباشرة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "بالاعتماد على قواعد دون تدريب.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "باستخدام أنماط تعلمها من أمثلة وبيانات سابقة.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "بتحويل الصورة إلى رسالة إلكترونية.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_21",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "نظامان يستخدمان بيانات سابقة: الأول يتوقع المنتجات التي قد يشتريها المستخدم، والثاني ينشئ وصفًا جديدًا لمنتج. ما الفرق بين الهدفين؟",
+          "explanation_ar": "النظام الأول يتنبأ باختيار، بينما النظام الثاني ينشئ Content جديدًا.",
+          "options": [
+            {
+              "text_ar": "الأول ينشئ Content، والثاني يعمل دون ML.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "الأول يتنبأ باختيار، والثاني ينشئ Content جديدًا.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "كلاهما يكتفي بتخزين البيانات.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "الأول يصنف الصور، والثاني يكتشف الرسائل المزعجة.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_22",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "إذا كانت بيانات تدريب نظام تصنيف الصور تحتوي على صور لسيارات نهارًا فقط، فما الحالة التي قد تكشف ضعف النظام؟",
+          "explanation_ar": "اختلاف الإضاءة يختبر تنوع أمثلة التدريب.",
+          "options": [
+            {
+              "text_ar": "عرض صورة سيارة في ظروف إضاءة مختلفة.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "عرض الصورة نفسها بالإضاءة نفسها.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "زيادة عدد أسماء الملفات.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "تغيير لغة واجهة النظام.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_23",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "ما النتيجة الأكثر منطقية إذا كانت أمثلة التدريب غير متنوعة؟",
+          "explanation_ar": "قد ينجح النظام في الأمثلة المشابهة ويفشل عند مواجهة حالات جديدة.",
+          "options": [
+            {
+              "text_ar": "قد ينجح النظام في الأمثلة المشابهة ويفشل في حالات جديدة.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "يصبح النظام قادرًا على كل مهام AI.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "لا يحتاج النظام إلى اختبار.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "يتحول تلقائيًا إلى Generative AI.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_24",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "يريد متجر إرسال اقتراحات مختلفة للعملاء، بينما يريد قسم التصميم إنشاء صور إعلانية جديدة. أي ربط صحيح؟",
+          "explanation_ar": "الاقتراحات غالبًا تستخدم ML، أما الصور الإعلانية الجديدة فتستخدم Generative AI.",
+          "options": [
+            {
+              "text_ar": "الاقتراحات غالبًا تعتمد على ML، والصور الجديدة تعتمد على Generative AI.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "الاقتراحات تعتمد على Generative AI فقط، والصور على قواعد ثابتة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "المهمتان لا تحتاجان إلى بيانات.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "المهمتان تمثلان Image Recognition.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_25",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "لاحظ طالب أن نظامًا يتعرف على الكلام في التسجيلات، ونظامًا آخر يكتب قصة جديدة. أي استنتاج صحيح؟",
+          "explanation_ar": "التعرف على الكلام وتوليد قصة مهمتان مختلفتان.",
+          "options": [
+            {
+              "text_ar": "كلاهما نظام قواعد ثابتة بالضرورة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "التوليد والتعرف يمثلان المهمة نفسها.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "الأول قد يستخدم DL للتعرف، والثاني يستخدم Generative AI للتوليد.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "الأول لا يتعامل مع بيانات، والثاني لا يحتاج إلى تدريب.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_26",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "في نظام للتعرف على النباتات، كانت معظم صور التدريب لأوراق خضراء سليمة، ثم فشل النظام أمام أوراق صفراء مريضة. ما السبب الأقرب؟",
+          "explanation_ar": "الحالات المصابة لم تكن ممثلة بشكل كافٍ في بيانات التدريب.",
+          "options": [
+            {
+              "text_ar": "استخدام الصور بدل النصوص.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "لأن أنظمة AI لا تقارن بين الصور.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "الحالات المصابة لم تمثل بشكل كافٍ في بيانات التدريب.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "لأن عدد الصور السليمة كان كبيرًا فقط.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_27",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "أي موقف يوضح أن الذكاء الاصطناعي لا يعني دائمًا Generative AI؟",
+          "explanation_ar": "اكتشاف الرسائل المزعجة لا يعني إنشاء محتوى جديد.",
+          "options": [
+            {
+              "text_ar": "نظام يكتشف الرسائل المزعجة دون إنشاء رسائل جديدة.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "نظام يكتب قصيدة من فكرة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "نظام ينشئ صورة من وصف.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "نظام يؤلف موسيقى جديدة وفق طلب.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_28",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "قدّم نظام ذكاء اصطناعي إجابة صحيحة في معظم الحالات، لكنه أخطأ في حالة لم تظهر في بيانات التدريب. ماذا نتعلم من ذلك؟",
+          "explanation_ar": "تعتمد النتيجة على مناسبة بيانات التدريب وتنوعها.",
+          "options": [
+            {
+              "text_ar": "النظام لا يستخدم التعلم.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "كل أنظمة AI عامة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "الخطأ يثبت أن النظام لا يعالج البيانات.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "تعتمد جودة النتيجة على مناسبة بيانات التدريب وتنوعها.",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_29",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "ما الحالة التي تمثل استخدامًا أقرب إلى Traditional Rules من Machine Learning؟",
+          "explanation_ar": "رفض كلمة مرور قصيرة يمثل استخدامًا لقاعدة ثابتة.",
+          "options": [
+            {
+              "text_ar": "برنامج يقترح فيديوهات من سجل المشاهدة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "برنامج يرفض كلمة مرور أقل من ثمانية أحرف.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "برنامج يتعرف على حيوان من صور كثيرة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "برنامج يتعلم تفضيلات المستخدم من مشترياته.",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_30",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "لماذا لا يكفي أن تكون إجابة Generative AI مكتوبة بطريقة منظمة؟",
+          "explanation_ar": "تنظيم الكتابة لا يثبت أن المعلومات صحيحة.",
+          "options": [
+            {
+              "text_ar": "لأن Generative AI يستخدم الصور فقط.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "لأن تنظيم الكتابة لا يثبت أن المعلومات صحيحة.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "لأن النظام لا يستطيع كتابة جمل مفهومة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "لأن كل المعلومات الناتجة تكون خاطئة.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_31",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "إذا تغيرت أوزان شبكة عصبية أثناء التدريب، فما الذي يتغير فعليًا؟",
+          "explanation_ar": "تغير Weights يغير طريقة استجابة الشبكة للأنماط الموجودة في البيانات.",
+          "options": [
+            {
+              "text_ar": "عدد المستخدمين المتصلين بالنظام.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "اسم المهمة التي صُمم النظام لها.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "طريقة استجابة الشبكة للأنماط الموجودة في البيانات.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "حجم الشاشة التي يعمل عليها النظام.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_32",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "نظامان يستخدمان Deep Learning؛ الأول يتعرف على الكلام، والثاني يحلل الصور. ماذا نستنتج؟",
+          "explanation_ar": "يمكن للطريقة نفسها خدمة مهام مختلفة حسب البيانات والهدف.",
+          "options": [
+            {
+              "text_ar": "يمكن للطريقة نفسها خدمة مهام مختلفة حسب البيانات والهدف.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "Deep Learning مخصص للصور فقط.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "النظامان Generative AI بالضرورة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "اختلاف المهمة يعني اختلاف مجال AI تمامًا.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_33",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "تلقى نظام اقتراح المنتجات بيانات عن مشتريات المستخدم، لكنه لم يتلقَ بيانات عن المنتجات التي رفضها المستخدم. ما الأثر المحتمل؟",
+          "explanation_ar": "عدم معرفة المنتجات التي رفضها المستخدم قد يقلل دقة التوصيات.",
+          "options": [
+            {
+              "text_ar": "قد تكون التوصيات أقل دقة في فهم تفضيلات المستخدم.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "سيصبح النظام قادرًا على إنشاء صور.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "لن يحتاج النظام إلى تدريب.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "سيتحول النظام إلى قواعد ثابتة.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_34",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "أي حالة تجمع بين Classification وبيانات تدريب واضحة؟",
+          "explanation_ar": "التدريب على صور مصنفة ثم تصنيف صورة جديدة يمثل Classification.",
+          "options": [
+            {
+              "text_ar": "مطالبة النظام بكتابة قصة عن حيوان.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "حفظ أسماء الصور داخل مجلد.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "مطالبة النظام برسم منظر خيالي.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "تدريبه على صور قطط وكلاب ثم تصنيف صورة جديدة.",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_35",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "لماذا يعد نظام اكتشاف الرسائل المزعجة مثالًا على Narrow AI؟",
+          "explanation_ar": "اكتشاف الرسائل المزعجة مهمة محددة داخل نطاق معين.",
+          "options": [
+            {
+              "text_ar": "لأنه لا يستخدم أي بيانات.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "لأنه ينفذ معظم المهام البشرية.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "لأنه يؤدي مهمة محددة داخل نطاق صُمم له.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "لأنه يولد رسائل جديدة للمستخدمين.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_36",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "استخدم طالب أداة Generative AI لإنشاء ملخص، ثم قارن الملخص بالمصدر الأصلي. ما السلوك الأفضل؟",
+          "explanation_ar": "يجب مقارنة الملخص بالمصدر الأصلي قبل الاعتماد عليه.",
+          "options": [
+            {
+              "text_ar": "قبول الملخص لأنه منظم.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "حذف المصدر الأصلي.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "اعتبار كل جملة صحيحة تلقائيًا.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "التحقق من المحتوى بمقارنته بالمصدر قبل الاعتماد عليه.",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_37",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "إذا دُرّب نظام على بيانات تمثل فئة واحدة فقط، فما السؤال الأهم قبل استخدامه؟",
+          "explanation_ar": "يجب التأكد من قدرة النظام على التعامل مع الحالات الأخرى التي سيقابلها.",
+          "options": [
+            {
+              "text_ar": "هل يستطيع التعامل مع الحالات الأخرى التي سيقابلها؟",
+              "is_correct": true
+            },
+            {
+              "text_ar": "هل يحتوي اسمه على كلمة AI؟",
+              "is_correct": false
+            },
+            {
+              "text_ar": "هل واجهته ملونة؟",
+              "is_correct": false
+            },
+            {
+              "text_ar": "هل يمكنه إنشاء صورة؟",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_38",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "يريد طالب معرفة ما إذا كانت أداة معينة تستخدم ML أم مجرد قواعد ثابتة. أي دليل أقوى؟",
+          "explanation_ar": "التعلم من أمثلة وبيانات ثم الاستجابة للأنماط دليل على استخدام ML.",
+          "options": [
+            {
+              "text_ar": "هل يحتوي على زر تشغيل؟",
+              "is_correct": false
+            },
+            {
+              "text_ar": "هل يعمل على جهاز حديث؟",
+              "is_correct": false
+            },
+            {
+              "text_ar": "هل يتعلم من أمثلة وبيانات ويستجيب للأنماط؟",
+              "is_correct": true
+            },
+            {
+              "text_ar": "هل يستخدم شاشة ملونة؟",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_39",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "نظام يتنبأ بأن طالبًا قد يحتاج إلى مراجعة درس معين اعتمادًا على أخطائه السابقة. ما نوع المهمة الأقرب؟",
+          "explanation_ar": "استخدام أخطاء الطالب السابقة لتوقع حاجته للمراجعة يمثل Prediction.",
+          "options": [
+            {
+              "text_ar": "إنشاء صورة جديدة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "Prediction باستخدام أنماط من البيانات.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "تشغيل قاعدة ثابتة دون مدخلات.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "ضغط الملفات.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_mcq_40",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "أرادت مدرسة استخدام AI لتحليل صور إجابات الطلاب. ما التسلسل الأكثر منطقية؟",
+          "explanation_ar": "الترتيب المنطقي هو جمع أمثلة مناسبة، تدريب النظام، اختباره، ثم مراجعة دقته.",
+          "options": [
+            {
+              "text_ar": "تشغيل النظام مباشرة دون بيانات أو اختبار.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "جمع أمثلة مناسبة، تدريب النظام، اختباره، ثم مراجعة دقته.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "استخدام صورة واحدة وتعميم نتيجتها.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "تحديد شكل الإجابة دون تحديد الهدف.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "bank_essay_01",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "ما العلاقة بين الذكاء الاصطناعي، التعلم الآلي، التعلم العميق، والذكاء التوليدي، مستخدمًا فكرة الفئات المتداخلة؟",
+          "expected_answer_ar": "الذكاء الاصطناعي AI هو المجال الأوسع. ويعد Machine Learning إحدى طرق بناء أنظمة AI، بينما Deep Learning طريقة تعتمد على شبكات عصبية متعددة الطبقات، ويقوم Generative AI بإنشاء محتوى جديد من الأنماط التي تعلمها. وقد تتداخل هذه المفاهيم، لكنها ليست مراحل ثابتة يجب أن يمر بها كل نظام.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_02",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "يريد مزارع استخدام نظام ذكاء اصطناعي للتمييز بين المحاصيل السليمة والمصابة بالأمراض. اشرح نوع البيانات التي يحتاجها، وحدد عاملًا قد يجعله يتنبأ بشكل خاطئ.",
+          "expected_answer_ar": "يحتاج المزارع إلى صور متنوعة للمحاصيل السليمة والمصابة معًا. وقد يعطي النظام تنبؤًا خاطئًا إذا كانت إحدى الفئتين غير موجودة أو ممثلة بعدد قليل، أو إذا اختلفت الصور الجديدة كثيرًا عن أمثلة التدريب.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_03",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "توقف وفكر: مرشحات الرسائل المزعجة وتوصيات المنتجات كلاهما مثالان على التعلم الآلي. اشرح ما تشترك فيه هاتان الأداتان.",
+          "expected_answer_ar": "تشترك الأداتان في أنهما تتعلمان أنماطًا من بيانات سابقة. يتعلم مرشح الرسائل المزعجة شكل الرسائل غير المرغوبة، بينما يتعلم نظام التوصية المنتجات التي قد تناسب المستخدم.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_04",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "يكتب الذكاء التوليدي إجابة نصية تبدو معقولة لكنها غير صحيحة، وهذا يسمى «الهلوسة». اشرح لماذا قد يكون استخدامه كإجابة لتقرير مدرسي كما هي أمرًا خطيرًا، وماذا تفعل بدلًا من ذلك؟",
+          "expected_answer_ar": "قد تحتوي الإجابة على Hallucination، أي معلومات تبدو صحيحة لكنها غير صحيحة. لذلك يجب مقارنة الإجابة بالكتاب أو بالمصادر الموثوقة وتصحيحها قبل استخدامها.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_05",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "كثيرًا ما يعتمد التعلم العميق على بيانات كبيرة كي يتعلم أنماطًا موثوقة. لماذا قد يواجه صعوبة مع شيء نادرًا ما رآه في بياناته؟",
+          "expected_answer_ar": "لأن النظام لم يرَ عددًا كافيًا من الأمثلة لهذه الحالة، فقد لا يتعلم نمطًا موثوقًا. لذلك قد ينجح مع الأمثلة المألوفة ويفشل عند مواجهة حالة جديدة.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_06",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "تستخدم مدرسة نظامًا يقترح للطالب دروسًا يراجعها اعتمادًا على أخطائه السابقة، وتستخدم أداة أخرى لإنشاء شرح جديد للدرس. حدد نوع التقنية الأقرب لكل أداة، ووضح الفرق بين وظيفتيهما.",
+          "expected_answer_ar": "الأداة الأولى أقرب إلى Machine Learning لأنها تستخدم أخطاء الطالب السابقة لعمل تنبؤ. أما الأداة الثانية فهي أقرب إلى Generative AI لأنها تنشئ محتوى جديدًا مثل الشرح.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_07",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "تلقى طالب تقريرًا أنشأه Generative AI، فوجد أن أسلوبه ممتاز، لكنه يتضمن معلومة غير موجودة في الكتاب. ما الذي يكشفه هذا الموقف عن العلاقة بين جودة الصياغة وصحة المعلومات؟",
+          "expected_answer_ar": "جودة الكتابة لا تعني أن المعلومات صحيحة. فقد ينتج Generative AI إجابة واضحة تحتوي على هلوسة، ولذلك يجب مراجعتها ومقارنتها بالكتاب أو بالمصادر.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_08",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "دُرّب نظام على صور لأوراق نباتات سليمة في ضوء النهار، ثم فشل في التعرف على أوراق مريضة صُورت ليلًا. حلل سبب الخطأ، واربطه بجودة بيانات التدريب وتنوعها.",
+          "expected_answer_ar": "بيانات التدريب لا تحتوي على تنوع كافٍ؛ فهي تعرض أوراقًا سليمة في ضوء النهار ولا تعرض أوراقًا مريضة ليلًا. لذلك قد يفشل النظام عندما تكون الصورة الجديدة مختلفة عن أمثلة التدريب.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_09",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "لدى نظام زراعي 1000 صورة تدريب، منها 990 صورة لمحاصيل سليمة و10 صور فقط لمحاصيل مصابة. هل يكفي العدد الكبير من الصور لضمان دقة النظام؟ وضح.",
+          "expected_answer_ar": "لا. فمعظم الصور تمثل المحاصيل السليمة، وعدد الصور المصابة قليل جدًا. يحتاج النظام إلى أمثلة واضحة ومتنوعة للفئتين معًا.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_10",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "يقوم برنامج مدرسي بكتابة «ناجح» إذا كانت الدرجة 50 أو أكثر، بينما يتعلم نظام آخر من درجات الطلاب السابقة ليتوقع من يحتاج إلى دعم إضافي. قارن بين طبيعة النظامين.",
+          "expected_answer_ar": "البرنامج الأول يستخدم قاعدة ثابتة: إذا كانت الدرجة 50 أو أكثر فالطالب ناجح. أما النظام الثاني فيتعلم أنماطًا من درجات سابقة ليتوقع الطلاب الذين قد يحتاجون إلى دعم إضافي.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_11",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "قال طالب: «إذا كان النظام يستخدم Deep Learning، فإنه يصبح قادرًا على فهم أي مشكلة». ناقش الخطأ في هذه العبارة، مستعينًا بمفهوم Narrow AI.",
+          "expected_answer_ar": "العبارة خاطئة؛ لأن Narrow AI يصمم لمهمة محددة. واستخدام Deep Learning لا يجعل النظام قادرًا على فهم كل المشكلات.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_12",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "تغيرت قيم Weights داخل شبكة عصبية أثناء التدريب. اشرح كيف يمكن أن يؤدي هذا التغير إلى تحسين قدرة النظام على التعرف على الصور أو الكلام.",
+          "expected_answer_ar": "تغير Weights يغير قوة تأثير الوحدات في بعضها. وأثناء التدريب يساعد ذلك الشبكة على الاستجابة بصورة أدق للأنماط الموجودة في الصور أو الكلام.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_13",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "تعلم نظام التعرف على الكلام من تسجيلات باللغة العربية الفصحى فقط، ثم استخدمه طلاب يتحدثون بلهجات مختلفة. توقّع المشكلة، وفسر سبب حدوثها.",
+          "expected_answer_ar": "قد يعمل النظام بدقة أقل لأن بيانات التدريب لم تتضمن اللهجات المختلفة. ويحتاج النظام إلى أمثلة تمثل الكلام الذي سيسمعه فعلًا.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_14",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "يقترح متجر كتب عناوين مناسبة لكل عميل من خلال مشترياته السابقة، بينما تنشئ أداة أخرى غلافًا جديدًا لكتاب من وصف مكتوب. ما الفرق بين النظامين من حيث المدخلات والنتائج؟",
+          "expected_answer_ar": "يقترح متجر الكتب عنوانًا موجودًا اعتمادًا على أنماط المشتريات السابقة. أما الأداة الثانية فتنشئ غلافًا جديدًا من وصف مكتوب، ولذلك تكون نتيجتها محتوى جديدًا.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_15",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "دُرّب نظام للتعرف على أنواع الهواتف القديمة، ثم عُرض عليه هاتف حديث لم يظهر في بيانات التدريب. لماذا قد تكون النتيجة غير دقيقة؟ وما علاقة ذلك بالتعميم؟",
+          "expected_answer_ar": "الهاتف الجديد مختلف عن الأمثلة التي استخدمت في التدريب، ولذلك قد لا يكون النظام قد تعلم النمط اللازم للتعرف عليه بدقة.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_16",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "تريد مدرسة استخدام AI للتعرف على الإجابات المكتوبة بخط اليد. اذكر نوعين من الأمثلة التي ينبغي توفيرها في بيانات التدريب، ووضح لماذا لا تكفي أمثلة قليلة متشابهة.",
+          "expected_answer_ar": "يجب أن تتضمن البيانات نماذج لخطوط مختلفة وإجابات صحيحة متنوعة. فالأمثلة القليلة المتشابهة لا تمثل كل الحالات التي سيقابلها النظام.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_17",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "هل العبارة الآتية صحيحة أم تحتاج إلى تصحيح؟ «كل نظام AI يستخدم Machine Learning، وكل نظام Machine Learning يستخدم Deep Learning». اشرح إجابتك من خلال العلاقة العامة بين هذه المفاهيم.",
+          "expected_answer_ar": "العبارة تحتاج إلى تصحيح؛ فقد يستخدم AI طرقًا غير Machine Learning، كما أن Machine Learning لا يستخدم Deep Learning في كل الحالات.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_18",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "يقوم نظام باكتشاف الرسائل المزعجة، بينما يقوم نظام آخر بإنشاء رسالة جديدة بناءً على طلب المستخدم. قارن بين نوع النتيجة التي ينتجها كل نظام، وليس بين اسمي النظامين فقط.",
+          "expected_answer_ar": "ينتج النظام الأول قرارًا أو تصنيفًا للرسالة: مزعجة أو غير مزعجة. أما النظام الثاني فينشئ رسالة جديدة، ولذلك ترتبط مهمته بالتوليد.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_19",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "استخدم طالب Generative AI في إعداد بحث، ثم نقل الإجابة دون مراجعة أو مقارنة بالمصادر. حلل خطوتين كان يجب عليه القيام بهما قبل تسليم البحث.",
+          "expected_answer_ar": "كان يجب على الطالب مقارنة الإجابة بالمصادر الأصلية ومراجعة المعلومات المهمة. كما يجب عليه تصحيح أو حذف أي معلومة غير مدعومة قبل تسليم البحث.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_20",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "صمّم تصورًا مبسطًا لنظام يميز بين صور المحاصيل السليمة والمصابة، موضحًا العلاقة بين: بيانات التدريب، التعلم، النموذج، والتنبؤ.",
+          "expected_answer_ar": "يستخدم النظام بيانات تدريب مصنفة، مثل صور المحاصيل السليمة وصور المحاصيل المصابة. يتعلم النموذج الأنماط من هذه الأمثلة، ثم يستخدمها لإصدار تنبؤ عن صورة جديدة.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_21",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "تريد مدرسة إنشاء نظام يقترح لكل طالب الدروس التي يحتاج إلى مراجعتها. حدد نوع البيانات التي يمكن جمعها، وما النتيجة التي ينتجها النظام.",
+          "expected_answer_ar": "يمكن جمع بيانات مثل درجات الطالب، الأخطاء التي يكررها، والدروس التي لم يتقنها. وينتج النظام اقتراحًا بالدروس التي يحتاج الطالب إلى مراجعتها.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_22",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "صمّم خطة بسيطة لاختبار نظام يتعرف على المحاصيل المصابة. ما الأمثلة التي تختبرها بعد التدريب، ولماذا لا تستخدم أمثلة التدريب نفسها فقط؟",
+          "expected_answer_ar": "أختبر النظام بصور جديدة لم يستخدمها أثناء التدريب، وتشمل حالات مختلفة في اللون والإضاءة وشكل النبات. لا أستخدم صور التدريب نفسها فقط حتى أتأكد من أنه تعلم أنماطًا وليس حفظ الأمثلة.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_23",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "يقترح متجر إلكتروني منتجات لا علاقة لها باهتمامات العميل. اذكر احتمالين متعلقين بالبيانات قد يفسران المشكلة، واقترح تحسينًا واحدًا.",
+          "expected_answer_ar": "قد تكون البيانات غير مناسبة أو قديمة أو لا تمثل تفضيلات العميل، وقد تكون قليلة التنوع. ويمكن تحسين النظام بجمع بيانات أكثر تنوعًا ومراجعة النتائج والتفضيلات الجديدة.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_24",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "يريد مدير مدرسة استخدام نظام AI لقبول إجابات الطلاب تلقائيًا. ما السؤال الذي يجب تحديده أولًا؟ وما البيانات التي يحتاج إليها النظام؟",
+          "expected_answer_ar": "يجب أولًا تحديد المقصود بالإجابة الصحيحة أو المقبولة. ثم يحتاج النظام إلى أمثلة مصنفة، مثل إجابات صحيحة وأخرى غير صحيحة أو جزئية، حتى يتعلم التمييز بينها.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_25",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "قارن في موقف عملي بين استخدام قاعدة ثابتة للحكم على النجاح واستخدام ML لتوقع الطلاب الذين يحتاجون إلى دعم. متى يكون كل اختيار مناسبًا؟",
+          "expected_answer_ar": "تكون القاعدة الثابتة مناسبة عندما يكون الشرط واضحًا ومستقرًا، مثل النجاح عند درجة",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_26",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "استخدم Generative AI طالبًا في كتابة جزء من بحث، ثم اكتشف معلومة غير موجودة في الكتاب. اكتب خطوات التعامل مع المشكلة قبل تسليم البحث.",
+          "expected_answer_ar": "يجب مقارنة الإجابة بالمصدر الأصلي ومراجعة الحقائق المهمة. ثم تُحذف أو تُصحح أي معلومة غير مدعومة قبل تسليم البحث.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_27",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "تدرب نظام التعرف على الكلام على تسجيلات واضحة فقط، لكنه سيستخدم في فصل به ضوضاء. ما الخطر؟ وكيف تعدل بيانات التدريب؟",
+          "expected_answer_ar": "قد يفشل النظام بسبب الضوضاء أو اختلاف الأصوات عن أمثلة التدريب. لذلك يجب أن تتضمن البيانات تسجيلات متنوعة، مثل أصوات مختلفة ومستويات ضوضاء ولهجات مناسبة.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_28",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "فكر كمهندس: قبل بناء نظام AI للتعرف على الصور، ما ثلاثة أسئلة يجب الإجابة عنها حول الهدف والبيانات والنتيجة؟",
+          "expected_answer_ar": "أسأل: ما المهمة التي يجب أن يؤديها النظام؟ وما البيانات التي تمثل الحالات التي سيقابلها؟ وما النتيجة التي سيخرج بها النظام وكيف سأتحقق من صحتها؟",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_29",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "صمّم مثالًا يوضح لماذا لا يعني استخدام Deep Learning أن النظام قادر على أداء كل المهام. اذكر المهمة المحددة وحدود النظام.",
+          "expected_answer_ar": "يمكن تصميم نظام Narrow AI لاكتشاف الرسائل المزعجة فقط. قد يستخدم Deep Learning في هذه المهمة، لكنه لا يصبح قادرًا بذلك على فهم الصور أو أداء كل المهام الأخرى.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "bank_essay_30",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "بنك الاسئلة.docx + اجابات بنك الاسئلة.docx",
+          "question_text_ar": "أنشأت المدرسة نموذجًا أوليًا لنظام يتوقع احتياج الطالب للمراجعة. اقترح طريقة لمراجعة النتائج والتأكد من أن التنبؤات مفيدة قبل الاعتماد عليها.",
+          "expected_answer_ar": "أستخدم بيانات جديدة ومصنفة لم يرها النظام أثناء التدريب، وأقارن تنبؤاته بالنتائج الصحيحة. ثم أراجع الحالات التي أخطأ فيها قبل الاعتماد على النموذج.",
+          "explanation_ar": "تُقبل الصياغات الصحيحة المكافئة إذا حافظت على الفكرة العلمية وربطت الإجابة بالموقف.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        }
+      ],
+      "quizzes": [
+        "quiz_1"
+      ],
+      "glossary": [
+        [
+          "AI",
+          "الذكاء الاصطناعي"
+        ],
+        [
+          "ML",
+          "التعلم الآلي"
+        ],
+        [
+          "DL",
+          "التعلم العميق"
+        ],
+        [
+          "ANN",
+          "الشبكة العصبية الاصطناعية"
+        ],
+        [
+          "Generative AI",
+          "الذكاء الاصطناعي التوليدي"
+        ],
+        [
+          "Hallucination",
+          "الهلوسة"
+        ],
+        [
+          "Weight",
+          "وزن الوصلة داخل الشبكة"
+        ]
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "quiz_1",
+      "title_ar": "Quiz 1: اختبار الدرس الثاني",
+      "description_ar": "اختبار قصير على كيف يعمل الذكاء الاصطناعي، بربط الموقف بالمفهوم والبيانات والنتيجة.",
+      "lesson_id": "lesson_2_how_ai_works",
+      "estimated_duration": 35,
+      "shuffle_options": true,
+      "show_explanation_after_answer": true,
+      "questions": [
+        {
+          "id": "quiz_1_mcq_01",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "امتحان الدرس الثاني عربي - نسخة معدلة.docx",
+          "question_text_ar": "تريد مدرسة استخدام أداتين: الأداة الأولى تحدد الطالب الذي يحتاج إلى دعم اعتمادًا على نمط متكرر في نتائج الاختبارات السابقة، والأداة الثانية تكتب شرحًا جديدًا للموضوع الصعب. أي تصنيف هو الأنسب؟",
+          "explanation_ar": "الإجابة الصحيحة هي (ب)؛ الأداة الأولى تستخدم ML للتنبؤ اعتمادًا على البيانات، والثانية تستخدم Generative AI لإنشاء شرح جديد.",
+          "hint_ar": "ميّز بين التنبؤ من نمط سابق وإنشاء محتوى جديد.",
+          "options": [
+            {
+              "text_ar": "الأداة الأولى تتبع قاعدة ثابتة، والثانية تستخدم Classification.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "الأداة الأولى تستخدم ML للتنبؤ، والثانية تستخدم Generative AI.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "الأداة الأولى تستخدم Generative AI، والثانية تتبع قاعدة ثابتة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "الأداتان تخزنان بيانات الاختبارات السابقة فقط.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "quiz_1_mcq_02",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "امتحان الدرس الثاني عربي - نسخة معدلة.docx",
+          "question_text_ar": "يصنف نظام صور المحاصيل جيدًا أثناء التدريب، لكنه يخطئ في كثير من المحاصيل المصابة من المزرعة الجديدة. ما الاستنتاج الأقوى؟",
+          "explanation_ar": "الإجابة الصحيحة هي (أ)؛ قد لا تمثل بيانات التدريب حالات المزرعة الجديدة، لذلك نحتاج أمثلة أكثر تنوعًا واختبارًا على حالات جديدة.",
+          "hint_ar": "قارن بين صور التدريب وظروف المزرعة الجديدة.",
+          "options": [
+            {
+              "text_ar": "قد لا تمثل بيانات التدريب حالات المزرعة الجديدة.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "لا يمكن استخدام Classification مع صور المحاصيل.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "يجب أن يكون النظام من نوع Generative AI.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "تضمن مجموعة البيانات الكبيرة النتيجة نفسها دائمًا.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "quiz_1_mcq_03",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "امتحان الدرس الثاني عربي - نسخة معدلة.docx",
+          "question_text_ar": "أثناء تدريب شبكة عصبية، كان لـ Connection وزن Weight أكبر من Connection آخر. ماذا يشير ذلك؟",
+          "explanation_ar": "الإجابة الصحيحة هي (د)؛ في هذه النقطة يكون لهذه الإشارة تأثير أكبر عند دخولها في الحساب التالي، مع بقاء المعنى مرتبطًا بالمهمة والاتصال.",
+          "hint_ar": "الـWeight يصف تأثير الإشارة على وصلة معينة، وليس صحة الإشارة دائمًا.",
+          "options": [
+            {
+              "text_ar": "أصبحت الخلية العصبية جدولًا لتخزين البيانات.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "الإشارة ذات Weight الأكبر تكون صحيحة دائمًا.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "أصبح النظام قادرًا على كل مهام الذكاء الاصطناعي.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "يكون لهذه الإشارة تأثير أكبر عند هذه النقطة.",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "id": "quiz_1_mcq_04",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "امتحان الدرس الثاني عربي - نسخة معدلة.docx",
+          "question_text_ar": "أي زوج يوضح الفرق بين اتباع قاعدة ثابتة والتعلم من البيانات؟",
+          "explanation_ar": "الإجابة الصحيحة هي (ب)؛ إعلان النجاح عند درجة محددة قاعدة ثابتة، بينما توقع احتياج الطالب للدعم من بيانات سابقة يعتمد على ML.",
+          "hint_ar": "ابحث عن موقف فيه شرط مكتوب وموقف فيه نمط متعلم من بيانات.",
+          "options": [
+            {
+              "text_ar": "نظام يقترح فيديوهات من سجل المشاهدة؛ وبرنامج يرفض كلمة مرور قصيرة.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "برنامج يعلن النجاح عند درجة 50؛ ونظام يتوقع احتياج الطالب للدعم من درجات سابقة.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "نظام ينشئ قصة من وصف؛ وبرنامج يترجم جملة باستخدام قاموس ثابت.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "برنامج يصنف صورًا بعد التدريب؛ وآلة حاسبة تنفذ عملية جمع.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "quiz_1_mcq_05",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "امتحان الدرس الثاني عربي - نسخة معدلة.docx",
+          "question_text_ar": "استخدم طالب Generative AI لكتابة تقرير، فكانت المعلومات مرتبة لكن وُجدت معلومة غير موجودة في الكتاب. أي تحليل وإجراء هو الأدق؟",
+          "explanation_ar": "الإجابة الصحيحة هي (ب)؛ قد تكون هذه Hallucination، لذلك نقارن الناتج بالكتاب والمصادر قبل الاعتماد عليه.",
+          "hint_ar": "جودة الصياغة لا تثبت صحة المعلومة.",
+          "options": [
+            {
+              "text_ar": "نعدها Classification، ثم نغير فئة المعلومة قبل استخدام التقرير.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "نعدها Hallucination، ثم نقارنها بالكتاب قبل الاعتماد عليها.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "نعدها Prediction، ثم نقبلها لأن الصياغة تبدو منطقية.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "نعدها Deep Learning، ثم نحذف المصدر ونستخدم الإجابة كما هي.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "quiz_1_mcq_06",
+          "type": "mcq",
+          "mode": "graded",
+          "source": "امتحان الدرس الثاني عربي - نسخة معدلة.docx",
+          "question_text_ar": "لدى مطور 20 مثالًا متشابهًا جدًا من فئة واحدة، ويريد نظامًا يتعرف على فئتين في الحياة الواقعية. أي خطة أكثر مناسبة قبل الاعتماد عليه؟",
+          "explanation_ar": "الإجابة الصحيحة هي (ج)؛ يجمع أمثلة متنوعة من الفئتين ثم يختبر النظام على حالات جديدة، لأن التنوع والاختبار خارج بيانات التدريب مهمان.",
+          "hint_ar": "فكر في تمثيل الفئتين وفي حالات لم يرها النظام أثناء التدريب.",
+          "options": [
+            {
+              "text_ar": "يكرر الأمثلة المتشابهة ويختبر النظام عليها مرة أخرى.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "يضيف أمثلة من الفئة الثانية فقط ويقيّم النظام ببيانات التدريب.",
+              "is_correct": false
+            },
+            {
+              "text_ar": "يجمع أمثلة متنوعة من الفئتين ثم يختبر حالات جديدة.",
+              "is_correct": true
+            },
+            {
+              "text_ar": "يغير Weights يدويًا ويعتمد على نجاح الأمثلة الحالية.",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "id": "quiz_1_essay_01",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "امتحان الدرس الثاني عربي - نسخة معدلة.docx",
+          "question_text_ar": "تريد مكتبة مدرسية اقتراح كتب للطلاب. اشرح: (أ) اذكر مثالين لبيانات مفيدة، (ب) كيف يستخدم ML الأنماط الموجودة في هذه البيانات لعمل الاقتراحات، (ج) كيف تختبر الاقتراحات مع طالب جديد؟ [6 درجات]",
+          "expected_answer_ar": "من أمثلة البيانات المفيدة: الكتب التي استعارها الطالب، ومحاولات الاختبارات، والكتب التي رفضها. يستطيع ML اكتشاف الأنماط في هذه البيانات واستخدامها لاقتراح كتب مناسبة. ويُختبر النظام باستخدام طالب جديد أو بيانات جديدة، ثم تُقارن الاقتراحات باختيارات الطالب أو ملاحظاته.",
+          "explanation_ar": "درجتان لذكر مثالين مناسبين، ودرجتان لشرح تعلم الأنماط والاقتراح، ودرجتان لاختبار النظام ببيانات جديدة ومقارنة النتيجة.",
+          "hint_ar": "اكتب: بيانات مفيدة ← نمط يتعلمه ML ← اختبار على طالب أو بيانات جديدة.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "quiz_1_essay_02",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "امتحان الدرس الثاني عربي - نسخة معدلة.docx",
+          "question_text_ar": "يستخدم متجر إلكتروني ثلاث أدوات: قاعدة ثابتة تمنح التوصيل المجاني عند وصول الطلب إلى مبلغ محدد، وML لاقتراح المنتجات، وGenerative AI لكتابة وصف المنتج. اشرح: (أ) وظيفة كل أداة، (ب) أي أداة تتعلم من البيانات، (ج) اذكر فحصًا واحدًا لنتائج الأدوات. [6 درجات]",
+          "expected_answer_ar": "تفحص القاعدة الثابتة مبلغ الطلب وتعطي التوصيل المجاني عند تحقق الشرط المحدد. أما ML فيتعلم من البيانات ويستخدم الأنماط لاقتراح المنتجات. ويستخدم Generative AI معلومات المنتج وطلب المستخدم لإنشاء وصف جديد. ويجب فحص صحة الشرط، واختبار ML على بيانات جديدة، ومراجعة الوصف الناتج.",
+          "explanation_ar": "درجتان لوظائف الأدوات، ودرجتان لتحديد أن ML يتعلم من البيانات، ودرجتان لفحوص مناسبة للقاعدة والاقتراح والوصف.",
+          "hint_ar": "فرّق بين شرط مكتوب، ونمط متعلم، ومحتوى جديد.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "quiz_1_essay_03",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "امتحان الدرس الثاني عربي - نسخة معدلة.docx",
+          "question_text_ar": "دُرّب نظام على تصنيف صور النباتات. يعمل النظام جيدًا مع صور التدريب، لكنه يخطئ في صور جديدة. اشرح: (أ) مشكلة محتملة في بيانات التدريب، (ب) وظيفة Weights أثناء التدريب، (ج) طريقة واحدة لاختبار النظام أو تحسينه. [6 درجات]",
+          "expected_answer_ar": "قد لا تحتوي بيانات التدريب على أمثلة متنوعة بما يكفي، ولذلك لا تمثل ظروف الصور الجديدة. أثناء التدريب تحدد Weights مقدار تأثير الإشارات داخل الشبكة العصبية. ويمكن اختبار النظام على صور جديدة مصنفة، ثم تحسينه بإضافة أمثلة متنوعة وإعادة التدريب.",
+          "explanation_ar": "درجتان لتحديد نقص التنوع، ودرجتان لشرح تأثير Weights، ودرجتان لاقتراح اختبار جديد أو تحسين البيانات وإعادة التدريب.",
+          "hint_ar": "اربط الخطأ بالتنوع، ثم اشرح الوصلة، ثم اقترح اختبارًا خارج بيانات التدريب.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        },
+        {
+          "id": "quiz_1_essay_04",
+          "type": "essay",
+          "mode": "teacher_review",
+          "source": "امتحان الدرس الثاني عربي - نسخة معدلة.docx",
+          "question_text_ar": "استخدم طالب Generative AI لكتابة تقرير قصير. بدت الإجابة جيدة، لكنها تضمنت معلومة خاطئة. اشرح: (أ) لماذا قد يحدث ذلك، (ب) كيف تفحص الإجابة، (ج) ما الفرق بين Generative AI وClassification؟ [6 درجات]",
+          "expected_answer_ar": "قد ينتج Generative AI نصًا يبدو طبيعيًا لكنه يتضمن معلومة خاطئة، وهذا يسمى هلوسة. لذلك يجب مقارنة التقرير بالكتاب وفحص المعلومات المهمة قبل استخدامه. يختلف Generative AI عن Classification؛ فالأول ينشئ محتوى جديدًا، أما الثاني فيضع المثال في فئة مناسبة.",
+          "explanation_ar": "درجتان لسبب الخطأ، ودرجتان لطريقة المراجعة، ودرجتان للتمييز بين إنشاء محتوى جديد ووضع المثال في فئة.",
+          "hint_ar": "لا تخلط بين شكل الإجابة الجيد وصحتها.",
+          "submission_ar": "اكتب الإجابة في ورقة أو في خانة الإجابة داخل التطبيق ثم اطلب المراجعة."
+        }
+      ]
+    }
+  ]
+}

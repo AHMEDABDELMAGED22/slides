@@ -1,0 +1,3327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدرس 3-2: طرق الاتصال في تطبيقات الويب | Web Application Communication Methods | م/ أحمد عبدالمجيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       AHMED ABDELMAGED BRAND IDENTITY SYSTEM (OFFICIAL GUIDELINES)
+       Theme: Minimal Modern Tech + Human Mentor (70% Quiet Tech / 30% Human Mentor)
+       Palette: Warm Off-White (#F5F1E8) | Ink Black (#111318) | Electric Lime (#C7F36B) | Neutral Gray (#8F939A)
+       Typography: IBM Plex Sans Arabic + JetBrains Mono
+       ========================================================= */
+    :root {
+      --bg-base: #F5F1E8;          /* Warm Off-White */
+      --bg-surface: #FFFFFF;       /* Pure clean card surface */
+      --bg-subtle: #EFEAE0;        /* Layered warm surface */
+      --ink: #111318;              /* Deep technical ink */
+      --ink-muted: #575D68;        /* Readable secondary text */
+      --gray-border: #DCD5C8;      /* Precise minimal border */
+      --lime: #C7F36B;              /* Signature Electric Lime */
+      --lime-dark: #8DB82C;        /* Contrast lime for borders/text */
+      --danger: #D9383A;           /* Alert red */
+      --blue: #1A64DB;             /* Technical blue accent */
+      --purple: #8B5CF6;           /* Accent purple */
+      --teal: #0D9488;             /* Accent teal */
+      --orange: #EA580C;           /* Accent warm orange */
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--bg-base);
+      color: var(--ink);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s;
+    }
+
+    /* LTR Support for Languages Mode */
+    body.is-lang-en {
+      direction: ltr;
+      text-align: left;
+    }
+
+    body.is-lang-en .slide {
+      text-align: left;
+    }
+
+    body.is-lang-en table.data-table {
+      text-align: left;
+    }
+
+    body.is-lang-en table.data-table th,
+    body.is-lang-en table.data-table td {
+      border-left: none;
+      border-right: 1px solid var(--gray-border);
+    }
+
+    body.is-lang-en table.data-table th:last-child,
+    body.is-lang-en table.data-table td:last-child {
+      border-right: none;
+    }
+
+    body.is-lang-en .reveal-answer {
+      border-right: none;
+      border-left: 5px solid var(--lime-dark);
+    }
+
+    body.is-lang-en .story-character-tag {
+      right: auto;
+      left: 2rem;
+    }
+
+    /* TOP BRAND NAVIGATION BAR */
+    header.brand-nav {
+      height: 64px;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #000;
+      object-fit: cover;
+    }
+
+    .brand-text h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Language Switcher Component */
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-lang {
+      font-family: var(--font-ar);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-lang.active {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1.5px var(--ink);
+    }
+
+    /* Thinking Path Header Indicator */
+    .thinking-path-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--gray-border);
+    }
+
+    .thinking-path-nav span.step {
+      color: var(--ink-muted);
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .thinking-path-nav span.step.active {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: 0 0 0 1px var(--ink);
+    }
+
+    .thinking-path-nav span.sep {
+      color: var(--gray-border);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-quiet {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--gray-border);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-quiet:hover {
+      background: var(--lime);
+      border-color: var(--ink);
+    }
+
+    /* MAIN STAGE SLIDE CONTAINER */
+    main.deck-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 2rem 1.5rem;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 1rem 2rem 1.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 1.75rem 2.75rem;
+      display: none;
+      flex-direction: column;
+      box-shadow: 5px 5px 0px var(--ink);
+      animation: slideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TYPOGRAPHY */
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.25rem 1rem;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      margin-bottom: 0.75rem;
+      width: fit-content;
+    }
+
+    .slide-badge.bridge {
+      background: #E0F2FE;
+      color: #0369A1;
+      border-color: #0284C7;
+    }
+
+    .slide-badge.metaphor {
+      background: #FEF3C7;
+      color: #B45309;
+      border-color: #F59E0B;
+    }
+
+    .slide-title {
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.5px;
+    }
+
+    .slide-title .lime-highlight {
+      background: var(--lime);
+      padding: 0 0.4rem;
+      border-radius: 4px;
+    }
+
+    .slide-desc {
+      font-size: 1.18rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 1rem;
+      max-width: 95%;
+    }
+
+    /* Languages (English Key Terms Tags) */
+    .term-en-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      margin: 0 0.3rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Real-World Egyptian Badge */
+    .eg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #FFFBEB;
+      color: #B45309;
+      border: 1px solid #FCD34D;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-right: 0.5rem;
+    }
+
+    /* Language conditional display */
+    .lang-en-only {
+      display: none !important;
+    }
+    body.is-lang-en .lang-en-only {
+      display: block !important;
+    }
+    body.is-lang-en .lang-ar-only {
+      display: none !important;
+    }
+    body.is-lang-en .lang-en-inline {
+      display: inline-block !important;
+    }
+    .lang-en-inline {
+      display: none !important;
+    }
+
+    /* NARRATIVE DRAMA BOXES */
+    .story-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .story-character-tag {
+      position: absolute;
+      top: -12px;
+      right: 2rem;
+      background: var(--ink);
+      color: var(--lime);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.2rem 0.85rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+    }
+
+    .story-body {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    /* COMPARISON CARDS & CALLOUTS */
+    .bridge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .bridge-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .bridge-header {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1.5px dashed var(--gray-border);
+    }
+
+    /* SMARTBOARD INTERACTIVE QUESTION CARDS (UNANSWERED RULE) */
+    .question-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1rem;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed var(--gray-border);
+    }
+
+    .q-badge {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.2rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .q-points {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .q-text {
+      font-size: 1.28rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .btn-reveal {
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: var(--font-ar);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.5rem 1.3rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .btn-reveal:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+      background: #bbf055;
+    }
+
+    .reveal-answer {
+      display: none;
+      margin-top: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-subtle);
+      border-right: 5px solid var(--lime-dark);
+      border-radius: 10px;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: var(--ink);
+      animation: fadeIn 0.2s ease forwards;
+    }
+
+    .reveal-answer.revealed {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* FULL TABLE DESIGN */
+    .table-container {
+      overflow-x: auto;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+      margin: 0.85rem 0;
+      background: var(--bg-surface);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    table.data-table th, table.data-table td {
+      padding: 0.95rem 1.25rem;
+      border-bottom: 1px solid var(--gray-border);
+      border-left: 1px solid var(--gray-border);
+      font-size: 1.08rem;
+      line-height: 1.5;
+    }
+
+    table.data-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 1.15rem;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table td:last-child, table.data-table th:last-child {
+      border-left: none;
+    }
+
+    /* SMARTBOARD IMAGE PREVIEW WITH LIGHTBOX */
+    .media-card {
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      box-shadow: 3px 3px 0 var(--ink);
+      margin: 0.85rem 0;
+      cursor: zoom-in;
+    }
+
+    .media-card img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .media-card:hover img {
+      transform: scale(1.015);
+    }
+
+    .media-caption {
+      padding: 0.75rem 1.25rem;
+      background: var(--bg-subtle);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--gray-border);
+    }
+
+    /* BOTTOM CONTROLS BAR */
+    footer.deck-footer {
+      height: 60px;
+      background: var(--bg-base);
+      border-top: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .slide-counter {
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .footer-center {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-nav {
+      background: var(--bg-surface);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: var(--font-ar);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.4rem 1.4rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--lime);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* =========================================================
+       INTERACTIVE WIDGET 1: THE PACKET INSPECTOR SIMULATOR
+       ========================================================= */
+    .sim-container {
+      background: #111318;
+      color: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin: 0.85rem 0;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #333a48;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .sim-scenarios-row {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-sim-preset {
+      background: #1E232D;
+      color: #E2E8F0;
+      border: 1.5px solid #3B4252;
+      border-radius: 8px;
+      padding: 0.4rem 0.85rem;
+      font-family: var(--font-ar);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-sim-preset.active {
+      background: var(--lime);
+      color: var(--ink);
+      border-color: var(--lime);
+      box-shadow: 0 0 12px rgba(199, 243, 107, 0.4);
+    }
+
+    .sim-visual-track {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      position: relative;
+      padding: 1rem 0.5rem;
+      border: 1px dashed #3B4252;
+      border-radius: 12px;
+      background: #151921;
+      margin-bottom: 1rem;
+    }
+
+    .sim-endpoint {
+      background: #1E232D;
+      border: 2px solid #4C566A;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      text-align: center;
+      width: 160px;
+      transition: all 0.3s;
+    }
+
+    .sim-endpoint.highlight {
+      border-color: var(--lime);
+      box-shadow: 0 0 15px rgba(199, 243, 107, 0.3);
+    }
+
+    .sim-channel {
+      flex: 1;
+      position: relative;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0D1017;
+      border-radius: 8px;
+      border: 1px solid #2D3748;
+      overflow: hidden;
+    }
+
+    .sim-flying-packet {
+      position: absolute;
+      background: var(--lime);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      box-shadow: 0 0 15px rgba(199, 243, 107, 0.7);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      display: none;
+      z-index: 5;
+    }
+
+    .sim-code-preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+    }
+
+    .sim-box-panel {
+      background: #1A1F29;
+      border: 1px solid #2E3440;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+
+    .sim-box-title {
+      color: #94A3B8;
+      font-size: 0.75rem;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* =========================================================
+       INTERACTIVE WIDGET 2: API & JSON LIVE SANDBOX
+       ========================================================= */
+    .api-sandbox {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 0.85rem 0;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .api-control-bar {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.5rem 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .api-method-badge {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: #0284C7;
+      color: #FFFFFF;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    .api-method-badge.post {
+      background: #16A34A;
+    }
+
+    .api-url-input {
+      flex: 1;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      outline: none;
+      font-weight: 600;
+    }
+
+    .btn-api-send {
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.4rem 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-api-send:hover {
+      background: #bbf055;
+      transform: translateY(-1px);
+    }
+
+    .api-json-display {
+      background: #0E131F;
+      color: #E2E8F0;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      border: 1.5px solid var(--ink);
+      line-height: 1.6;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    /* =========================================================
+       INTERACTIVE WIDGET 3: SMARTBOARD CLASSROOM QUIZ
+       ========================================================= */
+    .quiz-container {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 0.85rem 0;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px dashed var(--gray-border);
+    }
+
+    .quiz-score-badge {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .quiz-task-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .quiz-task-prompt {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    .quiz-task-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .quiz-choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-quiz-choice {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.85rem 1.25rem;
+      font-family: var(--font-ar);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 2px 2px 0 var(--ink);
+      text-align: center;
+    }
+
+    .btn-quiz-choice:hover:not(:disabled) {
+      background: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    .btn-quiz-choice.correct {
+      background: #DCFCE7 !important;
+      border-color: #16A34A !important;
+      color: #15803D !important;
+    }
+
+    .btn-quiz-choice.wrong {
+      background: #FEE2E2 !important;
+      border-color: #DC2626 !important;
+      color: #B91C1C !important;
+    }
+
+    .quiz-feedback {
+      font-size: 1.15rem;
+      line-height: 1.55;
+      font-weight: 600;
+      min-height: 2.5rem;
+      text-align: center;
+    }
+
+    /* MODAL OVERLAYS (OVERVIEW & THEATER) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.15s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      width: 90%;
+      max-width: 1050px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 8px 8px 0 var(--ink);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 1.1rem 1.75rem;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .btn-close-modal {
+      background: transparent;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .modal-scroll {
+      padding: 1.75rem;
+      overflow-y: auto;
+    }
+
+    /* OVERVIEW GRID */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .overview-tile {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--gray-border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .overview-tile:hover {
+      border-color: var(--ink);
+      background: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    .overview-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .overview-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    /* LIGHTBOX */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 2rem;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    .lightbox-modal img {
+      max-width: 90vw;
+      max-height: 80vh;
+      border-radius: 12px;
+      border: 2px solid var(--lime);
+      box-shadow: 0 0 30px rgba(199, 243, 107, 0.3);
+    }
+
+    .lightbox-caption {
+      margin-top: 1rem;
+      color: #FFFFFF;
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      left: 2rem;
+      color: var(--lime);
+      font-size: 2.25rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body {
+        overflow: visible;
+        height: auto;
+      }
+      header.brand-nav, footer.deck-footer, .modal-overlay, .lightbox-modal, .btn-reveal {
+        display: none !important;
+      }
+      main.deck-stage {
+        padding: 0;
+      }
+      .slide {
+        display: flex !important;
+        position: static !important;
+        inset: auto !important;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        page-break-after: always;
+        height: 100vh;
+        margin-bottom: 2rem;
+      }
+      .reveal-answer {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TOP BRAND NAVIGATION BAR ================= -->
+  <header class="brand-nav">
+    <div class="brand-id">
+      <img src="assets/ahmed_avatar_new.png" alt="Eng. Ahmed Abdelmaged" class="brand-avatar" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <h1>م/ أحمد عبدالمجيد</h1>
+        <span>Less Noise. More Thinking. &bull; 01552136249</span>
+      </div>
+    </div>
+
+    <!-- Thinking Path 5-Step Journey -->
+    <div class="thinking-path-nav">
+      <span class="step" id="tp-question">QUESTION</span>
+      <span class="sep">&rsaquo;</span>
+      <span class="step" id="tp-think">THINK</span>
+      <span class="sep">&rsaquo;</span>
+      <span class="step" id="tp-explore">EXPLORE</span>
+      <span class="sep">&rsaquo;</span>
+      <span class="step" id="tp-solve">SOLVE</span>
+      <span class="sep">&rsaquo;</span>
+      <span class="step" id="tp-build">BUILD</span>
+    </div>
+
+    <!-- Right Actions: Language Switcher & Controls -->
+    <div class="top-actions">
+      <div class="lang-switcher">
+        <button class="btn-lang active" id="btnLangAr" onclick="setLanguage('ar')">عربي (عام)</button>
+        <button class="btn-lang" id="btnLangEn" onclick="setLanguage('en')">اللغات (Languages)</button>
+      </div>
+      <button class="btn-quiet" id="btnIndex" title="فهرس الشرائح (O)">📑 <span>الفهرس</span></button>
+      <button class="btn-quiet" id="btnTheater" onclick="openTheaterModal()" title="سينما الحصة والمحاكيات (V)">🎬 <span>المحاكاة</span></button>
+      <button class="btn-quiet" id="btnFull" title="ملء الشاشة (F)">⛶ <span>تكبير</span></button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN STAGE SLIDE CONTAINER ================= -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- ================= SLIDE 1: COVER & TITLE ================= -->
+    <section class="slide active" data-step="question">
+      <div class="slide-badge">
+        <span class="lang-ar-only">الوحدة الثالثة &bull; الدرس 3-2</span>
+        <span class="lang-en-only">Unit 3 &bull; Lesson 3-2</span>
+      </div>
+      <h1 class="slide-title">
+        <span class="lang-ar-only">طرق الاتصال في تطبيقات الويب <span class="lime-highlight">Communication Methods</span></span>
+        <span class="lang-en-only">Web Application Communication Methods <span class="lime-highlight">HTTP & APIs</span></span>
+      </h1>
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          عندما تنقر على رابط أو تضغط «بحث»، فإن جهازك لا يحمل الموقع بأكمله، بل يطلب من حاسوب بعيد تزويده به. متصفحك هو العميل الذي يصنع الطلب، والخادم في مكان ما يجيب بالاستجابة. هذا التبادل المحكوم بقواعد مشتركة تسمى «البروتوكولات» هو سر عمل الويب!
+        </span>
+        <span class="lang-en-only">
+          When you click a link or press "search," your device does not hold the whole website — it asks a distant computer for it. Your browser is the client that makes the request; a server somewhere answers with a response. This exchange, governed by shared rules called protocols, is how every web application communicates.
+        </span>
+      </p>
+
+      <div class="media-card" onclick="openLightbox('assets/media/unit3_lesson2_client_server.jpg', 'مخطط التواصل بين العميل والخادم عبر الطلب والاستجابة')">
+        <img src="assets/media/unit3_lesson2_client_server.jpg" alt="Client-Server Communication">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 معمارية الاتصال: العميل يطلب (Request) والخادم يجيب (Response) عبر بروتوكولات الويب</span>
+          <span class="lang-en-only">📸 Client-Server Communication Flow: Many clients request; one server responds over web protocols</span>
+          <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-muted);">[اضغط للتكبير 🔍]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 2: THE HOOK / EGYPTIAN REAL-WORLD STORY ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">🎬 مدخل القصة الواقعية</span>
+        <span class="lang-en-only">🎬 The Real-World Scenario</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">سيناريو بطولة روبوت النيل: كواليس موقع المسابقة 🤖</span>
+        <span class="lang-en-only">The Nile Robotics Cup: Behind the Tournament Portal</span>
+      </h2>
+
+      <div class="story-card">
+        <div class="story-character-tag">سيناريو من واقع حياة الطلاب في مصر 🇪🇬</div>
+        <div class="story-body">
+          <div class="lang-ar-only">
+            <p>
+              قام الطالب الثانوي <strong>«كريم»</strong> في المنصورة ببرمجة موقع مسابقة الروبوتات لمدارس الجمهورية. في صباح يوم البطولة، دخل أكثر من <strong>3,000 طالب</strong> من الإسكندرية إلى أسوان على الموقع في نفس اللحظة عبر هواتفهم وحواسيبهم لتسجيل فرقهم واستعراض جدول المباريات!
+            </p>
+            <p style="margin-top:0.75rem;">
+              سأل زميله «عمر» بدهشة: <em>«يا كريم، هو هاتفي الصغير ده شال بيانات وجداول كل فرق الجمهورية؟! وإزاي كلمة المرور بتاعت فريقي ما اتسرقتش على شبكة واي فاي المدرسة المفتوحة؟! وليه لما زميلنا كتب رابط غلط ظهر له رقم 404؟!»</em>.
+            </p>
+            <p style="margin-top:0.75rem; font-weight:700; color:var(--blue);">
+              ابتسم الباشمهندس أحمد عبدالمجيد وقال له: <strong>«عالم الويب ليس فوضى يا عمر! إنه حوار منظم ودقيق بين العميل والخادم، تحكمه قواعد حديدية تسمى البروتوكولات، وطرق محددة تسمى GET و POST، ورموز حالة ذكية، وعقود برمجية تدعى الـ APIs!»</strong>
+            </p>
+          </div>
+          <div class="lang-en-only">
+            <p>
+              High school student <strong>Karim</strong> developed the web application for the National Nile Robotics Championship. On opening day, over <strong>3,000 students</strong> from Alexandria to Aswan accessed the portal simultaneously using laptops and smartphones to register teams and view match schedules!
+            </p>
+            <p style="margin-top:0.75rem;">
+              His teammate Omar asked in awe: <em>"Did my smartphone download all teams' data across Egypt?! How was our team password protected on the public school Wi-Fi?! And why did a mistyped URL display code 404?!"</em>
+            </p>
+            <p style="margin-top:0.75rem; font-weight:700; color:var(--blue);">
+              Eng. Ahmed Abdelmaged smiled: <strong>"The web is not chaos, Omar! It is an organized dialogue between Client and Server governed by protocols (HTTP/HTTPS), methods (GET/POST), status codes, and API contracts!"</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; font-size:1.15rem; line-height:1.6;">
+        💡 <strong>قاعدة الحصة الكبرى:</strong> جهازك يطلب (Request) والخادم البعيد يجيب (Response)، ولا اتصال بلا بروتوكول يضبط الحديث!
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 3: BRIDGING WITH LESSON 3-1 (3-TIER ARCHITECTURE) ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge bridge">
+        <span class="lang-ar-only">🔗 جسر الربط بالدرس السابق (3-1)</span>
+        <span class="lang-en-only">🔗 Bridge to Lesson 3-1 (Three Tiers)</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">من معمارية الطبقات الثلاث.. إلى شرايين الاتصال! 🌉</span>
+        <span class="lang-en-only">From Three Tiers to Communication Arteries</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">في الدرس الماضي (3-1) تعلمنا <strong>أجزاء تطبيق الويب</strong> (الطبقات الثلاث)، واليوم نتعلم <strong>كيف تتحدث مع بعضها عبر الإنترنت</strong>!</span>
+        <span class="lang-en-only">In Lesson 3-1 we learned <strong>the components</strong> (3 Tiers). Today we discover <strong>how they talk across the wire</strong>!</span>
+      </p>
+
+      <div class="media-card" onclick="openLightbox('assets/media/unit3_lesson2_bridge_3tier.jpg', 'مخطط الربط بين الطبقات الثلاث وبروتوكولات وطرق الاتصال')">
+        <img src="assets/media/unit3_lesson2_bridge_3tier.jpg" alt="Bridging 3-Tier Architecture and Communication">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 الربط المعماري: الواجهة الأمامية هي العميل (Client) &bull; الواجهة الخلفية وقاعدة البيانات هي الخادم (Server) &bull; والاتصال هو HTTP/HTTPS</span>
+          <span class="lang-en-only">📸 Architectural Bridge: Frontend is Client &bull; Backend is Server &bull; Communication is HTTP/HTTPS</span>
+          <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-muted);">[اضغط للتكبير 🔍]</span>
+        </div>
+      </div>
+
+      <div class="bridge-grid">
+        <div class="bridge-card" style="border-right: 5px solid var(--blue);">
+          <div class="bridge-header">
+            <span>📦 ماذا تعلمنا في الدرس 3-1؟</span>
+            <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-muted);">[الأجزاء والمكونات]</span>
+          </div>
+          <div style="font-size:1.1rem; line-height:1.6;">
+            &bull; <strong>الواجهة الأمامية (Frontend):</strong> شاشة المتصفح وتفاعل المستخدم.<br>
+            &bull; <strong>الواجهة الخلفية (Backend):</strong> معالجة وقواعد الأعمال على الخادم.<br>
+            &bull; <strong>قاعدة البيانات (Database):</strong> تخزين واسترجاع السجلات.
+          </div>
+        </div>
+
+        <div class="bridge-card" style="border-right: 5px solid var(--lime-dark);">
+          <div class="bridge-header">
+            <span>⚡ ماذا نتعلم اليوم في الدرس 3-2؟</span>
+            <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--lime-dark);">[لغة وطرق التخاطب]</span>
+          </div>
+          <div style="font-size:1.1rem; line-height:1.6;">
+            &bull; <strong>العميل (Client):</strong> هو الواجهة الأمامية التي تُرسل الطلب.<br>
+            &bull; <strong>الخادم (Server):</strong> هو الواجهة الخلفية التي تُعالج وترد.<br>
+            &bull; <strong>وسيلة النقل:</strong> بروتوكول <code>HTTP/HTTPS</code>، بطرق <code>GET/POST</code>، مع كود حالة <code>200/404/500</code>، وعبر <code>API</code> بتنسيق <code>JSON</code>!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 4: THE SMART RESTAURANT METAPHOR ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge metaphor">
+        <span class="lang-ar-only">🍔 التشبيه الواقعي الأبسط</span>
+        <span class="lang-en-only">🍔 The Smart Restaurant Metaphor</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تشبيه «المطعم الذكي»: افهم الدرس بالكامل في دقيقة! 🍽️</span>
+        <span class="lang-en-only">The Restaurant Analogy: Master Web Comms in 60s!</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">تخيل أنك دخلت مطعماً شهيراً.. انظر كيف تنطبق كل مفاهيم الدرس على ما يحدث:</span>
+        <span class="lang-en-only">Imagine walking into a restaurant — every web concept maps perfectly to this real-life scenario:</span>
+      </p>
+
+      <div class="media-card" onclick="openLightbox('assets/media/unit3_lesson2_restaurant_metaphor.jpg', 'تشبيه المطعم الذكي لتبسيط مفاهيم العميل والخادم وGET وPOST والرموز')">
+        <img src="assets/media/unit3_lesson2_restaurant_metaphor.jpg" alt="Web Communication vs Smart Restaurant">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 تشبيه المطعم: الزبون والمنيو (Frontend/Client) &bull; الويتر (HTTP/HTTPS) &bull; الشيف والمطبخ (Backend) &bull; المخزن (Database)</span>
+          <span class="lang-en-only">📸 Restaurant Metaphor: Customer & Menu (Client) &bull; Waiter (Protocol) &bull; Chef (Server) &bull; Pantry (Database)</span>
+          <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-muted);">[اضغط للتكبير 🔍]</span>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem; margin-top:0.5rem;">
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem;">
+          <div style="font-weight:700; color:var(--blue); margin-bottom:0.3rem;">📋 طلب GET (استرجاع)</div>
+          <div style="font-size:1rem; line-height:1.5;">
+            «من فضلك وريني المنيو» أو «هات لي كوباية ماء جاهزة». الزبون يطلب دون تغيير أي شيء في المطبخ.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem;">
+          <div style="font-weight:700; color:var(--teal); margin-bottom:0.3rem;">📝 طلب POST (إرسال)</div>
+          <div style="font-size:1rem; line-height:1.5;">
+            «خد مواصفات البيتزا والفلوس عشان الشيف يطبخها». بيانات جديدة تدخل المطبخ لتصنيع أوردر جديد.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem;">
+          <div style="font-weight:700; color:var(--lime-dark); margin-bottom:0.3rem;">🔒 أمان HTTPS</div>
+          <div style="font-size:1rem; line-height:1.5;">
+            الويتر يضع فاتورتك ورقم كارت الفيزا في حافظة جلدية مغلقة ومشفرة، فلا يراها الزبائن على الطاولات المجاورة.
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem;">
+          <div style="font-weight:700; color:var(--lime-dark); margin-bottom:0.3rem;">🟢 كود 200 OK</div>
+          <div style="font-size:1rem; line-height:1.5;">
+            «الأكل جاهز ووصل طازة بالهنا والشفا!» (تمت معالجة الطلب وتقديمه بنجاح تام).
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem;">
+          <div style="font-weight:700; color:#D97706; margin-bottom:0.3rem;">🟡 كود 404 Not Found</div>
+          <div style="font-size:1rem; line-height:1.5;">
+            «عفواً.. الصنف ده مش في المنيو أصلاً أو طلبته غلط!» (الزبون طلب شيئاً غير موجود).
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem;">
+          <div style="font-weight:700; color:var(--danger); margin-bottom:0.3rem;">🔴 كود 500 Server Error</div>
+          <div style="font-size:1rem; line-height:1.5;">
+            «أنبوبة الغاز خلصت في المطبخ أو الشيف أصيب!» (عطل داخلي فجائي من جانب الخادم).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 5: THE GUIDING QUESTION ================= -->
+    <section class="slide" data-step="question">
+      <div class="slide-badge">
+        <span class="lang-ar-only">❓ السؤال الرئيسي للكتاب المدرسي</span>
+        <span class="lang-en-only">❓ Textbook Guiding Question</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">السؤال الاسترشادي: كيف يتواصل العميل والخادم؟</span>
+        <span class="lang-en-only">Guiding Question: How do Client & Server Communicate?</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">GUIDING QUESTION</span>
+          <span class="q-points">الكتاب المدرسي ص 63</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «كيف يتواصل العميل والخادم ليعمل تطبيق الويب، وما القواعد والرسائل التي يستخدمونها؟»
+          </div>
+          <div class="lang-en-only">
+            "How do the client and server communicate to make a web application work, and what rules and messages do they use?"
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-guiding-32')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-guiding-32">
+          <div class="lang-ar-only">
+            <strong>خلاصة الإجابة النموذجية للدرس:</strong>
+            <br>1. <strong>الطرفان:</strong> <span class="term-en-tag">Client</span> (المتصفح/التطبيق) يطلب، و <span class="term-en-tag">Server</span> (الخادم) يعالج ويجيب.
+            <br>2. <strong>بروتوكول النقل:</strong> يتواصلان عبر <span class="term-en-tag">HTTP</span> أو النسخة المشفرة الآمنة <span class="term-en-tag">HTTPS</span> عبر شهادات SSL/TLS.
+            <br>3. <strong>طرق الطلب:</strong> يحمل كل طلب طريقة HTTP مثل <span class="term-en-tag">GET</span> لاسترجاع البيانات، أو <span class="term-en-tag">POST</span> لإرسال البيانات.
+            <br>4. <strong>رمز الحالة:</strong> تعيد الاستجابة كود يوضح النتيجة مثل <span class="term-en-tag">200</span> (نجاح)، أو <span class="term-en-tag">404</span> (غير موجود)، أو <span class="term-en-tag">500</span> (خطأ خادم).
+            <br>5. <strong>تبادل البيانات:</strong> يتم غالباً عبر واجهات برمجية <span class="term-en-tag">API</span> وبتنسيق بيانات خفيف وسهل هو <span class="term-en-tag">JSON</span>.
+          </div>
+          <div class="lang-en-only">
+            <strong>Official Model Summary:</strong>
+            <br>1. <strong>The Two Sides:</strong> Client makes the request; Server processes and returns a response.
+            <br>2. <strong>Protocols:</strong> Communication flows over HTTP or encrypted HTTPS (TLS).
+            <br>3. <strong>Methods:</strong> Request specifies desired operation via GET (retrieve) or POST (send).
+            <br>4. <strong>Status Codes:</strong> Server reports outcome with numbers: 200 (Success), 404 (Not Found), 500 (Server Error).
+            <br>5. <strong>APIs & JSON:</strong> Software components exchange structured data using APIs, formatted in human/machine-readable JSON.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 6: KEY CONCEPTS & TERMS ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المفاهيم الأساسية &bull; Key Concepts</span>
+        <span class="lang-en-only">Core Terminology &bull; Key Concepts</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">خريطة مفاهيم الدرس الرسمية <span class="lime-highlight">Key Concepts</span></span>
+        <span class="lang-en-only">Official Concept Map <span class="lime-highlight">Curriculum Standards</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">المصطلحات الستة التي يدور حولها الدرس وامتحان الثانوية:</span>
+        <span class="lang-en-only">The 6 foundational concepts defined in textbook pages 63-64:</span>
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1.15rem; margin-top:0.5rem;">
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.25rem;">
+          <div style="font-family:var(--font-mono); font-weight:700; color:var(--blue); font-size:0.9rem; margin-bottom:0.35rem;">01 / ENTITIES</div>
+          <div style="font-size:1.35rem; font-weight:700; color:var(--ink); margin-bottom:0.4rem;">
+            <span class="lang-ar-only">العميل والخادم</span>
+            <span class="lang-en-only">Client & Server</span>
+          </div>
+          <div style="font-size:1.05rem; color:var(--ink-muted); line-height:1.5;">
+            <span class="lang-ar-only">العميل يطلب البيانات، والخادم يستقبل الطلب ويعالج ويعيد النتيجة.</span>
+            <span class="lang-en-only">Client requests data; Server processes and returns responses.</span>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.25rem;">
+          <div style="font-family:var(--font-mono); font-weight:700; color:var(--teal); font-size:0.9rem; margin-bottom:0.35rem;">02 / PROTOCOLS</div>
+          <div style="font-size:1.35rem; font-weight:700; color:var(--ink); margin-bottom:0.4rem;">
+            <span class="lang-ar-only">HTTP و HTTPS</span>
+            <span class="lang-en-only">HTTP & HTTPS</span>
+          </div>
+          <div style="font-size:1.05rem; color:var(--ink-muted); line-height:1.5;">
+            <span class="lang-ar-only">بروتوكول تبادل النصوص الفائقة، ونسخته الآمنة المشفرة بطبقة TLS.</span>
+            <span class="lang-en-only">HyperText Transfer Protocol and its TLS-encrypted secure version.</span>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.25rem;">
+          <div style="font-family:var(--font-mono); font-weight:700; color:var(--purple); font-size:0.9rem; margin-bottom:0.35rem;">03 / VERBS</div>
+          <div style="font-size:1.35rem; font-weight:700; color:var(--ink); margin-bottom:0.4rem;">
+            <span class="lang-ar-only">طرق HTTP (Methods)</span>
+            <span class="lang-en-only">HTTP Methods</span>
+          </div>
+          <div style="font-size:1.05rem; color:var(--ink-muted); line-height:1.5;">
+            <span class="lang-ar-only">تحدد نوع العملية المطلوبة: GET للاسترجاع، و POST للإرسال.</span>
+            <span class="lang-en-only">Indicates desired operation: GET to retrieve, POST to send.</span>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.25rem;">
+          <div style="font-family:var(--font-mono); font-weight:700; color:var(--danger); font-size:0.9rem; margin-bottom:0.35rem;">04 / FEEDBACK</div>
+          <div style="font-size:1.35rem; font-weight:700; color:var(--ink); margin-bottom:0.4rem;">
+            <span class="lang-ar-only">رمز الحالة (Status Code)</span>
+            <span class="lang-en-only">Status Code</span>
+          </div>
+          <div style="font-size:1.05rem; color:var(--ink-muted); line-height:1.5;">
+            <span class="lang-ar-only">رقم ثلاثي يوضح نتيجة المعالجة مثل 200 (نجاح) و 404 و 500.</span>
+            <span class="lang-en-only">A number reporting processing results (200, 404, 500).</span>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.25rem;">
+          <div style="font-family:var(--font-mono); font-weight:700; color:#B45309; font-size:0.9rem; margin-bottom:0.35rem;">05 / INTERFACE</div>
+          <div style="font-size:1.35rem; font-weight:700; color:var(--ink); margin-bottom:0.4rem;">
+            <span class="lang-ar-only">الـ API</span>
+            <span class="lang-en-only">API Contract</span>
+          </div>
+          <div style="font-size:1.05rem; color:var(--ink-muted); line-height:1.5;">
+            <span class="lang-ar-only">نظام وعقد برمجى ثابت لتبادل البيانات بين البرمجيات المختلفة.</span>
+            <span class="lang-en-only">A system for exchanging data between different pieces of software.</span>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.25rem;">
+          <div style="font-family:var(--font-mono); font-weight:700; color:var(--lime-dark); font-size:0.9rem; margin-bottom:0.35rem;">06 / FORMAT</div>
+          <div style="font-size:1.35rem; font-weight:700; color:var(--ink); margin-bottom:0.4rem;">
+            <span class="lang-ar-only">تنسيق JSON</span>
+            <span class="lang-en-only">JSON Format</span>
+          </div>
+          <div style="font-size:1.05rem; color:var(--ink-muted); line-height:1.5;">
+            <span class="lang-ar-only">تنسيق بيانات خفيف وسهل القراءة للبشر وسريع المعالجة للحواسيب.</span>
+            <span class="lang-en-only">Data format easy for humans to read and computers to process.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 7: STATION 1: CLIENT AND SERVER ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 1 &bull; مفهوم أساسي</span>
+        <span class="lang-en-only">Station 1 &bull; Key Concept</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">1. العميل والخادم <span class="lime-highlight">Client & Server</span></span>
+        <span class="lang-en-only">1. Client and Server <span class="lime-highlight">Core Entities</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">النص الرسمي لكتاب الوزارة ص 63 مدعوماً بأمثلة من حياتنا اليومية:</span>
+        <span class="lang-en-only">Official Ministry Textbook Definition (Page 63) with everyday applications:</span>
+      </p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.25rem;">
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+            <span style="font-size:1.8rem;">📱 / 💻</span>
+            <h3 style="font-size:1.4rem; color:var(--ink);">
+              <span class="lang-ar-only">العميل <span class="term-en-tag">Client</span></span>
+              <span class="lang-en-only">The Client</span>
+            </h3>
+          </div>
+          <div style="font-size:1.18rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              <strong>(1) العميل:</strong> الطرف الذي <strong>يطلب البيانات أو المعالجة</strong> من الخادم.<br>
+              &bull; تندرج <strong>متصفحات الويب</strong> (مثل كروم، إيدج، سفاري) و<strong>تطبيقات الهواتف الذكية</strong> تحت هذه الفئة.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">🇪🇬 مثال حي:</span> تطبيق <strong>«إنستاباي» (InstaPay)</strong> أو متصفحك وأنت تبحث عن جدول الثانوية على هاتفك!
+              </div>
+            </div>
+            <div class="lang-en-only">
+              <strong>(1) Client:</strong> The side that <strong>requests data or processing</strong> from the server.<br>
+              &bull; Web browsers and smartphone apps fall into this category.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">Real Example:</span> The <strong>InstaPay app</strong> or Google Chrome running on your phone.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.6rem;">
+            <span style="font-size:1.8rem;">🗄️ / ☁️</span>
+            <h3 style="font-size:1.4rem; color:var(--ink);">
+              <span class="lang-ar-only">الخادم <span class="term-en-tag">Server</span></span>
+              <span class="lang-en-only">The Server</span>
+            </h3>
+          </div>
+          <div style="font-size:1.18rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              <strong>(2) الخادم:</strong> الطرف الذي <strong>يستقبل الطلبات</strong> من العملاء، و<strong>يعالجها</strong>، و<strong>يرجع الاستجابات</strong>.<br>
+              &bull; خادم الويب وخادم التطبيق يعملان على أجهزة عملاقة في مراكز بيانات متصلة بالسحاب 24/7.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">🇪🇬 مثال حي:</span> سيرفرات <strong>البنك المركزي المصري</strong> وسيرفرات <strong>وزارة التربية والتعليم</strong> في العاصمة الإدارية!
+              </div>
+            </div>
+            <div class="lang-en-only">
+              <strong>(2) Server:</strong> The side that <strong>receives requests</strong> from clients, <strong>processes them</strong>, and <strong>returns responses</strong>.<br>
+              &bull; Web/App servers running in cloud datacenters 24/7.<br>
+              <div style="margin-top:0.6rem; padding:0.5rem 0.8rem; background:#fff; border-radius:8px; border:1px dashed var(--gray-border); font-size:1rem;">
+                <span class="eg-badge">Real Example:</span> Central Bank of Egypt banking servers and Ministry of Education cloud servers.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; font-size:1.2rem; font-weight:600; line-height:1.6; box-shadow:3px 3px 0 var(--ink);">
+        <span class="lang-ar-only">
+          📌 <strong>(3) قاعدة التشغيل:</strong> يعمل تطبيق الويب بالكامل من خلال <em>إرسال العميل طلباً (Request) وإرجاع الخادم استجابة (Response)</em>.
+        </span>
+        <span class="lang-en-only">
+          📌 <strong>(3) Operating Principle:</strong> A web application operates by the client sending a request and the server returning a response.
+        </span>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 8: VISUAL ARCHITECTURE OF CLIENT-SERVER ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">مخطط الاتصال &bull; Visual Diagram</span>
+        <span class="lang-en-only">Communication Flow &bull; Visual Diagram</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">دورة الطلب والاستجابة <span class="lime-highlight">Request & Response Cycle</span></span>
+        <span class="lang-en-only">Request & Response Cycle <span class="lime-highlight">One-to-One Match</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">عملاء متعددون يطلبون؛ وخادم واحد يستجيب لكل طلب باستجابة مستقلة:</span>
+        <span class="lang-en-only">Many clients request; one server responds with matching responses:</span>
+      </p>
+
+      <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:14px; padding:1.75rem; box-shadow:4px 4px 0 var(--ink); margin-bottom:1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:2rem;">
+          <!-- Client side -->
+          <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.25rem; width:260px; text-align:center;">
+            <div style="font-size:2.2rem; margin-bottom:0.25rem;">📱 / 💻</div>
+            <div style="font-size:1.3rem; font-weight:700;">العميل (Client)</div>
+            <div style="font-size:0.95rem; color:var(--ink-muted);">الواجهة الأمامية (Frontend)</div>
+          </div>
+
+          <!-- Flow arrows -->
+          <div style="flex:1; display:flex; flex-direction:column; gap:1.25rem;">
+            <!-- Request Arrow -->
+            <div style="background:var(--bg-base); border:1.5px solid var(--ink); border-radius:10px; padding:0.65rem 1rem; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:700; color:var(--blue); font-size:1.05rem;">
+                <span class="lang-ar-only">1. طلب (Request): «أرني جدول مباريات اليوم»</span>
+                <span class="lang-en-only">1. Request: "Show me today's match schedule"</span>
+              </span>
+              <span style="font-family:var(--font-mono); font-size:1.4rem; font-weight:700; color:var(--blue);">&rarr;</span>
+            </div>
+
+            <!-- Response Arrow -->
+            <div style="background:var(--bg-base); border:1.5px solid var(--ink); border-radius:10px; padding:0.65rem 1rem; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-family:var(--font-mono); font-size:1.4rem; font-weight:700; color:var(--lime-dark);">&larr;</span>
+              <span style="font-weight:700; color:var(--lime-dark); font-size:1.05rem;">
+                <span class="lang-ar-only">2. استجابة (Response): «إليك ملف الجدول 200 OK»</span>
+                <span class="lang-en-only">2. Response: "Returns the requested data 200 OK"</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Server side -->
+          <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.25rem; width:260px; text-align:center;">
+            <div style="font-size:2.2rem; margin-bottom:0.25rem;">🖧 / 🗄️</div>
+            <div style="font-size:1.3rem; font-weight:700;">الخادم (Server)</div>
+            <div style="font-size:0.95rem; color:var(--ink-muted);">الواجهة الخلفية + قاعدة البيانات</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; background:var(--bg-subtle); border:1.5px dashed var(--gray-border); border-radius:10px; padding:0.85rem 1.25rem; font-size:1.05rem;">
+        <span><strong>Key Takeaway:</strong> طلب HTTP واحد، تقابله استجابة واحدة متطابقة (One HTTP request, one matching response).</span>
+        <span style="font-family:var(--font-mono); font-weight:700; color:var(--blue);">HTTP / 1.1 & HTTP/2 & HTTPS</span>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 9: STATION 2: HTTP AND HTTPS ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 2 &bull; بروتوكولات الويب</span>
+        <span class="lang-en-only">Station 2 &bull; Web Protocols</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">2. بروتوكول HTTP والنسخة المشفرة HTTPS 🔒</span>
+        <span class="lang-en-only">2. HTTP and HTTPS Protocols <span class="lime-highlight">TLS Encryption</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">القواعد المتفق عليها عالمياً لنقل البيانات بين المتصفحات والخوادم:</span>
+        <span class="lang-en-only">Standard rules for exchanging web pages and application data:</span>
+      </p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.25rem;">
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <div style="font-family:var(--font-mono); font-size:0.9rem; font-weight:700; color:var(--danger); margin-bottom:0.25rem;">UNENCRYPTED / نصوص مكشوفة ⚠️</div>
+          <h3 style="font-size:1.4rem; color:var(--ink); margin-bottom:0.6rem;">HTTP (HyperText Transfer Protocol)</h3>
+          <div style="font-size:1.15rem; line-height:1.6; color:var(--ink);">
+            <div class="lang-ar-only">
+              <strong>بروتوكول نقل النص الفائق:</strong> هو بروتوكول اتصال قياسي لتبادل البيانات بين العملاء (المتصفحات والتطبيقات) والخوادم.<br>
+              &bull; <em>عيبه الأكبر:</em> يرسل البيانات كنصوص واضحة غير مشفرة (Plain Text) مما يجعلها عرضة للتنصت والاعتراض!<br>
+              <span class="eg-badge" style="margin-top:0.5rem;">تشبيه:</span> كأنك ترسل رسالة سرية مكتوبة على بطاقة بريدية مكشوفة يقرأها ساعي البريد!
+            </div>
+            <div class="lang-en-only">
+              <strong>HyperText Transfer Protocol:</strong> A communication protocol for exchanging data between clients and servers.<br>
+              &bull; <em>Vulnerability:</em> Sends clear unencrypted text vulnerable to interception like a public postcard!
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem; border-color:var(--lime-dark);">
+          <div style="font-family:var(--font-mono); font-size:0.9rem; font-weight:700; color:var(--teal); margin-bottom:0.25rem;">ENCRYPTED VIA TLS / مشفر وآمن 🛡️</div>
+          <h3 style="font-size:1.4rem; color:var(--ink); margin-bottom:0.6rem;">HTTPS (HTTP Secure)</h3>
+          <div style="font-size:1.15rem; line-height:1.6; color:var(--ink);">
+            <div class="lang-ar-only">
+              <strong>بروتوكول نقل النص الفائق الآمن:</strong> بروتوكول اتصال <strong>يضيف تشفير TLS إلى بروتوكول HTTP</strong>.<br>
+              &bull; ونظراً لأن محتوى الاتصال مشفر، يقل خطر قراءته من قبل أطراف ثالثة.<br>
+              &bull; المواقع التي تبدأ عناوينها بـ <code>https://</code> تستخدم اتصال HTTPS.<br>
+              <span class="eg-badge" style="margin-top:0.5rem;">تشبيه:</span> كأنك وضعت الرسالة في خزنة فولاذية مقفلة بقفل سري لا يفتحه إلا البنك!
+            </div>
+            <div class="lang-en-only">
+              <strong>HTTP Secure:</strong> A communication protocol that <strong>adds TLS encryption to HTTP</strong>.<br>
+              &bull; Content is encrypted, reducing the risk of third parties reading credentials.<br>
+              &bull; URLs begin with "https://".
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.1rem; box-shadow:3px 3px 0 var(--ink); display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:1.15rem; font-weight:700;">
+          🔒 <strong>رمز القفل الأخضر في المتصفح:</strong> يعني أن اتصالك بالخادم مشفر عبر نفق TLS الآمن (مثل إنستاباي ومواقع البنوك)!
+        </span>
+        <span style="font-family:var(--font-mono); font-size:0.95rem; background:var(--lime); padding:0.25rem 0.75rem; border-radius:6px; border:1px solid var(--ink);">
+          PORT 443 (HTTPS) vs PORT 80 (HTTP)
+        </span>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 10: PAUSE & THINK 1 ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">توقف وفكر &bull; Pause & Think</span>
+        <span class="lang-en-only">Critical Thinking &bull; Pause & Think</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تحدي صفحة تسجيل الدخول 🔐</span>
+        <span class="lang-en-only">The Login Page Security Challenge</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">PAUSE & THINK</span>
+          <span class="q-points">الكتاب المدرسي ص 63</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «لماذا يجب أن تستخدم صفحة تسجيل الدخول بروتوكول HTTPS بدلاً من HTTP العادي؟»
+          </div>
+          <div class="lang-en-only">
+            "Why should a login page use HTTPS rather than plain HTTP?"
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-pause-63')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-pause-63">
+          <div class="lang-ar-only">
+            <strong>الإجابة النموذجية المعتمدة:</strong><br>
+            لأن صفحة تسجيل الدخول تنقل <strong>بيانات سرية وحساسة للغاية</strong> (اسم المستخدم وكلمات المرور).
+            <br>&bull; لو استخدمنا <strong>HTTP العادي</strong>: ستسافر كلمة المرور كنص واضح مكشوف، ويستطيع أي شخص أو مخترق متصل بنفس الشبكة (مثل شبكة واي فاي المدرسة أو المقهى) اعتراضها وقراءتها ببرامج فحص الحزم <span class="term-en-tag">Packet Sniffing</span>.
+            <br>&bull; أما <strong>HTTPS</strong>: فإنه يشفر محتوى الحزمة بالكامل عبر تقنية <span class="term-en-tag">TLS</span>، مما يمنع الأطراف الخارجية من التجسس على كلمات السر أو سرقتها.
+          </div>
+          <div class="lang-en-only">
+            <strong>Official Model Answer:</strong><br>
+            Because a login page transmits <strong>highly sensitive confidential credentials</strong> (usernames and passwords).
+            <br>&bull; Under <strong>plain HTTP</strong>, passwords travel as clear unencrypted text across the network, making them vulnerable to packet sniffing and interception by attackers.
+            <br>&bull; Under <strong>HTTPS</strong>, TLS encryption scrambles the payload into ciphertext, ensuring third parties cannot read or steal the credentials.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 11: STATION 3: HTTP REQUESTS AND METHODS ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 3 &bull; طرق الطلب</span>
+        <span class="lang-en-only">Station 3 &bull; HTTP Verbs</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">3. طلبات واستجابات HTTP <span class="lime-highlight">Requests & Methods</span></span>
+        <span class="lang-en-only">3. HTTP Requests and Responses <span class="lime-highlight">Operations</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">النص الرسمي لكتاب الوزارة ص 63 - 64:</span>
+        <span class="lang-en-only">Official Ministry Textbook Definition (Pages 63-64):</span>
+      </p>
+
+      <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem; margin-bottom:1.25rem;">
+        <div style="font-size:1.3rem; font-weight:700; color:var(--ink); margin-bottom:0.5rem;">
+          <span class="lang-ar-only">📌 ما هي طريقة HTTP (HTTP Method)؟</span>
+          <span class="lang-en-only">📌 What is an HTTP Method?</span>
+        </div>
+        <div style="font-size:1.2rem; line-height:1.65; color:var(--ink);">
+          <div class="lang-ar-only">
+            «تتضمن الطلبات المرسلة من العميل إلى الخادم معلومة تُسمى <strong>طريقة HTTP (HTTP Method)</strong> تُحدد <strong>"نوع العملية المطلوبة"</strong>.»
+          </div>
+          <div class="lang-en-only">
+            "Requests sent from the client to the server include information called an <strong>HTTP method</strong> that indicates <strong>'what kind of operation is desired.'</strong>"
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;">
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.25rem; box-shadow:3px 3px 0 var(--ink);">
+          <div style="display:inline-block; font-family:var(--font-mono); font-weight:700; background:var(--blue); color:#fff; padding:0.25rem 0.75rem; border-radius:6px; margin-bottom:0.6rem;">
+            HTTP METHOD
+          </div>
+          <div style="font-size:1.15rem; font-weight:600; line-height:1.55;">
+            <span class="lang-ar-only">تخبر الخادم: <em>«ماذا تريد أن تفعل بالضبط؟»</em> هل تريد فقط قراءة معلومة، أم ترسل معلومة جديدة ليخزنها؟</span>
+            <span class="lang-en-only">Tells the server: <em>"What operation do you want?"</em> Retrieve existing data or submit new records?</span>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.25rem; box-shadow:3px 3px 0 var(--ink);">
+          <div style="display:inline-block; font-family:var(--font-mono); font-weight:700; background:var(--danger); color:#fff; padding:0.25rem 0.75rem; border-radius:6px; margin-bottom:0.6rem;">
+            STATUS CODE
+          </div>
+          <div style="font-size:1.15rem; font-weight:600; line-height:1.55;">
+            <span class="lang-ar-only">تخبر العميل: <em>«ما هي نتيجة المعالجة؟»</em> هل نجح الطلب (200)، أم الصفحة مفقودة (404)، أم السيرفر تعطل (500)؟</span>
+            <span class="lang-en-only">Tells the client: <em>"What was the outcome?"</em> Processed successfully (200), not found (404), or server crash (500)?</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 12: GET VS POST COMPARISON TABLE ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">جدول المقارنة الرسمي &bull; ص 64</span>
+        <span class="lang-en-only">Official Ministry Table &bull; Page 64</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مقارنة طرق الطلب: GET في مواجهة POST ⚖️</span>
+        <span class="lang-en-only">HTTP Methods: GET vs POST <span class="lime-highlight">Roles & Examples</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">الجدول المعتمد في الكتاب المدرسي لطريقتي الاتصال الأساسيتين:</span>
+        <span class="lang-en-only">Verbatim textbook table detailing the exact roles and application examples:</span>
+      </p>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">Method (الطريقة)</th>
+              <th style="width:36%;">Role (الدور الوظيفي)</th>
+              <th style="width:46%;">Examples (أمثلة الكتاب والواقع المصري)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-family:var(--font-mono); font-size:1.25rem; font-weight:700; color:var(--blue);">
+                GET
+              </td>
+              <td style="font-size:1.15rem; font-weight:600;">
+                <span class="lang-ar-only"><strong>استرجاع البيانات من الخادم</strong> (Retrieve data from the server)</span>
+                <span class="lang-en-only">Retrieve data from the server</span>
+              </td>
+              <td style="font-size:1.05rem; line-height:1.6;">
+                <span class="lang-ar-only">
+                  &bull; <strong>عرض صفحة ويب</strong> (Displaying a web page)<br>
+                  &bull; <strong>استرجاع نتائج البحث</strong> (Retrieving search results)<br>
+                  <span class="eg-badge">🇪🇬 مثال:</span> البحث في متجر أمازون مصر أو استعراض جدول قطارات تالجو.
+                </span>
+                <span class="lang-en-only">
+                  &bull; Displaying a web page<br>
+                  &bull; Retrieving search results (e.g. searching Amazon or viewing train timetables)
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--font-mono); font-size:1.25rem; font-weight:700; color:var(--teal);">
+                POST
+              </td>
+              <td style="font-size:1.15rem; font-weight:600;">
+                <span class="lang-ar-only"><strong>إرسال البيانات إلى الخادم</strong> (Send data to the server)</span>
+                <span class="lang-en-only">Send data to the server</span>
+              </td>
+              <td style="font-size:1.05rem; line-height:1.6;">
+                <span class="lang-ar-only">
+                  &bull; <strong>إرسال معلومات تسجيل الدخول</strong> (Sending login information)<br>
+                  &bull; <strong>إرسال محتويات النماذج</strong> (Submitting form contents)<br>
+                  <span class="eg-badge">🇪🇬 مثال:</span> كتابة الـ PIN في إنستاباي، أو حجز مقعد ودفع تذكرة القطار.
+                </span>
+                <span class="lang-en-only">
+                  &bull; Sending login information<br>
+                  &bull; Submitting form contents (e.g. paying via InstaPay, booking a train seat)
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:12px; padding:1.15rem; margin-top:0.75rem; font-size:1.15rem; line-height:1.6;">
+        💡 <strong>قاعدة هندسية ذهبية:</strong> <br>
+        &bull; <code>GET</code> يُستخدم عندما تطلب معلومات دون أن تُحدث تغييراً في قاعدة بيانات السيرفر (تستطيع إرسال رابطها لصديقك ويفتحه بنفس النتائج).<br>
+        &bull; <code>POST</code> يُرسل البيانات داخل جسم الرسالة (Body) في الخفاء، ولا تظهر إطلاقاً في شريط العنوان ولا تُحفظ في تاريخ المتصفح، لحماية أرقامك السرية!
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 13: STATION 4: HTTP STATUS CODES ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 4 &bull; رموز الحالة</span>
+        <span class="lang-en-only">Station 4 &bull; Status Codes</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">رموز الحالة: لغة الخادم في الرد 🚥</span>
+        <span class="lang-en-only">HTTP Status Codes <span class="lime-highlight">200, 404, 500</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">تتضمن الاستجابات العائدة من الخادم رقماً يُوضح نتيجة المعالجة يُسمى (Status Code):</span>
+        <span class="lang-en-only">Responses returned from the server include a number indicating the result:</span>
+      </p>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:20%;">Status Code (الرمز)</th>
+              <th style="width:40%;">Meaning (المعنى الرسمي)</th>
+              <th style="width:40%;">Everyday Egyptian Real Scenario (مثال واقعي)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-family:var(--font-mono); font-size:1.35rem; font-weight:700; color:var(--lime-dark);">
+                🟢 200 OK
+              </td>
+              <td style="font-size:1.15rem; font-weight:600;">
+                <span class="lang-ar-only"><strong>نجاح</strong> (تمت معالجة الطلب بنجاح)</span>
+                <span class="lang-en-only"><strong>Success</strong> (The request was processed successfully)</span>
+              </td>
+              <td style="font-size:1.05rem;">
+                فتحت موقع اليوم السابع أو يوتيوب وظهر الفيديو والمقالة أمامك فوراً.
+              </td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--font-mono); font-size:1.35rem; font-weight:700; color:#D97706;">
+                🟡 404 Not Found
+              </td>
+              <td style="font-size:1.15rem; font-weight:600;">
+                <span class="lang-ar-only"><strong>الصفحة غير موجودة</strong> (عنوان URL المحدد لا وجود له)</span>
+                <span class="lang-en-only"><strong>Page not found</strong> (The specified URL does not exist)</span>
+              </td>
+              <td style="font-size:1.05rem;">
+                كتبت رابط مقال قديم محذوف، أو أخطأت في كتابة اسم الصفحة في شريط المتصفح.
+              </td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--font-mono); font-size:1.35rem; font-weight:700; color:var(--danger);">
+                🔴 500 Server Error
+              </td>
+              <td style="font-size:1.15rem; font-weight:600;">
+                <span class="lang-ar-only"><strong>خطأ في الخادم</strong> (حدثت مشكلة في جانب الخادم)</span>
+                <span class="lang-en-only"><strong>Server error</strong> (A problem occurred on the server side)</span>
+              </td>
+              <td style="font-size:1.05rem;">
+                موقع نتيجة الثانوية العامة عندما يهجم عليه 700 ألف طالب وتنهار سيرفرات الوزارة وقاعدة البيانات!
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem; margin-top:0.75rem;">
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem; text-align:center;">
+          <div style="font-family:var(--font-mono); font-weight:700; color:var(--lime-dark);">عائلة 2xx</div>
+          <div style="font-size:0.95rem;">الطلبات الناجحة (Success)</div>
+        </div>
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem; text-align:center;">
+          <div style="font-family:var(--font-mono); font-weight:700; color:#D97706;">عائلة 4xx</div>
+          <div style="font-size:0.95rem;">أخطاء العميل (Client Mistyped URL)</div>
+        </div>
+        <div style="background:var(--bg-subtle); border:1.5px solid var(--gray-border); border-radius:10px; padding:0.85rem; text-align:center;">
+          <div style="font-family:var(--font-mono); font-weight:700; color:var(--danger);">عائلة 5xx</div>
+          <div style="font-size:0.95rem;">عطل السيرفر الداخلي (Server Crash)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 14: PAUSE & THINK 2 ================= -->
+    <section class="slide" data-step="think">
+      <div class="slide-badge">
+        <span class="lang-ar-only">توقف وفكر &bull; Pause & Think</span>
+        <span class="lang-en-only">Critical Thinking &bull; Pause & Think</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">لغز الخطأ 404: على عاتق من تقع المشكلة؟ 🕵️‍♂️</span>
+        <span class="lang-en-only">The 404 Mystery: What to Tell the User?</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">PAUSE & THINK</span>
+          <span class="q-points">الكتاب المدرسي ص 65</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «إذا استقبل المتصفح رمز الحالة 404، فماذا يجب أن يُخبر المستخدم — وعلى عاتق أي طرف تقع المشكلة؟»
+          </div>
+          <div class="lang-en-only">
+            "If a browser receives status code 404, what should it tell the user — and whose side had the problem?"
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-pause-65')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-pause-65">
+          <div class="lang-ar-only">
+            <strong>الإجابة النموذجية المعتمدة:</strong><br>
+            1. <strong>ماذا يخبر المستخدم؟</strong> يجب أن يعرض المتصفح رسالة واضحة ومفهومة مثل: <em>«الصفحة غير موجودة: تأكد من صحة الرابط المدخل، أو ربما تم نقل الصفحة أو حذفها»</em>.<br>
+            2. <strong>على عاتق أي طرف تقع المشكلة؟</strong> تقع المشكلة بروتوكولياً على <strong>جانب العميل (Client side)</strong>؛ لأن المتصفح طلب مساراً أو مورداً لا وجود له، بينما الخادم استقبل الطلب وعالجه بنجاح وأجاب بدقة بأنه لا يجد هذا الملف! (أو نتيجة رابط قديم حذفه مدير الموقع).
+          </div>
+          <div class="lang-en-only">
+            <strong>Official Model Answer:</strong><br>
+            1. <strong>What to tell the user:</strong> The browser should display: <em>"Page Not Found: The requested URL does not exist or may have been deleted/moved."</em><br>
+            2. <strong>Whose side had the problem?</strong> The problem lies on the <strong>client side</strong> (4xx status code family). The client requested a non-existent URL, whereas the server functioned correctly by searching its routes and reporting the absence.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 15: INTERACTIVE PACKET INSPECTOR SIMULATOR ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">معمل المحاكاة التفاعلي &bull; Simulator</span>
+        <span class="lang-en-only">Interactive Lab &bull; Simulator</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">محاكي حركة حزم الطلب والاستجابة 🚀</span>
+        <span class="lang-en-only">HTTP Packet Inspector & Status Simulator</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">تتبع الحزمة وهي تخرج من الواجهة الأمامية (Client) وتعبر الإنترنت وتصل للواجهة الخلفية (Server) وترجع بكود الحالة:</span>
+        <span class="lang-en-only">Trace packets departing Frontend, traversing Internet, and returning from Backend Server:</span>
+      </p>
+
+      <div class="sim-container">
+        <div class="sim-header">
+          <span>PACKET INSPECTOR &bull; THREE-TIER PIPELINE</span>
+          <span id="simStatusBadge" style="color:var(--lime);">READY TO DISPATCH</span>
+        </div>
+
+        <div class="sim-scenarios-row">
+          <button class="btn-sim-preset active" onclick="setSimScenario(1)">1. طلب صفحة رئيسية (GET 200)</button>
+          <button class="btn-sim-preset" onclick="setSimScenario(2)">2. إرسال استمارة دخول (POST 200 TLS)</button>
+          <button class="btn-sim-preset" onclick="setSimScenario(3)">3. طلب رابط محذوف (GET 404)</button>
+          <button class="btn-sim-preset" onclick="setSimScenario(4)">4. عطل قاعدة بيانات الخادم (GET 500)</button>
+        </div>
+
+        <div class="sim-visual-track">
+          <div class="sim-endpoint" id="simClientBox">
+            <div style="font-size:1.8rem; margin-bottom:0.2rem;">📱</div>
+            <div style="font-weight:700; font-size:1.05rem;">المتصفح (Client)</div>
+            <div style="font-size:0.75rem; color:#94A3B8; font-family:var(--font-mono);" id="simClientMethod">METHOD: GET</div>
+          </div>
+
+          <div class="sim-channel">
+            <div class="sim-flying-packet" id="simPacket">GET /home</div>
+            <span style="color:#4B5563; font-family:var(--font-mono); font-size:0.8rem;">INTERNET &bull; TCP/IP &bull; TLS TUNNEL</span>
+          </div>
+
+          <div class="sim-endpoint" id="simServerBox">
+            <div style="font-size:1.8rem; margin-bottom:0.2rem;">🗄️</div>
+            <div style="font-weight:700; font-size:1.05rem;">الخادم (Server)</div>
+            <div style="font-size:0.75rem; color:#94A3B8; font-family:var(--font-mono);" id="simServerStatus">STATUS: 200 OK</div>
+          </div>
+        </div>
+
+        <div class="sim-code-preview">
+          <div class="sim-box-panel">
+            <div class="sim-box-title">HTTP Request Header (المرسل من العميل)</div>
+            <pre id="simReqText" style="color:#38BDF8; font-size:0.85rem; line-height:1.4;">GET /index.html HTTP/1.1
+Host: nile-robotics.edu.eg
+User-Agent: Chrome/120.0</pre>
+          </div>
+          <div class="sim-box-panel">
+            <div class="sim-box-title">HTTP Response Header & Payload (العائد من الخادم)</div>
+            <pre id="simResText" style="color:#A3E635; font-size:0.85rem; line-height:1.4;">HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Content-Length: 4096 bytes</pre>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:0.75rem; margin-top:1rem;">
+          <button class="btn-reveal" onclick="runSimDispatch()">إطلاق الحزمة وتتبع المسار ⚡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 16: STATION 5: WHAT IS AN API? ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 5 &bull; واجهات البرمجة</span>
+        <span class="lang-en-only">Station 5 &bull; API Interface</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">4. واجهة برمجة التطبيقات <span class="lime-highlight">API</span></span>
+        <span class="lang-en-only">4. Application Programming Interface <span class="lime-highlight">API</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">النص الرسمي لكتاب الوزارة ص 64 مدعوماً بأمثلة حية:</span>
+        <span class="lang-en-only">Official Ministry Textbook Definition (Page 64) with industry examples:</span>
+      </p>
+
+      <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem; margin-bottom:1.25rem;">
+        <div style="font-size:1.3rem; font-weight:700; color:var(--ink); margin-bottom:0.5rem;">
+          <span class="lang-ar-only">📌 تعريف الـ API (Application Programming Interface):</span>
+          <span class="lang-en-only">📌 Definition of API:</span>
+        </div>
+        <div style="font-size:1.2rem; line-height:1.65; color:var(--ink);">
+          <div class="lang-ar-only">
+            «<strong>(1) الـ API:</strong> نظام لتبادل البيانات بين برمجيات مختلفة <span class="term-en-tag">Exchanging Data</span>.<br>
+            <strong>(2) في تطبيقات الويب:</strong> غالباً ما ترسل الواجهة الأمامية طلبات إلى الواجهة الخلفية من خلال API وتستقبل البيانات.»
+          </div>
+          <div class="lang-en-only">
+            "<strong>(1) API:</strong> A system for exchanging data between different pieces of software.<br>
+            <strong>(2) In web applications:</strong> The frontend often sends requests to the backend through an API and receives data."
+          </div>
+        </div>
+      </div>
+
+      <div class="media-card" onclick="openLightbox('assets/media/unit3_lesson2_api_json.jpg', 'عقد الـ API وتبادل بيانات JSON بين الواجهة الأمامية والخدمات الخارجية')">
+        <img src="assets/media/unit3_lesson2_api_json.jpg" alt="API and JSON Data Exchange">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 الـ API هو عقد ثابت لتبادل البيانات (An API is a fixed contract for exchanging data)</span>
+          <span class="lang-en-only">📸 An API is a fixed contract for exchanging structured data</span>
+          <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-muted);">[اضغط للتكبير 🔍]</span>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:0.75rem;">
+        <div style="background:var(--bg-subtle); padding:0.85rem 1rem; border-radius:10px; font-size:1.05rem;">
+          <span class="eg-badge">🚗 أوبر وخرائط جوجل:</span> تطبيق أوبر لا يملك أقماراً صناعية، بل يطلب الخريطة من <strong>Google Maps API</strong>!
+        </div>
+        <div style="background:var(--bg-subtle); padding:0.85rem 1rem; border-radius:10px; font-size:1.05rem;">
+          <span class="eg-badge">💳 فوري والمتاجر:</span> متجر الملابس لا يملك خزنة بنك، بل يخصم الفلوس من خلال <strong>Fawry / Paymob API</strong>!
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 17: STATION 6: JSON FORMAT ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المحطة 6 &bull; تنسيق البيانات</span>
+        <span class="lang-en-only">Station 6 &bull; Data Format</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تنسيق JSON: لغة البيانات السلسة 📦</span>
+        <span class="lang-en-only">JSON Data Format <span class="lime-highlight">Human & Machine Friendly</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">النص الرسمي لكتاب الوزارة ص 64:</span>
+        <span class="lang-en-only">Official Ministry Textbook Definition (Page 64):</span>
+      </p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.25rem;">
+        <div style="background:var(--bg-subtle); border:2px solid var(--ink); border-radius:14px; padding:1.5rem;">
+          <h3 style="font-size:1.35rem; color:var(--ink); margin-bottom:0.75rem;">
+            <span class="lang-ar-only">📌 تعريف تنسيق JSON:</span>
+            <span class="lang-en-only">📌 Definition of JSON:</span>
+          </h3>
+          <div style="font-size:1.18rem; line-height:1.65; color:var(--ink);">
+            <div class="lang-ar-only">
+              «غالباً ما يتم وصف البيانات المتبادلة عبر API بتنسيق يُسمى <strong>JSON (JavaScript Object Notation)</strong>.<br>
+              وهو تنسيق بيانات يتميز بأنه:
+              <br>&bull; <strong>سهل القراءة للبشر (Easy for humans to read)</strong>
+              <br>&bull; <strong>سهل المعالجة للحواسيب (Easy for computers to process)</strong>»
+            </div>
+            <div class="lang-en-only">
+              "Data exchanged through an API is often described in a format called <strong>JSON (JavaScript Object Notation)</strong>.<br>
+              JSON is a data format that is:
+              <br>&bull; <strong>Easy for humans to read</strong>
+              <br>&bull; <strong>Easy for computers to process</strong>"
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#0E131F; border:2px solid var(--ink); border-radius:14px; padding:1.25rem; color:#E2E8F0; font-family:var(--font-mono); font-size:0.95rem; line-height:1.6;">
+          <div style="color:#94A3B8; font-size:0.75rem; margin-bottom:0.5rem; border-bottom:1px solid #334155; padding-bottom:0.3rem;">
+            SAMPLE JSON &bull; مثال واقعي: بيانات قطار تالجو السريع
+          </div>
+          <span style="color:#EC4899;">{</span><br>
+          &nbsp;&nbsp;<span style="color:#38BDF8;">"train"</span>: <span style="color:#A3E635;">"Talgo 2026"</span>,<br>
+          &nbsp;&nbsp;<span style="color:#38BDF8;">"route"</span>: <span style="color:#A3E635;">"Cairo -> Alexandria"</span>,<br>
+          &nbsp;&nbsp;<span style="color:#38BDF8;">"ticket_egp"</span>: <span style="color:#F59E0B;">225</span>,<br>
+          &nbsp;&nbsp;<span style="color:#38BDF8;">"seats_available"</span>: <span style="color:#F59E0B;">48</span>,<br>
+          &nbsp;&nbsp;<span style="color:#38BDF8;">"wifi_free"</span>: <span style="color:#F43F5E;">true</span><br>
+          <span style="color:#EC4899;">}</span>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-surface); border:2px solid var(--ink); border-radius:12px; padding:1.1rem; box-shadow:3px 3px 0 var(--ink); font-size:1.15rem; line-height:1.6;">
+        💡 <strong>لماذا يحب المبرمجون JSON؟</strong> لأنه مثل ورقة بون الأوردر المنظمة تماماً؛ حجمه خفيف جداً يمر في الشبكة بسرعة البرق، ويفهمه متصفح الإنترنت دون الحاجة لبرامج إضافية!
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 18: INTERACTIVE API & JSON SANDBOX ================= -->
+    <section class="slide" data-step="explore">
+      <div class="slide-badge">
+        <span class="lang-ar-only">معمل الـ API الحي &bull; API Sandbox</span>
+        <span class="lang-en-only">Live API Testing &bull; Sandbox</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">معمل تجربة الـ API الحي واستقبال JSON 📡</span>
+        <span class="lang-en-only">Interactive Live API & JSON Studio</span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">جرّب إرسال استعلام API للخدمات المذكورة بالكتاب وشاهد استجابة الـ JSON الفورية:</span>
+        <span class="lang-en-only">Simulate API queries to the services mentioned in the curriculum:</span>
+      </p>
+
+      <div class="api-sandbox">
+        <div class="api-control-bar">
+          <span class="api-method-badge" id="apiMethodBadge">GET</span>
+          <select id="apiEndpointSelect" onchange="updateApiPreset()" style="font-family:var(--font-mono); font-size:0.95rem; padding:0.35rem 0.5rem; border:1px solid var(--gray-border); border-radius:6px; background:#fff; font-weight:700;">
+            <option value="weather">https://api.weather.gov.eg/v1/forecast?city=Alexandria</option>
+            <option value="timetable">https://api.school.edu.eg/v1/timetable?grade=2sec</option>
+            <option value="login">https://api.school.edu.eg/v1/auth/login</option>
+          </select>
+          <button class="btn-api-send" onclick="sendMockApiRequest()">إرسال الطلب (Send) 🚀</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; font-family:var(--font-mono); font-size:0.85rem;">
+          <span id="apiStatusText" style="color:var(--lime-dark); font-weight:700;">STATUS: 200 OK &bull; Response Time: 42ms</span>
+          <span style="color:var(--ink-muted);">Content-Type: application/json</span>
+        </div>
+
+        <div class="api-json-display" id="apiJsonDisplay">
+// اضغط على زر "إرسال الطلب" لمحاكاة اتصال الـ API الحي واستقبال الـ JSON
+{
+  "service": "Egyptian Meteorological Authority API",
+  "status": "success",
+  "http_code": 200,
+  "data": {
+    "city": "Alexandria",
+    "temperature": "24°C",
+    "condition": "Clear Sky",
+    "humidity": "62%",
+    "forecast_summary": "Ideal conditions for outdoor robotics competition!"
+  }
+}
+        </div>
+      </div>
+
+      <div style="font-size:1.05rem; color:var(--ink-muted); margin-top:0.5rem;">
+        * تم بناء هذا المعمل لمحاكاة سؤال الكتاب المدرسي ص 66 (تطبيق ما تعلمته: خدمة الأرصاد الجوية).
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 19: WORKED EXAMPLE 1 (TRUE/FALSE) ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المثال المحلول (1) &bull; Worked Example</span>
+        <span class="lang-en-only">Worked Example (1) &bull; True / False</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تحدي صح أم خطأ (الكتاب المدرسي ص 64) ✍️</span>
+        <span class="lang-en-only">True or False Challenge <span class="lime-highlight">Page 64</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">ضع علامة ◯ للعبارة الصحيحة أو علامة ✕ للعبارة الخاطئة:</span>
+        <span class="lang-en-only">Mark each statement (A–D) with ◯ if true or ✕ if false:</span>
+      </p>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">WORKED EXAMPLE (1)</span>
+          <span class="q-points">الكتاب ص 64 / الحل ص 65</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.85rem; margin-bottom:1rem;">
+          <div style="background:var(--bg-subtle); padding:0.85rem 1.15rem; border-radius:10px; font-size:1.15rem;">
+            <strong>A.</strong>
+            <span class="lang-ar-only">العميل هو الطرف الذي يطلب البيانات أو المعالجة من الخادم، والخادم هو الطرف الذي يعيد الاستجابة.</span>
+            <span class="lang-en-only">The client is the side that requests data or processing from the server, and the server is the side that returns the response.</span>
+          </div>
+
+          <div style="background:var(--bg-subtle); padding:0.85rem 1.15rem; border-radius:10px; font-size:1.15rem;">
+            <strong>B.</strong>
+            <span class="lang-ar-only">بروتوكول HTTPS هو بروتوكول اتصال يضيف التشفير إلى بروتوكول HTTP.</span>
+            <span class="lang-en-only">HTTPS is a communication protocol that adds encryption to HTTP.</span>
+          </div>
+
+          <div style="background:var(--bg-subtle); padding:0.85rem 1.15rem; border-radius:10px; font-size:1.15rem;">
+            <strong>C.</strong>
+            <span class="lang-ar-only">تُستخدم طريقة GET لإرسال البيانات إلى الخادم.</span>
+            <span class="lang-en-only">The GET method is for sending data to the server.</span>
+          </div>
+
+          <div style="background:var(--bg-subtle); padding:0.85rem 1.15rem; border-radius:10px; font-size:1.15rem;">
+            <strong>D.</strong>
+            <span class="lang-ar-only">يشير رمز الحالة 404 إلى أن الصفحة غير موجودة.</span>
+            <span class="lang-en-only">Status code 404 indicates that the page is not found.</span>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('q-worked-1')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-worked-1">
+          <div class="lang-ar-only">
+            <strong>الحل النموذجي المعتمد من الكتاب المدرسي (ص 65):</strong><br>
+            &bull; <strong>A: ( ◯ صحيح )</strong> وصف سليم ودقيق لأدوار العميل والخادم.<br>
+            &bull; <strong>B: ( ◯ صحيح )</strong> يضيف HTTPS تشفير SSL/TLS إلى بروتوكول HTTP.<br>
+            &bull; <strong>C: ( ✕ خطأ )</strong> طريقة GET مخصصة لـ <em>استرجاع البيانات</em> من الخادم، بينما طريقة <em>POST</em> هي المخصصة لإرسال البيانات.<br>
+            &bull; <strong>D: ( ◯ صحيح )</strong> كود 404 هو رمز حالة يشير رسمياً إلى أن الصفحة المطلوبة غير موجودة.
+          </div>
+          <div class="lang-en-only">
+            <strong>Official Textbook Solution (Page 65):</strong><br>
+            &bull; <strong>A: ( ◯ True )</strong> Correct description of client and server roles.<br>
+            &bull; <strong>B: ( ◯ True )</strong> HTTPS adds SSL/TLS encryption to HTTP.<br>
+            &bull; <strong>C: ( ✕ False )</strong> GET retrieves data; POST sends data to the server.<br>
+            &bull; <strong>D: ( ◯ True )</strong> 404 is the official status code indicating page not found.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 20: WORKED EXAMPLE 2 (MATCHING) ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">المثال المحلول (2) &bull; Worked Example</span>
+        <span class="lang-en-only">Worked Example (2) &bull; Matching</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مطابقة المفاهيم والبروتوكولات (ص 64) 🧩</span>
+        <span class="lang-en-only">Term Matching Challenge <span class="lime-highlight">Page 64</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">طابق كل وصف (a–c) بالمصطلح الأكثر ملاءمة من الخيارات (A–C):</span>
+        <span class="lang-en-only">Match each description (a–c) with the most appropriate term (A–C):</span>
+      </p>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">WORKED EXAMPLE (2)</span>
+          <span class="q-points">الكتاب ص 64 / الحل ص 65</span>
+        </div>
+
+        <div style="background:var(--bg-base); border:1.5px solid var(--ink); border-radius:10px; padding:0.85rem 1.25rem; margin-bottom:1rem; font-weight:700; font-family:var(--font-mono);">
+          [الخيارات / Choices]: &nbsp;&nbsp; A: HTTP &nbsp;&nbsp;|&nbsp;&nbsp; B: API &nbsp;&nbsp;|&nbsp;&nbsp; C: HTTPS
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.85rem; margin-bottom:1rem;">
+          <div style="background:var(--bg-subtle); padding:0.85rem 1.15rem; border-radius:10px; font-size:1.15rem;">
+            <strong>a.</strong>
+            <span class="lang-ar-only">بروتوكول اتصال لتبادل البيانات بين متصفحات الويب والخوادم.</span>
+            <span class="lang-en-only">A communication protocol for exchanging data between web browsers and servers.</span>
+          </div>
+
+          <div style="background:var(--bg-subtle); padding:0.85rem 1.15rem; border-radius:10px; font-size:1.15rem;">
+            <strong>b.</strong>
+            <span class="lang-ar-only">نظام لتبادل البيانات بين برمجيات مختلفة.</span>
+            <span class="lang-en-only">A system for exchanging data between different pieces of software.</span>
+          </div>
+
+          <div style="background:var(--bg-subtle); padding:0.85rem 1.15rem; border-radius:10px; font-size:1.15rem;">
+            <strong>c.</strong>
+            <span class="lang-ar-only">بروتوكول اتصال يضيف التشفير إلى بروتوكول HTTP.</span>
+            <span class="lang-en-only">A communication protocol that adds encryption to HTTP.</span>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('q-worked-2')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-worked-2">
+          <div class="lang-ar-only">
+            <strong>الحل النموذجي المعتمد من الكتاب المدرسي (ص 65):</strong><br>
+            &bull; <strong>a &rarr; A (HTTP):</strong> بروتوكول اتصال الويب هو HTTP.<br>
+            &bull; <strong>b &rarr; B (API):</strong> تبادل البيانات بين البرمجيات هو الـ API.<br>
+            &bull; <strong>c &rarr; C (HTTPS):</strong> بروتوكول HTTP المضاف إليه التشفير هو HTTPS.
+          </div>
+          <div class="lang-en-only">
+            <strong>Official Textbook Solution (Page 65):</strong><br>
+            &bull; <strong>a &rarr; A (HTTP):</strong> The web communication protocol is HTTP.<br>
+            &bull; <strong>b &rarr; B (API):</strong> Data exchange between software is API.<br>
+            &bull; <strong>c &rarr; C (HTTPS):</strong> HTTP with added encryption is HTTPS.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 21: 6-MARK EXAM-STYLE QUESTION ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">سؤال على نمط الامتحان [6 درجات] &bull; Exam Question</span>
+        <span class="lang-en-only">Exam-Style Question [6 Marks] &bull; Ministry Model</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">اشرح خطوة بخطوة ما يحدث عند طلب صفحة ويب 📝</span>
+        <span class="lang-en-only">Explain Step by Step: Web Page Request & Response</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">EXAM-STYLE QUESTION [6 MARKS]</span>
+          <span class="q-points">الكتاب المدرسي ص 65</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «<strong>اشرح ما يحدث، خطوة بخطوة</strong>، عندما يطلب متصفح صفحة ويب ويستجيب الخادم. [6 درجات]<br>
+            <span style="color:var(--ink-muted); font-size:1.05rem;">أشر في إجابتك إلى المصطلحات التالية: <strong>العميل (client)، الطلب (request)، طريقة HTTP (HTTP method)، الاستجابة (response)، رمز الحالة (status code)</strong>.</span>»
+          </div>
+          <div class="lang-en-only">
+            "<strong>Explain what happens, step by step</strong>, when a browser requests a web page and the server responds. [6 Marks]<br>
+            <span style="color:var(--ink-muted); font-size:1.05rem;">Refer to: <strong>client, request, HTTP method, response, status code</strong>.</span>"
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-exam-6m')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-exam-6m">
+          <div class="lang-ar-only">
+            <strong>نموذج الإجابة الكاملة للدرجة النهائية (6/6):</strong>
+            <br>1. <strong>الخطوة 1 (العميل):</strong> يكتب المستخدم عنوان الموقع أو ينقر على رابط في المتصفح، والذي يعمل كـ <strong>عميل (Client)</strong>.
+            <br>2. <strong>الخطوة 2 (الطلب والطريقة):</strong> يقوم العميل بإنشاء <strong>طلب (Request)</strong> يحتوي على <strong>طريقة HTTP (HTTP method)</strong> المناسبة، وهي طريقة <code>GET</code> لطلب استرجاع ملفات الصفحة.
+            <br>3. <strong>الخطوة 3 (الإرسال عبر البروتوكول):</strong> يُرسل الطلب عبر الشبكة باستخدام بروتوكول HTTP (أو مشفراً عبر HTTPS) ليصل إلى <strong>الخادم (Server)</strong>.
+            <br>4. <strong>الخطوة 4 (معالجة الخادم):</strong> يستقبل الخادم الطلب، ويعالجه، ويبحث عن المورد المطلوب في ملفاته.
+            <br>5. <strong>الخطوة 5 (الاستجابة ورمز الحالة):</strong> يُنشئ الخادم <strong>استجابة (Response)</strong> تتضمن <strong>رمز الحالة (Status Code)</strong> لإبلاغ المتصفح بالنتيجة؛ مثل <code>200 OK</code> في حال النجاح مع إرفاق كود HTML، أو <code>404 Not Found</code> إذا كانت الصفحة مفقودة.
+            <br>6. <strong>الخطوة 6 (العرض):</strong> يستقبل المتصفح الاستجابة، ويقرأ كود الحالة، ويقوم بتصيير الصفحة وعرضها بصرياً للمستخدم على الشاشة.
+          </div>
+          <div class="lang-en-only">
+            <strong>Full Model Answer for Full Marks (6/6):</strong>
+            <br>1. <strong>Step 1 (Client):</strong> The user enters a URL or clicks a link in the browser, acting as the <strong>client</strong>.
+            <br>2. <strong>Step 2 (Request & Method):</strong> The client creates an HTTP <strong>request</strong> specifying the <strong>HTTP method</strong> (e.g. <code>GET</code> to retrieve page data).
+            <br>3. <strong>Step 3 (Transmission):</strong> The request travels over the network (or encrypted via HTTPS) to the destination <strong>server</strong>.
+            <br>4. <strong>Step 4 (Server Processing):</strong> The server receives the request, processes the target path, and verifies resource availability.
+            <br>5. <strong>Step 5 (Response & Status Code):</strong> The server constructs a <strong>response</strong> carrying a <strong>status code</strong> (e.g. <code>200 OK</code> on success or <code>404 Not Found</code>) alongside the payload.
+            <br>6. <strong>Step 6 (Rendering):</strong> The client receives the response, interprets the status code, and renders the web page on screen.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 22: TRY 1: CONCEPT QUESTIONS ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تدرب 1 &bull; Try 1</span>
+        <span class="lang-en-only">Try 1 &bull; Vocabulary Mastery</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تدرب 1: أسئلة المفاهيم والمصطلحات الخمسة (ص 65) 🎯</span>
+        <span class="lang-en-only">Try 1: Five Core Terminology Questions <span class="lime-highlight">Page 65</span></span>
+      </h2>
+      <p class="slide-desc">
+        <span class="lang-ar-only">أجب عن الأسئلة الخمسة الواردة في تدرب 1 بالكتاب المدرسي ص 65:</span>
+        <span class="lang-en-only">Answer the five direct terminology questions from textbook Page 65:</span>
+      </p>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">TRY 1 (QUESTIONS 1 TO 5)</span>
+          <span class="q-points">الكتاب المدرسي ص 65</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1rem;">
+          <div style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:8px; font-size:1.1rem;">
+            <strong>1.</strong> ما هو المصطلح الذي يطلق على الطرف الذي يطلب البيانات أو المعالجة من الخادم (مثل متصفح الويب)؟
+            <br><span style="font-size:0.95rem; color:var(--ink-muted);">What is the term for the side that requests data or processing from the server (e.g., a web browser)?</span>
+          </div>
+
+          <div style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:8px; font-size:1.1rem;">
+            <strong>2.</strong> ما هو المصطلح الذي يطلق على الطرف الذي يستقبل الطلبات من العملاء، ويعالجها، ويعيد الاستجابات؟
+            <br><span style="font-size:0.95rem; color:var(--ink-muted);">What is the term for the side that receives requests from clients, processes them, and returns responses?</span>
+          </div>
+
+          <div style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:8px; font-size:1.1rem;">
+            <strong>3.</strong> ما هو المصطلح الذي يطلق على بروتوكول الاتصال الذي يضيف التشفير إلى بروتوكول HTTP؟
+            <br><span style="font-size:0.95rem; color:var(--ink-muted);">What is the term for the communication protocol that adds encryption to HTTP?</span>
+          </div>
+
+          <div style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:8px; font-size:1.1rem;">
+            <strong>4.</strong> ما هو المصطلح الذي يطلق على طريقة HTTP المخصصة لاسترجاع البيانات من الخادم؟
+            <br><span style="font-size:0.95rem; color:var(--ink-muted);">What is the term for the HTTP method for retrieving data from the server?</span>
+          </div>
+
+          <div style="background:var(--bg-subtle); padding:0.75rem 1rem; border-radius:8px; font-size:1.1rem;">
+            <strong>5.</strong> ما هو المصطلح الذي يطلق على النظام المخصص لتبادل البيانات بين برمجيات مختلفة؟
+            <br><span style="font-size:0.95rem; color:var(--ink-muted);">What is the term for the system for exchanging data between different pieces of software?</span>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('q-try-1')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-try-1">
+          <div style="font-size:1.15rem; line-height:1.7;">
+            <strong>الإجابات الرسمية النموذجية:</strong><br>
+            1. <strong>العميل (Client)</strong><br>
+            2. <strong>الخادم (Server)</strong><br>
+            3. <strong>HTTPS (HTTP Secure)</strong><br>
+            4. <strong>طريقة GET (GET method)</strong><br>
+            5. <strong>واجهة برمجة التطبيقات API (Application Programming Interface)</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 23: TRY 2: STATUS CODES & API MCQ ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تدرب 2 &bull; Try 2</span>
+        <span class="lang-en-only">Try 2 &bull; Multiple Choice</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تدرب 2: كشف الخطأ واختيار الـ API (ص 65 - 66) 🔍</span>
+        <span class="lang-en-only">Try 2: Distractor Identification & API Definition</span>
+      </h2>
+
+      <!-- Question 1 -->
+      <div class="question-card" style="margin-bottom:1rem;">
+        <div class="question-header">
+          <span class="q-badge">TRY 2 &bull; PART (1)</span>
+          <span class="q-points">الكتاب المدرسي ص 65</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «من الخيارات التالية (A–D)، اختر التركيبة بين رمز الحالة ومعناه <strong>غير الصحيحة (NOT appropriate)</strong>:»
+          </div>
+          <div class="lang-en-only">
+            "From the following options (A–D), choose the combination of status code and meaning that is <strong>NOT appropriate</strong>:"
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-bottom:1rem; font-size:1.1rem;">
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px;">A. 200 — تمت معالجة الطلب بنجاح</div>
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px;">B. 404 — الصفحة غير موجودة</div>
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px; border:2px solid var(--danger);">C. 500 — تمت معالجة الطلب بنجاح</div>
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px;">D. 500 — حدثت مشكلة في جانب الخادم</div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-try2-1')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-try2-1">
+          <strong>الإجابة الصحيحة: الاختيار ( C )</strong><br>
+          لأن رمز 500 يعني وجود خطأ في جانب الخادم (Server Error)، وليس معالجة الطلب بنجاح (معالجة الطلب بنجاح هي رمز 200).
+        </div>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">TRY 2 &bull; PART (2)</span>
+          <span class="q-points">الكتاب المدرسي ص 66</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «من الخيارات التالية (A–D)، اختر الخيار الذي <strong>يصف الـ API بأكبر قدر من الدقة</strong>:»
+          </div>
+          <div class="lang-en-only">
+            "From the following options (A–D), choose the one that <strong>most appropriately describes an API</strong>:"
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-bottom:1rem; font-size:1.1rem;">
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px;">A. تقنية لضبط مظهر صفحات الويب</div>
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px; border:2px solid var(--lime-dark);">B. نظام لتبادل البيانات بين برمجيات مختلفة</div>
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px;">C. تقنية لتشفير البيانات وإرسالها بأمان</div>
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px;">D. طريقة HTTP مخصصة لاسترجاع البيانات من الخادم</div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-try2-2')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-try2-2">
+          <strong>الإجابة الصحيحة: الاختيار ( B )</strong><br>
+          الـ API هو نظام لتبادل البيانات بين برمجيات مختلفة (A system for exchanging data between different pieces of software).<br>
+          <span style="font-size:0.95rem; color:var(--ink-muted);">(تنبيه: A يصف CSS، و C يصف HTTPS/TLS، و D يصف طريقة GET).</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 24: THINK AS AN ENGINEER ================= -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge">
+        <span class="lang-ar-only">فكر كمهندس &bull; Think as an Engineer</span>
+        <span class="lang-en-only">Investigate & Decide &bull; Engineering Challenge</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تخطيط اتصالات بوابة المدرسة الذكية (ص 66) 🏫</span>
+        <span class="lang-en-only">School Timetable Portal Architecture <span class="lime-highlight">Page 66</span></span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">THINK AS AN ENGINEER</span>
+          <span class="q-points">الكتاب المدرسي ص 66</span>
+        </div>
+        <div class="q-text" style="font-size:1.18rem;">
+          <div class="lang-ar-only">
+            «تريد مدرسة في مدينتك تطبيق ويب يتيح للطلاب تسجيل الدخول، واستعراض جدول حصصهم، وتنزيل ملف PDF. بصفتك مهندس البرمجيات، عليك تخطيط كيفية تواصل العميل والخادم:
+            <br>&bull; <strong>الخيارات المطروحة:</strong> [ إرسال كل شيء عبر HTTP العادي ] أم [ استخدام HTTPS والطريقة المناسبة لكل إجراء ]؟
+            <br>1. <strong>اختر الطريقة (GET أم POST):</strong> لثلاث عمليات — (أ) تحميل سجل درجات الطالب، (ب) إرسال استمارة تسجيل الدخول، (ج) طلب جدول اليوم من نظام مدرسي آخر (وهل يشمل API؟).
+            <br>2. <strong>اختر البروتوكول:</strong> قرر هل تسجيل الدخول يستخدم HTTP أم HTTPS، واذكر السبب.
+            <br>3. <strong>قرر وعلل:</strong> أوصِ بتصميم الاتصال وقدم سببين، وحدد أي الإجراءات يجب حتماً أن يستخدم POST مع الدليل.»
+          </div>
+          <div class="lang-en-only">
+            "A school wants a web app where students log in, view timetable, and download PDF. Plan client-server communication:
+            <br>1. <strong>Choose method:</strong> loading grade history, submitting login form, requesting schedule from another school system (is API involved?).
+            <br>2. <strong>Choose protocol:</strong> HTTP or HTTPS for login, and give reason.
+            <br>3. <strong>Decide & recommend:</strong> Give communication architecture and evidence for POST."
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-engineer-66')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-engineer-66">
+          <div class="lang-ar-only">
+            <strong>التقرير الهندسي المعتمد (قرار مهندس النظم):</strong>
+            <br>1. <strong>تحديد الطرق والـ API:</strong>
+            <br>&bull; <strong>تحميل سجل الدرجات:</strong> طريقة <code>GET</code> (لأنه استرجاع بيانات وقراءتها فقط دون تغيير).
+            <br>&bull; <strong>إرسال استمارة تسجيل الدخول:</strong> طريقة <code>POST</code> (لأنها إرسال بيانات سرية ومعلومات تحقق للخادم).
+            <br>&bull; <strong>طلب الجدول من نظام مدرسي خارجي:</strong> طريقة <code>GET</code> مع استخدام <strong>API</strong> (نعم، يشمل API لتبادل البيانات بين برمجيتين مدرستين مختلفتين).
+            <br>2. <strong>اختيار البروتوكول:</strong> يجب حتماً استخدام <strong>HTTPS</strong> لتسجيل الدخول؛ لأن HTTP العادي يرسل اسم المستخدم وكلمة المرور كنص مكشوف يسهل اعتراضه، بينما HTTPS يشفرهما عبر TLS.
+            <br>3. <strong>التوصية والدليل:</strong> نوصي ببناء المنظومة كاملة ببروتوكول <strong>HTTPS</strong> مع واجهات <strong>REST API بتنسيق JSON</strong>.
+            <br>&bull; <strong>الدليل على وجوب استخدام POST لتسجيل الدخول:</strong> طريقة POST تضع بيانات الاعتماد داخل جسم الطلب (Body) مشفرة، ولا تظهرها في شريط العنوان (URL) ولا تحفظها في سجل تصفح المتصفح (Browser History)، مما يحمي خصوصية الطالب تماماً.
+          </div>
+          <div class="lang-en-only">
+            <strong>Official Engineering Decision:</strong>
+            <br>1. <strong>Methods & API:</strong>
+            <br>&bull; <strong>Grade history:</strong> <code>GET</code> (retrieves data).
+            <br>&bull; <strong>Login form:</strong> <code>POST</code> (submits sensitive credentials).
+            <br>&bull; <strong>External schedule:</strong> <code>GET + API</code> (software-to-software data exchange).
+            <br>2. <strong>Protocol:</strong> Must use <strong>HTTPS</strong> because plain HTTP exposes passwords in clear text.
+            <br>3. <strong>Evidence for POST:</strong> POST places credentials inside the request body, avoiding exposure in browser URL bars and history logs.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 25: IN A NEW CONTEXT ================= -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge">
+        <span class="lang-ar-only">طبق ما تعلمته &bull; In a New Context</span>
+        <span class="lang-en-only">In a New Context &bull; Weather API</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">خدمة بيانات الأرصاد الجوية (ص 66) 🌤️</span>
+        <span class="lang-en-only">Weather Forecast API & JSON Integration</span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">IN A NEW CONTEXT</span>
+          <span class="q-points">الكتاب المدرسي ص 66</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «توفر خدمة الأرصاد الجوية <strong>واجهة برمجة تطبيقات (API)</strong> تعيد توقعات طقس اليوم عندما يرسل العميل طلباً.<br>
+            باستخدام ما تعلمته:
+            <br>1. حدد أي <strong>طريقة HTTP</strong> سيستخدمها العميل لاسترجاع التوقعات؟
+            <br>2. لماذا يجب على الخدمة أن تستخدم بروتوكول <strong>HTTPS</strong>؟
+            <br>3. اذكر <strong>ميزة واحدة</strong> لاستقبال البيانات بتنسيق <strong>JSON</strong>.»
+          </div>
+          <div class="lang-en-only">
+            "A weather service offers an API that returns today's forecast when a client sends a request. Using what you learned:
+            <br>1. Name which <strong>HTTP method</strong> the client would use to retrieve the forecast?
+            <br>2. Why the service should use <strong>HTTPS</strong>?
+            <br>3. One advantage of receiving the data as <strong>JSON</strong>."
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-weather-66')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-weather-66">
+          <div class="lang-ar-only">
+            <strong>الإجابة النموذجية المعتمدة:</strong><br>
+            1. <strong>طريقة HTTP:</strong> طريقة <strong>GET</strong> (لأن العملية هي استرجاع بيانات الطقس من الخادم لعرضها دون تعديل).<br>
+            2. <strong>لماذا HTTPS:</strong> لضمان سلامة البيانات ومنع أي طرف ثالث من التلاعب بدرجات الحرارة أو حقن برمجيات خبيثة أثناء نقل الاستجابة، والتأكد من هوية خادم الأرصاد الحقيقي.<br>
+            3. <strong>ميزة استقبالها بتنسيق JSON:</strong> أنه <strong>تنسيق خفيف الوزن وسهل القراءة للبشر وسريع المعالجة والتحويل البرمجي</strong> في لغة جافاسكريبت داخل المتصفح لعرض درجات الحرارة والأيقونات فوراً.
+          </div>
+          <div class="lang-en-only">
+            <strong>Official Model Answer:</strong><br>
+            1. <strong>HTTP Method:</strong> <strong>GET</strong> (to retrieve and display forecast data).<br>
+            2. <strong>Why HTTPS:</strong> To prevent tampering with weather alerts and guarantee connection to the authentic provider.<br>
+            3. <strong>Advantage of JSON:</strong> <strong>Lightweight, human-readable, and easily parsed into objects by computers</strong> and JavaScript in milliseconds.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 26: EXERCISE 2: PASSAGE FILL-IN-THE-BLANKS ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تمارين الدرس &bull; Exercise 2</span>
+        <span class="lang-en-only">Textbook Exercises &bull; Exercise 2</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تمرين ملء الفراغات من النص (الكتاب ص 67) 📖</span>
+        <span class="lang-en-only">Passage Reading & Fill-in-the-Blanks <span class="lime-highlight">Page 67</span></span>
+      </h2>
+
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">EXERCISE 2 &bull; FILL-IN-THE-BLANKS</span>
+          <span class="q-points">الكتاب المدرسي ص 67</span>
+        </div>
+        <div class="q-text" style="font-size:1.25rem; line-height:1.75;">
+          <div class="lang-ar-only">
+            «اقرأ الفقرة التالية وأجب عن السؤال:
+            <br><em>"يعمل تطبيق الويب من خلال الاتصال بين ( a )، والذي يطلب البيانات أو المعالجة من الخادم، و ( b )، والذي يستقبل الطلب، ويعالجه، ويعيد استجابة. يستخدم هذا الاتصال بروتوكولاً يُسمى ( c ). ويُطلق على البروتوكول الذي يضيف تشفير SSL/TLS إلى ( c ) اسم ( d )."</em>
+            <br><br><strong>املأ الفراغات من (a) إلى (d):</strong>»
+          </div>
+          <div class="lang-en-only">
+            "A web application operates by communication between a ( a ), which requests data or processing from the server, and a ( b ), which receives the request, processes it, and returns a response. This communication uses a protocol called ( c ). The protocol that adds SSL/TLS encryption to ( c ) is called ( d ). Fill in blanks (a)-(d)."
+          </div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-ex-2')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-ex-2">
+          <div style="font-size:1.2rem; line-height:1.7;">
+            <strong>الكلمات الصحيحة للفراغات:</strong><br>
+            &bull; <strong>( a ):</strong> العميل &bull; <strong>Client</strong><br>
+            &bull; <strong>( b ):</strong> الخادم &bull; <strong>Server</strong><br>
+            &bull; <strong>( c ):</strong> بروتوكول HTTP &bull; <strong>HTTP (HyperText Transfer Protocol)</strong><br>
+            &bull; <strong>( d ):</strong> بروتوكول HTTPS &bull; <strong>HTTPS (HTTP Secure)</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 27: EXERCISE 3: METHODS & HTTPS MCQ ================= -->
+    <section class="slide" data-step="solve">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تمارين الدرس &bull; Exercise 3</span>
+        <span class="lang-en-only">Textbook Exercises &bull; Exercise 3</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تمرين تصنيف العمليات وسؤال الـ HTTPS (ص 67) 🎯</span>
+        <span class="lang-en-only">Operation Classification & HTTPS MCQ <span class="lime-highlight">Page 67</span></span>
+      </h2>
+
+      <!-- Part 1 -->
+      <div class="question-card" style="margin-bottom:1rem;">
+        <div class="question-header">
+          <span class="q-badge">EXERCISE 3 (1) &bull; GET VS POST</span>
+          <span class="q-points">الكتاب المدرسي ص 67</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «لكل عملية من العمليات (a–d)، حدد أي طريقة HTTP تُستخدم: <strong>A: GET</strong> أم <strong>B: POST</strong>؟»
+          </div>
+          <div class="lang-en-only">
+            "For each of operations (a–d), indicate which HTTP method is used: A GET, B POST:"
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-bottom:1rem; font-size:1.1rem;">
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px;">a. عرض صفحة ويب (Displaying a web page)</div>
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px;">b. إدخال اسم مستخدم وكلمة مرور وإرسالهما</div>
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px;">c. عرض نتائج البحث (Displaying search results)</div>
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px;">d. إرسال محتويات استمارة تواصل (Contact form)</div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-ex3-1')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-ex3-1">
+          <strong>الحل النموذجي المعتمد:</strong><br>
+          &bull; <strong>a &rarr; A (GET):</strong> عرض صفحة ويب استرجاع بيانات.<br>
+          &bull; <strong>b &rarr; B (POST):</strong> إدخال بيانات الدخول إرسال بيانات حساسة للخادم.<br>
+          &bull; <strong>c &rarr; A (GET):</strong> استعراض نتائج البحث استرجاع بيانات.<br>
+          &bull; <strong>d &rarr; B (POST):</strong> إرسال استمارة التواصل إرسال بيانات جديدة.
+        </div>
+      </div>
+
+      <!-- Part 2 -->
+      <div class="question-card">
+        <div class="question-header">
+          <span class="q-badge">EXERCISE 3 (2) &bull; HTTPS DEFINITION</span>
+          <span class="q-points">الكتاب المدرسي ص 67</span>
+        </div>
+        <div class="q-text">
+          <div class="lang-ar-only">
+            «من الخيارات التالية (A–D)، اختر الخيار الذي يصف <strong>بروتوكول HTTPS</strong> بأكبر قدر من الدقة:»
+          </div>
+          <div class="lang-en-only">
+            "From the following options (A–D), choose the one that most appropriately describes HTTPS:"
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin-bottom:1rem; font-size:1.1rem;">
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px;">A. طريقة لاسترجاع البيانات من الخادم</div>
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px;">B. نظام لتبادل البيانات بين برمجيات مختلفة</div>
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px; border:2px solid var(--lime-dark);">C. بروتوكول اتصال يضيف تشفير SSL/TLS إلى HTTP</div>
+          <div style="background:var(--bg-subtle); padding:0.65rem 1rem; border-radius:8px;">D. رمز حالة يشير إلى حدوث مشكلة في جانب الخادم</div>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('q-ex3-2')">
+          <span>طب فكر معايا .. كشف النتيجة 👁️</span>
+        </button>
+        <div class="reveal-answer" id="q-ex3-2">
+          <strong>الإجابة الصحيحة: الاختيار ( C )</strong><br>
+          بروتوكول اتصال يضيف تشفير SSL/TLS إلى HTTP (A communication protocol that adds SSL/TLS encryption to HTTP).
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 28: REFLECT & CHALLENGE + KEY TAKEAWAY ================= -->
+    <section class="slide" data-step="build">
+      <div class="slide-badge">
+        <span class="lang-ar-only">تأمل وتحد نفسك &bull; Reflect & Challenge</span>
+        <span class="lang-en-only">Reflect & Challenge &bull; Golden Summary</span>
+      </div>
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تأمل وتحد نفسك والخلاصة الذهبية للدرس 🏆</span>
+        <span class="lang-en-only">Reflect, Challenge & Golden Takeaways <span class="lime-highlight">Mastery</span></span>
+      </h2>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-bottom:1rem;">
+        <div class="question-card" style="margin-bottom:0;">
+          <div class="question-header">
+            <span class="q-badge">REFLECT &bull; تأمل</span>
+            <span class="q-points">الكتاب ص 67</span>
+          </div>
+          <div class="q-text" style="font-size:1.15rem;">
+            «عندما تفشل صفحة في التحميل، أي رمز حالة سيساعدك أكثر لمعرفة السبب، وماذا يخبرك؟»
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('q-reflect-67')">
+            <span>كشف الإجابة 👁️</span>
+          </button>
+          <div class="reveal-answer" id="q-reflect-67">
+            رمز <strong>404</strong> يوضح أن الرابط خاطئ أو غير موجود، ورمز <strong>500</strong> يوضح أن الخادم الداخلي تعطل وانهار كوده البرمجي.
+          </div>
+        </div>
+
+        <div class="question-card" style="margin-bottom:0;">
+          <div class="question-header">
+            <span class="q-badge">CHALLENGE &bull; تحد</span>
+            <span class="q-points">الكتاب ص 67</span>
+          </div>
+          <div class="q-text" style="font-size:1.15rem;">
+            «اذكر تطبيقاً تستخدمه واشرح طلباً واحداً يرسله والاستجابة التي يتوقعها.»
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer('q-challenge-67')">
+            <span>كشف الإجابة 👁️</span>
+          </button>
+          <div class="reveal-answer" id="q-challenge-67">
+            <strong>تطبيق يوتيوب:</strong> عند البحث يرسل طلب <code>GET /search?q=robotics</code>، ويتوقع استجابة <code>200 OK</code> محملة ببيانات JSON تحتوي على عناوين الفيديوهات وصورها.
+          </div>
+        </div>
+      </div>
+
+      <!-- Golden Key Takeaway Banner -->
+      <div style="background:var(--ink); color:#FFFFFF; border:2px solid var(--lime); border-radius:14px; padding:1.25rem 1.75rem; box-shadow:4px 4px 0 var(--ink);">
+        <div style="color:var(--lime); font-family:var(--font-mono); font-weight:700; font-size:0.95rem; margin-bottom:0.4rem;">
+          ⭐ KEY TAKEAWAY &bull; خلاصة الدرس المعتمدة في الكتاب المدرسي:
+        </div>
+        <div style="font-size:1.25rem; font-weight:600; line-height:1.65;">
+          <span class="lang-ar-only">
+            «تذكر دائماً: <strong>العميل يطلب، والخادم يستجيب</strong> — عبر بروتوكول <strong>HTTP/HTTPS</strong>، بطريقة محددة (<strong>GET</strong> للاسترجاع، <strong>POST</strong> للإرسال)، مع <strong>رمز حالة</strong> (200، 404، 500)، وغالباً عبر <strong>API</strong> يعيد بيانات مهيكلة بتنسيق <strong>JSON</strong>!»
+          </span>
+          <span class="lang-en-only">
+            "Remember: <strong>Client requests, server responds</strong> — over <strong>HTTP/HTTPS</strong>, with a method (<strong>GET/POST</strong>), a <strong>status code</strong> (200, 404, 500), and often an <strong>API</strong> returning <strong>JSON</strong>."
+          </span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= BOTTOM DECK FOOTER ================= -->
+  <footer class="deck-footer">
+    <div class="footer-left">
+      <div class="slide-counter">
+        <span id="currentSlideNum">01</span>
+        <span>/</span>
+        <span id="totalSlideNum">28</span>
+      </div>
+      <div style="color:var(--ink-muted); font-size:0.85rem;" class="lang-ar-only">
+        طرق الاتصال في تطبيقات الويب &bull; 3-2
+      </div>
+      <div style="color:var(--ink-muted); font-size:0.85rem;" class="lang-en-only">
+        Web App Communication &bull; 3-2
+      </div>
+    </div>
+
+    <div class="footer-center">
+      <button class="btn-nav" id="btnPrev" title="الشريحة السابقة (السهم الأيمن &rarr;)">
+        <span>السابق</span>
+        <span>&rarr;</span>
+      </button>
+      <button class="btn-nav" id="btnNext" title="الشريحة التالية (السهم الأيسر &larr; أو المسافة)">
+        <span>&larr;</span>
+        <span>التالي</span>
+      </button>
+    </div>
+
+    <div class="footer-right">
+      <button class="btn-quiet" onclick="window.print()" title="طباعة العرض كملف PDF">🖨️ <span>طباعة PDF</span></button>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL: SLIDE OVERVIEW (INDEX) ================= -->
+  <div class="modal-overlay" id="overviewModal">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2>📑 فهرس شرائح الحصة (28 محطة تفاعلية)</h2>
+        <button class="btn-close-modal" onclick="closeOverviewModal()">&times;</button>
+      </div>
+      <div class="modal-scroll">
+        <div class="overview-grid" id="overviewGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CINEMA & SIMULATOR LAB ================= -->
+  <div class="modal-overlay" id="theaterModal">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2>🎬 سينما الحصة ومعمل المحاكيات التفاعلية (Off-line Lab)</h2>
+        <button class="btn-close-modal" onclick="closeTheaterModal()">&times;</button>
+      </div>
+      <div class="modal-scroll">
+        <div style="margin-bottom:1.5rem;">
+          <h3 style="font-size:1.3rem; margin-bottom:0.5rem; color:var(--ink);">🎯 اختبار المهارات السريع على السبورة الذكية:</h3>
+          <p style="font-size:1.05rem; color:var(--ink-muted); margin-bottom:1rem;">
+            استدعِ أحد الطلاب إلى السبورة لاختيار تصنيف الطرق ورموز الحالة مباشرة:
+          </p>
+
+          <div class="quiz-container">
+            <div class="quiz-header">
+              <span style="font-family:var(--font-mono); font-size:0.9rem; font-weight:700;">CHALLENGE LAB</span>
+              <span class="quiz-score-badge" id="quizScoreText">النقاط: 0 / 5</span>
+            </div>
+
+            <div class="quiz-task-card">
+              <div class="quiz-task-prompt" id="quizTaskPrompt">العملية المطلوبة على الويب:</div>
+              <div class="quiz-task-title" id="quizTaskTitle">إرسال اسم المستخدم وكلمة المرور في صفحة الدخول</div>
+            </div>
+
+            <div class="quiz-choices-grid" id="quizChoicesGrid">
+              <!-- Choices rendered by JS -->
+            </div>
+
+            <div class="quiz-feedback" id="quizFeedback"></div>
+
+            <div style="text-align:center; margin-top:0.75rem;">
+              <button class="btn-reveal" onclick="nextQuizTask()">السؤال التالي &larr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightboxImg" src="" alt="Zoomed view" onclick="event.stopPropagation()">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // State Variables
+    let currentSlide = 1;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let isLangEn = false;
+
+    // Elements
+    const curNumEl = document.getElementById('currentSlideNum');
+    const totNumEl = document.getElementById('totalSlideNum');
+    totNumEl.textContent = String(totalSlides).padStart(2, '0');
+
+    // Thinking Path Mapping
+    const stepMap = {
+      'question': 'tp-question',
+      'think': 'tp-think',
+      'explore': 'tp-explore',
+      'solve': 'tp-solve',
+      'build': 'tp-build'
+    };
+
+    function updateSlide() {
+      slides.forEach((s, idx) => {
+        if (idx === currentSlide - 1) {
+          s.classList.add('active');
+          // Update Thinking Path Header
+          const step = s.getAttribute('data-step') || 'explore';
+          Object.values(stepMap).forEach(id => {
+            document.getElementById(id).classList.remove('active');
+          });
+          if (stepMap[step]) {
+            document.getElementById(stepMap[step]).classList.add('active');
+          }
+        } else {
+          s.classList.remove('active');
+        }
+      });
+
+      curNumEl.textContent = String(currentSlide).padStart(2, '0');
+      document.getElementById('deckStage').scrollTop = 0;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(num) {
+      if (num >= 1 && num <= totalSlides) {
+        currentSlide = num;
+        updateSlide();
+        closeOverviewModal();
+      }
+    }
+
+    // Question Reveal Toggle
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('revealed');
+      }
+    }
+
+    // Language Toggle
+    function setLanguage(lang) {
+      if (lang === 'en') {
+        document.body.classList.add('is-lang-en');
+        document.getElementById('btnLangEn').classList.add('active');
+        document.getElementById('btnLangAr').classList.remove('active');
+        isLangEn = true;
+      } else {
+        document.body.classList.remove('is-lang-en');
+        document.getElementById('btnLangAr').classList.add('active');
+        document.getElementById('btnLangEn').classList.remove('active');
+        isLangEn = false;
+      }
+      renderQuizTask();
+    }
+
+    // Lightbox Controls
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+    }
+
+    // Overview Index Modal
+    function toggleOverview() {
+      const modal = document.getElementById('overviewModal');
+      if (modal.classList.contains('open')) {
+        closeOverviewModal();
+      } else {
+        buildOverviewGrid();
+        modal.classList.add('open');
+      }
+    }
+
+    function closeOverviewModal() {
+      document.getElementById('overviewModal').classList.remove('open');
+    }
+
+    function buildOverviewGrid() {
+      const grid = document.getElementById('overviewGrid');
+      grid.innerHTML = '';
+      slides.forEach((s, idx) => {
+        const titleEl = s.querySelector('.slide-title');
+        let titleText = titleEl ? titleEl.innerText.replace(/\n/g, ' ') : `شريحة ${idx + 1}`;
+        if (titleText.length > 40) titleText = titleText.substring(0, 40) + '...';
+
+        const tile = document.createElement('div');
+        tile.className = 'overview-tile';
+        tile.onclick = () => goToSlide(idx + 1);
+        tile.innerHTML = `
+          <div class="overview-num">محطة #${String(idx + 1).padStart(2, '0')}</div>
+          <div class="overview-title">${titleText}</div>
+        `;
+        grid.appendChild(tile);
+      });
+    }
+
+    // Theater / Sim Modal
+    function openTheaterModal() {
+      document.getElementById('theaterModal').classList.add('open');
+      renderQuizTask();
+    }
+
+    function closeTheaterModal() {
+      document.getElementById('theaterModal').classList.remove('open');
+    }
+
+    // =========================================================
+    // SIMULATOR 1 LOGIC: PACKET INSPECTOR
+    // =========================================================
+    let currentSimScenario = 1;
+    const simScenarios = [
+      {
+        num: 1,
+        title: 'Load Home Page',
+        method: 'METHOD: GET',
+        packet: 'GET /index.html',
+        status: 'STATUS: 200 OK',
+        req: 'GET /index.html HTTP/1.1\nHost: nile-robotics.edu.eg\nUser-Agent: Chrome/120.0',
+        res: 'HTTP/1.1 200 OK\nContent-Type: text/html; charset=UTF-8\nContent-Length: 4096 bytes',
+        desc: 'نجاح: استرجع المتصفح كود صفحة الويب بنجاح!'
+      },
+      {
+        num: 2,
+        title: 'Submit Login Credentials',
+        method: 'METHOD: POST [TLS]',
+        packet: 'POST /api/auth 🔒',
+        status: 'STATUS: 200 OK',
+        req: 'POST /api/auth/login HTTP/1.1\nHost: nile-robotics.edu.eg\nContent-Type: application/json\n\n{"user":"karim","pass":"*****"}',
+        res: 'HTTP/1.1 200 OK\nSet-Cookie: session_token=xyz987\nContent-Type: application/json\n\n{"status":"authenticated"}',
+        desc: 'أمان وتشفير: أُرسلت بيانات الدخول بأمان عبر HTTPS!'
+      },
+      {
+        num: 3,
+        title: 'Missing Page URL',
+        method: 'METHOD: GET',
+        packet: 'GET /old-rules',
+        status: 'STATUS: 404 NOT FOUND',
+        req: 'GET /tournament-rules-2022.html HTTP/1.1\nHost: nile-robotics.edu.eg',
+        res: 'HTTP/1.1 404 Not Found\nContent-Type: text/html\n\n<h1>404 Page Not Found</h1>',
+        desc: 'تنبيه: الرابط المطلوب غير موجود بالخادم (خطأ عميل)!'
+      },
+      {
+        num: 4,
+        title: 'Database Server Crash',
+        method: 'METHOD: GET',
+        packet: 'GET /api/database',
+        status: 'STATUS: 500 SERVER ERROR',
+        req: 'GET /api/scores/live HTTP/1.1\nHost: nile-robotics.edu.eg',
+        res: 'HTTP/1.1 500 Internal Server Error\nContent-Type: application/json\n\n{"error":"DB Connection Timeout"}',
+        desc: 'انهيار: السيرفر واجه مشكلة برمجية داخلية تمنع الإجابة!'
+      }
+    ];
+
+    function setSimScenario(num) {
+      currentSimScenario = num;
+      document.querySelectorAll('.btn-sim-preset').forEach((btn, idx) => {
+        if (idx === num - 1) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+
+      const sc = simScenarios[num - 1];
+      document.getElementById('simClientMethod').textContent = sc.method;
+      document.getElementById('simServerStatus').textContent = sc.status;
+      document.getElementById('simPacket').textContent = sc.packet;
+      document.getElementById('simReqText').textContent = sc.req;
+      document.getElementById('simResText').textContent = sc.res;
+      document.getElementById('simStatusBadge').textContent = 'SCENARIO LOADED';
+      document.getElementById('simStatusBadge').style.color = 'var(--lime)';
+    }
+
+    function runSimDispatch() {
+      const packet = document.getElementById('simPacket');
+      const badge = document.getElementById('simStatusBadge');
+      const clientBox = document.getElementById('simClientBox');
+      const serverBox = document.getElementById('simServerBox');
+
+      clientBox.classList.add('highlight');
+      badge.textContent = 'TRANSMITTING REQUEST...';
+      badge.style.color = '#38BDF8';
+
+      packet.style.display = 'block';
+      packet.style.left = '10%';
+      packet.style.right = 'auto';
+
+      setTimeout(() => {
+        packet.style.left = '75%';
+      }, 50);
+
+      setTimeout(() => {
+        clientBox.classList.remove('highlight');
+        serverBox.classList.add('highlight');
+        badge.textContent = 'SERVER PROCESSING & RETURNING...';
+        badge.style.color = '#A3E635';
+
+        setTimeout(() => {
+          serverBox.classList.remove('highlight');
+          badge.textContent = 'CYCLE COMPLETED: ' + simScenarios[currentSimScenario - 1].status;
+          packet.style.display = 'none';
+        }, 800);
+      }, 700);
+    }
+
+    // =========================================================
+    // SIMULATOR 2 LOGIC: API & JSON STUDIO
+    // =========================================================
+    const apiPresets = {
+      weather: {
+        method: 'GET',
+        display: `{\n  "service": "Egyptian Meteorological Authority API",\n  "status": "success",\n  "http_code": 200,\n  "data": {\n    "city": "Alexandria",\n    "temperature": "24°C",\n    "condition": "Clear Sky",\n    "humidity": "62%",\n    "forecast_summary": "Ideal conditions for outdoor robotics competition!"\n  }\n}`
+      },
+      timetable: {
+        method: 'GET',
+        display: `{\n  "school_system": "Ministry Smart School Portal",\n  "academic_year": "2025/2026",\n  "grade": "Second Secondary",\n  "today_schedule": [\n    {"period": 1, "subject": "Computer Science & ICT", "room": "Lab 3"},\n    {"period": 2, "subject": "Pure Mathematics", "room": "Class 201"},\n    {"period": 3, "subject": "Physics", "room": "Lab 1"}\n  ]\n}`
+      },
+      login: {
+        method: 'POST',
+        display: `{\n  "auth_status": "SUCCESS_TOKEN_ISSUED",\n  "http_code": 200,\n  "user_profile": {\n    "student_id": "EG-2026-9812",\n    "name": "Karim Mahmoud",\n    "role": "Team Leader",\n    "school": "Mansoura STEM School"\n  },\n  "session_expires_in": "3600s"\n}`
+      }
+    };
+
+    function updateApiPreset() {
+      const sel = document.getElementById('apiEndpointSelect').value;
+      const data = apiPresets[sel];
+      const badge = document.getElementById('apiMethodBadge');
+      badge.textContent = data.method;
+      if (data.method === 'POST') badge.classList.add('post');
+      else badge.classList.remove('post');
+    }
+
+    function sendMockApiRequest() {
+      const sel = document.getElementById('apiEndpointSelect').value;
+      const data = apiPresets[sel];
+      const disp = document.getElementById('apiJsonDisplay');
+      disp.innerHTML = '<span style="color:var(--lime);">// إرسال الطلب عبر HTTPS... استلام حزمة JSON خلال 38ms</span><br>' + data.display;
+    }
+
+    // =========================================================
+    // MINI-GAME: CLASSROOM METHOD & STATUS MASTER
+    // =========================================================
+    const quizTasks = [
+      {
+        promptAr: 'طلب استعراض صفحة مقال عن تاريخ التشفير على ويكيبيديا',
+        promptEn: 'Displaying an encyclopedia web page article',
+        correctChoice: 'GET',
+        choices: ['طريقة GET', 'طريقة POST', 'رمز 404', 'بروتوكول FTP'],
+        expAr: 'صحيح! استعراض وقراءة الصفحات هو الدور الأصيل لطريقة GET.',
+        expEn: 'Correct! Retrieving and displaying web pages is the role of GET.'
+      },
+      {
+        promptAr: 'إرسال اسم المستخدم والرقم السري في صفحة الدخول أو تطبيق إنستاباي',
+        promptEn: 'Submitting username and password in a login form or InstaPay',
+        correctChoice: 'POST',
+        choices: ['طريقة GET', 'طريقة POST', 'رمز 500', 'تنسيق JSON'],
+        expAr: 'ممتاز! إرسال البيانات السرية والاستمارات يتطلب طريقة POST.',
+        expEn: 'Awesome! Sending sensitive form credentials requires POST.'
+      },
+      {
+        promptAr: 'المتصفح يطلب رابطاً محذوفاً أو أخطأ الطالب في كتابة عنوانه',
+        promptEn: 'Browser requests a non-existent or mistyped URL',
+        correctChoice: '404',
+        choices: ['رمز 200', 'رمز 404', 'رمز 500', 'طريقة POST'],
+        expAr: 'بطل! رمز 404 يعني رسمياً (Page Not Found - الصفحة غير موجودة).',
+        expEn: 'Champion! 404 indicates the requested page is not found.'
+      },
+      {
+        promptAr: 'سيرفر نتيجة الثانوية واجه هجوماً من 700 ألف طالب وانهارت قاعدة البيانات',
+        promptEn: 'Server crashed under high load or lost database connectivity',
+        correctChoice: '500',
+        choices: ['رمز 200', 'رمز 404', 'رمز 500', 'بروتوكول HTTPS'],
+        expAr: 'إجابة عبقرية! رمز 500 يعني عطلاً في خادم الويب (Server Error).',
+        expEn: 'Genius! 500 reports an unexpected problem on the server side.'
+      },
+      {
+        promptAr: 'تطبيق الطقس في الموبايل أو أوبر يتصل بالخادم لجلب الخريطة ودرجات الحرارة',
+        promptEn: 'Mobile weather or ride app exchanging data with remote servers',
+        correctChoice: 'API',
+        choices: ['نظام API بتنسيق JSON', 'رمز 404', 'بروتوكول HTTP المكشوف', 'طريقة POST فقط'],
+        expAr: 'رائع 100%! تبادل البيانات بين البرمجيات هو وظيفة الـ API.',
+        expEn: '100% True! Software-to-software data exchange is governed by APIs.'
+      }
+    ];
+
+    let quizIdx = 0;
+    let quizScore = 0;
+
+    function renderQuizTask() {
+      const task = quizTasks[quizIdx];
+      document.getElementById('quizTaskTitle').textContent = isLangEn ? task.promptEn : task.promptAr;
+      document.getElementById('quizFeedback').textContent = '';
+      const grid = document.getElementById('quizChoicesGrid');
+      grid.innerHTML = '';
+
+      task.choices.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-quiz-choice';
+        btn.textContent = ch;
+        btn.onclick = () => handleQuizAnswer(ch, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(choice, btnEl) {
+      const task = quizTasks[quizIdx];
+      const feedback = document.getElementById('quizFeedback');
+      document.querySelectorAll('.btn-quiz-choice').forEach(b => b.disabled = true);
+
+      if (choice.includes(task.correctChoice)) {
+        btnEl.classList.add('correct');
+        quizScore++;
+        feedback.innerHTML = `🎉 <strong>${isLangEn ? 'Correct!' : 'إجابة ممتازة!'}</strong> ${isLangEn ? task.expEn : task.expAr}`;
+        feedback.style.color = 'var(--lime-dark)';
+      } else {
+        btnEl.classList.add('wrong');
+        feedback.innerHTML = `❌ <strong>${isLangEn ? 'Try Again!' : 'حاول ثانية!'}</strong> ${isLangEn ? task.expEn : task.expAr}`;
+        feedback.style.color = 'var(--danger)';
+      }
+
+      document.getElementById('quizScoreText').textContent = isLangEn ? `Score: ${quizScore} / ${quizTasks.length}` : `النقاط: ${quizScore} / ${quizTasks.length}`;
+    }
+
+    function nextQuizTask() {
+      quizIdx = (quizIdx + 1) % quizTasks.length;
+      renderQuizTask();
+    }
+
+    // Keyboard Listeners
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+
+      if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowRight' || e.key === 'Backspace' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'Home') {
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        goToSlide(totalSlides);
+      } else if (e.key === 'o' || e.key === 'O' || e.key === 'خ') {
+        toggleOverview();
+      } else if (e.key === 'l' || e.key === 'L' || e.key === 'م') {
+        setLanguage(document.body.classList.contains('is-lang-en') ? 'ar' : 'en');
+      } else if (e.key === 'v' || e.key === 'V' || e.key === 'ر') {
+        openTheaterModal();
+      } else if (e.key === 'f' || e.key === 'F' || e.key === 'ب') {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+      } else if (e.key === 'Escape') {
+        closeLightbox();
+        closeOverviewModal();
+        closeTheaterModal();
+      }
+    });
+
+    // Button Click Listeners
+    document.getElementById('btnNext').addEventListener('click', nextSlide);
+    document.getElementById('btnPrev').addEventListener('click', prevSlide);
+    document.getElementById('btnIndex').addEventListener('click', toggleOverview);
+    document.getElementById('btnFull').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    // Initialize Deck
+    updateSlide();
+    setSimScenario(1);
+  </script>
+</body>
+</html>
