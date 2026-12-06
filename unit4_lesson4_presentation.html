@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عملية التحسين التكراري للمواقع الإلكترونية (4-4) | م/ أحمد عبدالمجيد</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       NEO-BRUTALIST BRAND SYSTEM (70% QUIET TECH / 30% MENTOR)
+       ========================================== */
+    :root {
+      --bg-base: #F5F1E8;          /* Warm Off-White */
+      --bg-surface: #FFFFFF;       /* Pure white card surface */
+      --bg-subtle: #EFEAE0;        /* Secondary warm surface */
+      --ink: #111318;              /* Deep technical ink */
+      --ink-muted: #575D68;        /* Secondary text */
+      --gray-border: #DCD5C8;      /* Structural borders */
+      --lime: #C7F36B;             /* Signature Electric Lime */
+      --lime-dark: #8DB82C;        /* Contrast lime for borders */
+      --accent-warm: #FDE047;      /* Warm golden accent */
+      --accent-danger: #EF4444;    /* Danger alert accent */
+      --accent-blue: #38BDF8;      /* Interactive blue accent */
+      --shadow-solid: 4px 4px 0px var(--ink);
+      --shadow-hover: 6px 6px 0px var(--ink);
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--ink);
+      font-family: var(--font-ar);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* English / Languages Mode Rules */
+    body.is-lang-en {
+      direction: ltr;
+      text-align: left;
+    }
+
+    body.is-lang-en .slide {
+      text-align: left;
+    }
+
+    body.is-lang-en table.data-table {
+      text-align: left;
+    }
+
+    body.is-lang-en table.data-table th,
+    body.is-lang-en table.data-table td {
+      border-left: none;
+      border-right: 1px solid var(--gray-border);
+    }
+
+    body.is-lang-en table.data-table th:last-child,
+    body.is-lang-en table.data-table td:last-child {
+      border-right: none;
+    }
+
+    body.is-lang-en .reveal-answer {
+      border-right: none;
+      border-left: 5px solid var(--lime-dark);
+    }
+
+    body.is-lang-en .story-character-tag {
+      right: auto;
+      left: 2rem;
+    }
+
+    .term-en-tag {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      font-weight: 700;
+      background: #F0FDF4;
+      border: 1.5px solid var(--lime-dark);
+      color: var(--ink);
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 0 0.15rem;
+    }
+
+    /* TOP BRAND NAVIGATION BAR */
+    header.brand-nav {
+      height: 64px;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #000;
+      object-fit: cover;
+    }
+
+    .brand-text h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      display: block;
+    }
+
+    /* THINKING PATH STEPPER */
+    .thinking-path {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      padding: 0.25rem 0.5rem;
+      border-radius: 12px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .tp-step {
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      color: var(--ink-muted);
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+    }
+
+    .tp-step.active {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .tp-sep {
+      color: var(--gray-border);
+      font-size: 0.8rem;
+    }
+
+    /* NAV CONTROLS & SWITCHERS */
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.35rem 0.75rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .lang-switcher:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .lang-switcher:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .btn-nav-action {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .btn-nav-action:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    /* ==========================================
+       STAGE & SLIDE VIEWPORT ARCHITECTURE
+       ========================================== */
+    .deck-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-base);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 1rem 2rem 1.5rem;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 1rem 2rem 1.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 2.2rem 2.8rem;
+      overflow-y: auto;
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      opacity: 1;
+      transform: translateY(0);
+      z-index: 10;
+    }
+
+    /* SLIDE HEADER & TYPOGRAPHY */
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      background: var(--bg-subtle);
+      box-shadow: 2px 2px 0 var(--ink);
+      width: fit-content;
+    }
+
+    .slide-badge.station { background: var(--lime); }
+    .slide-badge.metaphor { background: var(--accent-warm); }
+    .slide-badge.code { background: #E0E7FF; }
+    .slide-badge.exam { background: #FEE2E2; }
+    .slide-badge.challenge { background: #FEF08A; }
+    .slide-badge.simulator { background: #CCFBF1; }
+
+    .slide-lesson-tag {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    .slide-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 0.65rem;
+    }
+
+    .slide-desc {
+      font-size: 1.18rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin-bottom: 1.35rem;
+    }
+
+    /* NEO-BRUTALIST CARDS & GRIDS */
+    .cards-grid {
+      display: grid;
+      gap: 1.2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .cards-grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .cards-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .cards-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .concept-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      position: relative;
+    }
+
+    .concept-card.highlight {
+      background: #F9FFF0;
+      border-color: var(--lime-dark);
+    }
+
+    .card-header-tag {
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      display: inline-block;
+      width: fit-content;
+      background: var(--bg-subtle);
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-body {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    /* STORY CALLOUT BOX */
+    .story-callout {
+      background: #FFFBEB;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem 1.8rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      position: relative;
+      margin-bottom: 1.3rem;
+    }
+
+    .story-character-tag {
+      position: absolute;
+      top: -14px;
+      right: 2rem;
+      background: var(--accent-warm);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .story-dialogue {
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    /* MEDIA & ILLUSTRATION CARDS (16:9 FULL DISPLAY) */
+    .media-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--ink);
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .media-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .media-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+      border-bottom: 2px solid var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    .media-caption {
+      padding: 0.75rem 1.25rem;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--bg-surface);
+    }
+
+    /* DATA TABLES */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      background: var(--bg-surface);
+      text-align: right;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid var(--gray-border);
+      border-left: 1px solid var(--gray-border);
+      font-size: 1.05rem;
+      line-height: 1.55;
+      vertical-align: top;
+    }
+
+    table.data-table th:last-child,
+    table.data-table td:last-child {
+      border-left: none;
+    }
+
+    table.data-table th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 1.1rem;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table tr:hover td {
+      background: #FAF8F5;
+    }
+
+    /* ZERO-SPOILERS REVEAL CARDS */
+    .question-box {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 1.3rem;
+    }
+
+    .question-prompt {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.6;
+      margin-bottom: 0.85rem;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--gray-border);
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .option-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .btn-reveal {
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.6rem 1.25rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-reveal:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .btn-reveal:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .reveal-answer {
+      display: none;
+      background: #F9FFF0;
+      border: 2px solid var(--lime-dark);
+      border-right: 5px solid var(--lime-dark);
+      border-radius: 10px;
+      padding: 1.1rem 1.3rem;
+      margin-top: 1rem;
+      font-size: 1.08rem;
+      line-height: 1.65;
+    }
+
+    .reveal-answer.revealed {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* INTERACTIVE SIMULATOR CONTAINERS */
+    .sim-container {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 1.4rem;
+    }
+
+    .sim-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .sim-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sim-controls {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .sim-btn {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .sim-btn.active, .sim-btn:hover {
+      background: var(--lime);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    /* BILINGUAL VISIBILITY SWITCH RULES */
+    .lang-en-only { display: none !important; }
+    .lang-ar-only { display: block; }
+    span.lang-ar-only, strong.lang-ar-only, b.lang-ar-only, em.lang-ar-only { display: inline-block; }
+
+    body.is-lang-en .lang-ar-only { display: none !important; }
+    body.is-lang-en .lang-en-only { display: block !important; }
+    body.is-lang-en span.lang-en-only,
+    body.is-lang-en strong.lang-en-only,
+    body.is-lang-en b.lang-en-only,
+    body.is-lang-en em.lang-en-only,
+    body.is-lang-en .lang-en-inline {
+      display: inline-block !important;
+    }
+
+    /* OVERVIEW MODAL */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.85);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .overview-modal.open {
+      display: flex;
+    }
+
+    /* LIGHTBOX MODAL (FULLSCREEN EXPANSION + BOTTOM COMPACT CAPTION) */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 13, 18, 0.94);
+      z-index: 2000;
+      display: none;
+      flex-direction: column !important;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox-modal.open {
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    .lightbox-modal img {
+      max-width: 95vw;
+      max-height: 86vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 3px solid var(--lime);
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+      background: #111318;
+    }
+
+    .lightbox-caption {
+      color: #F5F1E8;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-top: 0.65rem;
+      text-align: center;
+      max-width: 90vw;
+      line-height: 1.4;
+      background: rgba(17, 19, 24, 0.75);
+      padding: 0.35rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      letter-spacing: 0.2px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      color: #FFF;
+      font-size: 2.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 2010;
+      line-height: 1;
+      background: rgba(0, 0, 0, 0.6);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: var(--lime);
+      color: var(--ink);
+      transform: scale(1.08);
+    }
+
+    .overview-content {
+      background: var(--bg-surface);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 8px 8px 0 var(--ink);
+      width: 90vw;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 1.5rem 2rem;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      overflow-y: auto;
+      padding: 1rem 0;
+    }
+
+    .overview-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.85rem;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .overview-card:hover {
+      background: var(--lime);
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    /* DECK FOOTER STYLES */
+    footer.deck-footer {
+      height: 60px;
+      background: var(--bg-base);
+      border-top: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .footer-left, .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 0.35rem 0.85rem;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-deck-nav {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.45rem 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-deck-nav:hover {
+      background: var(--lime);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .btn-deck-nav:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    kbd {
+      background: var(--bg-subtle);
+      border: 1px solid var(--ink);
+      border-radius: 4px;
+      padding: 0.1rem 0.35rem;
+      font-size: 0.75rem;
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    @media print {
+      header.brand-nav, footer.deck-footer { display: none !important; }
+      body, .deck-stage { height: auto !important; overflow: visible !important; display: block !important; padding: 0 !important; }
+      .slide { position: relative !important; inset: auto !important; display: block !important; opacity: 1 !important; transform: none !important; page-break-after: always; margin-bottom: 1.5rem; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       TOP BRAND NAVIGATION BAR
+       ========================================== -->
+  <header class="brand-nav">
+    <div class="brand-id">
+      <img src="assets/ahmed_avatar_new.png" alt="Eng. Ahmed Abdelmaged" class="brand-avatar">
+      <div class="brand-text">
+        <h1>
+          <span class="lang-ar-only">م/ أحمد عبدالمجيد</span>
+          <span class="lang-en-only">Eng. Ahmed Abdelmaged</span>
+        </h1>
+        <span>Less Noise. More Thinking. &bull; 01552136249</span>
+      </div>
+    </div>
+
+    <!-- 5-Step Thinking Path Stepper -->
+    <div class="thinking-path" id="thinkingPath">
+      <span class="tp-step active" id="tp-question">1. Question</span>
+      <span class="tp-sep">&bull;</span>
+      <span class="tp-step" id="tp-think">2. Think</span>
+      <span class="tp-sep">&bull;</span>
+      <span class="tp-step" id="tp-explore">3. Explore</span>
+      <span class="tp-sep">&bull;</span>
+      <span class="tp-step" id="tp-solve">4. Solve</span>
+      <span class="tp-sep">&bull;</span>
+      <span class="tp-step" id="tp-build">5. Build</span>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="nav-controls">
+      <button class="lang-switcher" onclick="toggleLanguage()" title="تبديل اللغة / Toggle Language (Press L)">
+        <span>🌐</span>
+        <span id="langLabel">English / لغات</span>
+      </button>
+      <button class="btn-nav-action" onclick="window.print()" title="طباعة PDF / Print PDF">
+        <span>🖨️</span>
+      </button>
+      <button class="btn-nav-action" onclick="toggleOverview()" title="فهرس الشرائح / Slide Index (Press O)">
+        <span>📑</span>
+      </button>
+      <button class="btn-nav-action" onclick="toggleFullscreen()" title="ملء الشاشة / Fullscreen (Press F)">
+        <span>⛶</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       STAGE CONTAINER FOR SLIDES
+       ========================================== -->
+  <main class="deck-stage" id="deckStage">
+    <!-- ==========================================
+         SLIDE 1: COVER & LESSON COMPASS
+         ========================================== -->
+    <section class="slide active" data-step="question">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">🎯 المحطة الأولى: بوصلة الدرس</span>
+          <span class="lang-en-only">🎯 Station 1: Lesson Compass</span>
+        </span>
+        <span class="slide-lesson-tag">
+          <span class="lang-ar-only">الوحدة الرابعة &bull; الدرس 4-4</span>
+          <span class="lang-en-only">Unit 4 &bull; Lesson 4-4</span>
+        </span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">عملية التحسين التكراري للمواقع الإلكترونية</span>
+        <span class="lang-en-only">The Iterative Website Improvement Process</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">
+          الدرس اللي فات كان بيقيس، والدرس ده بيغيّر. التغيير ماشي في <strong>لفة</strong> بتنظّم الخطوات: <span class="term-en-tag">PDCA</span> — خطّط، نفّذ، تحقّق، تصرّف. ولما المشكلة نفسها مش واضحة بنبدأ بـ<strong>التفكير التصميمي</strong>، وبنجرّب على <strong>نموذج أولي</strong> قبل ما نبني، وبنحسم بين حلّين بـ<strong>اختبار <span class="term-en-tag">A/B</span></strong>. وكل لفة بتتكتب في تقرير: رقم قبل، وتغيير واحد، ورقم بعد، وقرار.
+        </span>
+        <span class="lang-en-only">
+          Last lesson we measured; this lesson we change. Change moves in a <strong>loop</strong> with an ordered set of steps: <span class="term-en-tag">PDCA</span> — Plan, Do, Check, Act. When the problem itself is unclear we start with <strong>design thinking</strong>; we test a <strong>prototype</strong> before we build; and we settle between two solutions with an <strong><span class="term-en-tag">A/B</span> test</strong>. Every loop is written into a report: a number before, one change, a number after, and a decision.
+        </span>
+      </p>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson4_hero_cover.png" alt="Iterative Website Improvement Loop">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 خريطة الدرس: لفة ماشية في دايرة — هدف ورقم قبل التغيير، تغيير واحد، قياس، وقرار مكتوب، وبعدها لفة جديدة من مكان أعلى</span>
+          <span class="lang-en-only">📸 Lesson Map: a loop that keeps turning — a target and a baseline number, one change, a measurement, a written decision, then a new loop from a higher starting point</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+
+      <div class="question-box" style="background:#F0FDF4; border-color:var(--lime-dark); margin-top:0.25rem;">
+        <div class="question-prompt" style="font-size:1.15rem; margin-bottom:0;">
+          <span class="lang-ar-only">❓ السؤال الرئيسي للدرس: لماذا يُعد تحسين الموقع الإلكتروني عملية متكررة بدلاً من مهمة تُنجز مرة واحدة، وكيف تقرر الفرق ما الذي يجب تغييره؟</span>
+          <span class="lang-en-only">❓ Guiding Question: Why is website improvement an iterative process rather than a one-off task, and how does a team decide what to change?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 2: STORY HOOK - THE LOOP AFTER THE REPORT
+         ========================================== -->
+    <section class="slide" data-step="question">
+      <div class="slide-meta">
+        <span class="slide-badge metaphor">
+          <span class="lang-ar-only">🍔 تكملة القصة &bull; بعد ما التقييم خلص</span>
+          <span class="lang-en-only">🍔 Story Continuation &bull; After the Evaluation</span>
+        </span>
+        <span class="slide-lesson-tag">90 Mins Classroom Hook</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">«التقرير قال لي المشكلة.. بس مش قال لي أعمل إيه!»</span>
+        <span class="lang-en-only">&ldquo;The Report Named the Problem, Not the Fix!&rdquo;</span>
+      </h2>
+
+      <div class="story-callout" style="margin-top:0.85rem;">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">مكالمة تانية مع عم شريف</span>
+          <span class="lang-en-only">A Second Call with Mr. Sharif</span>
+        </div>
+        <div class="story-dialogue">
+          <p class="lang-ar-only">
+            <strong>الحاج شريف:</strong> <em>«يا باشمهندس، التقييم خلّانا نشوف إن <strong>40% بس</strong> اللي بيكمّلوا نموذج التسجيل. طيب وبعدين؟ أغيّر الصفحة كلها ولا ألوان الأزرار؟ وإزاي أعرف إني نفعت؟»</em><br><br>
+            <strong>أنت:</strong> <em>«منعملش كله مرة واحدة يا حاج شريف. بنعمل <strong>لفة واحدة</strong>: هدف مكتوب <strong>50%</strong>، وتغيير <strong>واحد</strong> بس، وبنقيس بنفس المقياس وبنفس المدة. النتيجة تطلع 46% — قريبة بس مش الهدف، فنراجع الخطة ونعمل لفة تانية من مكان أعلى.»</em><br><br>
+            <strong>الحاج شريف:</strong> <em>«يعني كل مرة أخرج منها وأنا عارف رقمي وعارف قراري؟»</em> — <strong>أنت:</strong> <em>«بالظبط. ده الفرق بين تحسين وشغل عشوائي.»</em>
+          </p>
+          <p class="lang-en-only">
+            <strong>Mr. Sharif:</strong> <em>&ldquo;Engineer, the evaluation showed only <strong>40%</strong> finish the signup form. So what now? Redesign the whole page, or change the button colours? And how would I know it worked?&rdquo;</em><br><br>
+            <strong>You:</strong> <em>&ldquo;We don't do everything at once, Mr. Sharif. We run <strong>one loop</strong>: a written target of <strong>50%</strong>, <strong>one</strong> change only, measured with the same metric over the same period. The result comes back at 46% — close, but short of the target — so we review the plan and run the next loop from a higher starting point.&rdquo;</em><br><br>
+            <strong>Mr. Sharif:</strong> <em>&ldquo;So every loop leaves me with a number and a decision?&rdquo;</em> — <strong>You:</strong> <em>&ldquo;Exactly. That's the difference between improvement and random work.&rdquo;</em>
+          </p>
+        </div>
+      </div>
+
+      <div class="media-card" onclick="openMediaLightbox(this)">
+        <img src="assets/media/unit4_lesson4_sharif_loop_story.png" alt="Mr. Sharif and the Improvement Loop">
+        <div class="media-caption">
+          <span class="lang-ar-only">📸 لفة واحدة على نموذج التسجيل: خط أساس 40% ← هدف 50% ← نتيجة 46% ← قرار مكتوب</span>
+          <span class="lang-en-only">📸 One loop on the signup form: baseline 40% → target 50% → result 46% → a written decision</span>
+          <span style="font-family:var(--font-mono); font-size:0.9rem; color:var(--ink-muted);"><span class="lang-ar-only">[اضغط للتكبير 🔍]</span><span class="lang-en-only">[Click to Zoom 🔍]</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 3: LESSON MAP & PAUSE & THINK #1
+         ========================================== -->
+    <section class="slide" data-step="think">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">🗺️ خريطة المفاهيم + توقف وفكر #1</span>
+          <span class="lang-en-only">🗺️ Concept Map + Pause &amp; Think #1</span>
+        </span>
+        <span class="slide-lesson-tag">Key Concepts &amp; Warm-Up</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تلات أدوات.. وكل واحدة بتجاوب على سؤال مختلف</span>
+        <span class="lang-en-only">Three Tools, Three Different Questions</span>
+      </h2>
+
+      <div class="cards-grid cards-grid-3">
+        <div class="concept-card highlight">
+          <span class="card-header-tag">TOOL 1</span>
+          <div class="card-title">
+            <span class="lang-ar-only">🔁 دورة PDCA</span>
+            <span class="lang-en-only">🔁 The PDCA Cycle</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">لما يكون عندك <strong>هدف ورقم</strong>: خطّط للرقم، نفّذ تغيير واحد، قِس، قرّر.</span>
+            <span class="lang-en-only">When you already have a <strong>target and a number</strong>: plan for the number, make one change, measure, decide.</span>
+          </div>
+        </div>
+
+        <div class="concept-card" style="background:#FFFBEB;">
+          <span class="card-header-tag">TOOL 2</span>
+          <div class="card-title">
+            <span class="lang-ar-only">🧠 التفكير التصميمي</span>
+            <span class="lang-en-only">🧠 Design Thinking</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">لما تكون <strong>المشكلة نفسها مش واضحة</strong>: تعاطف، عرّف، أفكار، نموذج أولي، اختبار.</span>
+            <span class="lang-en-only">When the <strong>problem itself is unclear</strong>: empathize, define, ideate, prototype, test.</span>
+          </div>
+        </div>
+
+        <div class="concept-card" style="background:#EFF6FF;">
+          <span class="card-header-tag">TOOL 3</span>
+          <div class="card-title">
+            <span class="lang-ar-only">⚖️ اختبار A/B</span>
+            <span class="lang-en-only">⚖️ A/B Testing</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">لما يكون عندك <strong>حلّين</strong> ومحتاج تختار: نسختان بتغيير واحد، ومقياس واحد قبل البدء.</span>
+            <span class="lang-en-only">When you have <strong>two solutions</strong> to choose between: two versions, one change, one metric fixed before you start.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-box" style="background:#FFFBEB; margin-top:1rem;">
+        <div class="question-prompt">
+          <span class="lang-ar-only">💡 توقف وفكّر: لو التغيير الأول مانفعش، هل اللفة كانت فاشلة؟ اشرح في سطرين.</span>
+          <span class="lang-en-only">💡 Pause &amp; Think: if the first change doesn't work, was the loop a failure? Explain in two lines.</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('ans-pause1')">
+          <span>👁️</span>
+          <span class="lang-ar-only">طب فكّر معايا .. كشف الإجابة</span>
+          <span class="lang-en-only">Think with me .. Reveal Answer</span>
+        </button>
+        <div class="reveal-answer" id="ans-pause1">
+          <p class="lang-ar-only">
+            لأ، مش فاشلة — <strong>اللفة علّمتك حاجة</strong>: التغيير اللي جربته مش هو اللي بيحرّك الرقم. اللي بيفشل هو إنك تغيّر كذا حاجة مع بعض، فمتعرفش أي واحدة عملت الفرق؛ أو تغيّر من غير خط أساس، فالرقم بعد كده مالوش معنى. حتى لو النتيجة مانفعتش، بتكتبها في التقرير: اللي مانفعش بيوفّر عليك لفة كاملة بعدين.
+          </p>
+          <p class="lang-en-only">
+            No. The loop <strong>taught you something</strong>: the change you tried is not what moves the number. What actually fails is changing several things at once, so you can't tell which one made the difference, or changing without a baseline, so the later number means nothing. Even a change that didn't work goes into the report: what didn't work saves you a whole loop later.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 4: TEXTBOOK SECTION 1 - IMPROVEMENT IS A LOOP
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">📖 نص الكتاب (1) &bull; التحسين مش مرة واحدة</span>
+          <span class="lang-en-only">📖 Textbook Section 1 &bull; Improvement Is Not a One-Off</span>
+        </span>
+        <span class="slide-lesson-tag">School Book p.87</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">التحسين مش مهمة تُنجز مرة واحدة.. ده لفة بتتكرر</span>
+        <span class="lang-en-only">Improvement Is Not a Task You Finish Once, It's a Loop That Repeats</span>
+      </h2>
+
+      <div class="concept-card highlight" style="margin-bottom:1rem;">
+        <div class="card-title">
+          <span class="lang-ar-only">📌 تعريف الكتاب (التحسين التكراري):</span>
+          <span class="lang-en-only">📌 Textbook Definition (Iterative Improvement):</span>
+        </div>
+        <div class="card-body">
+          <span class="lang-ar-only">التعلم من النتائج بدل افتراض أن النسخة الأولى ستكون مثالية. التغيير، والقياس، والقرار، والتكرار — بدل مهمة تُنجز مرة واحدة وتُترك.</span>
+          <span class="lang-en-only">Learning from results instead of assuming the first version will be perfect. Change, measure, decide, and repeat — instead of a task you finish once and leave.</span>
+        </div>
+      </div>
+
+      <div class="cards-grid cards-grid-2">
+        <div class="concept-card" style="background:#FEF2F2; border-color:#FCA5A5;">
+          <span class="card-header-tag" style="background:#FCA5A5;">❌ شغل عشوائي</span>
+          <div class="card-body">
+            <span class="lang-ar-only">«خلّي اللون أحمر وشوف إيه هيحصل.» تغييرات كتير مع بعض، من غير رقم قبل، ومن غير قرار مكتوب بعد. النتيجة: مش عارف إيه اللي نفع ولا إيه اللي ضيّع الوقت.</span>
+            <span class="lang-en-only">&ldquo;Make it red and see what happens.&rdquo; Several changes at once, no number before, no written decision after. The result: you can't tell what helped and what wasted the time.</span>
+          </div>
+        </div>
+
+        <div class="concept-card" style="background:#F0FDF4; border-color:var(--lime-dark);">
+          <span class="card-header-tag" style="background:var(--lime);">✅ تحسين</span>
+          <div class="card-body">
+            <span class="lang-ar-only">هدف مكتوب، ورقم بتقيسه <strong>قبل</strong> ما تغيّر. تغيير واحد في اللفة، وقياس بنفس المقياس، وقرار مكتوب: نكمّل ولا نرجع.</span>
+            <span class="lang-en-only">A written target and a number you measure <strong>before</strong> you change anything. One change per loop, measured with the same metric, and a written decision: carry on, or go back.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-box" style="margin-top:1rem;">
+        <div class="question-prompt">
+          <span class="lang-ar-only">🗣️ م/ أحمد بيقولك: والنسخة الأولى مش لازم تكون مثالية. لو استنيت لحد ما تبقى مثالية، مش هتعرف الناس عايزة إيه. كل لفة بتعلّمك حاجة، واللي اتعلمته هو اللي بتبني عليه اللفة اللي بعدها.</span>
+          <span class="lang-en-only">🗣️ Mr. Ahmed says: the first version doesn't have to be perfect. Wait for perfect and you never learn what people actually want. Every loop teaches you something, and what you learned is what the next loop is built on.</span>
+        </div>
+      </div>
+    </section>
+    <!-- ==========================================
+         SLIDE 5: VERBATIM CURRICULUM TABLE - PDCA
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-meta">
+        <span class="slide-badge code">
+          <span class="lang-ar-only">📋 جدول الكتاب حرفياً &bull; دورة PDCA</span>
+          <span class="lang-en-only">📋 Verbatim Curriculum Table &bull; The PDCA Cycle</span>
+        </span>
+        <span class="slide-lesson-tag">School Book p.88</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">دورة PDCA: أربع خطوات بتنظّم التحسين</span>
+        <span class="lang-en-only">The PDCA Cycle: Four Steps That Organise Improvement</span>
+      </h2>
+
+      <div class="lang-ar-only">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">الخطوة</th>
+              <th style="width:36%;">الوصف</th>
+              <th style="width:46%;">مثال في تحسين المواقع</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1 خطّط</strong><br><span class="term-en-tag">Plan</span></td>
+              <td>حدّد الأهداف وضع خطة للتحسين.</td>
+              <td>حدّد هدفًا واضحًا، مثل رفع نسبة إكمال نموذج التسجيل من 40% إلى 50%، وخطّط لتغيير مناسب.</td>
+            </tr>
+            <tr>
+              <td><strong>2 نفّذ</strong><br><span class="term-en-tag">Do</span></td>
+              <td>غيّر وفقًا للخطة.</td>
+              <td>غيّر تصميم الصفحة الرئيسية.</td>
+            </tr>
+            <tr>
+              <td><strong>3 تحقّق</strong><br><span class="term-en-tag">Check</span></td>
+              <td>قِس النتائج وقوّم مستوى تحقيق الهدف.</td>
+              <td>قِس نسبة إكمال التسجيل بعد التغيير وقارنها بخط الأساس والهدف.</td>
+            </tr>
+            <tr>
+              <td><strong>4 تصرّف</strong><br><span class="term-en-tag">Act</span></td>
+              <td>بناءً على النتائج، اعتمد ما نجح أو غيّر الخطة.</td>
+              <td>إذا حقق التغيير الهدف، يمكن اعتماده أو توسيعه؛ وإن لم يحققه، راجع السبب والخطة.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lang-en-only">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">Step</th>
+              <th style="width:36%;">Description</th>
+              <th style="width:46%;">Example in website improvement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Plan</strong></td>
+              <td>Set the objectives and lay out a plan for improvement.</td>
+              <td>Set a clear target, such as raising signup-form completion from 40% to 50%, and plan one suitable change.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Do</strong></td>
+              <td>Make the change according to the plan.</td>
+              <td>Redesign the home page.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Check</strong></td>
+              <td>Measure the results and judge how far the target was met.</td>
+              <td>Measure signup completion after the change and compare it with the baseline and the target.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Act</strong></td>
+              <td>Based on the results, adopt what worked or change the plan.</td>
+              <td>If the change met the target, it can be adopted or extended; if not, review the cause and the plan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="concept-card highlight" style="margin-top:1rem;">
+        <div class="card-body">
+          <span class="lang-ar-only"><strong>دورة <span class="term-en-tag">PDCA</span>:</strong> طريقة تدفع التحسين قدمًا باستمرار من خلال تكرار الخطوات الأربع. وأهم شرط: <strong>تغيير واحد في اللفة، ورقم واحد تقيس بيه</strong>.</span>
+          <span class="lang-en-only"><strong>The <span class="term-en-tag">PDCA</span> cycle:</strong> a method that drives improvement forward continuously by repeating the four steps. The most important condition: <strong>one change per loop, and one number you measure it with</strong>.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 6: STORY APPLICATION - ONE LOOP ON THE FORM
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">🔁 تطبيق على القصة &bull; لفة واحدة على نموذج التسجيل</span>
+          <span class="lang-en-only">🔁 Story Application &bull; One Loop on the Signup Form</span>
+        </span>
+        <span class="slide-lesson-tag">Worked Example in 4 Steps</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">نفس الخطوات الأربع.. على حالة واحدة من أولها لآخرها</span>
+        <span class="lang-en-only">The Same Four Steps, on One Case from Start to Finish</span>
+      </h2>
+
+      <div class="cards-grid cards-grid-3" style="margin-bottom:1rem;">
+        <div class="concept-card" style="text-align:center;">
+          <span class="card-header-tag" style="margin:0 auto;">BASELINE</span>
+          <div class="card-title" style="justify-content:center;"><span class="lang-ar-only">خط الأساس</span><span class="lang-en-only">Baseline</span></div>
+          <div class="card-body" style="text-align:center;"><strong style="font-size:2rem;">40%</strong><br><span class="lang-ar-only">النسبة قبل أي تغيير، بنفس المقياس</span><span class="lang-en-only">The rate before any change, same metric</span></div>
+        </div>
+        <div class="concept-card highlight" style="text-align:center;">
+          <span class="card-header-tag" style="margin:0 auto;">TARGET</span>
+          <div class="card-title" style="justify-content:center;"><span class="lang-ar-only">الهدف</span><span class="lang-en-only">Target</span></div>
+          <div class="card-body" style="text-align:center;"><strong style="font-size:2rem;">50%</strong><br><span class="lang-ar-only">الرقم اللي عايز توصله، مكتوب قبل ما تبدأ</span><span class="lang-en-only">The number you want to reach, written before you start</span></div>
+        </div>
+        <div class="concept-card" style="text-align:center; background:#FFFBEB;">
+          <span class="card-header-tag" style="margin:0 auto;">RESULT</span>
+          <div class="card-title" style="justify-content:center;"><span class="lang-ar-only">النتيجة</span><span class="lang-en-only">Result</span></div>
+          <div class="card-body" style="text-align:center;"><strong style="font-size:2rem;">46%</strong><br><span class="lang-ar-only">اللي طلع بعد التغيير، مقاس بالمقياس نفسه</span><span class="lang-en-only">What came out after the change, measured the same way</span></div>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div class="question-prompt">
+          <span class="lang-ar-only">❓ النتيجة 46% — أعلى من خط الأساس وأقل من الهدف. إيه القرار الصح؟</span>
+          <span class="lang-en-only">❓ The result is 46% — above the baseline, below the target. What is the right decision?</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('ans-loop1')">
+          <span>👁️</span>
+          <span class="lang-ar-only">طب فكّر معايا .. كشف القرار</span>
+          <span class="lang-en-only">Think with me .. Reveal the Decision</span>
+        </button>
+        <div class="reveal-answer" id="ans-loop1">
+          <p class="lang-ar-only">
+            <strong>تُراجع الخطة</strong> — مش «نلغي التغيير» على طول، ومش «نعتمده ونوسّعه» كأنه حقق الهدف. التغيير حرّك الرقم فعلًا (من 40% لـ 46%)، فالخطوة الجاية: هل التغيير كان كافي؟ ونعدّل الخطة للفة اللي بعدها بدل ما تتساب زي ما هي.<br>
+            ولو النتيجة كانت <strong>52%</strong> (أعلى من الهدف): القرار <strong>تُعتمد وتُوسّع</strong>. ولو كانت <strong>40%</strong> زي ما هي: نراجع السبب — التغيير نفسه أو طريقة تنفيذه.
+          </p>
+          <p class="lang-en-only">
+            <strong>Review the plan</strong> — not &ldquo;drop the change&rdquo; straight away, and not &ldquo;adopt and extend&rdquo; as if it had met the target. The change did move the number (40% to 46%), so the next step is to ask whether the change was enough and adjust the plan for the following loop instead of leaving it as it is.<br>
+            If the result had been <strong>52%</strong> (above target): the decision is <strong>adopt and extend</strong>. If it had stayed at <strong>40%</strong>: review the cause — the change itself, or the way it was carried out.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 7: DESIGN THINKING - FIVE STEPS
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-meta">
+        <span class="slide-badge code">
+          <span class="lang-ar-only">📋 جدول الكتاب حرفياً &bull; التفكير التصميمي</span>
+          <span class="lang-en-only">📋 Verbatim Curriculum Table &bull; Design Thinking</span>
+        </span>
+        <span class="slide-lesson-tag">School Book p.89</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">التفكير التصميمي: خمس خطوات وترجع تاني</span>
+        <span class="lang-en-only">Design Thinking: Five Steps, and You Can Go Back</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">طريقة تفهم بيها المشكلة من ناحية المستخدم وتجرّب حل قبل ما تبنيه — ومش مسار خطي: تقدر ترجع من الاختبار للتعاطف تاني.</span>
+        <span class="lang-en-only">A way to understand the problem from the user's side and try a solution before you build it — and not a straight path: you can go back from Test to Empathize again.</span>
+      </p>
+
+      <div class="lang-ar-only">
+        <table class="data-table" style="font-size:0.95rem;">
+          <thead>
+            <tr><th style="width:26%;">الخطوة</th><th style="width:74%;">الوصف</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1 التعاطف</strong><br><span class="term-en-tag">Empathize</span></td><td>تعرّف إلى تجربة المستخدم واحتياجاته من خلال الملاحظة والأسئلة والبحث المناسب.</td></tr>
+            <tr><td><strong>2 التعريف</strong><br><span class="term-en-tag">Define</span></td><td>بناءً على المعلومات المستخلصة من التعاطف، وضّح المشكلة المراد حلها.</td></tr>
+            <tr><td><strong>3 توليد الأفكار</strong><br><span class="term-en-tag">Ideate</span></td><td>ولّد أفكارًا كثيرة لحل المشكلة.</td></tr>
+            <tr><td><strong>4 النموذج الأولي</strong><br><span class="term-en-tag">Prototype</span></td><td>أنشئ نموذجًا أوليًا بسرعة بناءً على الأفكار.</td></tr>
+            <tr><td><strong>5 الاختبار</strong><br><span class="term-en-tag">Test</span></td><td>دع المستخدمين يجربون النموذج، ثم اجمع ملاحظاتهم وراقب ما يحدث.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lang-en-only">
+        <table class="data-table" style="font-size:0.95rem;">
+          <thead>
+            <tr><th style="width:26%;">Step</th><th style="width:74%;">Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1. Empathize</strong></td><td>Get to know the user's experience and needs through observation, questions and appropriate research.</td></tr>
+            <tr><td><strong>2. Define</strong></td><td>Using what empathy produced, state clearly the problem that needs solving.</td></tr>
+            <tr><td><strong>3. Ideate</strong></td><td>Generate many ideas for solving the problem.</td></tr>
+            <tr><td><strong>4. Prototype</strong></td><td>Quickly build a first prototype based on the ideas.</td></tr>
+            <tr><td><strong>5. Test</strong></td><td>Let users try the prototype, then collect their feedback and watch what happens.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         SLIDE 8: PROTOTYPE - TEST BEFORE YOU BUILD
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">🧩 النموذج الأولي &bull; جرّب قبل ما تبني</span>
+          <span class="lang-en-only">🧩 The Prototype &bull; Test Before You Build</span>
+        </span>
+        <span class="slide-lesson-tag">School Book p.90</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">أرخص حاجة تعملها: تكتشف الغلط بدري على نسخة صغيرة</span>
+        <span class="lang-en-only">The Cheapest Thing You Can Do: Find the Mistake Early, on a Small Version</span>
+      </h2>
+
+      <div class="lang-ar-only">
+        <table class="data-table">
+          <thead>
+            <tr><th style="width:26%;">المستوى</th><th style="width:32%;">شكله إيه</th><th style="width:42%;">بيكشف إيه</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>ورق أو رسم</strong></td><td>مربعات وأسهم بخط اليد</td><td>هل المسار مفهوم من غير رشح؟</td></tr>
+            <tr><td><strong>شاشة قابلة للضغط</strong></td><td>صفحة واحدة بأزرار شغالة</td><td>فين الناس بتضغط وبترجع؟</td></tr>
+            <tr><td><strong>نسخة شبه كاملة</strong></td><td>الصفحة بكل تفاصيلها</td><td>المشاكل اللي بتظهر مع المحتوى الحقيقي</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lang-en-only">
+        <table class="data-table">
+          <thead>
+            <tr><th style="width:26%;">Level</th><th style="width:32%;">What it looks like</th><th style="width:42%;">What it reveals</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Paper or sketch</strong></td><td>Hand-drawn boxes and arrows</td><td>Is the path understandable with no styling at all?</td></tr>
+            <tr><td><strong>Clickable screen</strong></td><td>One page with working buttons</td><td>Where do people press, and where do they go back?</td></tr>
+            <tr><td><strong>Near-complete version</strong></td><td>The page in full detail</td><td>The problems that only appear with real content</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="question-box" style="background:#FFFBEB; margin-top:1rem;">
+        <div class="question-prompt">
+          <span class="lang-ar-only">🗣️ م/ أحمد بيقولك: المهم إن المستخدم ينفّذ المهمة بنفسه، وإنك تراقب أين يتوقف — بدل ما تسأله رأيه في الشكل. وجرّبه على خمسة ناس مهمة واحدة وأنت ساكت: أول ما تساعد حد، بتخسر أهم معلومة، كان هيتلخبط فين.</span>
+          <span class="lang-en-only">🗣️ Mr. Ahmed says: what matters is that the user does the task himself and you watch where he stops — not that you ask his opinion of how it looks. Try it on five people on one task, in silence: the moment you help someone, you lose the most valuable fact, which is where he was about to get stuck.</span>
+        </div>
+      </div>
+    </section>
+    <!-- ==========================================
+         SLIDE 9: A/B TESTING - TWO VERSIONS, ONE METRIC
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-meta">
+        <span class="slide-badge code">
+          <span class="lang-ar-only">📋 جدول الكتاب حرفياً &bull; اختبار A/B</span>
+          <span class="lang-en-only">📋 Verbatim Curriculum Table &bull; A/B Testing</span>
+        </span>
+        <span class="slide-lesson-tag">School Book p.90</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">اختبار A/B: نسختان ومقياس واحد</span>
+        <span class="lang-en-only">A/B Testing: Two Versions, One Metric</span>
+      </h2>
+
+      <p class="slide-desc">
+        <span class="lang-ar-only">بدل ما تختلفوا أي زر أحسن، جرّبوا الاتنين على ناس حقيقية وسيبوا الرقم يحكم.</span>
+        <span class="lang-en-only">Instead of arguing about which button is better, try both on real people and let the number decide.</span>
+      </p>
+
+      <div class="lang-ar-only">
+        <table class="data-table">
+          <thead>
+            <tr><th style="width:30%;">الشرط</th><th style="width:70%;">معناه</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>تغيير واحد</strong></td><td>لو غيرّت العنوان والزر مع بعض، مش هتعرف أي واحد عمل الفرق.</td></tr>
+            <tr><td><strong>مقياس محدد قبل البدء</strong></td><td>تكتب الرقم اللي هتحكم بيه قبل ما تشوف النتايج.</td></tr>
+            <tr><td><strong>توزيع عشوائي</strong></td><td>كل زائر يدخل نسخة بشكل عشوائي، من غير اختيار من الفريق.</td></tr>
+            <tr><td><strong>مدة كافية</strong></td><td>الفرق الصغير محتاج عدد كبير علشان تتأكد إنه مش صدفة.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lang-en-only">
+        <table class="data-table">
+          <thead>
+            <tr><th style="width:30%;">Condition</th><th style="width:70%;">What it means</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>One change</strong></td><td>Change the heading and the button together and you can't tell which one made the difference.</td></tr>
+            <tr><td><strong>One metric fixed before you start</strong></td><td>Write down the number you will judge by before you see the results.</td></tr>
+            <tr><td><strong>Random assignment</strong></td><td>Each visitor gets a version at random, not chosen by the team.</td></tr>
+            <tr><td><strong>Enough duration</strong></td><td>A small difference needs a large sample before you can be sure it isn't chance.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="question-box" style="background:#FFFBEB; margin-top:1rem;">
+        <div class="question-prompt">
+          <span class="lang-ar-only">🗣️ م/ أحمد بيقولك: اختبار A/B أداة جوه خطوة «تحقّق». دورة PDCA بتنظّم اللفة كلها، والاختبار بيقارن نسختين بنفس المقياس، واللي بيكسب هو اللي بيدخل اللفة اللي بعدها. والقرار بيتكتب، مش بيتقال في الاجتماع بس.</span>
+          <span class="lang-en-only">🗣️ Mr. Ahmed says: an A/B test is a tool inside the Check step. PDCA organises the whole loop, the test compares two versions on the same metric, and the winner is what goes into the next loop. The decision gets written down, not just said in the meeting.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 10: INTERACTIVE LAB 1 - PDCA LOOP SIMULATOR
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-meta">
+        <span class="slide-badge simulator">
+          <span class="lang-ar-only">⚡ مختبر حركي 1: ساعة اللفة — PDCA خطوة بخطوة</span>
+          <span class="lang-en-only">⚡ Motion Lab 1: The Loop Clock — PDCA Step by Step</span>
+        </span>
+        <span class="slide-lesson-tag">Interactive Classroom Lab</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">لفّة واحدة على نموذج التسجيل.. ونشوف القرار بيتكوّن إزاي</span>
+        <span class="lang-en-only">One Loop on the Signup Form, and How the Decision Gets Made</span>
+      </h2>
+
+      <div class="sim-container">
+        <div class="sim-header">
+          <div class="sim-title">
+            <span>🔁</span>
+            <span class="lang-ar-only">اضغط على الخطوة وشوف إيه اللي بيتسجل فيها:</span>
+            <span class="lang-en-only">Press a step to see what gets recorded in it:</span>
+          </div>
+          <div class="sim-controls">
+            <button class="sim-btn active" id="btnLoopPlan" onclick="setLoopStage('plan')">
+              <span class="lang-ar-only">1. خطّط Plan</span>
+              <span class="lang-en-only">1. Plan</span>
+            </button>
+            <button class="sim-btn" id="btnLoopDo" onclick="setLoopStage('do')">
+              <span class="lang-ar-only">2. نفّذ Do</span>
+              <span class="lang-en-only">2. Do</span>
+            </button>
+            <button class="sim-btn" id="btnLoopCheck" onclick="setLoopStage('check')">
+              <span class="lang-ar-only">3. تحقّق Check</span>
+              <span class="lang-en-only">3. Check</span>
+            </button>
+            <button class="sim-btn" id="btnLoopAct" onclick="setLoopStage('act')">
+              <span class="lang-ar-only">4. تصرّف Act</span>
+              <span class="lang-en-only">4. Act</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cards-grid cards-grid-3" style="margin-bottom:1rem;">
+          <div class="concept-card" style="text-align:center; padding:1rem;">
+            <span class="card-header-tag" style="margin:0 auto;">BASELINE</span>
+            <div id="loopBaseVal" style="font-family:var(--font-mono); font-size:2.4rem; font-weight:900; color:var(--ink);">40%</div>
+            <div style="height:10px; background:#E5E7EB; border-radius:99px; overflow:hidden;">
+              <div id="loopBaseBar" style="width:40%; height:100%; background:#38BDF8; transition:all 0.4s ease;"></div>
+            </div>
+            <small id="loopBaseSub" style="color:var(--ink-muted); font-weight:600;"><span class="lang-ar-only">مقاسة قبل أي تغيير</span><span class="lang-en-only">Measured before any change</span></small>
+          </div>
+
+          <div class="concept-card highlight" style="text-align:center; padding:1rem;">
+            <span class="card-header-tag" style="margin:0 auto;">TARGET</span>
+            <div id="loopTargetVal" style="font-family:var(--font-mono); font-size:2.4rem; font-weight:900; color:var(--ink);">50%</div>
+            <div style="height:10px; background:#E5E7EB; border-radius:99px; overflow:hidden;">
+              <div id="loopTargetBar" style="width:50%; height:100%; background:#8DB82C; transition:all 0.4s ease;"></div>
+            </div>
+            <small id="loopTargetSub" style="color:var(--ink-muted); font-weight:600;"><span class="lang-ar-only">مكتوب في خطوة التخطيط</span><span class="lang-en-only">Written in the Plan step</span></small>
+          </div>
+
+          <div class="concept-card" style="text-align:center; padding:1rem; background:#FFFBEB;">
+            <span class="card-header-tag" style="margin:0 auto;">RESULT</span>
+            <div id="loopResultVal" style="font-family:var(--font-mono); font-size:2.4rem; font-weight:900; color:var(--ink-muted);">—</div>
+            <div style="height:10px; background:#E5E7EB; border-radius:99px; overflow:hidden;">
+              <div id="loopResultBar" style="width:0%; height:100%; background:#F59E0B; transition:all 0.4s ease;"></div>
+            </div>
+            <small id="loopResultSub" style="color:var(--ink-muted); font-weight:600;"><span class="lang-ar-only">لسه متقاستش</span><span class="lang-en-only">Not measured yet</span></small>
+          </div>
+        </div>
+
+        <div id="loopFeed" style="background:#FFFFFF; border:2px solid var(--ink); border-radius:12px; padding:1.15rem 1.35rem; font-size:1.05rem; line-height:1.65;">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 11: BASELINE & THE ONE-LOOP REPORT
+         ========================================== -->
+    <section class="slide" data-step="explore">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">🧾 خط الأساس والتقرير &bull; القرار بيتكتب</span>
+          <span class="lang-en-only">🧾 Baseline &amp; The Loop Report &bull; Write the Decision</span>
+        </span>
+        <span class="slide-lesson-tag">School Book p.91</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">من غير رقم تبدأ منه.. مش هتعرف نفعت ولا لأ</span>
+        <span class="lang-en-only">Without a Number to Start From, You Can't Tell If It Worked</span>
+      </h2>
+
+      <div class="lang-ar-only">
+        <table class="data-table">
+          <thead>
+            <tr><th style="width:26%;">البند</th><th style="width:38%;">ما يُكتب فيه</th><th style="width:36%;">لو غاب</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>خط الأساس</strong></td><td>الرقم قبل التغيير، بالمقياس نفسه.</td><td>مفيش مقارنة، والفرق مش هيتنسب للتغيير.</td></tr>
+            <tr><td><strong>التغيير الواحد</strong></td><td>اللي اتعمل بالظبط، في سطر.</td><td>مش هتعرف ترجع إيه لو النتيجة وحشة.</td></tr>
+            <tr><td><strong>المقياس والفترة</strong></td><td>اسم المقياس ومدته.</td><td>الأرقام مش هتتقارن ببعضها.</td></tr>
+            <tr><td><strong>القرار</strong></td><td>تُعتمد، أو تُراجع الخطة، والسبب.</td><td>القرار بيتنسى وترجعوا تناقشوا من الأول.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lang-en-only">
+        <table class="data-table">
+          <thead>
+            <tr><th style="width:26%;">Item</th><th style="width:38%;">What goes in it</th><th style="width:36%;">If it is missing</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Baseline</strong></td><td>The number before the change, same metric.</td><td>Nothing to compare with, so the difference isn't credited to the change.</td></tr>
+            <tr><td><strong>The one change</strong></td><td>Exactly what was done, in one line.</td><td>You can't tell what to revert if the result is bad.</td></tr>
+            <tr><td><strong>Metric and period</strong></td><td>The metric's name and its duration.</td><td>The numbers can't be compared with each other.</td></tr>
+            <tr><td><strong>Decision</strong></td><td>Adopt, or review the plan, with the reason.</td><td>The decision is forgotten and you re-argue it from scratch.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cards-grid cards-grid-2" style="margin-top:1rem;">
+        <div class="concept-card" style="background:#FEF2F2; border-color:#FCA5A5;">
+          <span class="card-header-tag" style="background:#FCA5A5;">❌ يتكتب إيه؟</span>
+          <div class="card-body">
+            <span class="lang-ar-only">«الموقع بقى أحسن.» — كلمة «أحسن» مش بتتقاس، ومش بتتقارن، ومش بتتشرح لحد بعد شهر.</span>
+            <span class="lang-en-only">&ldquo;The site got better.&rdquo; The word &ldquo;better&rdquo; can't be measured, can't be compared, and can't be explained to anyone a month later.</span>
+          </div>
+        </div>
+        <div class="concept-card" style="background:#F0FDF4; border-color:var(--lime-dark);">
+          <span class="card-header-tag" style="background:var(--lime);">✅ يتكتب إيه؟</span>
+          <div class="card-body">
+            <span class="lang-ar-only">«إكمال التسجيل: 40% ← 46%، خلال أسبوعين، بعد تغيير واحد: تصميم الصفحة الرئيسية. القرار: تُراجع الخطة.»</span>
+            <span class="lang-en-only">&ldquo;Signup completion: 40% → 46% over two weeks, after one change: home page redesign. Decision: review the plan.&rdquo;</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         SLIDE 12: INTERACTIVE LAB 2 - A/B VALIDITY CHECKER
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-meta">
+        <span class="slide-badge simulator">
+          <span class="lang-ar-only">⚡ مختبر حركي 2: محقّق الاختبار — الاختبار ده سليم ولا لأ؟</span>
+          <span class="lang-en-only">⚡ Motion Lab 2: The Test Auditor — Is This A/B Test Valid?</span>
+        </span>
+        <span class="slide-lesson-tag">Interactive Classroom Lab</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">شغّل الشروط الأربعة.. وشوف الاختبار بقى يقدر يحكم ولا لأ</span>
+        <span class="lang-en-only">Switch On the Four Conditions and See Whether the Test Can Decide</span>
+      </h2>
+
+      <div class="sim-container">
+        <div class="sim-header">
+          <div class="sim-title">
+            <span>⚖️</span>
+            <span class="lang-ar-only">فريق بيجرّب زر أخضر وزر أسود في صفحة الشراء:</span>
+            <span class="lang-en-only">A team testing a green button against a black one on the checkout page:</span>
+          </div>
+          <div class="sim-controls">
+            <span id="abVerdictPill" style="font-family:var(--font-mono); font-weight:900; font-size:1rem; padding:0.4rem 0.9rem; border:2px solid var(--ink); border-radius:99px; background:#FEE2E2;">VALID: 0/4</span>
+          </div>
+        </div>
+
+        <div class="cards-grid cards-grid-2" style="margin-bottom:1rem;">
+          <div>
+            <button class="sim-btn" id="btnAB1" onclick="toggleAB('one')" style="width:100%; margin-bottom:0.6rem; justify-content:flex-start;">
+              <span class="lang-ar-only">1. تغيير واحد بس</span>
+              <span class="lang-en-only">1. One change only</span>
+            </button>
+            <button class="sim-btn" id="btnAB2" onclick="toggleAB('metric')" style="width:100%; margin-bottom:0.6rem; justify-content:flex-start;">
+              <span class="lang-ar-only">2. مقياس محدد قبل البدء</span>
+              <span class="lang-en-only">2. Metric fixed before starting</span>
+            </button>
+            <button class="sim-btn" id="btnAB3" onclick="toggleAB('random')" style="width:100%; margin-bottom:0.6rem; justify-content:flex-start;">
+              <span class="lang-ar-only">3. توزيع عشوائي للزوار</span>
+              <span class="lang-en-only">3. Random assignment of visitors</span>
+            </button>
+            <button class="sim-btn" id="btnAB4" onclick="toggleAB('duration')" style="width:100%; justify-content:flex-start;">
+              <span class="lang-ar-only">4. مدة وعدد كافيين</span>
+              <span class="lang-en-only">4. Enough time and sample</span>
+            </button>
+            <button class="btn-reveal" onclick="applyAllAB()" style="margin-top:0.6rem; width:100%; justify-content:center;">
+              <span>✅</span>
+              <span class="lang-ar-only">شغّل الشروط الأربعة كلها</span>
+              <span class="lang-en-only">Switch all four on</span>
+            </button>
+          </div>
+
+          <div id="abReport" style="background:#FFFFFF; border:2px solid var(--ink); border-radius:12px; padding:1.1rem 1.25rem; font-size:1rem; line-height:1.7;">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <div id="abFeed" style="background:#FFFBEB; border:2px solid var(--ink); border-radius:12px; padding:1.1rem 1.3rem; font-size:1.02rem; line-height:1.65;">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+    <!-- ==========================================
+         SLIDE 13: WORKED EXAMPLE (1) - EXAM PATTERN
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge exam">
+          <span class="lang-ar-only">✎ مثال محلول (1) — على نمط الامتحان</span>
+          <span class="lang-en-only">✎ Worked Example (1) — Exam Pattern</span>
+        </span>
+        <span class="slide-lesson-tag">Zero Spoilers Mode</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">اقترح لفة تحسين واحدة.. واذكر اللي بتسجّله قبل وبعد</span>
+        <span class="lang-en-only">Propose One Improvement Loop, and Say What You Record Before and After</span>
+      </h2>
+
+      <div class="question-box">
+        <div class="question-prompt">
+          <span class="lang-ar-only">متجر إلكتروني نسبة إكمال التسجيل فيه 40%. اقترح لفة تحسين واحدة، واذكر ما تسجّله قبل وبعد، وكيف تقرر إن التغيير نجح.</span>
+          <span class="lang-en-only">An online store has a signup completion rate of 40%. Propose one improvement loop, state what you record before and after, and how you decide whether the change succeeded.</span>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-exam1')">
+          <span>👁️</span>
+          <span class="lang-ar-only">طب فكّر معايا .. كشف الحل</span>
+          <span class="lang-en-only">Think with me .. Reveal Solution</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-exam1">
+          <p class="lang-ar-only">
+            <strong>1 · خطّط:</strong> الهدف: رفع نسبة إكمال التسجيل من 40% إلى 50%. والتغيير الواحد: تصميم الصفحة الرئيسية. ونسجّل خط الأساس 40% <u>قبل</u> أي تغيير، بالمقياس نفسه اللي هتقيس بيه بعدين.<br>
+            <strong>2 · نفّذ:</strong> تُنشر الصفحة الجديدة، ولا يتغير شيء آخر في الموقع في الفترة نفسها.<br>
+            <strong>3 · تحقّق:</strong> تُقاس النسبة بالمقياس نفسه وفي المدة نفسها، ثم تُقارن بخط الأساس (40%) وبالهدف (50%).<br>
+            <strong>4 · تصرّف:</strong> لو بلغت 50% تُعتمد وتُوسّع، ولو أقل تُراجع الخطة والسبب وتُعدّل للفة اللي بعدها.<br><br>
+            <strong>الترتيب هو نص الإجابة:</strong> الخطوة، وبعدها التغيير، وبعدها الرقم اللي بتقيس بيه.
+          </p>
+          <p class="lang-en-only">
+            <strong>1 · Plan:</strong> Target: raise signup completion from 40% to 50%. The one change: redesign the home page. Record the 40% baseline <u>before</u> any change, using the same metric you will measure with later.<br>
+            <strong>2 · Do:</strong> Publish the new page, with nothing else on the site changing during the same period.<br>
+            <strong>3 · Check:</strong> Measure the rate with the same metric over the same period, then compare it with the baseline (40%) and the target (50%).<br>
+            <strong>4 · Act:</strong> If it reaches 50%, adopt and extend it; if it falls short, review the plan and the cause, and adjust it for the next loop.<br><br>
+            <strong>The order is half the answer:</strong> the step, then the change, then the number you measure it with.
+          </p>
+        </div>
+      </div>
+
+      <div class="question-box" style="background:#FEF2F2; border-color:#FCA5A5; margin-top:1rem;">
+        <div class="question-prompt">
+          <span class="lang-ar-only">⚠️ اللي بيخسّرك الدرجة: الإجابة من غير خط أساس، أو من غير ترتيب الخطوات، أو قرار «نلغي التغيير» على طول لما النتيجة تقل عن الهدف.</span>
+          <span class="lang-en-only">⚠️ What loses you the mark: an answer with no baseline, with the steps out of order, or with &ldquo;drop the change&rdquo; as the decision whenever the result falls short of the target.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 14: WORKED EXAMPLE (2) - TWO TEAMS, TWO A/B TESTS
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge exam">
+          <span class="lang-ar-only">✎ مثال محلول (2) — فريقان واختباران</span>
+          <span class="lang-en-only">✎ Worked Example (2) — Two Teams, Two Tests</span>
+        </span>
+        <span class="slide-lesson-tag">Zero Spoilers Mode</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">مين حكمه سليم؟ ومين محتاج يعيد التجربة؟</span>
+        <span class="lang-en-only">Whose Verdict Is Sound, and Who Has to Run the Test Again?</span>
+      </h2>
+
+      <div class="question-box">
+        <div class="options-grid">
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">1</span><span class="lang-en-only">a</span></span>
+            <span class="lang-ar-only"><strong>فريق أ:</strong> جرّب نسختين على صفحة الدفع، وقارن النتيجة بعد <strong>يوم واحد</strong>، والفرق بين النسختين 0.3%.</span>
+            <span class="lang-en-only"><strong>Team A:</strong> tested two versions of the checkout page, compared results after <strong>one day</strong>, with a 0.3% difference between versions.</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">2</span><span class="lang-en-only">b</span></span>
+            <span class="lang-ar-only"><strong>فريق ب:</strong> جرّب نسختين بتغيير واحد (لون الزر)، ومقياس محدد قبل البدء، وجمع عينة كافية قبل ما يحكم.</span>
+            <span class="lang-en-only"><strong>Team B:</strong> tested two versions with one change (the button colour), a metric fixed before starting, and collected an adequate sample before judging.</span>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-exam2')">
+          <span>👁️</span>
+          <span class="lang-ar-only">طب فكّر معايا .. كشف الحل</span>
+          <span class="lang-en-only">Think with me .. Reveal Solution</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-exam2">
+          <p class="lang-ar-only">
+            <strong>فريق ب:</strong> حكمه سليم — غيّر حاجة واحدة، وحدّد المقياس قبل البدء، وجمع عينة كافية، فالفرق بين النسختين ينسب للتغيير.<br>
+            <strong>فريق أ:</strong> حكمه غير سليم — يوم واحد مدة غير كافية، والفرق 0.3% صغير وممكن يكون صدفة. الشرط الناقص: <u>مدة وعدد كافيين</u>. القرار الصح: يكمّل جمع العينة بنفس المقياس قبل ما يعتمد نسخة.<br><br>
+            <strong>القاعدة:</strong> تغيير واحد واضح، ومقياس واحد محدد قبل البدء، وتوزيع عشوائي، ومدة كافية. ولو الفرق صغير، محتاج عدد زوار أكبر ومدة أطول.
+          </p>
+          <p class="lang-en-only">
+            <strong>Team B</strong> is right: one change, the metric fixed before starting, an adequate sample, so the difference between versions can be credited to the change.<br>
+            <strong>Team A</strong> is wrong: one day is not enough time, and a 0.3% difference is small enough to be chance. The missing condition is <u>enough time and sample</u>. The right decision: keep collecting the sample on the same metric before adopting a version.<br><br>
+            <strong>The rule:</strong> one clear change, one metric fixed before you start, random assignment, and enough time. If the difference is small, you need more visitors over a longer period.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 15: UNANSWERED CLASSROOM DRILL - TRUE / FALSE
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge exam">
+          <span class="lang-ar-only">✎ تدريب الصف — صح أم خطأ (بدون إجابة)</span>
+          <span class="lang-en-only">✎ Classroom Drill — True / False (Unanswered)</span>
+        </span>
+        <span class="slide-lesson-tag">Zero Spoilers Mode</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">ضع علامة ○ أو × أمام كل عبارة حسب صحتها</span>
+        <span class="lang-en-only">Mark Each Statement with ○ if True or × if False</span>
+      </h2>
+
+      <div class="question-box">
+        <div class="options-grid">
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">أ</span><span class="lang-en-only">A</span></span>
+            <span class="lang-ar-only">تحسين الموقع الإلكتروني مهمة تُنجز مرة واحدة بعد إطلاق الموقع.</span>
+            <span class="lang-en-only">Website improvement is a task you complete once after the site launches.</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">ب</span><span class="lang-en-only">B</span></span>
+            <span class="lang-ar-only">خط الأساس هو الرقم المسجّل قبل التغيير، بالمقياس نفسه.</span>
+            <span class="lang-en-only">The baseline is the number recorded before the change, on the same metric.</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">جـ</span><span class="lang-en-only">C</span></span>
+            <span class="lang-ar-only">في اختبار <span class="term-en-tag">A/B</span> يجوز تغيير النص واللون معًا لأنه يوفر وقتًا.</span>
+            <span class="lang-en-only">In an A/B test you may change the text and the colour together because it saves time.</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">د</span><span class="lang-en-only">D</span></span>
+            <span class="lang-ar-only">النموذج الأولي قد يكون رسمًا على ورق، والغرض منه اختبار الفكرة قبل البناء.</span>
+            <span class="lang-en-only">A prototype can be a drawing on paper, and its purpose is to test the idea before building.</span>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-drill1')">
+          <span>👁️</span>
+          <span class="lang-ar-only">طب فكّر معايا .. كشف الحل والتعليل</span>
+          <span class="lang-en-only">Think with me .. Reveal Solution</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-drill1">
+          <p class="lang-ar-only">
+            <strong>أ: (×)</strong> — التحسين عملية متكررة: تغيير، وقياس، وقرار، وتكرار.<br>
+            <strong>ب: (○)</strong> — تعريف صحيح لخط الأساس.<br>
+            <strong>جـ: (×)</strong> — تغيير واحد في اللفة؛ لو غيّرت النص واللون مع بعض، مش هتعرف أي واحد عمل الفرق.<br>
+            <strong>د: (○)</strong> — النموذج الأولي مسودة سريعة قابلة للاختبار، وأرخص نسخة قد تكون رسمًا على ورق.
+          </p>
+          <p class="lang-en-only">
+            <strong>A: (×)</strong> — Improvement is iterative: change, measure, decide, repeat.<br>
+            <strong>B: (○)</strong> — A correct definition of the baseline.<br>
+            <strong>C: (×)</strong> — One change per loop; change the text and the colour together and you can't tell which one made the difference.<br>
+            <strong>D: (○)</strong> — A prototype is a quick draft you can test, and the cheapest version may be a drawing on paper.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 16: MULTI-SELECT & MCQ
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge challenge">
+          <span class="lang-ar-only">🎯 اختيار متعدد &bull; شروط اختبار سليم</span>
+          <span class="lang-en-only">🎯 Multi-Select &bull; Conditions of a Valid Test</span>
+        </span>
+        <span class="slide-lesson-tag">Investigate &amp; Decide</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">اختر كل ما يُعد شرطًا لاختبار A/B سليم</span>
+        <span class="lang-en-only">Select Everything That Counts as a Condition of a Valid A/B Test</span>
+      </h2>
+
+      <div class="question-box">
+        <div class="options-grid">
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">1</span><span class="lang-en-only">1</span></span>
+            <span class="lang-ar-only">تغيير واحد واضح بين النسختين.</span>
+            <span class="lang-en-only">One clear change between the two versions.</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">2</span><span class="lang-en-only">2</span></span>
+            <span class="lang-ar-only">مقياس محدد مكتوب قبل البدء.</span>
+            <span class="lang-en-only">A metric written down before starting.</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">3</span><span class="lang-en-only">3</span></span>
+            <span class="lang-ar-only">تغيير أكبر عدد من العناصر لملاحظة الفرق بسرعة.</span>
+            <span class="lang-en-only">Changing as many elements as possible so the difference shows quickly.</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">4</span><span class="lang-en-only">4</span></span>
+            <span class="lang-ar-only">توزيع عشوائي للزوار على النسختين.</span>
+            <span class="lang-en-only">Random assignment of visitors to the two versions.</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">5</span><span class="lang-en-only">5</span></span>
+            <span class="lang-ar-only">الحكم بعد يوم واحد مهما كان الفرق.</span>
+            <span class="lang-en-only">Judging after one day, whatever the difference.</span>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-multi1')">
+          <span>👁️</span>
+          <span class="lang-ar-only">طب فكّر معايا .. كشف الإجابة</span>
+          <span class="lang-en-only">Think with me .. Reveal Answer</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-multi1">
+          <p class="lang-ar-only">
+            <strong>الإجابة: 1 و2 و4</strong> (ومعاها الشرط الرابع: مدة وعدد كافيين).<br>
+            <strong>3 خطأ:</strong> تغيير كتير مرة واحدة بيخلّيك متعرفش أي تغيير عمل الفرق.<br>
+            <strong>5 خطأ:</strong> الفرق الصغير محتاج عدد كبير ومدة أطول علشان تتأكد إنه مش صدفة.
+          </p>
+          <p class="lang-en-only">
+            <strong>Answer: 1, 2 and 4</strong> (together with the fourth condition: enough time and sample).<br>
+            <strong>3 is wrong:</strong> changing many things at once leaves you unable to tell which change made the difference.<br>
+            <strong>5 is wrong:</strong> a small difference needs a larger sample over a longer period before you can be sure it isn't chance.
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- ==========================================
+         SLIDE 17: INVESTIGATE & DECIDE - THE FOUR MISTAKES
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge challenge">
+          <span class="lang-ar-only">🔎 حقّق وقرّر &bull; أربع أخطاء بتضيّع اللفة</span>
+          <span class="lang-en-only">🔎 Investigate &amp; Decide &bull; Four Mistakes That Waste a Loop</span>
+        </span>
+        <span class="slide-lesson-tag">Case Under Investigation</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">النتيجة طلعت أحسن 2%.. ومعرفوش يفرحوا. ليه؟</span>
+        <span class="lang-en-only">The Result Improved by 2%, and They Couldn't Celebrate. Why?</span>
+      </h2>
+
+      <div class="story-callout" style="margin-bottom:1rem;">
+        <div class="story-character-tag">
+          <span class="lang-ar-only">ملف الحالة</span>
+          <span class="lang-en-only">The Case File</span>
+        </div>
+        <div class="story-dialogue">
+          <p class="lang-ar-only">
+            فريق غيّر <strong>لون الزر ونصّه وموضعه</strong> في نفس الأسبوع، وما سجّلش رقم قبل التغيير. قاس المرة دي بنسبة الإكمال، والمرة اللي بعدها بعدد الزيارات. والقرار اتقال في الاجتماع.. ومحدش كتبه. النتيجة طلعت أحسن بـ 2%.
+          </p>
+          <p class="lang-en-only">
+            A team changed the <strong>button colour, its wording and its position</strong> in the same week, and recorded no number before the change. They measured once by completion rate and the next time by number of visits. The decision was said in the meeting, and nobody wrote it down. The result came out 2% better.
+          </p>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div class="question-prompt">
+          <span class="lang-ar-only">❓ كام خطأ في الملف ده؟ وإيه أخطر واحد فيهم؟</span>
+          <span class="lang-en-only">❓ How many mistakes are in this file, and which is the most serious?</span>
+        </div>
+        <button class="btn-reveal" onclick="toggleAnswer('ans-invest1')">
+          <span>👁️</span>
+          <span class="lang-ar-only">طب فكّر معايا .. كشف التحقيق</span>
+          <span class="lang-en-only">Think with me .. Reveal the Findings</span>
+        </button>
+        <div class="reveal-answer" id="ans-invest1">
+          <p class="lang-ar-only">
+            <strong>أربع أخطاء:</strong><br>
+            <strong>1 · تغيير كتير مرة واحدة:</strong> لون ونص وموضع مع بعض — لو النتيجة طلعت أحسن مش هيعرفوا أي تغيير عمل الفرق، ولو طلعت أوحش مش هيعرفوا يرجعوا إيه.<br>
+            <strong>2 · مفيش خط أساس:</strong> من غير رقم قبل التغيير، أي رقم بعد التغيير مالوش معنى، والفرق ممكن يكون من الموسم مش من التغيير.<br>
+            <strong>3 · مقياس بيتغير كل مرة:</strong> نسبة إكمال مرة وعدد زيارات مرة — الرقمين مش بيقارنوا.<br>
+            <strong>4 · قرار من غير كتابة:</strong> القرار اللي مش مكتوب في تقرير بيتنسى، وبعد شهر ترجعوا تناقشوا نفس الحاجة من الأول.<br><br>
+            <strong>أخطر واحد: مفيش خط أساس</strong> — لأنه بيلغي المقارنة نفسها؛ والـ 2% اللي فرحوا بيها ممكن تكون من الموسم. لكن عمليًا الأربعة مع بعض بيضيّعوا اللفة كلها.
+          </p>
+          <p class="lang-en-only">
+            <strong>Four mistakes:</strong><br>
+            <strong>1 · Too many changes at once:</strong> colour, wording and position together — if the result is better they can't tell which change did it; if it's worse they can't tell what to revert.<br>
+            <strong>2 · No baseline:</strong> with no number before the change, any number after it means nothing, and the difference may come from the season rather than the change.<br>
+            <strong>3 · A metric that changes every time:</strong> completion rate once, visits the next — the two numbers can't be compared.<br>
+            <strong>4 · A decision that isn't written:</strong> a decision not written into a report is forgotten, and a month later you re-argue the same thing from scratch.<br><br>
+            <strong>The most serious: no baseline</strong> — it cancels the comparison itself, so the 2% they were happy about may be seasonal. In practice, all four together waste the whole loop.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 18: BUILD - WRITE THE LOOP REPORT
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">🧾 ورشة &bull; اكتب تقرير لفة واحدة</span>
+          <span class="lang-en-only">🧾 Workshop &bull; Write a One-Loop Report</span>
+        </span>
+        <span class="slide-lesson-tag">Build It Yourself</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">خمسة بنود.. ولو واحدة غابت اللفة مش هتعلّمك حاجة</span>
+        <span class="lang-en-only">Five Lines, and If One Is Missing the Loop Teaches You Nothing</span>
+      </h2>
+
+      <div class="cards-grid cards-grid-2">
+        <div class="concept-card" style="background:#FFFBEB;">
+          <span class="card-header-tag">الحالة</span>
+          <div class="card-body">
+            <span class="lang-ar-only">موقع مدرسة: 6 من كل 10 طلاب بيسيبوا نموذج التسجيل في نصّه. الفريق قرر يجرّب <strong>تغيير واحد</strong>: تقليل الحقول من 8 لـ 4.</span>
+            <span class="lang-en-only">A school website: 6 out of 10 students abandon the signup form halfway. The team decided to try <strong>one change</strong>: cut the fields from 8 to 4.</span>
+          </div>
+        </div>
+        <div class="concept-card highlight">
+          <span class="card-header-tag">المطلوب</span>
+          <div class="card-body">
+            <span class="lang-ar-only">اكتب التقرير بخمسة بنود: الهدف، خط الأساس، التغيير الواحد، المقياس والفترة، القرار. وحدّد القرار لو النتيجة طلعت <strong>أعلى</strong> من الهدف، ولو طلعت <strong>أقل</strong>.</span>
+            <span class="lang-en-only">Write the report in five lines: target, baseline, the one change, metric and period, decision. Then state the decision if the result comes out <strong>above</strong> the target and if it comes out <strong>below</strong> it.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-box" style="margin-top:1rem;">
+        <button class="btn-reveal" onclick="toggleAnswer('ans-build1')">
+          <span>👁️</span>
+          <span class="lang-ar-only">شوف نموذج التقرير</span>
+          <span class="lang-en-only">See the Model Report</span>
+        </button>
+        <div class="reveal-answer" id="ans-build1">
+          <p class="lang-ar-only">
+            <strong>الهدف:</strong> رفع نسبة إكمال التسجيل من 40% إلى 50%.<br>
+            <strong>خط الأساس:</strong> 40% — مسجّل قبل التغيير، بالمقياس نفسه.<br>
+            <strong>التغيير الواحد:</strong> تقليل حقول النموذج من 8 لـ 4، ومن غير أي تغيير آخر في الصفحة.<br>
+            <strong>المقياس والفترة:</strong> نسبة إكمال التسجيل، خلال أسبوعين.<br>
+            <strong>القرار:</strong> لو النتيجة 50% أو أعلى ← تُعتمد وتُوسّع. لو أقل ← تُراجع الخطة والسبب، وتُعدّل للفة اللي بعدها (مش «نلغي التغيير» على طول).<br><br>
+            <strong>وليه الفترة أسبوعين؟</strong> لأن الفرق الصغير محتاج عدد كافٍ علشان تتأكد إنه مش صدفة.
+          </p>
+          <p class="lang-en-only">
+            <strong>Target:</strong> raise signup completion from 40% to 50%.<br>
+            <strong>Baseline:</strong> 40% — recorded before the change, on the same metric.<br>
+            <strong>The one change:</strong> cut the form fields from 8 to 4, with nothing else on the page changed.<br>
+            <strong>Metric and period:</strong> signup completion rate, over two weeks.<br>
+            <strong>Decision:</strong> at 50% or above → adopt and extend. Below → review the plan and the cause and adjust for the next loop (not &ldquo;drop the change&rdquo; straight away).<br><br>
+            <strong>Why two weeks?</strong> Because a small difference needs an adequate sample before you can be sure it isn't chance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 19: MCQ SCENARIO
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge exam">
+          <span class="lang-ar-only">🎯 سؤال اختيار من متعدد &bull; موقف</span>
+          <span class="lang-en-only">🎯 Multiple Choice &bull; Scenario</span>
+        </span>
+        <span class="slide-lesson-tag">Exam Style</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">الرقم زاد 4%.. فأين المشكلة؟</span>
+        <span class="lang-en-only">The Number Rose 4%.. So Where Is the Problem?</span>
+      </h2>
+
+      <div class="question-box">
+        <div class="question-prompt">
+          <span class="lang-ar-only">موقع نسبة إكمال التسجيل فيه 40%. الفريق غيّر التصميم واللون والصورة مع بعض، وطلعت النسبة 44%. إيه أهم مشكلة في اللفة دي؟</span>
+          <span class="lang-en-only">A site's signup completion is 40%. The team changed the design, the colour and the image together, and the rate came out 44%. What is the biggest problem with this loop?</span>
+        </div>
+        <div class="options-grid">
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">أ</span><span class="lang-en-only">A</span></span>
+            <span class="lang-ar-only">مفيش مشكلة — الرقم زاد، وده اللي كان مطلوب.</span>
+            <span class="lang-en-only">No problem — the number rose, and that was the goal.</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">ب</span><span class="lang-en-only">B</span></span>
+            <span class="lang-ar-only">مش هيعرفوا أي تغيير عمل الفرق، فمش هيقدروا يبنوا عليه لفة تانية.</span>
+            <span class="lang-en-only">They can't tell which change made the difference, so they can't build the next loop on it.</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">جـ</span><span class="lang-en-only">C</span></span>
+            <span class="lang-ar-only">كان لازم يغيّروا الصفحة كلها مرة واحدة.</span>
+            <span class="lang-en-only">They should have changed the whole page at once.</span>
+          </div>
+          <div class="option-item">
+            <span class="option-badge"><span class="lang-ar-only">د</span><span class="lang-en-only">D</span></span>
+            <span class="lang-ar-only">كان لازم يقيسوا بعد سنة علشان يتأكدوا.</span>
+            <span class="lang-en-only">They should have measured after a year to be sure.</span>
+          </div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-mcq1')">
+          <span>👁️</span>
+          <span class="lang-ar-only">كشف الإجابة</span>
+          <span class="lang-en-only">Reveal Answer</span>
+        </button>
+        <div class="reveal-answer" id="ans-mcq1">
+          <p class="lang-ar-only">
+            <strong>ب</strong> — الرقم زاد، لكن اللفة مش هتعلّمهم حاجة: تغيير واحد في اللفة هو اللي بيخليك تعرف <u>إيه</u> اللي عمل الفرق، وتوسّعه في اللفة اللي بعدها. زيادة 4% من غير معرفة السبب مش بتتكرر.
+          </p>
+          <p class="lang-en-only">
+            <strong>B</strong> — the number rose, but the loop teaches them nothing: one change per loop is what lets you know <u>which</u> change made the difference so you can extend it in the next loop. A 4% gain with no known cause can't be repeated.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 20: CRITICAL THINKING PROMPTS
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge challenge">
+          <span class="lang-ar-only">🧠 أسئلة تفكير &bull; ناقش في الفصل</span>
+          <span class="lang-en-only">🧠 Critical Thinking Prompts &bull; Discuss in Class</span>
+        </span>
+        <span class="slide-lesson-tag">No Single Right Answer</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">تلات أسئلة محتاجة رأي مدعوم.. مش تعريف محفوظ</span>
+        <span class="lang-en-only">Three Questions That Need a Defended Opinion, Not a Memorised Definition</span>
+      </h2>
+
+      <div class="cards-grid cards-grid-3">
+        <div class="concept-card" style="background:#FFFBEB;">
+          <span class="card-header-tag">PROMPT 1</span>
+          <div class="card-body">
+            <span class="lang-ar-only">ليه «تغيير واحد في اللفة» أهم شرط؟ ولو المدير طلب تغيير تلات حاجات مع بعض، إيه اللي هتقوله له؟</span>
+            <span class="lang-en-only">Why is &ldquo;one change per loop&rdquo; the most important condition? If a manager asks for three changes at once, what do you tell him?</span>
+          </div>
+        </div>
+        <div class="concept-card" style="background:#F0FDF4;">
+          <span class="card-header-tag">PROMPT 2</span>
+          <div class="card-body">
+            <span class="lang-ar-only">إمتى تبدأ بالتفكير التصميمي بدل دورة PDCA؟ وإمتى الاتنين مع بعض؟</span>
+            <span class="lang-en-only">When do you start with design thinking instead of the PDCA cycle? And when do you use both together?</span>
+          </div>
+        </div>
+        <div class="concept-card" style="background:#EFF6FF;">
+          <span class="card-header-tag">PROMPT 3</span>
+          <div class="card-body">
+            <span class="lang-ar-only">موقع «شكله حلو» وبيجيب زيارات كتير، لكن التسجيل ضعيف. إيه اللي هتقيسه الأول، وليه؟</span>
+            <span class="lang-en-only">A site that &ldquo;looks nice&rdquo; and pulls plenty of visits, but signups are weak. What do you measure first, and why?</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-box" style="margin-top:1rem;">
+        <div class="question-prompt">
+          <span class="lang-ar-only">🗣️ م/ أحمد بيقولك: الإجابة الناقصة اللي بتقوله «عشان الشكل أحسن» مش إجابة. الإجابة اللي بتقوله «الرقم كان كذا، وبقى كذا، والقرار كذا» هي اللي بتقف في الامتحان وفي الشغل.</span>
+          <span class="lang-en-only">🗣️ Mr. Ahmed says: an answer that says &ldquo;because it looks better&rdquo; is not an answer. The answer that says &ldquo;the number was this, it became that, and the decision is this&rdquo; is the one that holds up in the exam and at work.</span>
+        </div>
+      </div>
+    </section>
+    <!-- ==========================================
+         SLIDE 21: ESSAY QUESTION
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge exam">
+          <span class="lang-ar-only">✍️ سؤال مقالي &bull; دورة التحسين</span>
+          <span class="lang-en-only">✍️ Essay Question &bull; The Improvement Loop</span>
+        </span>
+        <span class="slide-lesson-tag">Exam Style</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">اشرح ليه التحسين بيتكرر.. واذكر خطوتين وبيتكتب فيهما إيه</span>
+        <span class="lang-en-only">Explain Why Improvement Repeats, and Name Two Steps and What Gets Written in Each</span>
+      </h2>
+
+      <div class="question-box">
+        <div class="question-prompt">
+          <span class="lang-ar-only">(أ) لماذا يُعد تحسين الموقع الإلكتروني عملية متكررة بدلاً من مهمة تُنجز مرة واحدة؟ (ب) اذكر خطوتين من دورة PDCA، وبيّن ما يُكتب في كل خطوة في تقرير الدورة.</span>
+          <span class="lang-en-only">(a) Why is website improvement an iterative process rather than a one-off task? (b) Name two steps of the PDCA cycle and say what gets written in each one in the loop report.</span>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-essay1')">
+          <span>👁️</span>
+          <span class="lang-ar-only">شوف الإجابة النموذجية وتوزيع الدرجات</span>
+          <span class="lang-en-only">See the Model Answer and Marks</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-essay1">
+          <p class="lang-ar-only">
+            <strong>(أ) لماذا متكررة؟ (3 درجات)</strong><br>
+            لأن الموقع بعد النشر بيبدأ يُستخدم فعلاً، فتظهر ملاحظات جديدة ومشكلات ما كانتش ظاهرة قبل كده. والنسخة الأولى مش لازم تكون مثالية؛ كل لفة بتعلّمك حاجة عن المستخدمين، واللي اتعلمته هو اللي بتبني عليه اللفة اللي بعدها، فتبدأ من مكان أعلى.<br><br>
+            <strong>(ب) خطوتان وما يُكتب فيهما (3 درجات)</strong><br>
+            <strong>خطّط:</strong> الهدف، وخط الأساس، والتغيير الواحد المخطط له.<br>
+            <strong>تحقّق:</strong> الرقم بعد التغيير، مقارنًا بخط الأساس وبالهدف.<br>
+            <strong>وتصرّف:</strong> القرار المبني على المقارنة — تُعتمد وتُوسّع، أو تُراجع الخطة والسبب.
+          </p>
+          <p class="lang-en-only">
+            <strong>(a) Why iterative? (3 marks)</strong><br>
+            Because once a site is published it is actually used, and new observations and problems appear that were not visible before. The first version doesn't have to be perfect; each loop teaches you something about users, and what you learned is what the next loop is built on, so you start from a higher point.<br><br>
+            <strong>(b) Two steps and what gets written (3 marks)</strong><br>
+            <strong>Plan:</strong> the target, the baseline, and the one change planned.<br>
+            <strong>Check:</strong> the number after the change, compared with the baseline and the target.<br>
+            <strong>And Act:</strong> the decision built on that comparison — adopt and extend, or review the plan and the cause.
+          </p>
+        </div>
+      </div>
+
+      <div class="question-box" style="background:#FEF2F2; border-color:#FCA5A5; margin-top:1rem;">
+        <div class="question-prompt">
+          <span class="lang-ar-only">⚠️ لو السؤال بيقول «النتيجة أعلى من الهدف» فالقرار: تُعتمد وتُوسّع. ولو أقل من الهدف فالقرار: تُراجع الخطة والسبب — مش «نلغي التغيير» على طول.</span>
+          <span class="lang-en-only">⚠️ If the question says &ldquo;the result is above the target,&rdquo; the decision is adopt and extend. If it is below the target, the decision is review the plan and the cause — not &ldquo;drop the change&rdquo; straight away.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 22: ESSAY QUESTION 2 - A/B RESOLVES THE DISAGREEMENT
+         ========================================== -->
+    <section class="slide" data-step="solve">
+      <div class="slide-meta">
+        <span class="slide-badge exam">
+          <span class="lang-ar-only">✍️ سؤال مقالي (2) &bull; خلاف بين مصمّمين</span>
+          <span class="lang-en-only">✍️ Essay Question (2) &bull; Two Designers Disagree</span>
+        </span>
+        <span class="slide-lesson-tag">Exam Style</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">كل واحد شايف زراره أوضح.. مين يحسم؟</span>
+        <span class="lang-en-only">Each One Thinks His Button Is Clearer. Who Decides?</span>
+      </h2>
+
+      <div class="question-box">
+        <div class="question-prompt">
+          <span class="lang-ar-only">يختلف مصمّمان في أي زر أوضح في صفحة الشراء، ولكل رأيه. المطلوب: (أ) كيف يحسم اختبار A/B الخلاف؟ (ب) اذكر شرطين لازمين لصحة الاختبار، وبيّن إيه اللي يحدث لو غاب كل شرط.</span>
+          <span class="lang-en-only">Two designers disagree about which button is clearer on the checkout page, and each has a reason. (a) How does an A/B test settle the disagreement? (b) Name two conditions a valid test needs, and say what happens if each is missing.</span>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleAnswer('ans-essay2')">
+          <span>👁️</span>
+          <span class="lang-ar-only">شوف الإجابة النموذجية وتوزيع الدرجات</span>
+          <span class="lang-en-only">See the Model Answer and Marks</span>
+        </button>
+
+        <div class="reveal-answer" id="ans-essay2">
+          <p class="lang-ar-only">
+            <strong>(أ) كيف يحسم الخلاف؟ (2 درجات)</strong><br>
+            بنعرض النسختين على زوار حقيقيين بتوزيع عشوائي، ونقيس المقياس نفسه في النسختين (مثلًا نسبة إكمال الشراء)، والنسخة اللي رقمها أعلى هي اللي تدخل اللفة اللي بعدها — مش رأي الأقدم ولا رأي الأعلى صوتًا.<br><br>
+            <strong>(ب) شرطان وأثر غيابهما (4 درجات)</strong><br>
+            <strong>تغيير واحد:</strong> لو غاب — تغيير أكتر من عنصر مع بعض يخلّيك متعرفش أي واحد عمل الفرق.<br>
+            <strong>مقياس محدد قبل البدء:</strong> لو غاب — تختار الرقم بعد ما تشوف النتايج، فالحكم يبقى متحيّز.<br>
+            <strong>توزيع عشوائي:</strong> لو غاب — الفريق بيوجّه ناس معيّنين لنسخة، فالفرق ينسب لاختيار الفريق مش للتغيير.<br>
+            <strong>مدة وعدد كافيين:</strong> لو غاب — الفرق الصغير ممكن يكون صدفة.
+          </p>
+          <p class="lang-en-only">
+            <strong>(a) How it settles the disagreement (2 marks)</strong><br>
+            Both versions are shown to real visitors with random assignment, and the same metric is measured on both (for example, purchase completion). The version with the higher number is the one that goes into the next loop — not the senior designer's opinion, and not the loudest voice.<br><br>
+            <strong>(b) Two conditions and what their absence costs (4 marks)</strong><br>
+            <strong>One change:</strong> without it, changing more than one element at once leaves you unable to tell which one made the difference.<br>
+            <strong>Metric fixed before starting:</strong> without it, you pick the number after seeing the results, so the verdict is biased.<br>
+            <strong>Random assignment:</strong> without it, the team sends particular people to a version, so the difference belongs to the team's choice, not the change.<br>
+            <strong>Enough time and sample:</strong> without it, a small difference may be chance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 23: GUIDING QUESTION ANSWERED + STORY VICTORY
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">❓ إجابة السؤال الرئيسي + نهاية القصة</span>
+          <span class="lang-en-only">❓ Guiding Question Answered + Story Victory</span>
+        </span>
+        <span class="slide-lesson-tag">School Book p.92</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">ليه التحسين عملية متكررة؟ وإزاي الفريق يقرر يغيّر إيه؟</span>
+        <span class="lang-en-only">Why Is Improvement Iterative, and How Does a Team Decide What to Change?</span>
+      </h2>
+
+      <div class="concept-card highlight" style="margin-bottom:1.25rem;">
+        <div class="card-title">
+          <span class="lang-ar-only">📌 الإجابة الرسمية للسؤال الرئيسي:</span>
+          <span class="lang-en-only">📌 Official Answer to the Lesson Question:</span>
+        </div>
+        <div class="card-body">
+          <span class="lang-ar-only">
+            التحسين عملية متكررة لأن الموقع بعد النشر بيبدأ يُستخدم فعلاً، فتظهر ملاحظات ومشكلات جديدة، ولأن النسخة الأولى مش لازم تكون مثالية. بيتنظّم التحسين في <strong>دورة <span class="term-en-tag">PDCA</span> متكررة</strong>: خطّط (هدف ورقم وخط أساس وتغيير واحد)، نفّذ، تحقّق (قِس بنفس المقياس وقارن بالهدف)، تصرّف (اعتمد أو راجع الخطة).<br><br>
+            والفريق بيقرر يغيّر إيه بالأدلة: <strong>دورة <span class="term-en-tag">PDCA</span></strong> لما يكون فيه هدف ورقم، و<strong>التفكير التصميمي</strong> لما تكون المشكلة نفسها مش واضحة، و<strong>اختبار <span class="term-en-tag">A/B</span></strong> لما يكون عندك حلّين ومحتاج تختار. وكل لفة بتتكتب في تقرير، والقرار فيها مكتوب مش متقال.
+          </span>
+          <span class="lang-en-only">
+            Improvement is iterative because once a site is published it is actually used, so new observations and problems appear, and because the first version doesn't have to be perfect. Improvement is organised in a <strong>repeating <span class="term-en-tag">PDCA</span> cycle</strong>: Plan (a target, a number, a baseline and one change), Do, Check (measure on the same metric and compare with the target), Act (adopt, or review the plan).<br><br>
+            The team decides what to change from evidence: the <strong><span class="term-en-tag">PDCA</span> cycle</strong> when there is a target and a number, <strong>design thinking</strong> when the problem itself is unclear, and an <strong><span class="term-en-tag">A/B</span> test</strong> when you have two solutions to choose between. Every loop is written into a report, and its decision is written, not just said.
+          </span>
+        </div>
+      </div>
+
+      <div class="story-callout" style="background:#F0FDF4; border-color:var(--lime-dark);">
+        <div class="story-character-tag" style="background:var(--lime);">
+          <span class="lang-ar-only">🎉 نهاية قصة عم شريف</span>
+          <span class="lang-en-only">🎉 The End of Mr. Sharif's Story</span>
+        </div>
+        <div class="story-dialogue">
+          <p class="lang-ar-only">
+            <strong>الحاج شريف:</strong> <em>&laquo;أربع لفات في شهرين: لفة على التصميم، ولفة على الحقول، ولفة على نص الزر، ولفة على صورة الصفحة. كل لفة ليها رقم وقرار مكتوب. إكمال التسجيل طلع من 40% لـ 63% — وأنا عارف بالظبط إيه اللي عمل كل خطوة!&raquo;</em>
+          </p>
+          <p class="lang-en-only">
+            <strong>Mr. Sharif:</strong> <em>&ldquo;Four loops in two months: one on the design, one on the fields, one on the button wording, one on the page image. Each loop has a number and a written decision. Signup completion went from 40% to 63% — and I know exactly what produced each step!&rdquo;</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SLIDE 24: LESSON CONCLUSION & KEY TAKEAWAY
+         ========================================== -->
+    <section class="slide" data-step="build">
+      <div class="slide-meta">
+        <span class="slide-badge station">
+          <span class="lang-ar-only">🏆 الخلاصة الذهبية &bull; الوحدة 4 - الدرس 4</span>
+          <span class="lang-en-only">🏆 Key Takeaway &bull; Unit 4 - Lesson 4</span>
+        </span>
+        <span class="slide-lesson-tag">End of Lesson 4-4</span>
+      </div>
+
+      <h2 class="slide-title">
+        <span class="lang-ar-only">قاعدة اللفة الواحدة</span>
+        <span class="lang-en-only">The One-Loop Rule</span>
+      </h2>
+
+      <div class="cards-grid cards-grid-3">
+        <div class="concept-card highlight">
+          <span class="card-header-tag">RULE 1 &bull; ONE CHANGE</span>
+          <div class="card-title">
+            <span class="lang-ar-only">🔂 تغيير واحد في اللفة</span>
+            <span class="lang-en-only">🔂 One change per loop</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">أكتر من تغيير مع بعض، ومش هتعرف أي واحد عمل الفرق.</span>
+            <span class="lang-en-only">More than one change at once and you can't tell which one made the difference.</span>
+          </div>
+        </div>
+
+        <div class="concept-card" style="background:#FFFBEB;">
+          <span class="card-header-tag">RULE 2 &bull; ONE METRIC</span>
+          <div class="card-title">
+            <span class="lang-ar-only">📏 مقياس واحد.. ورقم قبل ورقم بعد</span>
+            <span class="lang-en-only">📏 One metric, a number before and after</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">خط الأساس مكتوب قبل التغيير، والقياس بنفس المقياس ونفس المدة.</span>
+            <span class="lang-en-only">The baseline is written before the change, and measured on the same metric over the same period.</span>
+          </div>
+        </div>
+
+        <div class="concept-card" style="background:#EFF6FF;">
+          <span class="card-header-tag">RULE 3 &bull; WRITTEN DECISION</span>
+          <div class="card-title">
+            <span class="lang-ar-only">✍️ قرار مكتوب ولفة جديدة</span>
+            <span class="lang-en-only">✍️ A written decision, then a new loop</span>
+          </div>
+          <div class="card-body">
+            <span class="lang-ar-only">تُعتمد وتُوسّع، أو تُراجع الخطة والسبب — وبعدها تبدأ لفة جديدة من مكان أعلى.</span>
+            <span class="lang-en-only">Adopt and extend, or review the plan and the cause — then start a new loop from a higher point.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="concept-card" style="background:var(--ink); color:#FFFFFF; text-align:center; padding:1.75rem;">
+        <div style="display:flex; align-items:center; justify-content:center; gap:1.25rem; flex-wrap:wrap;">
+          <img src="assets/ahmed_avatar_new.png" alt="Eng. Ahmed Abdelmaged" style="width:72px; height:72px; border-radius:50%; border:3px solid var(--lime); object-fit:cover;">
+          <div style="text-align:start;">
+            <h3 style="font-size:1.5rem; color:var(--lime); margin-bottom:0.25rem;">
+              <span class="lang-ar-only">م/ أحمد عبدالمجيد &bull; Less Noise. More Thinking.</span>
+              <span class="lang-en-only">Eng. Ahmed Abdelmaged &bull; Less Noise. More Thinking.</span>
+            </h3>
+            <p style="font-family:var(--font-mono); font-size:1rem; color:#D1D5DB;">
+              <span class="lang-ar-only">بالتوفيق يا أبطال الصف الثاني الثانوي! &bull; للتواصل: 01552136249</span>
+              <span class="lang-en-only">Good luck, 2nd Secondary Engineers! &bull; Contact: 01552136249</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+</main>
+
+  <!-- ==========================================
+       DECK FOOTER (NEO-BRUTALIST TACTILE CONTROLS)
+       ========================================== -->
+  <footer class="deck-footer">
+    <div class="footer-left">
+      <div class="slide-counter">
+        <span id="currentSlideNum">01</span>
+        <span>/</span>
+        <span id="totalSlideNum">24</span>
+      </div>
+      <div class="kbd-hint">
+        <kbd>→</kbd> <kbd>←</kbd>
+        <span class="lang-ar-only">للتنقل</span>
+        <span class="lang-en-only">Navigate</span>
+        &bull;
+        <kbd>L</kbd>
+        <span class="lang-ar-only">لغات/عربي</span>
+        <span class="lang-en-only">Lang</span>
+        &bull;
+        <kbd>O</kbd>
+        <span class="lang-ar-only">الفهرس</span>
+        <span class="lang-en-only">Index</span>
+      </div>
+    </div>
+
+    <div class="footer-right">
+      <button class="btn-deck-nav" onclick="prevSlide()" title="الشريحة السابقة (السهم الأيمن / Backspace)">
+        <span class="lang-ar-only">السابق ◀</span>
+        <span class="lang-en-only">◀ Prev</span>
+      </button>
+      <button class="btn-deck-nav" onclick="nextSlide()" title="الشريحة التالية (السهم الأيسر / المسطرة)" style="background:var(--lime);">
+        <span class="lang-ar-only">التالي ▶</span>
+        <span class="lang-en-only">Next ▶</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       MODAL: SLIDE OVERVIEW INDEX GRID
+       ========================================== -->
+  <div class="overview-modal" id="overviewModal" onclick="closeOverviewOnBackdrop(event)">
+    <div class="overview-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:2px solid var(--gray-border); padding-bottom:0.75rem;">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <span style="font-size:1.4rem;">📑</span>
+          <div>
+            <h3 style="font-size:1.25rem; font-weight:700;">
+              <span class="lang-ar-only">فهرس شرائح الحصة (24 شريحة)</span>
+              <span class="lang-en-only">Slide Deck Index (24 Slides)</span>
+            </h3>
+            <span style="font-size:0.85rem; color:var(--ink-muted); font-family:var(--font-mono);">
+              <span class="lang-ar-only">اضغط على أي شريحة للانتقال إليها مباشرة</span>
+              <span class="lang-en-only">Click any slide to jump directly</span>
+            </span>
+          </div>
+        </div>
+        <button class="btn-deck-nav" onclick="closeOverviewModal()">
+          <span class="lang-ar-only">✕ إغلاق</span>
+          <span class="lang-en-only">✕ Close</span>
+        </button>
+      </div>
+      <div class="overview-grid" id="overviewGrid">
+        <!-- Generated Dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL: LIGHTBOX ZOOM
+       ========================================== -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightboxOnBackdrop(event)">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <img id="lightboxImg" src="" alt="Zoomed Graphic">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- ==========================================
+       PRESENTATION SCRIPT ENGINE & SIMULATORS
+       ========================================== -->
+  <script>
+    let currentSlide = 1;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let isLangEn = false;
+
+    const curNumEl = document.getElementById('currentSlideNum');
+    const totNumEl = document.getElementById('totalSlideNum');
+    totNumEl.textContent = String(totalSlides).padStart(2, '0');
+
+    const stepMap = {
+      'question': 'tp-question',
+      'think': 'tp-think',
+      'explore': 'tp-explore',
+      'solve': 'tp-solve',
+      'build': 'tp-build'
+    };
+
+    function updateSlide() {
+      slides.forEach((s, idx) => {
+        if (idx === currentSlide - 1) {
+          s.classList.add('active');
+          const step = s.getAttribute('data-step') || 'explore';
+          Object.values(stepMap).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('active');
+          });
+          if (stepMap[step]) {
+            const el = document.getElementById(stepMap[step]);
+            if (el) el.classList.add('active');
+          }
+          s.scrollTop = 0;
+        } else {
+          s.classList.remove('active');
+        }
+      });
+      curNumEl.textContent = String(currentSlide).padStart(2, '0');
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(num) {
+      if (num >= 1 && num <= totalSlides) {
+        currentSlide = num;
+        updateSlide();
+        closeOverviewModal();
+      }
+    }
+
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('revealed');
+    }
+
+    function setLanguage(lang) {
+      const label = document.getElementById('langLabel');
+      if (lang === 'en') {
+        document.body.classList.add('is-lang-en');
+        if (label) label.textContent = 'العربية / Arabic';
+        isLangEn = true;
+      } else {
+        document.body.classList.remove('is-lang-en');
+        if (label) label.textContent = 'English / لغات';
+        isLangEn = false;
+      }
+      buildOverviewGrid();
+      renderLoopStage();
+      renderAB();
+    }
+
+    function toggleLanguage() {
+      setLanguage(isLangEn ? 'ar' : 'en');
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption || '';
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function openMediaLightbox(card) {
+      const img = card.querySelector('img');
+      if (!img) return;
+      const captionEl = isLangEn
+        ? card.querySelector('.media-caption .lang-en-only')
+        : card.querySelector('.media-caption .lang-ar-only');
+      const caption = captionEl ? captionEl.textContent.trim() : (img.alt || '');
+      openLightbox(img.src, caption);
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+    }
+
+    function closeLightboxOnBackdrop(e) {
+      if (e.target.id === 'lightboxModal') closeLightbox();
+    }
+
+    function toggleOverview() {
+      const modal = document.getElementById('overviewModal');
+      if (modal.classList.contains('open')) {
+        closeOverviewModal();
+      } else {
+        buildOverviewGrid();
+        modal.classList.add('open');
+      }
+    }
+
+    function closeOverviewModal() {
+      document.getElementById('overviewModal').classList.remove('open');
+    }
+
+    function closeOverviewOnBackdrop(e) {
+      if (e.target.id === 'overviewModal') closeOverviewModal();
+    }
+
+    function buildOverviewGrid() {
+      const grid = document.getElementById('overviewGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      slides.forEach((s, idx) => {
+        const titleEl = isLangEn
+          ? (s.querySelector('.slide-title .lang-en-only') || s.querySelector('.slide-title'))
+          : (s.querySelector('.slide-title .lang-ar-only') || s.querySelector('.slide-title'));
+        const title = titleEl ? titleEl.textContent.trim() : `Slide ${idx + 1}`;
+        const card = document.createElement('div');
+        card.className = 'overview-card';
+        if (idx === currentSlide - 1) {
+          card.style.background = 'var(--lime)';
+        }
+        card.innerHTML = `
+          <div style="font-family:var(--font-mono); font-size:0.8rem; font-weight:700; color:var(--ink-muted); margin-bottom:0.25rem;">#${String(idx + 1).padStart(2, '0')}</div>
+          <div style="font-size:0.95rem; font-weight:700; line-height:1.3; color:var(--ink);">${title}</div>
+        `;
+        card.onclick = () => goToSlide(idx + 1);
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // ==========================================
+        // ==========================================
+    // SIMULATOR 1: PDCA LOOP CLOCK — ONE LOOP ON THE SIGNUP FORM
+    // ==========================================
+    let currentLoopStage = 'plan';
+
+    function setLoopStage(stage) {
+      currentLoopStage = stage;
+      document.getElementById('btnLoopPlan')?.classList.toggle('active', stage === 'plan');
+      document.getElementById('btnLoopDo')?.classList.toggle('active', stage === 'do');
+      document.getElementById('btnLoopCheck')?.classList.toggle('active', stage === 'check');
+      document.getElementById('btnLoopAct')?.classList.toggle('active', stage === 'act');
+      renderLoopStage();
+    }
+
+    function renderLoopStage() {
+      const rVal = document.getElementById('loopResultVal');
+      const rBar = document.getElementById('loopResultBar');
+      const rSub = document.getElementById('loopResultSub');
+      const feed = document.getElementById('loopFeed');
+      if (!feed) return;
+
+      if (currentLoopStage === 'plan') {
+        if (rVal) { rVal.textContent = '—'; rVal.style.color = 'var(--ink-muted)'; }
+        if (rBar) { rBar.style.width = '0%'; rBar.style.background = '#F59E0B'; }
+        if (rSub) rSub.textContent = isLangEn ? 'Not measured yet' : 'لسه متقاستش';
+        feed.innerHTML = isLangEn
+          ? '<strong>1 — Plan:</strong> the target is to raise signup completion from <strong>40%</strong> to <strong>50%</strong>, and the one change is a home page redesign. The baseline (40%) is recorded <em>before</em> anything changes, on the same metric that will be used later. <br><span style="color:#575D68;">Written down here: the target, the baseline, and the one planned change.</span>'
+          : '<strong>1 — خطّط:</strong> الهدف رفع نسبة إكمال التسجيل من <strong>40%</strong> لـ <strong>50%</strong>، والتغيير الواحد: تصميم الصفحة الرئيسية. وخط الأساس (40%) بيتسجل <em>قبل</em> أي تغيير، بالمقياس نفسه اللي هتقيس بيه بعدين.<br><span style="color:#575D68;">اللي بيتكتب هنا: الهدف، وخط الأساس، والتغيير الواحد المخطط له.</span>';
+      } else if (currentLoopStage === 'do') {
+        if (rVal) { rVal.textContent = '—'; rVal.style.color = 'var(--ink-muted)'; }
+        if (rBar) { rBar.style.width = '0%'; }
+        if (rSub) rSub.textContent = isLangEn ? 'Still not measured' : 'لسه متقاستش';
+        feed.innerHTML = isLangEn
+          ? '<strong>2 — Do:</strong> the new page is published, and <em>nothing else on the site changes</em> during the same period. This is the part that keeps the loop honest: if the design, the colour and the image all change together, the number can no longer be credited to one of them.'
+          : '<strong>2 — نفّذ:</strong> الصفحة الجديدة بتتنشر، و<em>مفيش أي تغيير تاني في الموقع</em> في الفترة نفسها. دي الحتة اللي بتخلّي اللفة أمينة: لو التصميم واللون والصورة اتغيروا مع بعض، الرقم مش هيتنسب لواحد منهم.';
+      } else if (currentLoopStage === 'check') {
+        if (rVal) { rVal.textContent = '46%'; rVal.style.color = '#D97706'; }
+        if (rBar) { rBar.style.width = '46%'; rBar.style.background = '#F59E0B'; }
+        if (rSub) rSub.textContent = isLangEn ? 'Above baseline, below target' : 'أعلى من خط الأساس وأقل من الهدف';
+        feed.innerHTML = isLangEn
+          ? '<strong>3 — Check:</strong> the rate is measured with the same metric over the same period, then compared with the baseline (40%) and the target (50%). The result: <strong>46%</strong> — above the baseline, below the target.<br><span style="color:#575D68;">Written down here: the number after the change, compared with the baseline and the target.</span>'
+          : '<strong>3 — تحقّق:</strong> النسبة بتتقاس بالمقياس نفسه وفي المدة نفسها، وتتقارن بخط الأساس (40%) وبالهدف (50%). النتيجة: <strong>46%</strong> — أعلى من خط الأساس وأقل من الهدف.<br><span style="color:#575D68;">اللي بيتكتب هنا: الرقم بعد التغيير، مقارنًا بخط الأساس وبالهدف.</span>';
+      } else {
+        if (rVal) { rVal.textContent = '46%'; rVal.style.color = '#15803D'; }
+        if (rBar) { rBar.style.width = '46%'; rBar.style.background = '#8DB82C'; }
+        if (rSub) rSub.textContent = isLangEn ? 'Decision: review the plan' : 'القرار: تُراجع الخطة';
+        feed.innerHTML = isLangEn
+          ? '<strong>4 — Act:</strong> 46% is above the baseline and below the target, so the decision is <strong>review the plan</strong> — was the change enough? — and adjust it for the next loop, not drop the change and not adopt it as if it had met the target. Had the result been 52%, the decision would be <strong>adopt and extend</strong>.<br><span style="color:#575D68;">Written down here: the decision and its reason. Then the next loop starts from a higher point.</span>'
+          : '<strong>4 — تصرّف:</strong> 46% أعلى من خط الأساس وأقل من الهدف، فالقرار <strong>تُراجع الخطة</strong> — هل التغيير كان كافي؟ — وتتعدّل للفة اللي بعدها، مش «نلغي التغيير» ومش «نعتمده» كأنه حقق الهدف. ولو النتيجة كانت 52%، القرار كان يبقى <strong>تُعتمد وتُوسّع</strong>.<br><span style="color:#575D68;">اللي بيتكتب هنا: القرار وسببه. وبعدها اللفة الجديدة تبدأ من مكان أعلى.</span>';
+      }
+    }
+
+    // ==========================================
+    // SIMULATOR 2: A/B TEST AUDITOR — FOUR CONDITIONS
+    // ==========================================
+    const abState = { one: false, metric: false, random: false, duration: false };
+
+    function toggleAB(key) {
+      abState[key] = !abState[key];
+      renderAB();
+    }
+
+    function applyAllAB() {
+      abState.one = true;
+      abState.metric = true;
+      abState.random = true;
+      abState.duration = true;
+      renderAB();
+    }
+
+    function renderAB() {
+      const b1 = document.getElementById('btnAB1');
+      const b2 = document.getElementById('btnAB2');
+      const b3 = document.getElementById('btnAB3');
+      const b4 = document.getElementById('btnAB4');
+      const pill = document.getElementById('abVerdictPill');
+      const report = document.getElementById('abReport');
+      const feed = document.getElementById('abFeed');
+      if (!b1 || !report) return;
+
+      b1.classList.toggle('active', abState.one);
+      b2.classList.toggle('active', abState.metric);
+      b3.classList.toggle('active', abState.random);
+      b4.classList.toggle('active', abState.duration);
+
+      b1.innerHTML = isLangEn
+        ? `1. One change only: ${abState.one ? 'ON 🟢' : 'OFF 🔴'}`
+        : `1. تغيير واحد بس: ${abState.one ? 'مفعّل 🟢' : 'معطل 🔴'}`;
+      b2.innerHTML = isLangEn
+        ? `2. Metric fixed before starting: ${abState.metric ? 'ON 🟢' : 'OFF 🔴'}`
+        : `2. مقياس محدد قبل البدء: ${abState.metric ? 'مفعّل 🟢' : 'معطل 🔴'}`;
+      b3.innerHTML = isLangEn
+        ? `3. Random assignment: ${abState.random ? 'ON 🟢' : 'OFF 🔴'}`
+        : `3. توزيع عشوائي: ${abState.random ? 'مفعّل 🟢' : 'معطل 🔴'}`;
+      b4.innerHTML = isLangEn
+        ? `4. Enough time and sample: ${abState.duration ? 'ON 🟢' : 'OFF 🔴'}`
+        : `4. مدة وعدد كافيين: ${abState.duration ? 'مفعّل 🟢' : 'معطل 🔴'}`;
+
+      const score = (abState.one ? 1 : 0) + (abState.metric ? 1 : 0) + (abState.random ? 1 : 0) + (abState.duration ? 1 : 0);
+      pill.textContent = `VALID: ${score}/4`;
+      pill.style.background = score === 4 ? '#C7F36B' : (score > 0 ? '#FEF08A' : '#FEE2E2');
+      pill.style.color = '#111318';
+
+      report.innerHTML = isLangEn ? `
+        <div style="font-weight:800; margin-bottom:0.5rem;">Audit of the checkout button test:</div>
+        <div>${abState.one ? '✅' : '❌'} <strong>One change:</strong> ${abState.one ? 'only the button colour differs between A and B.' : 'colour, wording and position all differ, so the winner cannot be attributed.'}</div>
+        <div>${abState.metric ? '✅' : '❌'} <strong>Metric fixed first:</strong> ${abState.metric ? 'purchase completion was written down before the test started.' : 'the metric was chosen after the numbers arrived, so the verdict is biased.'}</div>
+        <div>${abState.random ? '✅' : '❌'} <strong>Random assignment:</strong> ${abState.random ? 'each visitor gets a version at random.' : 'the team picked who sees which version, so the difference may come from that choice.'}</div>
+        <div>${abState.duration ? '✅' : '❌'} <strong>Enough time and sample:</strong> ${abState.duration ? 'the sample is large enough for the difference to be real.' : 'judging after one day on a 0.3% difference is not enough; it may be chance.'}</div>
+      ` : `
+        <div style="font-weight:800; margin-bottom:0.5rem;">تقرير فحص اختبار زر الشراء:</div>
+        <div>${abState.one ? '✅' : '❌'} <strong>تغيير واحد:</strong> ${abState.one ? 'الفرق بين أ و ب في لون الزر بس.' : 'اللون والنص والموضع كلهم مختلفين، فالنتيجة مش هتتنسب لتغيير واحد.'}</div>
+        <div>${abState.metric ? '✅' : '❌'} <strong>مقياس محدد قبل البدء:</strong> ${abState.metric ? 'نسبة إكمال الشراء مكتوبة قبل ما الاختبار يبدأ.' : 'المقياس اتختار بعد ما الأرقام ظهرت، فالحكم متحيّز.'}</div>
+        <div>${abState.random ? '✅' : '❌'} <strong>توزيع عشوائي:</strong> ${abState.random ? 'كل زائر بيدخل نسخة بشكل عشوائي.' : 'الفريق هو اللي اختار مين يشوف أنهي نسخة، فالفرق ممكن يكون من الاختيار ده.'}</div>
+        <div>${abState.duration ? '✅' : '❌'} <strong>مدة وعدد كافيين:</strong> ${abState.duration ? 'العينة كافية والفرق بين النسختين حقيقي.' : 'الحكم بعد يوم واحد على فرق 0.3% مش كفاية، وممكن يكون صدفة.'}</div>
+      `;
+
+      if (score === 4) {
+        feed.innerHTML = isLangEn
+          ? '<strong>✅ The test can decide:</strong> one clear change, one metric fixed before starting, random assignment, and enough time. The version with the higher number goes into the next loop, and the decision is written into the report.'
+          : '<strong>✅ الاختبار يقدر يحكم:</strong> تغيير واحد واضح، ومقياس واحد محدد قبل البدء، وتوزيع عشوائي، ومدة كافية. النسخة اللي رقمها أعلى هي اللي بتدخل اللفة اللي بعدها، والقرار بيتكتب في التقرير.';
+      } else if (score === 0) {
+        feed.innerHTML = isLangEn
+          ? '<strong>⚠️ No conditions are on:</strong> the team is about to compare two versions and call the difference a result. Nothing here can be attributed, measured fairly, or trusted.'
+          : '<strong>⚠️ مفيش أي شرط مفعّل:</strong> الفريق على وشك يقارن نسختين ويسمّي الفرق «نتيجة». مفيش حاجة هنا تت نسب لتغيير، ولا تتقاس بعدل، ولا يُعتمد عليها.';
+      } else {
+        feed.innerHTML = isLangEn
+          ? `<strong>⏳ Not yet a valid test:</strong> ${4 - score} condition${4 - score > 1 ? 's' : ''} still off. Switch the rest on and watch the verdict change — a test missing any one of the four can't settle the argument.`
+          : `<strong>⏳ لسه مش اختبار سليم:</strong> فاضل ${4 - score} شرط. شغّل الباقي وشوف الحكم بيتغير — اختبار ناقص فيه شرط من الأربعة مش بيحسم الخلاف.`;
+      }
+    }
+// Keyboard Shortcuts Listener
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowRight' || e.key === 'Backspace' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goToSlide(totalSlides);
+      } else if (e.key.toLowerCase() === 'l') {
+        e.preventDefault();
+        toggleLanguage();
+      } else if (e.key.toLowerCase() === 'o') {
+        e.preventDefault();
+        toggleOverview();
+      } else if (e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (e.key === 'Escape') {
+        closeLightbox();
+        closeOverviewModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSlide();
+      buildOverviewGrid();
+      setLoopStage('plan');
+      renderAB();
+    });
+  </script>
+</body>
+</html>
