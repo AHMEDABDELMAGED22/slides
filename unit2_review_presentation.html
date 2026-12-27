@@ -552,6 +552,12 @@
     .mcq-q { font-size: 1rem; font-weight: 700; color: var(--ink); display: flex; gap: 0.5rem; align-items: flex-start; margin-bottom: 0.35rem; }
     .mcq-opts { font-size: 0.92rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 0.45rem; }
     .mcq-opts .opt { padding: 0; }
+    .selftest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; align-items: start; }
+    .selftest .mcq { margin-bottom: 0.6rem; padding: 0.55rem 0.75rem; }
+    .selftest .mcq-q { font-size: 0.92rem; margin-bottom: 0.25rem; }
+    .selftest .mcq-opts { font-size: 0.86rem; line-height: 1.45; margin-bottom: 0.35rem; }
+    .selftest .mcq-opts .opt { display: inline; }
+    .selftest .mcq-opts .opt:not(:last-child)::after { content: "  ·  "; color: var(--gray-border); }
   </style>
 </head>
 <body>
@@ -929,7 +935,7 @@
       <div class="slide-badge"><span class="lang-ar-only">اختبر نفسك · 6 أسئلة في دقيقة</span><span class="lang-en-only">Test yourself · six questions in a minute</span></div>
       <h2 class="slide-title"><span class="lang-ar-only">اختبر نفسك قبل الحصة</span><span class="lang-en-only">Test yourself before class</span></h2>
       
-<div class="grid-2" style="align-items:start;"><div><div class="mcq">
+<div class="selftest"><div><div class="mcq">
         <div class="mcq-q"><span class="q-badge">1</span><span><span class="lang-ar-only">أي تقنية بتضمن إن الرسالة ما اتعدلتش في السكة؟</span><span class="lang-en-only">Which technique proves a message was not altered in transit?</span></span></div>
         <div class="mcq-opts"><div class="opt"><span class="lang-ar-only">أ) التشفير</span><span class="lang-en-only">A) Encryption</span></div><div class="opt"><span class="lang-ar-only">ب) التوقيع الرقمي</span><span class="lang-en-only">B) Digital signature</span></div><div class="opt"><span class="lang-ar-only">ج) الشهادة الرقمية</span><span class="lang-en-only">C) Digital certificate</span></div><div class="opt"><span class="lang-ar-only">د) VPN</span><span class="lang-en-only">D) VPN</span></div></div>
         <button class="btn-reveal" style="font-size:0.8rem; padding:0.25rem 0.8rem;" onclick="toggleAnswer('mcq1')"><span class="lang-ar-only">الإجابة</span><span class="lang-en-only">Answer</span></button>
@@ -945,11 +951,11 @@
         <button class="btn-reveal" style="font-size:0.8rem; padding:0.25rem 0.8rem;" onclick="toggleAnswer('mcq3')"><span class="lang-ar-only">الإجابة</span><span class="lang-en-only">Answer</span></button>
         <div class="reveal-answer" id="mcq3" style="font-size:0.95rem; padding:0.6rem 0.9rem;"><span class="lang-ar-only"><strong>ج</strong> · الـ DMZ للخوادم العامة فقط.</span><span class="lang-en-only"><strong>ج</strong> · The DMZ is only for public servers.</span></div>
       </div></div><div><div class="mcq">
-        <div class="mcq-q"><span class="q-badge">4</span><span><span class="lang-ar-only">أي إجراء لا يمثل استخدامًا مناسبًا للـ VPN؟</span><span class="lang-en-only">Which is NOT an appropriate use of a VPN?</span></span></div>
+        <div class="mcq-q"><span class="q-badge">3</span><span><span class="lang-ar-only">أي إجراء لا يمثل استخدامًا مناسبًا للـ VPN؟</span><span class="lang-en-only">Which is NOT an appropriate use of a VPN?</span></span></div>
         <div class="mcq-opts"><div class="opt"><span class="lang-ar-only">أ) الاتصال الآمن من المنزل</span><span class="lang-en-only">A) Safe connection from home</span></div><div class="opt"><span class="lang-ar-only">ب) ربط الفروع</span><span class="lang-en-only">B) Connecting branches</span></div><div class="opt"><span class="lang-ar-only">ج) حذف الملفات المصابة</span><span class="lang-en-only">C) Deleting infected files</span></div><div class="opt"><span class="lang-ar-only">د) تشفير الاتصال على واي فاي عام</span><span class="lang-en-only">D) Encrypting traffic on public Wi-Fi</span></div></div>
-        <button class="btn-reveal" style="font-size:0.8rem; padding:0.25rem 0.8rem;" onclick="toggleAnswer('mcq4')"><span class="lang-ar-only">الإجابة</span><span class="lang-en-only">Answer</span></button>
-        <div class="reveal-answer" id="mcq4" style="font-size:0.95rem; padding:0.6rem 0.9rem;"><span class="lang-ar-only"><strong>ج</strong> · حذف الملفات المصابة شغل مكافح الفيروسات على الأجهزة الطرفية.</span><span class="lang-en-only"><strong>ج</strong> · Deleting infected files is the antivirus job on endpoints.</span></div>
-      </div><div class="mcq">
+        <button class="btn-reveal" style="font-size:0.8rem; padding:0.25rem 0.8rem;" onclick="toggleAnswer('mcq3')"><span class="lang-ar-only">الإجابة</span><span class="lang-en-only">Answer</span></button>
+        <div class="reveal-answer" id="mcq3" style="font-size:0.95rem; padding:0.6rem 0.9rem;"><span class="lang-ar-only"><strong>ج</strong> · حذف الملفات المصابة شغل مكافح الفيروسات على الأجهزة الطرفية.</span><span class="lang-en-only"><strong>ج</strong> · Deleting infected files is the antivirus job on endpoints.</span></div>
+      </div></div><div><div class="mcq">
         <div class="mcq-q"><span class="q-badge">5</span><span><span class="lang-ar-only">المرحلة التي تمنع انتشار الضرر هي…</span><span class="lang-en-only">The stage that stops damage spreading is…</span></span></div>
         <div class="mcq-opts"><div class="opt"><span class="lang-ar-only">أ) الاكتشاف</span><span class="lang-en-only">A) Detection</span></div><div class="opt"><span class="lang-ar-only">ب) الاحتواء</span><span class="lang-en-only">B) Containment</span></div><div class="opt"><span class="lang-ar-only">ج) الاستعادة</span><span class="lang-en-only">C) Recovery</span></div><div class="opt"><span class="lang-ar-only">د) منع التكرار</span><span class="lang-en-only">D) Prevention</span></div></div>
         <button class="btn-reveal" style="font-size:0.8rem; padding:0.25rem 0.8rem;" onclick="toggleAnswer('mcq5')"><span class="lang-ar-only">الإجابة</span><span class="lang-en-only">Answer</span></button>
