@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مراجعة الوحدة الثانية — أمان الشبكات والاتصالات | م/ أحمد عبد المجيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #F5F1E8;          /* Warm Off-White */
+      --bg-surface: #FFFFFF;       /* Pure clean card surface */
+      --bg-subtle: #EFEAE0;        /* Secondary warm surface */
+      --ink: #111318;              /* Deep technical ink */
+      --ink-muted: #575D68;        /* Readable secondary text */
+      --gray-border: #DCD5C8;      /* Precise minimal border */
+      --lime: #C7F36B;              /* Signature Electric Lime */
+      --lime-dark: #8DB82C;        /* Contrast lime for borders */
+      --danger: #D9383A;
+      --blue: #1A64DB;
+      --font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+    body {
+      font-family: var(--font-ar);
+      background-color: var(--bg-base);
+      color: var(--ink);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Bilingual display rules */
+    .lang-en-only { display: none !important; }
+    body.is-lang-en {
+      font-family: var(--font-en);
+      direction: ltr;
+      text-align: left;
+    }
+    body.is-lang-en .lang-ar-only { display: none !important; }
+    body.is-lang-en .lang-en-only { display: block !important; }
+    body.is-lang-en .lang-en-inline { display: inline-block !important; }
+    .lang-en-inline { display: none !important; }
+
+    /* TOP BRAND NAVIGATION BAR */
+    header.brand-nav {
+      height: 68px;
+      background: var(--bg-base);
+      border-bottom: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+
+    .brand-id { display: flex; align-items: center; gap: 0.85rem; }
+    .brand-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 2px solid var(--ink); background: #000; object-fit: cover;
+    }
+    .brand-text h1 { font-size: 1.15rem; font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .brand-text span { font-size: 0.82rem; font-weight: 500; color: var(--ink-muted); }
+
+    /* Lesson Filter Tabs */
+    .lesson-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-tab {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-tab.active {
+      background: var(--ink);
+      color: var(--lime);
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .btn-lang {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-lang.active { background: var(--lime); color: var(--ink); }
+
+    /* Thinking Path Indicator */
+    .thinking-path-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--gray-border);
+    }
+    .thinking-path-nav span.step { color: var(--ink-muted); }
+    .thinking-path-nav span.step.active {
+      background: var(--lime); color: var(--ink); padding: 0.15rem 0.5rem; border-radius: 999px;
+    }
+    .thinking-path-nav span.sep { color: var(--gray-border); }
+
+    .top-actions { display: flex; align-items: center; gap: 0.45rem; }
+    .btn-quiet {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--gray-border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.15s ease;
+    }
+    .btn-quiet:hover { background: var(--lime); border-color: var(--ink); }
+
+    /* MAIN STAGE SLIDE CONTAINER */
+    main.deck-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem 2rem 1.5rem;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 1.25rem 2rem 1.5rem;
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 2.25rem 3.25rem;
+      display: none;
+      flex-direction: column;
+      box-shadow: 6px 6px 0px var(--ink);
+      animation: slideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      overflow-y: auto;
+    }
+    .slide.active { display: flex; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TYPOGRAPHY */
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 0.3rem 1.1rem;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      margin-bottom: 0.65rem;
+      width: fit-content;
+    }
+
+    .slide-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.5px;
+    }
+    .slide-title .lime-highlight { background: var(--lime); padding: 0 0.4rem; border-radius: 4px; }
+    .slide-desc { font-size: 1.28rem; color: var(--ink-muted); line-height: 1.6; margin-bottom: 1rem; }
+
+    /* Languages Tags */
+    .term-en-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      margin: 0 0.35rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* GRIDS & CARDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: stretch;
+      margin: 0.65rem 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin: 0.65rem 0;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+      margin: 0.65rem 0;
+    }
+
+    .card-box {
+      background: var(--bg-surface);
+      border: 2px solid var(--gray-border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: border-color 0.2s;
+    }
+    .card-box.highlight {
+      border: 2px solid var(--ink);
+      background: var(--bg-subtle);
+    }
+    .card-header-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+    .card-box h3, .card-box h4 { font-size: 1.35rem; font-weight: 700; color: var(--ink); }
+    .card-box p, .card-box li { font-size: 1.15rem; color: var(--ink-muted); line-height: 1.55; }
+    .card-box strong { color: var(--ink); }
+
+    /* TABLES */
+    .class-table {
+      width: 100%; border-collapse: collapse; border: 2px solid var(--ink);
+      border-radius: 12px; overflow: hidden; margin: 0.65rem 0; font-size: 1.15rem;
+    }
+    .class-table th { background: var(--ink); color: #FFFFFF; padding: 0.75rem 1rem; text-align: inherit; font-weight: 700; }
+    .class-table td { padding: 0.85rem 1rem; border-bottom: 1.5px solid var(--gray-border); color: var(--ink); line-height: 1.55; }
+    .class-table tr:nth-child(even) td { background: var(--bg-subtle); }
+
+    /* QUESTION & INTERACTIVE BOXES (CLEAN UNANSWERED) */
+    .q-item {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.15rem 1.45rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .q-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+    .q-badge {
+      background: var(--lime);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* REVEAL BUTTONS & ANSWERS */
+    .reveal-answer {
+      display: none;
+      background: var(--bg-base);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 1.1rem 1.4rem;
+      font-size: 1.22rem;
+      line-height: 1.65;
+      color: var(--ink);
+      margin-top: 0.5rem;
+      animation: slideIn 0.2s ease;
+    }
+    .reveal-answer.visible { display: block; }
+
+    .btn-reveal {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.45rem 1.35rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      width: fit-content;
+      transition: all 0.15s ease;
+    }
+    .btn-reveal:hover {
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* MEDIA & VISUAL CARDS */
+    .media-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .media-card:hover { transform: translateY(-2px); }
+    .media-img-wrap {
+      height: 220px;
+      width: 100%;
+      background: #000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .media-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .media-caption {
+      padding: 0.75rem 1rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1.5px solid var(--ink);
+    }
+
+    /* INTERACTIVE SIMULATORS */
+    .sim-box {
+      background: var(--bg-subtle);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin: 0.65rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .sim-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--gray-border);
+      padding-bottom: 0.5rem;
+    }
+    .sim-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 1rem;
+      padding: 1rem 0;
+      position: relative;
+    }
+    .sim-node {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 0.85rem 1.25rem;
+      text-align: center;
+      min-width: 150px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .sim-controls {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+    }
+    .btn-sim {
+      background: var(--ink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-sim:hover { background: var(--lime); color: var(--ink); }
+
+    /* FOOTER CONTROLS */
+    footer.deck-footer {
+      height: 64px;
+      background: var(--bg-base);
+      border-top: 2px solid var(--gray-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.75rem;
+      z-index: 100;
+      flex-shrink: 0;
+    }
+    .footer-left { display: flex; align-items: center; gap: 0.75rem; }
+    .btn-slide-nav {
+      background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.4rem 1.15rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s;
+    }
+    .btn-slide-nav:hover { background: var(--lime); }
+    .slide-index-badge {
+      font-family: var(--font-mono); font-weight: 700; font-size: 1.1rem;
+      background: var(--ink); color: var(--lime); padding: 0.35rem 0.9rem; border-radius: 6px;
+    }
+    .signature-footer {
+      font-size: 0.92rem; color: var(--ink-muted); font-weight: 600; display: flex; align-items: center; gap: 1.25rem;
+    }
+    .signature-footer strong { color: var(--ink); }
+
+    /* OVERVIEW MODAL */
+    .overview-modal {
+      position: fixed; inset: 0; background: rgba(17, 19, 24, 0.85); z-index: 1000;
+      display: none; flex-direction: column; padding: 2rem; overflow-y: auto; backdrop-filter: blur(8px);
+    }
+    .overview-modal.open { display: flex; }
+    .overview-content {
+      background: var(--bg-base); border: 3px solid var(--ink); border-radius: 16px;
+      padding: 2rem; max-width: 1250px; margin: 0 auto; width: 100%;
+    }
+    .overview-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem; margin-top: 1.2rem;
+    }
+    .thumb-item {
+      background: var(--bg-surface); border: 2px solid var(--gray-border);
+      border-radius: 10px; padding: 1rem; cursor: pointer; transition: all 0.15s;
+    }
+    .thumb-item:hover, .thumb-item.active-thumb {
+      border-color: var(--ink); background: var(--lime); box-shadow: 4px 4px 0 var(--ink);
+    }
+    .thumb-num { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 0.3rem; }
+    .thumb-title { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+
+    /* LIGHTBOX MODAL */
+    .lightbox-modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 2000;
+      display: none; align-items: center; justify-content: center; padding: 2rem;
+    }
+    .lightbox-modal.open { display: flex; }
+    .lightbox-img { max-width: 90vw; max-height: 85vh; border: 3px solid #fff; border-radius: 12px; }
+    .lightbox-close {
+      position: absolute; top: 1.5rem; right: 2rem; background: var(--lime);
+      color: var(--ink); border: 2px solid var(--ink); font-weight: 700;
+      padding: 0.4rem 1rem; border-radius: 8px; cursor: pointer;
+    }
+
+    @media print {
+      body { overflow: visible; background: #fff; }
+      header.brand-nav, footer.deck-footer, .btn-reveal, .overview-modal, .lightbox-modal { display: none !important; }
+      main.deck-stage { padding: 0; display: block; }
+      .slide {
+        display: flex !important; position: relative !important; inset: auto !important;
+        page-break-after: always; height: 100vh; width: 100vw; border: 2px solid #000;
+        box-shadow: none; padding: 2.25rem !important;
+      }
+    }
+  </style>
+  <style>
+    .lesson-tabs { background: #fff; }
+    .btn-tab { background: transparent; }
+    .btn-tab.active { background: var(--ink); color: var(--lime); }
+    .slide-index-badge { direction: ltr; unicode-bidi: isolate; }
+    .class-table.roomy { font-size: 1.3rem; }
+    .class-table.roomy td { padding: 1.5rem 1.2rem; }
+    .class-table.roomy th { padding: 1.05rem 1.2rem; }
+    .class-table.dense { font-size: 0.95rem; }
+    .class-table.dense td { padding: 0.5rem 0.7rem; }
+    .class-table.dense th { padding: 0.5rem 0.7rem; }
+    .cover-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin: 1.4rem 0; align-items: start; }
+    .slide.slide-center { justify-content: center; }
+    .cover-grid .card-box { justify-content: center; }
+    .mcq { background: #fff; border: 2px solid var(--gray-border); border-radius: 12px; padding: 0.7rem 0.95rem; margin-bottom: 0.55rem; display: block; }
+    .mcq-q { font-size: 1rem; font-weight: 700; color: var(--ink); display: flex; gap: 0.5rem; align-items: flex-start; margin-bottom: 0.35rem; }
+    .mcq-opts { font-size: 0.92rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 0.45rem; }
+    .mcq-opts .opt { padding: 0; }
+  </style>
+</head>
+<body>
+
+  <header class="brand-nav">
+    <div class="brand-id">
+      <img src="assets/ahmed_avatar_new.png" alt="م/ أحمد عبد المجيد" class="brand-avatar" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <h1><span class="lang-ar-only">م/ أحمد عبد المجيد</span><span class="lang-en-only">Eng. Ahmed Abdelmaged</span></h1>
+        <span>Less Noise. More Thinking.</span>
+      </div>
+    </div>
+
+    <div class="lesson-tabs">
+      <button class="btn-tab active" onclick="jumpToLesson('all')">
+        <span class="lang-ar-only">الوحدة كاملة</span><span class="lang-en-only">Whole Unit</span>
+      </button>
+      <button class="btn-tab" onclick="jumpToLesson('2-1')">
+        <span class="lang-ar-only">2-1 التشفير والمصادقة</span><span class="lang-en-only">2-1 Crypto &amp; Auth</span>
+      </button>
+      <button class="btn-tab" onclick="jumpToLesson('2-2')">
+        <span class="lang-ar-only">2-2 أمان الشبكات</span><span class="lang-en-only">2-2 Network Security</span>
+      </button>
+      <button class="btn-tab" onclick="jumpToLesson('2-3')">
+        <span class="lang-ar-only">2-3 الحوادث والمخاطر</span><span class="lang-en-only">2-3 Incidents &amp; Risk</span>
+      </button>
+      <button class="btn-tab" onclick="jumpToLesson('qbank')">
+        <span class="lang-ar-only">بنك الأسئلة</span><span class="lang-en-only">Question Bank</span>
+      </button>
+    </div>
+
+    <div class="lang-switcher">
+      <button class="btn-lang active" id="btnLangAr">عربي</button>
+      <button class="btn-lang" id="btnLangEn">Languages</button>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn-quiet" id="btnIndex"><span class="lang-ar-only">📑 الفهرس (O)</span><span class="lang-en-only">📑 Index (O)</span></button>
+      <button class="btn-quiet" id="btnFull"><span class="lang-ar-only">⛶ الشاشة (F)</span><span class="lang-en-only">⛶ Fullscreen (F)</span></button>
+      <button class="btn-quiet" id="btnPrint">🖨️ PDF</button>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <!-- SLIDE: 01 -->
+    <div class="slide slide-center" id="s01" data-lesson="all">
+      <div class="slide-badge"><span class="lang-ar-only">الوحدة الثانية · أمان الشبكات والاتصالات</span><span class="lang-en-only">Unit 2 · Networks & Communication Security</span></div>
+      <h2 class="slide-title" style="font-size:2.7rem;"><span class="lang-ar-only">مراجعة الوحدة الثانية: <span class="lime-highlight">الوحدة كلها في عرض واحد</span></span><span class="lang-en-only">Unit 2 Review: <span class="lime-highlight">the whole unit in one deck</span></span></h2>
+      <p class="slide-desc"><span class="lang-ar-only">الدروس ٢-١ و٢-٢ و٢-٣ متجمّعين في مراجعة واحدة: كل نقطة في المنهج موجودة، وكل فكرة متلخّصة في جدول أو رسم تقدر ترجعله في دقيقة.</span><span class="lang-en-only">Lessons 2-1, 2-2 and 2-3 combined into one revision deck: every point in the syllabus is here, each idea in a table or diagram you can return to in a minute.</span></p>
+
+      <div class="cover-grid">
+        <div class="card-box" style="background:var(--bg-surface);"><h3 style="font-size:1.25rem;"><span class="lang-ar-only">٢-١ · التشفير والمصادقة</span><span class="lang-en-only">2-1 · Cryptography & Authentication</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">البيانات نفسها: تشفير، شهادة، توقيع، 2FA.</span><span class="lang-en-only">The data itself: encryption, certificate, signature, 2FA.</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.25rem;"><span class="lang-ar-only">٢-٢ · تصميم أمان الشبكات</span><span class="lang-en-only">2-2 · Network Security Design</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">الشبكة نفسها: جدار حماية، VPN، DMZ، انعدام ثقة.</span><span class="lang-en-only">The network itself: firewall, VPN, DMZ, zero trust.</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.25rem;"><span class="lang-ar-only">٢-٣ · الاستجابة والحوادث</span><span class="lang-en-only">2-3 · Incident Response</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">لو الاختراق حصل: المراحل الست وتقييم المخاطر.</span><span class="lang-en-only">If it happens: the six stages and risk assessment.</span></p></div>
+      </div>
+      <div class="card-box" style="background:var(--lime); border:2px solid var(--ink); flex-direction:row; align-items:center; gap:1rem; padding:1rem 1.3rem;">
+        <p style="font-size:1.08rem; color:var(--ink); margin:0;"><span class="lang-ar-only"><strong>إزاي تستخدم العرض:</strong> امشِ درس ورا درس بالترتيب، أو استخدم التابات فوق للقفز لدرس معيّن. كل درس بيقفّل بجدول مراجعة وبسؤال على نمط الامتحان، وفي الآخر مصفوفة الوحدة وست أسئلة تختبر نفسك بيها.</span><span class="lang-en-only"><strong>How to use this deck:</strong> go lesson by lesson in order, or use the tabs above to jump to one. Each lesson closes with a review table and an exam-style question, and the end has the unit matrix plus six questions to test yourself.</span></p>
+      </div>
+      <div style="margin-top:1.6rem; display:flex; align-items:center; justify-content:space-between; border-top:2px solid var(--ink); padding-top:1rem;">
+        <div>
+          <p style="font-size:1.35rem; font-weight:700; color:var(--ink);"><span class="lang-ar-only">باشمهندس أحمد عبد المجيد</span><span class="lang-en-only">Eng. Ahmed Abdelmaged</span></p>
+          <p style="font-size:1.05rem;"><span class="lang-ar-only">الثاني بكالوريا · البرمجة والذكاء الاصطناعي</span><span class="lang-en-only">Secondary 2 · Programming & AI</span></p>
+        </div>
+        <div style="font-family:var(--font-mono); font-size:1.3rem; font-weight:700; background:var(--lime); border:2px solid var(--ink); padding:0.5rem 1.1rem; border-radius:8px;">📞 01552136249</div>
+      </div>
+    </div>
+    <!-- SLIDE: 02 -->
+    <div class="slide slide-center" id="s02" data-lesson="all">
+      <div class="slide-badge"><span class="lang-ar-only">الوحدة الثانية · الخريطة العامة</span><span class="lang-en-only">Unit 2 · The big picture</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">الوحدة كلها في خريطة واحدة</span><span class="lang-en-only">The whole unit on one map</span></h2>
+      <p class="slide-desc"><span class="lang-ar-only">تلات دروس، كل درس بيجاوب على سؤال واحد. امسك السؤال، وهتعرف تجاوب أي فرع فيه.</span><span class="lang-en-only">Three lessons, each answering one question. Hold on to the question and every branch under it answers itself.</span></p>
+
+      <div class="grid-3">
+        <div class="card-box highlight"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">٢-١</span><span class="lang-en-only">2-1</span></h3><p style="font-size:1.15rem; color:var(--ink);"><span class="lang-ar-only"><strong>إزاي نحمي البيانات نفسها وهي ماشية في الشبكة؟</strong></span><span class="lang-en-only"><strong>How do we protect the data itself while it travels?</strong></span></p><ul style="font-size:1.02rem;"><li><span class="lang-ar-only">التشفير المتماثل وغير المتماثل</span><span class="lang-en-only">Symmetric & public-key encryption</span></li><li><span class="lang-ar-only">مصافحة TLS واتصال HTTPS</span><span class="lang-en-only">The TLS handshake & HTTPS</span></li><li><span class="lang-ar-only">الشهادة الرقمية والتوقيع</span><span class="lang-en-only">Digital certificate & signature</span></li><li><span class="lang-ar-only">المصادقة الثنائية 2FA</span><span class="lang-en-only">Multi-factor authentication</span></li></ul></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">٢-٢</span><span class="lang-en-only">2-2</span></h3><p style="font-size:1.15rem; color:var(--ink);"><span class="lang-ar-only"><strong>إزاي نبني شبكة ما تسقطش لو حاجز واحد فشل؟</strong></span><span class="lang-en-only"><strong>How do we build a network that survives one failed barrier?</strong></span></p><ul style="font-size:1.02rem;"><li><span class="lang-ar-only">جدار الحماية Firewall</span><span class="lang-en-only">Firewall</span></li><li><span class="lang-ar-only">الشبكة الافتراضية الخاصة VPN</span><span class="lang-en-only">VPN</span></li><li><span class="lang-ar-only">المنطقة المعزولة DMZ</span><span class="lang-en-only">DMZ</span></li><li><span class="lang-ar-only">الدفاع في العمق وانعدام الثقة</span><span class="lang-en-only">Defense in depth & zero trust</span></li></ul></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">٢-٣</span><span class="lang-en-only">2-3</span></h3><p style="font-size:1.15rem; color:var(--ink);"><span class="lang-ar-only"><strong>لو الاختراق حصل، إزاي نتحرك بالترتيب؟</strong></span><span class="lang-en-only"><strong>If it does happen, how do we respond in order?</strong></span></p><ul style="font-size:1.02rem;"><li><span class="lang-ar-only">الحادث الأمني وأنواعه</span><span class="lang-en-only">Security incidents & types</span></li><li><span class="lang-ar-only">المراحل الست للاستجابة</span><span class="lang-en-only">The six response stages</span></li><li><span class="lang-ar-only">تقييم المخاطر</span><span class="lang-en-only">Risk assessment</span></li></ul></div>
+      </div>
+      <div class="card-box" style="background:#FFF3C4; margin-top:0.8rem;"><p style="font-size:1.08rem; color:var(--ink);"><span class="lang-ar-only"><strong>ترتيب مذاكرة مقترح:</strong> ٢-١ في ٣٥ دقيقة، ٢-٢ في ٢٥، ٢-٣ في ٣٠، وبعدهم اختبر نفسك من شريحة ٢٨.</span><span class="lang-en-only"><strong>Suggested revision order:</strong> 2-1 in 35 minutes, 2-2 in 25, 2-3 in 30, then test yourself on slide 28.</span></p></div>
+      <div class="card-box" style="background:var(--bg-subtle); margin-top:1rem;"><p style="font-size:1.12rem; color:var(--ink);"><span class="lang-ar-only"><strong>الخيط اللي رابط الوحدة كلها:</strong> تهديد ← تقنية بتسدّه ← طبقة بتحميها. أي سؤال امتحان بيبدأ من التهديد، مش من اسم التقنية.</span><span class="lang-en-only"><strong>The thread running through the unit:</strong> threat → the technique that closes it → the layer that protects it. Every exam question starts from the threat, not the technique name.</span></p></div>
+    </div>
+    <!-- SLIDE: 03 -->
+    <div class="slide slide-center" id="s03" data-lesson="2-1">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-١ · تقنيات التشفير والمصادقة</span><span class="lang-en-only">Lesson 2-1 · Cryptographic Technologies & Authentication</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">البيانات ماشية في الهوا.. إحنا عايزين نحميها</span><span class="lang-en-only">The data is flying through the air, and we want to protect it</span></h2>
+      <p class="slide-desc"><span class="lang-ar-only">في الكافيه، وانت بتدفع بالفيزا على واي فاي مفتوح، كل حرف بتبعته طاير في الهوا. الدرس ده بيجاوب على أربع أسئلة:</span><span class="lang-en-only">In the café, paying by card on open Wi-Fi, every character you send is in the air. This lesson answers four questions:</span></p>
+
+      <div class="grid-4">
+        <div class="card-box"><h3 style="font-size:1.15rem;"><span class="lang-ar-only">مين يقدر يقرا؟</span><span class="lang-en-only">Who can read it?</span></h3><p style="font-size:1.1rem; color:var(--lime-dark); font-weight:700;"><span class="lang-ar-only">التشفير</span><span class="lang-en-only">Encryption</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.15rem;"><span class="lang-ar-only">مين اللي قدامي؟</span><span class="lang-en-only">Who am I talking to?</span></h3><p style="font-size:1.1rem; color:var(--lime-dark); font-weight:700;"><span class="lang-ar-only">الشهادة الرقمية</span><span class="lang-en-only">Digital certificate</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.15rem;"><span class="lang-ar-only">حد غيّر الرسالة؟</span><span class="lang-en-only">Was it changed?</span></h3><p style="font-size:1.1rem; color:var(--lime-dark); font-weight:700;"><span class="lang-ar-only">التوقيع الرقمي</span><span class="lang-en-only">Digital signature</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.15rem;"><span class="lang-ar-only">كلمة السر اتسرقت؟</span><span class="lang-en-only">Password stolen?</span></h3><p style="font-size:1.1rem; color:var(--lime-dark); font-weight:700;"><span class="lang-ar-only">المصادقة الثنائية</span><span class="lang-en-only">2FA</span></p></div>
+      </div>
+      <div class="card-box highlight" style="flex-direction:row; align-items:center; gap:1rem; background:var(--lime); border:2px solid var(--ink);">
+        <img src="assets/ahmed_avatar_new.png" alt="م/ أحمد عبد المجيد" style="width:62px; height:62px; border-radius:50%; border:2px solid var(--ink); object-fit:cover; flex-shrink:0;" onerror="this.style.display='none'">
+        <p style="font-size:1.12rem; color:var(--ink); margin:0;"><span class="lang-ar-only">التشفير بيحمي المحتوى، والشهادة بتحمي الهوية، والتوقيع بيحمي السلامة، والـ 2FA بتحمي الحساب. أربع حاجات مختلفة، والامتحان بيسأل: أنهي واحدة بتحل التهديد ده؟</span><span class="lang-en-only">Encryption protects the content, the certificate protects identity, the signature protects integrity, 2FA protects the account. Four different jobs — and the exam asks which one solves which threat.</span></p>
+      </div>
+    </div>
+    <!-- SLIDE: 04 -->
+    <div class="slide" id="s04" data-lesson="2-1">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-١ · جدول واحد يحل نص الاختيار من متعدد</span><span class="lang-en-only">Lesson 2-1 · one table that solves half the MCQs</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">أربع تهديدات.. وأربع تقنيات</span><span class="lang-en-only">Four threats, four techniques</span></h2>
+      
+<table class="class-table roomy"><thead><tr><th><span class="lang-ar-only">التهديد</span><span class="lang-en-only">Threat</span></th><th><span class="lang-ar-only">التقنية اللي بتعالجه</span><span class="lang-en-only">Technique that handles it</span></th><th><span class="lang-ar-only">من غيرها بيحصل إيه</span><span class="lang-en-only">What happens without it</span></th></tr></thead><tbody><tr><td><span class="lang-ar-only">حد بيقرا البيانات وانت بتبعتها (تنصت)</span><span class="lang-en-only">Someone reads the data in transit (eavesdropping)</span></td><td><span class="lang-ar-only">التشفير: TLS</span><span class="lang-en-only">Encryption: TLS</span></td><td><span class="lang-ar-only">البطاقة والباسورد ماشيين نص صريح</span><span class="lang-en-only">Card and password travel as plain text</span></td></tr><tr><td><span class="lang-ar-only">موقع مزيف بينتحل هوية البنك</span><span class="lang-en-only">A fake site impersonating the bank</span></td><td><span class="lang-ar-only">الشهادة الرقمية + سلطة CA</span><span class="lang-en-only">Digital certificate + CA</span></td><td><span class="lang-ar-only">بتكتب بياناتك عند محتال</span><span class="lang-en-only">You type your details into a scam site</span></td></tr><tr><td><span class="lang-ar-only">حد عدّل الرسالة أو ينكر إنه بعتها</span><span class="lang-en-only">Someone altered the message or denies sending it</span></td><td><span class="lang-ar-only">التوقيع الرقمي</span><span class="lang-en-only">Digital signature</span></td><td><span class="lang-ar-only">تحويل بمبلغ تاني ومحدش يثبت مين أمر</span><span class="lang-en-only">A transfer for another amount, unprovable</span></td></tr><tr><td><span class="lang-ar-only">كلمة السر اتسرقت</span><span class="lang-en-only">The password was stolen</span></td><td><span class="lang-ar-only">المصادقة الثنائية 2FA</span><span class="lang-en-only">Multi-factor authentication</span></td><td><span class="lang-ar-only">دخول غير مصرح بيه</span><span class="lang-en-only">Unauthorized login</span></td></tr></tbody></table><p style="font-size:1.05rem; color:var(--ink-muted);"><span class="lang-ar-only">لو مسكت التهديد، هتعرف التقنية من غير ما تحفظ الجدول.</span><span class="lang-en-only">Read the threat and the technique follows without memorising the table.</span></p>
+    </div>
+    <!-- SLIDE: 05 -->
+    <div class="slide" id="s05" data-lesson="2-1">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-١ · المحطة الأولى</span><span class="lang-en-only">Lesson 2-1 · Station 1</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">تشفير متماثل وغير متماثل: مين يحل مشكلة مين؟</span><span class="lang-en-only">Symmetric vs public-key: which one solves which problem?</span></h2>
+      
+<table class="class-table roomy"><thead><tr><th><span class="lang-ar-only"></span><span class="lang-en-only"></span></th><th><span class="lang-ar-only">التشفير المتماثل</span><span class="lang-en-only">Common-key</span></th><th><span class="lang-ar-only">التشفير غير المتماثل</span><span class="lang-en-only">Public-key</span></th></tr></thead><tbody><tr><td><span class="lang-ar-only">المفتاح</span><span class="lang-en-only">Key</span></td><td><span class="lang-ar-only">مفتاح واحد للقفل والفتح</span><span class="lang-en-only">One shared key to lock and unlock</span></td><td><span class="lang-ar-only">زوج مفاتيح: عام للقفل + خاص للفتح</span><span class="lang-en-only">A key pair: public to lock, private to unlock</span></td></tr><tr><td><span class="lang-ar-only">السرعة</span><span class="lang-en-only">Speed</span></td><td><span class="lang-ar-only">سريع جدًا وخفيف على المعالج</span><span class="lang-en-only">Very fast, light on the CPU</span></td><td><span class="lang-ar-only">بطيء ومعقد رياضياً</span><span class="lang-en-only">Slow and mathematically heavy</span></td></tr><tr><td><span class="lang-ar-only">مشكلته</span><span class="lang-en-only">Its problem</span></td><td><span class="lang-ar-only">معضلة نقل المفتاح</span><span class="lang-en-only">The key-sharing problem</span></td><td><span class="lang-ar-only">مفيش: القفل العام بيتوزع علني</span><span class="lang-en-only">None: the public lock is handed out openly</span></td></tr><tr><td><span class="lang-ar-only">دوره في HTTPS</span><span class="lang-en-only">Its role in HTTPS</span></td><td><span class="lang-ar-only">حماية بيانات الجلسة</span><span class="lang-en-only">Protecting session data</span></td><td><span class="lang-ar-only">المصافحة وتبادل مفتاح الجلسة</span><span class="lang-en-only">The handshake and key exchange</span></td></tr></tbody></table><p style="font-size:1.05rem; color:var(--ink-muted);"><span class="lang-ar-only">القاعدة اللي بتيجي في الامتحان: <strong>المفتاح العام للاتفاق على المفتاح، والمتماثل لنقل البيانات</strong>.</span><span class="lang-en-only">The exam rule: <strong>public-key to agree the key, common-key to move the data</strong>.</span></p>
+    </div>
+    <!-- SLIDE: 06 -->
+    <div class="slide" id="s06" data-lesson="2-1">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-١ · المحطة الثانية</span><span class="lang-en-only">Lesson 2-1 · Station 2</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">مصافحة TLS في تلات خطوات</span><span class="lang-en-only">The TLS handshake in three steps</span></h2>
+      <p class="slide-desc"><span class="lang-ar-only">HTTPS = HTTP + TLS: التشفير بيحصل في الأول، وبعد كده البيانات بتمشي.</span><span class="lang-en-only">HTTPS = HTTP + TLS: the agreement happens first, then the data flows.</span></p>
+
+      <div class="grid-3">
+        <div class="card-box"><div class="card-header-tag">STEP 1</div><h3 style="font-size:1.35rem;"><span class="lang-ar-only">الشهادة والمفتاح العام</span><span class="lang-en-only">Certificate & public key</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">الخادم يبعت شهادته ومفتاحه العام، والمتصفح يتأكد من الـ CA ومن إن الشهادة مطابقة لاسم النطاق.</span><span class="lang-en-only">The server sends its certificate and public key; the browser verifies the CA and that the certificate matches the domain.</span></p></div>
+        <div class="card-box"><div class="card-header-tag">STEP 2</div><h3 style="font-size:1.35rem;"><span class="lang-ar-only">مفتاح الجلسة</span><span class="lang-en-only">Session key</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">المتصفح يعمل مفتاح جلسة ويشفره بالمفتاح العام، والخادم يفكّه بمفتاحه الخاص. المفتاح عمره ما بيمشي مكشوف.</span><span class="lang-en-only">The browser creates a session key and encrypts it with the public key; the server decrypts it with its private key. The secret never travels in the open.</span></p></div>
+        <div class="card-box"><div class="card-header-tag">STEP 3</div><h3 style="font-size:1.35rem;"><span class="lang-ar-only">البيانات</span><span class="lang-en-only">The data</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">كل بيانات الجلسة بتتشفر بالمفتاح المتماثل السريع + فحص سلامة البيانات.</span><span class="lang-en-only">All session data is encrypted with the fast common key, plus integrity checks.</span></p></div>
+      </div>
+      <div class="card-box" style="background:var(--bg-subtle);"><p style="font-size:1.1rem; color:var(--ink);"><span class="lang-ar-only"><strong>ليه الاتنين مع بعض؟</strong> لو شفّرنا كل حاجة بالمفتاح العام: آمن جدًا بس بطيء ومستحيل. ولو بالمتماثل بس: سريع بس المفتاح هيمشي مكشوف. فناخد أمان الاتفاق + سرعة النقل.</span><span class="lang-en-only"><strong>Why both?</strong> Public-key for everything is safe but impossibly slow; common-key alone leaves the key exposed in transit. So: the security of the agreement plus the speed of the transfer.</span></p></div>
+    </div>
+    <!-- SLIDE: 07 -->
+    <div class="slide" id="s07" data-lesson="2-1">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-١ · المحطة الثالثة</span><span class="lang-en-only">Lesson 2-1 · Station 3</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">الشهادة الرقمية: مين اللي قدامي فعلًا؟</span><span class="lang-en-only">The digital certificate: who am I actually talking to?</span></h2>
+      
+
+      <div class="grid-2">
+        <div class="card-box highlight"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">إيه هي؟</span><span class="lang-en-only">What is it?</span></h3><p style="font-size:1.08rem;"><span class="lang-ar-only">شهادة إلكترونية بتصدرها سلطة شهادات معتمدة (CA)، وبتثبت إن المفتاح العام ده بتاع النطاق الحقيقي ده — مش موقع مزيّف.</span><span class="lang-en-only">An electronic document issued by a trusted Certificate Authority (CA) proving this public key really belongs to this domain — not to a fake site.</span></p><p style="font-size:1.08rem; color:var(--ink);"><span class="lang-ar-only"><strong>المتصفح بيفحص:</strong> صلاحية الشهادة وتاريخ انتهائها، سلسلة الثقة لحد CA معتمدة، ومطابقة اسم النطاق.</span><span class="lang-en-only"><strong>The browser checks:</strong> validity and expiry, the trust chain up to a trusted CA, and that the domain name matches.</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">ولو الشهادة مش مطابقة؟</span><span class="lang-en-only">And if it does not match?</span></h3><p style="font-size:1.08rem;"><span class="lang-ar-only">المتصفح بيطلع تحذير «الموقع غير آمن» أو بيمنع الدخول خالص. ومن غير CA، أي حد يعمل شهادة باسمه ويسرق بياناتك.</span><span class="lang-en-only">The browser shows an "insecure site" warning or blocks the page. Without CAs anyone could mint a certificate in their own name and take your details.</span></p><p style="font-size:1.08rem; color:var(--ink);"><span class="lang-ar-only"><strong>خد بالك:</strong> الشهادة بتحمي من انتحال الموقع، مش من قراءة البيانات. القراءة شغلة التشفير.</span><span class="lang-en-only"><strong>Careful:</strong> the certificate stops impersonation, not reading. Reading is the job of encryption.</span></p></div>
+      </div>
+      <div class="card-box highlight" style="flex-direction:row; align-items:center; gap:1rem; background:var(--lime); border:2px solid var(--ink);">
+        <img src="assets/ahmed_avatar_new.png" alt="م/ أحمد عبد المجيد" style="width:62px; height:62px; border-radius:50%; border:2px solid var(--ink); object-fit:cover; flex-shrink:0;" onerror="this.style.display='none'">
+        <p style="font-size:1.12rem; color:var(--ink); margin:0;"><span class="lang-ar-only">الشهادة زي بطاقة الرقم القومي للبنك: بتثبت إنه هو. لكنها مش هي اللي بتقفل المظروف — ده شغل التشفير.</span><span class="lang-en-only">The certificate is the identity card of the bank: it proves who they are. It is not what seals the envelope — that is encryption.</span></p>
+      </div>
+    </div>
+    <!-- SLIDE: 08 -->
+    <div class="slide" id="s08" data-lesson="2-1">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-١ · المحطة الرابعة</span><span class="lang-en-only">Lesson 2-1 · Station 4</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">التوقيع الرقمي: لو حرف اتغيّر، التوقيع ينكسر</span><span class="lang-en-only">The digital signature: change one letter and it breaks</span></h2>
+      
+
+      <div class="grid-3">
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">١ · المرسل يوقّع</span><span class="lang-en-only">1 · The sender signs</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">بمفتاحه الخاص، والرسالة بتطلع ببصمة رياضية فريدة (Hash).</span><span class="lang-en-only">With the private key; the message produces a unique mathematical fingerprint (hash).</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">٢ · المستقبل يتحقق</span><span class="lang-en-only">2 · The receiver verifies</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">بالمفتاح العام: البصمة مطابقة؟ يبقى الرسالة سليمة، وواضح مين بعتها.</span><span class="lang-en-only">With the public key: fingerprint matches → the message is intact and its sender is proven.</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">٣ · الهاكر يعدّل</span><span class="lang-en-only">3 · The attacker edits</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">لو غيّر مبلغ أو حرف، البصمة مش هتطابق والنظام يرفض الرسالة فورًا.</span><span class="lang-en-only">Change an amount or a letter and the fingerprint no longer matches: the system rejects it at once.</span></p></div>
+      </div>
+      <div class="grid-2">
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">سلامة البيانات</span><span class="lang-en-only">Data integrity</span></h3><p style="font-size:1.08rem;"><span class="lang-ar-only">أي تعديل في المحتوى بيبان فورًا.</span><span class="lang-en-only">Any change to the content shows immediately.</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">عدم التنصل</span><span class="lang-en-only">Non-repudiation</span></h3><p style="font-size:1.08rem;"><span class="lang-ar-only">مش هتقدر تنكر إنك اللي أمرت بالتحويل.</span><span class="lang-en-only">You cannot later deny authorising the transfer.</span></p></div>
+      </div>
+    </div>
+    <!-- SLIDE: 09 -->
+    <div class="slide" id="s09" data-lesson="2-1">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-١ · المحطة الخامسة</span><span class="lang-en-only">Lesson 2-1 · Station 5</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">المصادقة الثنائية: فئتين مختلفتين، مش باسوردين</span><span class="lang-en-only">Multi-factor: two different categories, not two passwords</span></h2>
+      
+
+      <div class="grid-3">
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">المعرفة</span><span class="lang-en-only">Knowledge</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">حاجة أنت عارفها</span><span class="lang-en-only">Something you know</span></p><p style="font-size:1.1rem; color:var(--ink); font-weight:700;"><span class="lang-ar-only">باسورد · رمز PIN</span><span class="lang-en-only">Password · PIN</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">الحيازة</span><span class="lang-en-only">Possession</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">حاجة أنت مالكها</span><span class="lang-en-only">Something you have</span></p><p style="font-size:1.1rem; color:var(--ink); font-weight:700;"><span class="lang-ar-only">موبايل وOTP · بطاقة IC · مفتاح أمان</span><span class="lang-en-only">Phone & OTP · smart card · security key</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">السمات الحيوية</span><span class="lang-en-only">Biometrics</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">حاجة في جسمك</span><span class="lang-en-only">Something you are</span></p><p style="font-size:1.1rem; color:var(--ink); font-weight:700;"><span class="lang-ar-only">بصمة إصبع · بصمة وش</span><span class="lang-en-only">Fingerprint · face</span></p></div>
+      </div>
+      <div class="card-box highlight" style="background:#FFF3C4; border-color:var(--ink);"><p style="font-size:1.15rem; color:var(--ink);"><span class="lang-ar-only"><strong>الفخ اللي بيقع فيه الطلبة:</strong> باسوردين = فئتين؟ لأ. الاتنين من «المعرفة»، يبقى مش 2FA. الشرط: عاملين مستقلين من فئتين مختلفتين.</span><span class="lang-en-only"><strong>The trap:</strong> two passwords — two factors? No. Both are "knowledge", so it is not 2FA. The rule: two independent factors from two different categories.</span></p></div>
+    </div>
+    <!-- SLIDE: 10 -->
+    <div class="slide" id="s10" data-lesson="2-1">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-١ · نفس الفكرة على خدمات حقيقية</span><span class="lang-en-only">Lesson 2-1 · the same idea on real services</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">جدول الخدمات: الخدمة ← العوامل ← الفئتين</span><span class="lang-en-only">Services table: service → factors → categories</span></h2>
+      
+<table class="class-table roomy"><thead><tr><th><span class="lang-ar-only">الخدمة</span><span class="lang-en-only">Service</span></th><th><span class="lang-ar-only">العوامل المستخدمة</span><span class="lang-en-only">Factors used</span></th><th><span class="lang-ar-only">الفئتان</span><span class="lang-en-only">Categories</span></th></tr></thead><tbody><tr><td><span class="lang-ar-only">الخدمات المصرفية أونلاين</span><span class="lang-en-only">Online banking</span></td><td><span class="lang-ar-only">كلمة مرور + كلمة مرور لمرة واحدة OTP</span><span class="lang-en-only">Password + one-time password (OTP)</span></td><td><span class="lang-ar-only">معرفة + حيازة</span><span class="lang-en-only">Knowledge + possession</span></td></tr><tr><td><span class="lang-ar-only">تسجيل الدخول لوسائل التواصل</span><span class="lang-en-only">Social media login</span></td><td><span class="lang-ar-only">كلمة مرور + رسالة SMS</span><span class="lang-en-only">Password + SMS</span></td><td><span class="lang-ar-only">معرفة + حيازة</span><span class="lang-en-only">Knowledge + possession</span></td></tr><tr><td><span class="lang-ar-only">الدخول لمبنى مؤمّن أو معمل</span><span class="lang-en-only">Secure building or lab</span></td><td><span class="lang-ar-only">بطاقة دخول ممغنطة + بصمة إصبع</span><span class="lang-en-only">Access card + fingerprint</span></td><td><span class="lang-ar-only">حيازة + سمات حيوية</span><span class="lang-en-only">Possession + biometric</span></td></tr><tr><td><span class="lang-ar-only">التسوق الإلكتروني</span><span class="lang-en-only">Online shopping</span></td><td><span class="lang-ar-only">كلمة مرور + تحقق من ملكية البطاقة</span><span class="lang-en-only">Password + card ownership check</span></td><td><span class="lang-ar-only">معرفة + حيازة</span><span class="lang-en-only">Knowledge + possession</span></td></tr></tbody></table><p style="font-size:1.05rem; color:var(--ink-muted);"><span class="lang-ar-only">لو الخدمة بتحمي فلوس أو درجات، لازم فئتين. السؤال في الامتحان بيجيب الخدمة ويطلب التصنيف.</span><span class="lang-en-only">If the service protects money or grades, it needs two categories. The exam gives the service and asks for the classification.</span></p>
+    </div>
+    <!-- SLIDE: 11 -->
+    <div class="slide" id="s11" data-lesson="2-1">
+      <div class="slide-badge"><span class="lang-ar-only">سؤال على نمط الامتحان · 6 درجات</span><span class="lang-en-only">Exam-style question · 6 marks</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">الأمان والكفاءة: ليه HTTPS بيستخدم الاتنين؟</span><span class="lang-en-only">Security and speed: why does HTTPS use both?</span></h2>
+      
+<div class="q-item">
+        <div class="q-title"><span class="q-badge">6</span><span><span class="lang-ar-only">اشرح لماذا يستخدم TLS آليات المفتاح العام للمصادقة والاتفاق على مفاتيح الجلسة، ثم يستخدم التشفير المتماثل لحماية بيانات الجلسة. [6 درجات]</span><span class="lang-en-only">Explain why TLS uses public-key mechanisms to authenticate and agree session keys, then uses common-key encryption to protect session data. [6 marks]</span></span></div>
+        <button class="btn-reveal" onclick="toggleAnswer('ans0')"><span class="lang-ar-only">كشف نموذج الإجابة</span><span class="lang-en-only">Reveal model answer</span></button>
+        <div class="reveal-answer" id="ans0"><span class="lang-ar-only"><strong>٢ درجات — الأمان:</strong> المفتاح العام في المصافحة بيتحقق من هوية الخادم بالشهادة، وبيتفق على مفتاح الجلسة من غير ما المفتاح السري يمشي على الشبكة.<br><strong>٢ درجات — الكفاءة:</strong> تشفير كل البيانات بالمفتاح العام بطيء ومكلف للمعالج؛ المتماثل سريع وبيشيل مبالغ كبيرة من البيانات.<br><strong>٢ درجات — النتيجة:</strong> الاتنين مع بعض = أمان في الاتفاق وسرعة في النقل، وده سبب وجود TLS أصلاً.</span><span class="lang-en-only"><strong>2 marks — security:</strong> public-key in the handshake authenticates the server via its certificate and agrees the session key without the secret ever crossing the network.<br><strong>2 marks — efficiency:</strong> encrypting all data with public-key is slow and CPU-heavy; common-key is fast and handles bulk data.<br><strong>2 marks — the result:</strong> together they give a secure agreement plus fast transfer — which is exactly why TLS exists.</span></div>
+      </div>
+    </div>
+    <!-- SLIDE: 12 -->
+    <div class="slide slide-center" id="s12" data-lesson="2-2">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-٢ · تصميم أمان الشبكات</span><span class="lang-en-only">Lesson 2-2 · Network Security Design</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">مش حاجز واحد.. طبقات</span><span class="lang-en-only">Not one barrier: layers</span></h2>
+      <p class="slide-desc"><span class="lang-ar-only">شركة عندها موقع عام، موظفين بيشتغلوا من البيت، وقاعدة بيانات سرية. لو الحاجز الوحيد اتكسر، كل حاجة جوه بتتكشف.</span><span class="lang-en-only">A company with a public site, staff working from home, and a confidential database. If the only barrier breaks, everything inside is exposed.</span></p>
+
+      <div class="grid-3">
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">مدخل الشبكة</span><span class="lang-en-only">Network entry</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">جدار الحماية يمنع أو يسمح بقواعد محددة مسبقًا.</span><span class="lang-en-only">A firewall allows or denies traffic by preset rules.</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">مسار الاتصال</span><span class="lang-en-only">Communication path</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">VPN يعمل نفق مشفر عبر الإنترنت العام.</span><span class="lang-en-only">A VPN builds an encrypted tunnel over the public internet.</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">وضع الخوادم</span><span class="lang-en-only">Server placement</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">DMZ تعزل الخوادم العامة عن الداخل.</span><span class="lang-en-only">A DMZ isolates public servers from the inside.</span></p></div>
+      </div>
+      <div class="card-box" style="background:var(--bg-subtle);"><p style="font-size:1.12rem; color:var(--ink);"><span class="lang-ar-only"><strong>الحقيقة الأساسية في الدرس:</strong> أمان الشبكة القوي بيجي من تكديس الإجراءات (جدار حماية + VPN + DMZ + حماية الأجهزة) ومن التحقق من كل عملية وصول، مش من حاجز واحد.</span><span class="lang-en-only"><strong>The key fact:</strong> strong network security comes from layering measures (firewall + VPN + DMZ + endpoint protection) and verifying every access, not from a single barrier.</span></p></div>
+    </div>
+    <!-- SLIDE: 13 -->
+    <div class="slide" id="s13" data-lesson="2-2">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-٢ · المحطتان الأولى والثانية</span><span class="lang-en-only">Lesson 2-2 · Stations 1 and 2</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">جدار الحماية والـ VPN: حارس البوابة ونفق الاتصال</span><span class="lang-en-only">Firewall and VPN: the gatekeeper and the tunnel</span></h2>
+      
+
+      <div class="grid-2">
+        <div class="card-box highlight"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">جدار الحماية (Firewall)</span><span class="lang-en-only">Firewall</span></h3><p style="font-size:1.08rem; color:var(--ink);"><span class="lang-ar-only"><strong>تعريفه:</strong> نظام عند نقطة دخول أو خروج الشبكة، بيسمح بالاتصال أو يمنعه استنادًا لقواعد محددة مسبقًا.</span><span class="lang-en-only"><strong>Definition:</strong> a system at the entry or exit point of a network that allows or denies communication based on preset rules.</span></p><ul style="font-size:1.03rem;"><li><span class="lang-ar-only">مثال القاعدة: السماح بخادم الويب، ومنع الوصول المباشر لقاعدة البيانات.</span><span class="lang-en-only">Rule example: allow the web server, deny direct access to the database.</span></li><li><span class="lang-ar-only">بيراقب الداخل والخارج مع بعض، فبيمنع كمان تسريب البيانات لبره.</span><span class="lang-en-only">It watches inbound and outbound, so it also blocks data leaking out.</span></li></ul></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">الشبكة الافتراضية الخاصة (VPN)</span><span class="lang-en-only">VPN</span></h3><p style="font-size:1.08rem; color:var(--ink);"><span class="lang-ar-only"><strong>تعريفها:</strong> تقنية بتنشئ خطًا خاصًا افتراضيًا مشفرًا (نفقًا) عبر الإنترنت، فبتتيح اتصال آمن بالشبكة من مكان بعيد.</span><span class="lang-en-only"><strong>Definition:</strong> a technology that creates an encrypted virtual private line (a tunnel) over the internet, allowing safe connection to a network from a remote location.</span></p><ul style="font-size:1.03rem;"><li><span class="lang-ar-only">الاستخدام الأول: العمل عن بُعد.</span><span class="lang-en-only">Use one: remote work.</span></li><li><span class="lang-ar-only">الاستخدام الثاني: ربط فروع المؤسسة.</span><span class="lang-en-only">Use two: connecting branches.</span></li><li><span class="lang-ar-only">على واي فاي عام: بتقلل خطر التنصت لأن المحتوى مشفر.</span><span class="lang-en-only">On public Wi-Fi: it reduces eavesdropping risk because the content is encrypted.</span></li></ul></div>
+      </div>
+      <div class="card-box highlight" style="flex-direction:row; align-items:center; gap:1rem; background:var(--lime); border:2px solid var(--ink);">
+        <img src="assets/ahmed_avatar_new.png" alt="م/ أحمد عبد المجيد" style="width:62px; height:62px; border-radius:50%; border:2px solid var(--ink); object-fit:cover; flex-shrink:0;" onerror="this.style.display='none'">
+        <p style="font-size:1.12rem; color:var(--ink); margin:0;"><span class="lang-ar-only">جدار الحماية بيقول «مين يدخل»، والـ VPN بيقول «اللي داخل يعدّي مشفّر». الاتنين مش بدل بعض.</span><span class="lang-en-only">The firewall decides who gets in; the VPN makes sure what gets in is encrypted. They are not substitutes.</span></p>
+      </div>
+    </div>
+    <!-- SLIDE: 14 -->
+    <div class="slide" id="s14" data-lesson="2-2">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-٢ · المحطة الثالثة</span><span class="lang-en-only">Lesson 2-2 · Station 3</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">المنطقة المعزولة (DMZ): ليه خادم الويب ما يقعدش جوه؟</span><span class="lang-en-only">The DMZ: why the web server must not sit inside</span></h2>
+      <p class="slide-desc"><span class="lang-ar-only">خادم الويب مواجه للجمهور ومعرض للاختراق. لو قاعد جنب قاعدة البيانات، اختراقه معناه سقوط كل الأسرار.</span><span class="lang-en-only">A public web server faces the internet and will be attacked. Sitting next to the database, its compromise means every secret falls.</span></p>
+<table class="class-table roomy"><thead><tr><th><span class="lang-ar-only">نوع الخادم</span><span class="lang-en-only">Server type</span></th><th><span class="lang-ar-only">مكانه</span><span class="lang-en-only">Where it goes</span></th><th><span class="lang-ar-only">ليه</span><span class="lang-en-only">Why</span></th></tr></thead><tbody><tr><td><span class="lang-ar-only">خادم الويب</span><span class="lang-en-only">Web server</span></td><td><span class="lang-ar-only">المنطقة المعزولة DMZ</span><span class="lang-en-only">The DMZ</span></td><td><span class="lang-ar-only">بيستقبل زوار الإنترنت مباشرة</span><span class="lang-en-only">It serves internet visitors directly</span></td></tr><tr><td><span class="lang-ar-only">خادم البريد</span><span class="lang-en-only">Mail server</span></td><td><span class="lang-ar-only">المنطقة المعزولة DMZ</span><span class="lang-en-only">The DMZ</span></td><td><span class="lang-ar-only">بيستقبل بريد من شبكات خارجية</span><span class="lang-en-only">It receives mail from outside networks</span></td></tr><tr><td><span class="lang-ar-only">قاعدة البيانات</span><span class="lang-en-only">Database server</span></td><td><span class="lang-ar-only">الشبكة الداخلية</span><span class="lang-en-only">The internal network</span></td><td><span class="lang-ar-only">بتحفظ البيانات السرية للمؤسسة</span><span class="lang-en-only">It holds the confidential records</span></td></tr></tbody></table><p style="font-size:1.05rem; color:var(--ink-muted);"><span class="lang-ar-only">لو خادم عام اتهاجم، الشبكة الداخلية لسه محمية: <strong>ده سبب وجود DMZ من الأساس</strong>.</span><span class="lang-en-only">If a public server is attacked, the internal network is still protected: <strong>that is why a DMZ exists</strong>.</span></p>
+    </div>
+    <!-- SLIDE: 15 -->
+    <div class="slide" id="s15" data-lesson="2-2">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-٢ · المحطة الرابعة</span><span class="lang-en-only">Lesson 2-2 · Station 4</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">الدفاع في العمق: أربع طبقات وأين يوضع كل إجراء</span><span class="lang-en-only">Defense in depth: four layers and where each measure sits</span></h2>
+      <p class="slide-desc"><span class="lang-ar-only">تعريف الدفاع في العمق: تكديس عدة إجراءات أمنية بحيث لو اتاخرق إجراء، الإجراء اللي بعده لسه بيحمي النظام.</span><span class="lang-en-only">Defense in depth: layering several security measures so that if one is breached, the next still protects the system.</span></p>
+<table class="class-table roomy"><thead><tr><th><span class="lang-ar-only">الطبقة</span><span class="lang-en-only">Layer</span></th><th><span class="lang-ar-only">الإجراء</span><span class="lang-en-only">Measure</span></th><th><span class="lang-ar-only">بيمنع إيه</span><span class="lang-en-only">Stops</span></th></tr></thead><tbody><tr><td><span class="lang-ar-only">١ · مدخل الشبكة</span><span class="lang-en-only">1 · Network entry</span></td><td><span class="lang-ar-only">جدار الحماية</span><span class="lang-en-only">Firewall</span></td><td><span class="lang-ar-only">الاتصال غير المصرح بيه</span><span class="lang-en-only">Unauthorized communication</span></td></tr><tr><td><span class="lang-ar-only">٢ · مسار الاتصال</span><span class="lang-en-only">2 · Communication path</span></td><td><span class="lang-ar-only">تشفير الاتصال بالـ VPN</span><span class="lang-en-only">Encrypting traffic with a VPN</span></td><td><span class="lang-ar-only">التنصت على المسار</span><span class="lang-en-only">Eavesdropping on the path</span></td></tr><tr><td><span class="lang-ar-only">٣ · وضع الخوادم</span><span class="lang-en-only">3 · Server placement</span></td><td><span class="lang-ar-only">فصل الخوادم العامة بـ DMZ</span><span class="lang-en-only">Separating public servers with a DMZ</span></td><td><span class="lang-ar-only">الوصول من خادم مخترق للداخل</span><span class="lang-en-only">A breached server reaching inside</span></td></tr><tr><td><span class="lang-ar-only">٤ · الأجهزة الطرفية</span><span class="lang-en-only">4 · Endpoints</span></td><td><span class="lang-ar-only">مكافح الفيروسات وتحديث نظام التشغيل</span><span class="lang-en-only">Antivirus and OS updates</span></td><td><span class="lang-ar-only">البرمجيات الخبيثة على الجهاز</span><span class="lang-en-only">Malware on the device</span></td></tr></tbody></table><p style="font-size:1.05rem; color:var(--ink-muted);"><span class="lang-ar-only">القاعدة: <strong>لو سقطت طبقة، الطبقة اللي بعدها بتصمد</strong>. عشان كده جدار الحماية لوحده نقطة فشل مفردة.</span><span class="lang-en-only">The rule: <strong>if one layer falls, the next holds</strong>. That is why a firewall alone is a single point of failure.</span></p>
+    </div>
+    <!-- SLIDE: 16 -->
+    <div class="slide" id="s16" data-lesson="2-2">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-٢ · المحطة الخامسة</span><span class="lang-en-only">Lesson 2-2 · Station 5</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">انعدام الثقة: لا تثق بأحد، وتحقق من كل وصول</span><span class="lang-en-only">Zero trust: trust nobody, verify every access</span></h2>
+      
+
+      <div class="grid-2">
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">الأمان التقليدي</span><span class="lang-en-only">Traditional security</span></h3><ul style="font-size:1.05rem;"><li><span class="lang-ar-only">الخارج غير موثوق، والداخل موثوق تلقائيًا.</span><span class="lang-en-only">Outside is untrusted; inside is trusted automatically.</span></li><li><span class="lang-ar-only">لو المهاجم عدّى المحيط، بيتحرك جوه بحرية.</span><span class="lang-en-only">Once the attacker passes the perimeter, they move freely inside.</span></li><li><span class="lang-ar-only">افتراض «الداخل آمن» سقط مع السحابة والعمل عن بُعد.</span><span class="lang-en-only">The inside-is-safe assumption collapsed with cloud and remote work.</span></li></ul></div>
+        <div class="card-box highlight"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">نهج انعدام الثقة</span><span class="lang-en-only">Zero trust</span></h3><ul style="font-size:1.05rem;"><li><span class="lang-ar-only">مفيش حدود داخلية وخارجية مفترضة.</span><span class="lang-en-only">No assumed internal or external boundary.</span></li><li><span class="lang-ar-only">كل اتصال بيتحقق منه، حتى لو جاي من جوه المؤسسة.</span><span class="lang-en-only">Every connection is verified, even from inside.</span></li><li><span class="lang-ar-only">الفحص: الهوية والصلاحيات وحالة الجهاز، في كل مرة.</span><span class="lang-en-only">Checks: identity, permissions and device health, every time.</span></li></ul></div>
+      </div>
+      <div class="card-box" style="background:var(--bg-subtle);"><p style="font-size:1.1rem; color:var(--ink);"><span class="lang-ar-only"><strong>تعريفه من الكتاب:</strong> مفهوم أمني معناه إن النظام مش بيثق في أي اتصال، بما في ذلك الاتصالات الجاية من داخل شبكة المؤسسة، وبيتحقق منه دائمًا.</span><span class="lang-en-only"><strong>The definition:</strong> a security concept meaning the system trusts no communication, including from inside the organisation network, and always verifies it.</span></p></div>
+    </div>
+    <!-- SLIDE: 17 -->
+    <div class="slide" id="s17" data-lesson="2-2">
+      <div class="slide-badge"><span class="lang-ar-only">سؤال على نمط الامتحان · 6 درجات</span><span class="lang-en-only">Exam-style question · 6 marks</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">ليه الدفاع في العمق أقوى من جدار حماية لوحده؟</span><span class="lang-en-only">Why is defense in depth stronger than a firewall alone?</span></h2>
+      
+<div class="q-item">
+        <div class="q-title"><span class="q-badge">6</span><span><span class="lang-ar-only">اشرح لماذا يحمي تكديس عدة إجراءات أمنية في طبقات (الدفاع في العمق) المؤسسة بشكل أفضل من الاعتماد على جدار الحماية وحده. [6 درجات]</span><span class="lang-en-only">Explain why layering several security measures (defense in depth) protects an organisation better than relying on a firewall alone. [6 marks]</span></span></div>
+        <button class="btn-reveal" onclick="toggleAnswer('ans1')"><span class="lang-ar-only">كشف نموذج الإجابة</span><span class="lang-en-only">Reveal model answer</span></button>
+        <div class="reveal-answer" id="ans1"><span class="lang-ar-only"><strong>٢ درجات — نقطة الفشل المفردة:</strong> جدار الحماية لوحده معناه إن الشبكة عندها نقطة فشل واحدة؛ لو المهاجم عدّاها بثغرة أو تهيئة غلط، كل اللي جوه مكشوف.<br><strong>٢ درجات — تكديس الطبقات:</strong> الدفاع في العمق بيكدّس إجراءات مختلفة: جدار حماية، نفق VPN، عزل DMZ، وحماية أجهزة طرفية.<br><strong>٢ درجات — تقليل أثر الاختراق:</strong> لو إجراء سقط، الطبقات اللي بعده بتصمد وبتحاصر الخطر وتمنع الوصول للموارد الحساسة.</span><span class="lang-en-only"><strong>2 marks — single point of failure:</strong> a firewall alone leaves one failure point; once bypassed by an exploit or misconfiguration, everything inside is exposed.<br><strong>2 marks — layering:</strong> defense in depth stacks different measures: firewall, VPN tunnel, DMZ isolation, endpoint protection.<br><strong>2 marks — limiting impact:</strong> when one measure falls the next holds, containing the threat and protecting sensitive resources.</span></div>
+      </div>
+    </div>
+    <!-- SLIDE: 18 -->
+    <div class="slide slide-center" id="s18" data-lesson="2-3">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-٣ · الاستجابة للحوادث وإدارة المخاطر</span><span class="lang-en-only">Lesson 2-3 · Incident Response & Risk Management</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">ولو الاختراق حصل فعلًا؟</span><span class="lang-en-only">And if the breach actually happens?</span></h2>
+      <p class="slide-desc"><span class="lang-ar-only">حتى أكتر الأنظمة حماية ممكن تُخترق. السؤال مش «إزاي نمنع»، السؤال «إزاي نتحرك بالترتيب الصح».</span><span class="lang-en-only">Even the best-protected systems can be breached. The question is not how to prevent it, but how to move in the right order.</span></p>
+
+      <div class="grid-3">
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">الحادث الأمني</span><span class="lang-en-only">Security incident</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">موقف بيحصل فيه ضرر فعلي بسبب مشكلة في أمن المعلومات.</span><span class="lang-en-only">A situation where actual damage occurs due to an information security problem.</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">المراحل الست</span><span class="lang-en-only">The six stages</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">تحضير، اكتشاف، احتواء، استئصال، استعادة، منع التكرار.</span><span class="lang-en-only">Preparation, detection, containment, eradication, recovery, prevention.</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">تقييم المخاطر</span><span class="lang-en-only">Risk assessment</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">حجم المخاطرة = التأثير × الاحتمالية.</span><span class="lang-en-only">Risk size = impact × likelihood.</span></p></div>
+      </div>
+      <div class="card-box highlight" style="flex-direction:row; align-items:center; gap:1rem; background:var(--lime); border:2px solid var(--ink);">
+        <img src="assets/ahmed_avatar_new.png" alt="م/ أحمد عبد المجيد" style="width:62px; height:62px; border-radius:50%; border:2px solid var(--ink); object-fit:cover; flex-shrink:0;" onerror="this.style.display='none'">
+        <p style="font-size:1.12rem; color:var(--ink); margin:0;"><span class="lang-ar-only">الدرس ده بيقول حاجة واحدة مهمة: الترتيب مش رفاهية. اللي بيستعجل الاستعادة بيكرر الكارثة.</span><span class="lang-en-only">One thing matters most here: the order is not a luxury. Rushing to recovery repeats the disaster.</span></p>
+      </div>
+    </div>
+    <!-- SLIDE: 19 -->
+    <div class="slide" id="s19" data-lesson="2-3">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-٣ · المحطة الأولى</span><span class="lang-en-only">Lesson 2-3 · Station 1</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">أنواع الحوادث: كل نوع بيكسر ركن مختلف</span><span class="lang-en-only">Incident types: each one breaks a different pillar</span></h2>
+      
+<table class="class-table roomy"><thead><tr><th><span class="lang-ar-only">النوع</span><span class="lang-en-only">Type</span></th><th><span class="lang-ar-only">الوصف</span><span class="lang-en-only">Description</span></th><th><span class="lang-ar-only">الركن المتأثر</span><span class="lang-en-only">Pillar affected</span></th></tr></thead><tbody><tr><td><span class="lang-ar-only">تسرب المعلومات</span><span class="lang-en-only">Information leak</span></td><td><span class="lang-ar-only">معلومات شخصية أو سرية بتتسرب للخارج.</span><span class="lang-en-only">Personal or confidential information leaks outside.</span></td><td><span class="lang-ar-only">السرية</span><span class="lang-en-only">Confidentiality</span></td></tr><tr><td><span class="lang-ar-only">التلاعب بالبيانات</span><span class="lang-en-only">Data tampering</span></td><td><span class="lang-ar-only">تعديل البيانات داخل نظام من غير تصريح.</span><span class="lang-en-only">Data inside a system is altered without authorisation.</span></td><td><span class="lang-ar-only">السلامة</span><span class="lang-en-only">Integrity</span></td></tr><tr><td><span class="lang-ar-only">انقطاع الخدمة</span><span class="lang-en-only">Service outage</span></td><td><span class="lang-ar-only">الخدمة بتبقى غير متاحة بسبب هجمات على الخادم.</span><span class="lang-en-only">The service becomes unavailable because of attacks on the server.</span></td><td><span class="lang-ar-only">التوافر</span><span class="lang-en-only">Availability</span></td></tr></tbody></table><p style="font-size:1.05rem; color:var(--ink-muted);"><span class="lang-ar-only">سؤال سريع بييجي كتير: «إجراء تحديث لإضافة ميزات» مش حادث أمني، لأنه نشاط تطوير مصرح بيه.</span><span class="lang-en-only">A frequent quick question: "updating software to add features" is not an incident; it is authorised development.</span></p>
+    </div>
+    <!-- SLIDE: 20 -->
+    <div class="slide" id="s20" data-lesson="2-3">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-٣ · المحطة الثانية</span><span class="lang-en-only">Lesson 2-3 · Station 2</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">المراحل الست للاستجابة.. بالترتيب</span><span class="lang-en-only">The six response stages, in order</span></h2>
+      
+
+      <div class="grid-3">
+        <div class="card-box"><div class="card-header-tag">1</div><h3 style="font-size:1.35rem;"><span class="lang-ar-only">التحضير</span><span class="lang-en-only">Preparation</span></h3><p style="font-size:1.03rem;"><span class="lang-ar-only">إجراءات وهياكل استجابة مسبقًا، ونسخ احتياطية معزولة.</span><span class="lang-en-only">Response procedures and structures in advance, plus offline backups.</span></p></div>
+        <div class="card-box"><div class="card-header-tag">2</div><h3 style="font-size:1.35rem;"><span class="lang-ar-only">الاكتشاف والتأكيد</span><span class="lang-en-only">Detection</span></h3><p style="font-size:1.03rem;"><span class="lang-ar-only">نتأكد إن ده حادث حقيقي مش إنذار كاذب، ونحدد النطاق.</span><span class="lang-en-only">Confirm it is a real incident, not a false alarm, and size the scope.</span></p></div>
+        <div class="card-box"><div class="card-header-tag">3</div><h3 style="font-size:1.35rem;"><span class="lang-ar-only">الاحتواء</span><span class="lang-en-only">Containment</span></h3><p style="font-size:1.03rem;"><span class="lang-ar-only">نعزل الجهاز المصاب عشان الضرر ما ينتشرش.</span><span class="lang-en-only">Isolate the infected machine so damage does not spread.</span></p></div>
+      </div>
+      <div class="grid-3">
+        <div class="card-box"><div class="card-header-tag">4</div><h3 style="font-size:1.35rem;"><span class="lang-ar-only">الاستئصال</span><span class="lang-en-only">Eradication</span></h3><p style="font-size:1.03rem;"><span class="lang-ar-only">نحذف البرمجية الخبيثة ونسد الثغرة اللي دخل منها.</span><span class="lang-en-only">Remove the malware and patch the exploited gap.</span></p></div>
+        <div class="card-box"><div class="card-header-tag">5</div><h3 style="font-size:1.35rem;"><span class="lang-ar-only">الاستعادة</span><span class="lang-en-only">Recovery</span></h3><p style="font-size:1.03rem;"><span class="lang-ar-only">نرجّع الأنظمة من نسخة نظيفة ونتابع التشغيل.</span><span class="lang-en-only">Restore systems from a clean backup and monitor the return.</span></p></div>
+        <div class="card-box"><div class="card-header-tag">6</div><h3 style="font-size:1.35rem;"><span class="lang-ar-only">منع التكرار</span><span class="lang-en-only">Prevention</span></h3><p style="font-size:1.03rem;"><span class="lang-ar-only">نحلل السبب ونتدابير تضمن إن الحادث ما يتكررش.</span><span class="lang-en-only">Analyse the cause and take measures so it does not recur.</span></p></div>
+      </div>
+      <div class="card-box" style="background:var(--bg-subtle);"><p style="font-size:1.1rem; color:var(--ink);"><span class="lang-ar-only"><strong>القاعدة في الكتاب:</strong> المراحل الست بتتنفذ بالترتيب. التحضير هو المرحلة الوحيدة اللي بتحصل قبل الحادث، وعليها بتتوقف سرعة الباقي.</span><span class="lang-en-only"><strong>The book rule:</strong> the six stages run in order. Preparation is the only stage that happens before the incident, and it decides how fast the rest go.</span></p></div>
+    </div>
+    <!-- SLIDE: 21 -->
+    <div class="slide" id="s21" data-lesson="2-3">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-٣ · المحطة الثالثة · الفخ الكبير</span><span class="lang-en-only">Lesson 2-3 · Station 3 · the big trap</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">ليه مفيش استعادة قبل الاحتواء والاستئصال؟</span><span class="lang-en-only">Why no recovery before containment and eradication?</span></h2>
+      
+
+      <div class="grid-3">
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">التهديد لسه جوه</span><span class="lang-en-only">The threat is still inside</span></h3><p style="font-size:1.04rem;"><span class="lang-ar-only">المهاجم متصل، والثغرة اللي دخل منها لسه مفتوحة.</span><span class="lang-en-only">The attacker is still connected and the gap they entered through is still open.</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">الباك أب هيتشفر</span><span class="lang-en-only">The backup gets encrypted</span></h3><p style="font-size:1.04rem;"><span class="lang-ar-only">البرمجية الخبيثة هتهاجم البيانات المسترجعة وتفرمتها تاني.</span><span class="lang-en-only">The malware attacks the restored data and encrypts it again.</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">الأدلة بتتمسح</span><span class="lang-en-only">Evidence is wiped</span></h3><p style="font-size:1.04rem;"><span class="lang-ar-only">الاستعادة المتسرعة بتمحو السجلات، فمش هتعرف السبب.</span><span class="lang-en-only">Hasty recovery wipes the logs, so the cause is never found.</span></p></div>
+      </div>
+      <div class="card-box highlight" style="background:#FFF3C4; border-color:var(--ink);"><p style="font-size:1.15rem; color:var(--ink);"><span class="lang-ar-only"><strong>نص الكتاب:</strong> «إذا تم الاسترداد دون تحديد السبب، فقد يتكرر الحادث نفسه».</span><span class="lang-en-only"><strong>The book wording:</strong> if recovery is performed without identifying the cause, the same incident may occur again.</span></p></div>
+      <div class="card-box highlight" style="flex-direction:row; align-items:center; gap:1rem; background:var(--lime); border:2px solid var(--ink);">
+        <img src="assets/ahmed_avatar_new.png" alt="م/ أحمد عبد المجيد" style="width:62px; height:62px; border-radius:50%; border:2px solid var(--ink); object-fit:cover; flex-shrink:0;" onerror="this.style.display='none'">
+        <p style="font-size:1.12rem; color:var(--ink); margin:0;"><span class="lang-ar-only">زي شقة فيها حريقة من ماسورة غاز: مش هتجيب عفش جديد وتحطه والنار لسه قايدة. اعزل النار، صلّح الماسورة، وبعدين رتّب.</span><span class="lang-en-only">Like a flat on fire from a broken gas pipe: you do not bring in new furniture while it burns. Contain the fire, fix the pipe, then furnish.</span></p>
+      </div>
+    </div>
+    <!-- SLIDE: 22 -->
+    <div class="slide" id="s22" data-lesson="2-3">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-٣ · المحطة الرابعة</span><span class="lang-en-only">Lesson 2-3 · Station 4</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">الترتيب خريطة، مش قيد: امتى نرجع لمرحلة سابقة؟</span><span class="lang-en-only">The order is a map, not a cage: when do we go back?</span></h2>
+      
+
+      <div class="grid-2">
+        <div class="card-box highlight"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">نص الكتاب</span><span class="lang-en-only">The book says</span></h3><p style="font-size:1.08rem;"><span class="lang-ar-only">ترتيب المراحل بيساعد على فهم التسلسل العام، لكن الاستجابة الفعلية قد تتضمن تداخلًا أو تكرارًا بين بعض الأنشطة.</span><span class="lang-en-only">The order helps you understand the general sequence, but actual response may involve overlap or repetition between activities.</span></p><p style="font-size:1.08rem; color:var(--ink);"><span class="lang-ar-only"><strong>مثال الكتاب:</strong> الاسترداد قد يكشف عن بقايا للتهديد تستلزم العودة للاحتواء أو إزالة التهديد.</span><span class="lang-en-only"><strong>The book example:</strong> recovery may reveal remnants of the threat, requiring a return to containment or eradication.</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">إمتى نرجع فعليًا؟</span><span class="lang-en-only">When do we actually go back?</span></h3><ul style="font-size:1.05rem;"><li><span class="lang-ar-only">لو أثناء التشغيل لقيت ملف مشبوه خامل أو اتصال بمنفذ مجهول.</span><span class="lang-en-only">If during restart you find a dormant suspicious file or an unknown port connection.</span></li><li><span class="lang-ar-only">توقف التشغيل فورًا، ارجع للاحتواء، ثم الاستئصال، وبعدها استعادة تانية.</span><span class="lang-en-only">Stop at once, return to containment, then eradication, then recover again.</span></li><li><span class="lang-ar-only">الرجوع مش فشل: هو اللي بيمنع تكرار الحادث.</span><span class="lang-en-only">Going back is not failure; it is what prevents a repeat.</span></li></ul></div>
+      </div>
+    </div>
+    <!-- SLIDE: 23 -->
+    <div class="slide" id="s23" data-lesson="2-3">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-٣ · المحطة الخامسة</span><span class="lang-en-only">Lesson 2-3 · Station 5</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">تقييم المخاطر: حجم المخاطرة = التأثير × الاحتمالية</span><span class="lang-en-only">Risk assessment: risk size = impact × likelihood</span></h2>
+      <p class="slide-desc"><span class="lang-ar-only">التأثير: حجم الضرر لو الخطر وقع فعلًا. الاحتمالية: مدى احتمال إنه يتحقق فعلًا. وأولوية المعالجة للأعلى في الاتنين.</span><span class="lang-en-only">Impact: how much damage if the risk materialises. Likelihood: how probable it is. Fix the highest on both first.</span></p>
+<table class="class-table roomy"><thead><tr><th><span class="lang-ar-only">التأثير \ الاحتمالية</span><span class="lang-en-only">Impact \ Likelihood</span></th><th><span class="lang-ar-only">منخفض</span><span class="lang-en-only">Low</span></th><th><span class="lang-ar-only">متوسط</span><span class="lang-en-only">Medium</span></th><th><span class="lang-ar-only">مرتفع</span><span class="lang-en-only">High</span></th></tr></thead><tbody><tr><td><span class="lang-ar-only">مرتفع</span><span class="lang-en-only">High</span></td><td><span class="lang-ar-only">متوسط</span><span class="lang-en-only">Medium</span></td><td><span class="lang-ar-only">مرتفع</span><span class="lang-en-only">High</span></td><td><span class="lang-ar-only">حرج: أولوية قصوى</span><span class="lang-en-only">Critical: top priority</span></td></tr><tr><td><span class="lang-ar-only">متوسط</span><span class="lang-en-only">Medium</span></td><td><span class="lang-ar-only">منخفض</span><span class="lang-en-only">Low</span></td><td><span class="lang-ar-only">متوسط</span><span class="lang-en-only">Medium</span></td><td><span class="lang-ar-only">مرتفع</span><span class="lang-en-only">High</span></td></tr><tr><td><span class="lang-ar-only">منخفض</span><span class="lang-en-only">Low</span></td><td><span class="lang-ar-only">منخفض جدًا</span><span class="lang-en-only">Very low</span></td><td><span class="lang-ar-only">منخفض</span><span class="lang-en-only">Low</span></td><td><span class="lang-ar-only">متوسط</span><span class="lang-en-only">Medium</span></td></tr></tbody></table><p style="font-size:1.05rem; color:var(--ink-muted);"><span class="lang-ar-only">القاعدة: معالجة المخاطر ذات التأثير المرتفع والاحتمالية المرتفعة أولًا، وبما إنه صعب نعالج كل المخاطر في نفس الوقت، بنحدد الأولويات بشكل منهجي.</span><span class="lang-en-only">The rule: high-impact and high-likelihood risks are addressed first; since all risks cannot be handled at once, priorities are set systematically.</span></p>
+    </div>
+    <!-- SLIDE: 24 -->
+    <div class="slide" id="s24" data-lesson="2-3">
+      <div class="slide-badge"><span class="lang-ar-only">الدرس ٢-٣ · نفس المعادلة بالأرقام</span><span class="lang-en-only">Lesson 2-3 · the same equation with numbers</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">شات الدعم الفني ولا سيرفر النتيجة؟</span><span class="lang-en-only">The support chat or the results server?</span></h2>
+      
+
+      <div class="grid-2">
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">تعطل شات الدعم</span><span class="lang-en-only">Support chat is down</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">تأثير منخفض × احتمالية متوسطة</span><span class="lang-en-only">Low impact × medium likelihood</span></p><p style="font-size:1.25rem; color:var(--ink); font-weight:700;"><span class="lang-ar-only">مخاطرة منخفضة أو متوسطة</span><span class="lang-en-only">Low or medium risk</span></p></div>
+        <div class="card-box highlight" style="border-color:#B3261E; background:#FFF3C4;"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">تشفير قاعدة بيانات النتيجة</span><span class="lang-en-only">Results database encrypted</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">تأثير مرتفع جدًا × احتمالية مرتفعة جدًا</span><span class="lang-en-only">Very high impact × very high likelihood</span></p><p style="font-size:1.25rem; color:#B3261E; font-weight:700;"><span class="lang-ar-only">مخاطرة حرجة: أولوية قصوى</span><span class="lang-en-only">Critical: top priority</span></p></div>
+      </div>
+      <div class="card-box" style="background:var(--bg-subtle);"><p style="font-size:1.12rem; color:var(--ink);"><span class="lang-ar-only"><strong>الدرس المستفاد:</strong> الصوت العالي مش معناه أولوية عالية. الأولوية بتتحسب بالمعادلة، مش بعدد الشكاوى.</span><span class="lang-en-only"><strong>The lesson:</strong> the loudest complaint is not the highest priority. Priority comes from the equation, not the volume.</span></p></div>
+    </div>
+    <!-- SLIDE: 25 -->
+    <div class="slide" id="s25" data-lesson="2-3">
+      <div class="slide-badge"><span class="lang-ar-only">سؤال على نمط الامتحان · 6 درجات</span><span class="lang-en-only">Exam-style question · 6 marks</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">اشرح أهمية الترتيب، وامتى نرجع لمرحلة سابقة</span><span class="lang-en-only">Explain the order, and when we go back a stage</span></h2>
+      
+<div class="q-item">
+        <div class="q-title"><span class="q-badge">6</span><span><span class="lang-ar-only">اشرح أهمية التسلسل العام لمراحل الاستجابة للحوادث، مستخدمًا الاحتواء والاستئصال والاستعادة كمثال، ووضّح لماذا قد تحتاج الاستجابة الفعلية إلى العودة إلى مرحلة سابقة. [6 درجات]</span><span class="lang-en-only">Explain the importance of the general sequence of incident response, using containment, eradication and recovery as examples, and why actual response may return to a prior stage. [6 marks]</span></span></div>
+        <button class="btn-reveal" onclick="toggleAnswer('ans2')"><span class="lang-ar-only">كشف نموذج الإجابة</span><span class="lang-en-only">Reveal model answer</span></button>
+        <div class="reveal-answer" id="ans2"><span class="lang-ar-only"><strong>٢ درجات — التسلسل:</strong> بينظّم العمل ويمنع تفاقم الضرر: احتواء يعزل الجهاز المصاب، ثم استئصال يحذف البرمجية ويسد الثغرة، ثم استعادة آمنة.<br><strong>٢ درجات — الاستعادة قبل إزالة السبب:</strong> التهديد يفضل نشط، فالباك أب المسترجع يتشفر فورًا وتتكرر الكارثة وتتمسح الأدلة.<br><strong>٢ درجات — الرجوع لمرحلة سابقة:</strong> الاسترداد قد يكشف بقايا خاملة أو اتصالًا بمنفذ مجهول، فنتوقف ونرجع للاحتواء والاستئصال.</span><span class="lang-en-only"><strong>2 marks — the sequence:</strong> it organises the work and prevents escalation: containment isolates the host, eradication removes malware and patches the gap, then a safe recovery.<br><strong>2 marks — recovery before cause removal:</strong> the threat stays active, so the restored backup is re-encrypted, the disaster repeats and evidence is lost.<br><strong>2 marks — returning:</strong> recovery may expose dormant remnants or an unknown port, so we stop and go back to containment and eradication.</span></div>
+      </div>
+    </div>
+    <!-- SLIDE: 26 -->
+    <div class="slide" id="s26" data-lesson="all">
+      <div class="slide-badge"><span class="lang-ar-only">ملخص الوحدة · مصفوفة واحدة</span><span class="lang-en-only">Unit summary · one matrix</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">كل تقنيات الوحدة في جدول واحد</span><span class="lang-en-only">Every technique in the unit on one table</span></h2>
+      
+<table class="class-table dense"><thead><tr><th><span class="lang-ar-only">التقنية</span><span class="lang-en-only">Technique</span></th><th><span class="lang-ar-only">الدرس</span><span class="lang-en-only">Lesson</span></th><th><span class="lang-ar-only">وظيفتها</span><span class="lang-en-only">Its job</span></th><th><span class="lang-ar-only">التهديد اللي بتعالجه</span><span class="lang-en-only">Threat it handles</span></th></tr></thead><tbody><tr><td><span class="lang-ar-only">التشفير المتماثل</span><span class="lang-en-only">Common-key</span></td><td><span class="lang-ar-only">2-1</span><span class="lang-en-only">2-1</span></td><td><span class="lang-ar-only">تشفير سريع للبيانات الكبيرة</span><span class="lang-en-only">Fast bulk encryption</span></td><td><span class="lang-ar-only">التنصت</span><span class="lang-en-only">Eavesdropping</span></td></tr><tr><td><span class="lang-ar-only">التشفير غير المتماثل</span><span class="lang-en-only">Public-key</span></td><td><span class="lang-ar-only">2-1</span><span class="lang-en-only">2-1</span></td><td><span class="lang-ar-only">اتفاق آمن على المفتاح</span><span class="lang-en-only">Safe key agreement</span></td><td><span class="lang-ar-only">اعتراض المفتاح</span><span class="lang-en-only">Key interception</span></td></tr><tr><td><span class="lang-ar-only">الشهادة الرقمية</span><span class="lang-en-only">Digital certificate</span></td><td><span class="lang-ar-only">2-1</span><span class="lang-en-only">2-1</span></td><td><span class="lang-ar-only">تثبت هوية الخادم عبر CA</span><span class="lang-en-only">Proves the server identity via a CA</span></td><td><span class="lang-ar-only">انتحال الموقع</span><span class="lang-en-only">Site impersonation</span></td></tr><tr><td><span class="lang-ar-only">التوقيع الرقمي</span><span class="lang-en-only">Digital signature</span></td><td><span class="lang-ar-only">2-1</span><span class="lang-en-only">2-1</span></td><td><span class="lang-ar-only">سلامة البيانات وعدم التنصل</span><span class="lang-en-only">Integrity and non-repudiation</span></td><td><span class="lang-ar-only">التلاعب والإنكار</span><span class="lang-en-only">Tampering and denial</span></td></tr><tr><td><span class="lang-ar-only">المصادقة الثنائية</span><span class="lang-en-only">2FA</span></td><td><span class="lang-ar-only">2-1</span><span class="lang-en-only">2-1</span></td><td><span class="lang-ar-only">فئتين مختلفتين للحساب</span><span class="lang-en-only">Two different categories for the account</span></td><td><span class="lang-ar-only">الدخول بعد تسريب الباسورد</span><span class="lang-en-only">Login after a leaked password</span></td></tr><tr><td><span class="lang-ar-only">جدار الحماية</span><span class="lang-en-only">Firewall</span></td><td><span class="lang-ar-only">2-2</span><span class="lang-en-only">2-2</span></td><td><span class="lang-ar-only">فلترة الحركة بقواعد</span><span class="lang-en-only">Filtering traffic by rules</span></td><td><span class="lang-ar-only">الدخول غير المصرح بيه</span><span class="lang-en-only">Unauthorized entry</span></td></tr><tr><td><span class="lang-ar-only">VPN</span><span class="lang-en-only">VPN</span></td><td><span class="lang-ar-only">2-2</span><span class="lang-en-only">2-2</span></td><td><span class="lang-ar-only">نفق مشفر عبر الإنترنت</span><span class="lang-en-only">An encrypted tunnel over the internet</span></td><td><span class="lang-ar-only">التنصت على واي فاي عام</span><span class="lang-en-only">Eavesdropping on public Wi-Fi</span></td></tr><tr><td><span class="lang-ar-only">DMZ</span><span class="lang-en-only">DMZ</span></td><td><span class="lang-ar-only">2-2</span><span class="lang-en-only">2-2</span></td><td><span class="lang-ar-only">عزل الخوادم العامة</span><span class="lang-en-only">Isolating public servers</span></td><td><span class="lang-ar-only">وصول المخترق للداخل</span><span class="lang-en-only">A breach reaching inside</span></td></tr><tr><td><span class="lang-ar-only">انعدام الثقة</span><span class="lang-en-only">Zero trust</span></td><td><span class="lang-ar-only">2-2</span><span class="lang-en-only">2-2</span></td><td><span class="lang-ar-only">تحقق من كل وصول</span><span class="lang-en-only">Verify every access</span></td><td><span class="lang-ar-only">التحرك الحر بعد اختراق المحيط</span><span class="lang-en-only">Free movement after the perimeter falls</span></td></tr><tr><td><span class="lang-ar-only">المراحل الست</span><span class="lang-en-only">Six stages</span></td><td><span class="lang-ar-only">2-3</span><span class="lang-en-only">2-3</span></td><td><span class="lang-ar-only">إدارة منظمة للكارثة</span><span class="lang-en-only">Ordered crisis handling</span></td><td><span class="lang-ar-only">انتشار الضرر والتكرار</span><span class="lang-en-only">Spread and reinfection</span></td></tr></tbody></table>
+    </div>
+    <!-- SLIDE: 27 -->
+    <div class="slide" id="s27" data-lesson="all">
+      <div class="slide-badge"><span class="lang-ar-only">مراجعة الوحدة · الأخطاء اللي بتتكرر</span><span class="lang-en-only">Unit review · mistakes that repeat</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">خد بالك: ست أخطاء بتضيّع درجات</span><span class="lang-en-only">Careful: six mistakes that cost marks</span></h2>
+      
+
+      <div class="grid-2">
+        <div class="card-box" style="gap:0.35rem; padding:0.95rem 1.15rem;"><p style="font-size:1.02rem; color:#B3261E; font-weight:700;"><span class="lang-ar-only">✕ التشفير بيمنع الموقع المزيف</span><span class="lang-en-only">✕ Encryption stops fake sites</span></p><p style="font-size:1.02rem; color:var(--ink);"><span class="lang-ar-only">✓ الشهادة الرقمية هي اللي بتمنع الانتحال</span><span class="lang-en-only">✓ The certificate is what stops impersonation</span></p></div>
+        <div class="card-box" style="gap:0.35rem; padding:0.95rem 1.15rem;"><p style="font-size:1.02rem; color:#B3261E; font-weight:700;"><span class="lang-ar-only">✕ التوقيع الرقمي بيمنع القراءة</span><span class="lang-en-only">✕ A signature stops reading</span></p><p style="font-size:1.02rem; color:var(--ink);"><span class="lang-ar-only">✓ التوقيع بيكشف التعديل ويثبت المُرسل</span><span class="lang-en-only">✓ A signature detects tampering and proves the sender</span></p></div>
+        <div class="card-box" style="gap:0.35rem; padding:0.95rem 1.15rem;"><p style="font-size:1.02rem; color:#B3261E; font-weight:700;"><span class="lang-ar-only">✕ باسوردين = مصادقة ثنائية</span><span class="lang-en-only">✕ Two passwords = 2FA</span></p><p style="font-size:1.02rem; color:var(--ink);"><span class="lang-ar-only">✓ لازم فئتين مختلفتين</span><span class="lang-en-only">✓ It needs two different categories</span></p></div>
+        <div class="card-box" style="gap:0.35rem; padding:0.95rem 1.15rem;"><p style="font-size:1.02rem; color:#B3261E; font-weight:700;"><span class="lang-ar-only">✕ الـ DMZ بتعرض كل الخوادم للخارج</span><span class="lang-en-only">✕ A DMZ exposes all servers</span></p><p style="font-size:1.02rem; color:var(--ink);"><span class="lang-ar-only">✓ الـ DMZ للخوادم العامة بس</span><span class="lang-en-only">✓ A DMZ is only for public servers</span></p></div>
+        <div class="card-box" style="gap:0.35rem; padding:0.95rem 1.15rem;"><p style="font-size:1.02rem; color:#B3261E; font-weight:700;"><span class="lang-ar-only">✕ الاستعادة أول ما الحادث يظهر</span><span class="lang-en-only">✕ Recover as soon as it happens</span></p><p style="font-size:1.02rem; color:var(--ink);"><span class="lang-ar-only">✓ احتواء ثم استئصال ثم استعادة</span><span class="lang-en-only">✓ Contain, eradicate, then recover</span></p></div>
+        <div class="card-box" style="gap:0.35rem; padding:0.95rem 1.15rem;"><p style="font-size:1.02rem; color:#B3261E; font-weight:700;"><span class="lang-ar-only">✕ حجم المخاطرة = التأثير بس</span><span class="lang-en-only">✕ Risk size = impact alone</span></p><p style="font-size:1.02rem; color:var(--ink);"><span class="lang-ar-only">✓ التأثير × الاحتمالية</span><span class="lang-en-only">✓ Impact × likelihood</span></p></div>
+      </div>
+    </div>
+    <!-- SLIDE: 28 -->
+    <div class="slide" id="s28" data-lesson="all">
+      <div class="slide-badge"><span class="lang-ar-only">اختبر نفسك · 6 أسئلة في دقيقة</span><span class="lang-en-only">Test yourself · six questions in a minute</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">اختبر نفسك قبل الحصة</span><span class="lang-en-only">Test yourself before class</span></h2>
+      
+<div class="grid-2" style="align-items:start;"><div><div class="mcq">
+        <div class="mcq-q"><span class="q-badge">1</span><span><span class="lang-ar-only">أي تقنية بتضمن إن الرسالة ما اتعدلتش في السكة؟</span><span class="lang-en-only">Which technique proves a message was not altered in transit?</span></span></div>
+        <div class="mcq-opts"><div class="opt"><span class="lang-ar-only">أ) التشفير</span><span class="lang-en-only">A) Encryption</span></div><div class="opt"><span class="lang-ar-only">ب) التوقيع الرقمي</span><span class="lang-en-only">B) Digital signature</span></div><div class="opt"><span class="lang-ar-only">ج) الشهادة الرقمية</span><span class="lang-en-only">C) Digital certificate</span></div><div class="opt"><span class="lang-ar-only">د) VPN</span><span class="lang-en-only">D) VPN</span></div></div>
+        <button class="btn-reveal" style="font-size:0.8rem; padding:0.25rem 0.8rem;" onclick="toggleAnswer('mcq1')"><span class="lang-ar-only">الإجابة</span><span class="lang-en-only">Answer</span></button>
+        <div class="reveal-answer" id="mcq1" style="font-size:0.95rem; padding:0.6rem 0.9rem;"><span class="lang-ar-only"><strong>ب</strong> · التوقيع بيكشف أي تعديل ويثبت المُرسل.</span><span class="lang-en-only"><strong>ب</strong> · A signature detects any change and proves the sender.</span></div>
+      </div><div class="mcq">
+        <div class="mcq-q"><span class="q-badge">2</span><span><span class="lang-ar-only">باسورد + بصمة إصبع: أنهي فئتين؟</span><span class="lang-en-only">Password + fingerprint: which two categories?</span></span></div>
+        <div class="mcq-opts"><div class="opt"><span class="lang-ar-only">أ) معرفة + حيازة</span><span class="lang-en-only">A) Knowledge + possession</span></div><div class="opt"><span class="lang-ar-only">ب) معرفة + سمات حيوية</span><span class="lang-en-only">B) Knowledge + biometric</span></div><div class="opt"><span class="lang-ar-only">ج) حيازة + سمات حيوية</span><span class="lang-en-only">C) Possession + biometric</span></div><div class="opt"><span class="lang-ar-only">د) معرفة + معرفة</span><span class="lang-en-only">D) Knowledge + knowledge</span></div></div>
+        <button class="btn-reveal" style="font-size:0.8rem; padding:0.25rem 0.8rem;" onclick="toggleAnswer('mcq2')"><span class="lang-ar-only">الإجابة</span><span class="lang-en-only">Answer</span></button>
+        <div class="reveal-answer" id="mcq2" style="font-size:0.95rem; padding:0.6rem 0.9rem;"><span class="lang-ar-only"><strong>ب</strong> · الباسورد معرفة، والبصمة سمات حيوية.</span><span class="lang-en-only"><strong>ب</strong> · Password is knowledge, the fingerprint is biometric.</span></div>
+      </div><div class="mcq">
+        <div class="mcq-q"><span class="q-badge">3</span><span><span class="lang-ar-only">أين تُوضع قاعدة البيانات السرية في تصميم الشبكة؟</span><span class="lang-en-only">Where does the confidential database go in the design?</span></span></div>
+        <div class="mcq-opts"><div class="opt"><span class="lang-ar-only">أ) في الـ DMZ</span><span class="lang-en-only">A) In the DMZ</span></div><div class="opt"><span class="lang-ar-only">ب) على خادم الويب</span><span class="lang-en-only">B) On the web server</span></div><div class="opt"><span class="lang-ar-only">ج) في الشبكة الداخلية</span><span class="lang-en-only">C) In the internal network</span></div><div class="opt"><span class="lang-ar-only">د) على الإنترنت</span><span class="lang-en-only">D) On the internet</span></div></div>
+        <button class="btn-reveal" style="font-size:0.8rem; padding:0.25rem 0.8rem;" onclick="toggleAnswer('mcq3')"><span class="lang-ar-only">الإجابة</span><span class="lang-en-only">Answer</span></button>
+        <div class="reveal-answer" id="mcq3" style="font-size:0.95rem; padding:0.6rem 0.9rem;"><span class="lang-ar-only"><strong>ج</strong> · الـ DMZ للخوادم العامة فقط.</span><span class="lang-en-only"><strong>ج</strong> · The DMZ is only for public servers.</span></div>
+      </div></div><div><div class="mcq">
+        <div class="mcq-q"><span class="q-badge">4</span><span><span class="lang-ar-only">أي إجراء لا يمثل استخدامًا مناسبًا للـ VPN؟</span><span class="lang-en-only">Which is NOT an appropriate use of a VPN?</span></span></div>
+        <div class="mcq-opts"><div class="opt"><span class="lang-ar-only">أ) الاتصال الآمن من المنزل</span><span class="lang-en-only">A) Safe connection from home</span></div><div class="opt"><span class="lang-ar-only">ب) ربط الفروع</span><span class="lang-en-only">B) Connecting branches</span></div><div class="opt"><span class="lang-ar-only">ج) حذف الملفات المصابة</span><span class="lang-en-only">C) Deleting infected files</span></div><div class="opt"><span class="lang-ar-only">د) تشفير الاتصال على واي فاي عام</span><span class="lang-en-only">D) Encrypting traffic on public Wi-Fi</span></div></div>
+        <button class="btn-reveal" style="font-size:0.8rem; padding:0.25rem 0.8rem;" onclick="toggleAnswer('mcq4')"><span class="lang-ar-only">الإجابة</span><span class="lang-en-only">Answer</span></button>
+        <div class="reveal-answer" id="mcq4" style="font-size:0.95rem; padding:0.6rem 0.9rem;"><span class="lang-ar-only"><strong>ج</strong> · حذف الملفات المصابة شغل مكافح الفيروسات على الأجهزة الطرفية.</span><span class="lang-en-only"><strong>ج</strong> · Deleting infected files is the antivirus job on endpoints.</span></div>
+      </div><div class="mcq">
+        <div class="mcq-q"><span class="q-badge">5</span><span><span class="lang-ar-only">المرحلة التي تمنع انتشار الضرر هي…</span><span class="lang-en-only">The stage that stops damage spreading is…</span></span></div>
+        <div class="mcq-opts"><div class="opt"><span class="lang-ar-only">أ) الاكتشاف</span><span class="lang-en-only">A) Detection</span></div><div class="opt"><span class="lang-ar-only">ب) الاحتواء</span><span class="lang-en-only">B) Containment</span></div><div class="opt"><span class="lang-ar-only">ج) الاستعادة</span><span class="lang-en-only">C) Recovery</span></div><div class="opt"><span class="lang-ar-only">د) منع التكرار</span><span class="lang-en-only">D) Prevention</span></div></div>
+        <button class="btn-reveal" style="font-size:0.8rem; padding:0.25rem 0.8rem;" onclick="toggleAnswer('mcq5')"><span class="lang-ar-only">الإجابة</span><span class="lang-en-only">Answer</span></button>
+        <div class="reveal-answer" id="mcq5" style="font-size:0.95rem; padding:0.6rem 0.9rem;"><span class="lang-ar-only"><strong>ب</strong> · الاحتواء بيعزل الجهاز المصاب.</span><span class="lang-en-only"><strong>ب</strong> · Containment isolates the infected machine.</span></div>
+      </div><div class="mcq">
+        <div class="mcq-q"><span class="q-badge">6</span><span><span class="lang-ar-only">حجم المخاطرة بيتحدد بـ…</span><span class="lang-en-only">Risk size is determined by…</span></span></div>
+        <div class="mcq-opts"><div class="opt"><span class="lang-ar-only">أ) التأثير فقط</span><span class="lang-en-only">A) Impact only</span></div><div class="opt"><span class="lang-ar-only">ب) الاحتمالية فقط</span><span class="lang-en-only">B) Likelihood only</span></div><div class="opt"><span class="lang-ar-only">ج) التأثير × الاحتمالية</span><span class="lang-en-only">C) Impact × likelihood</span></div><div class="opt"><span class="lang-ar-only">د) عدد الشكاوى</span><span class="lang-en-only">D) Number of complaints</span></div></div>
+        <button class="btn-reveal" style="font-size:0.8rem; padding:0.25rem 0.8rem;" onclick="toggleAnswer('mcq6')"><span class="lang-ar-only">الإجابة</span><span class="lang-en-only">Answer</span></button>
+        <div class="reveal-answer" id="mcq6" style="font-size:0.95rem; padding:0.6rem 0.9rem;"><span class="lang-ar-only"><strong>ج</strong> · المعادلة من الكتاب.</span><span class="lang-en-only"><strong>ج</strong> · The book equation.</span></div>
+      </div></div></div>
+    </div>
+    <!-- SLIDE: 29 -->
+    <div class="slide" id="s29" data-lesson="all">
+      <div class="slide-badge"><span class="lang-ar-only">الخلاصة الذهبية</span><span class="lang-en-only">The golden rules</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">خمس قواعد تلخص الوحدة</span><span class="lang-en-only">Five rules that sum up the unit</span></h2>
+      
+
+      <div class="grid-2">
+        <div class="card-box highlight"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">١ · الأمان طبقات</span><span class="lang-en-only">1 · Security is layers</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">مفيش درع واحد لا يُخترق: جدار حماية + VPN + DMZ + أجهزة.</span><span class="lang-en-only">No single unbreakable shield: firewall + VPN + DMZ + endpoints.</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">٢ · عام للاتفاق، متماثل للبيانات</span><span class="lang-en-only">2 · Public to agree, common to move</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">المفتاح العام للاتفاق على مفتاح الجلسة، والمتماثل لنقل البيانات بسرعة.</span><span class="lang-en-only">Public key agrees the session key; common key moves the data fast.</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">٣ · المصادقة الثنائية فئتين</span><span class="lang-en-only">3 · MFA means two categories</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">مش باسوردين: لازم فئتين مختلفتين على الأقل.</span><span class="lang-en-only">Not two passwords: at least two different categories.</span></p></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">٤ · لا تثق، تحقق</span><span class="lang-en-only">4 · Never trust, always verify</span></h3><p style="font-size:1.05rem;"><span class="lang-ar-only">مع السحابة والعمل عن بُعد، الداخل مش آمن تلقائيًا.</span><span class="lang-en-only">With cloud and remote work, inside is not automatically safe.</span></p></div>
+      </div>
+      <div class="card-box" style="background:var(--bg-subtle);"><p style="font-size:1.15rem; color:var(--ink);"><span class="lang-ar-only"><strong>٥ · احتواء ← استئصال ← استعادة:</strong> الترتيب هو اللي بيمنع تكرار الكارثة، والأولوية للمخاطر الأعلى تأثيرًا واحتمالية.</span><span class="lang-en-only"><strong>5 · Contain → eradicate → recover:</strong> the order is what prevents a repeat, and priority goes to the highest impact and likelihood.</span></p></div>
+    </div>
+    <!-- SLIDE: 30 -->
+    <div class="slide" id="s30" data-lesson="all">
+      <div class="slide-badge"><span class="lang-ar-only">الختام</span><span class="lang-en-only">Closing</span></div>
+      <h2 class="slide-title"><span class="lang-ar-only">الوحدة الثانية خلصت: <span class="lime-highlight">راجع من الجداول</span></span><span class="lang-en-only">Unit 2 done: <span class="lime-highlight">revise from the tables</span></span></h2>
+      <p class="slide-desc"><span class="lang-ar-only">لو نسيت حاجة، ارجع للجدول: التهديد ← التقنية، والمراحل الست، ومصفوفة المخاطر. التلاتة دول بيغطوا معظم الامتحان.</span><span class="lang-en-only">If you forget something, go back to the tables: threat to technique, the six stages, and the risk matrix. Those three cover most of the exam.</span></p>
+
+      <div class="grid-2" style="margin-top:0.6rem;">
+        <div class="card-box highlight"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">م/ أحمد عبد المجيد</span><span class="lang-en-only">Eng. Ahmed Abdelmaged</span></h3><p style="font-size:1.1rem;"><span class="lang-ar-only">الثاني بكالوريا · البرمجة والذكاء الاصطناعي</span><span class="lang-en-only">Secondary 2 · Programming & AI</span></p><div style="font-family:var(--font-mono); font-size:1.25rem; font-weight:700; background:var(--lime); border:2px solid var(--ink); padding:0.45rem 1rem; border-radius:8px; width:fit-content;">📞 01552136249</div></div>
+        <div class="card-box"><h3 style="font-size:1.35rem;"><span class="lang-ar-only">كمّل المراجعة</span><span class="lang-en-only">Keep going</span></h3><p style="font-size:1.08rem;"><span class="lang-ar-only">بنك أسئلة الوحدة الثانية بالحلول، ومراجعة كل درس لوحده.</span><span class="lang-en-only">The Unit 2 question bank with answers, and each lesson review on its own.</span></p><a href="unit2_question_bank_interactive.html" class="btn-slide-nav" style="width:fit-content; background:var(--ink); color:#fff; text-decoration:none;"><span class="lang-ar-only">افتح بنك الأسئلة</span><span class="lang-en-only">Open the question bank</span> ➔</a></div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="deck-footer">
+    <div class="footer-left">
+      <button class="btn-slide-nav" id="btnPrev"><span class="lang-ar-only">➔ السابق</span><span class="lang-en-only">← Prev</span></button>
+      <button class="btn-slide-nav" id="btnNext"><span class="lang-ar-only">التالي ⬅</span><span class="lang-en-only">Next →</span></button>
+      <span class="slide-index-badge" id="slideBadge">01 / 30</span>
+    </div>
+    <div class="signature-footer">
+      <span>
+        <span class="lang-ar-only">م/ أحمد عبد المجيد • <strong>01552136249</strong></span>
+        <span class="lang-en-only">Eng. Ahmed Abdelmaged • <strong>01552136249</strong></span>
+      </span>
+      <span style="font-family:var(--font-mono); color:var(--lime-dark); background:var(--ink); padding:2px 8px; border-radius:4px;">Less Noise. More Thinking.</span>
+    </div>
+  </footer>
+
+  <div class="overview-modal" id="overviewModal">
+    <div class="overview-content">
+      <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid var(--ink); padding-bottom:1rem;">
+        <h2 style="font-size:1.8rem; font-weight:700; color:var(--ink);">📑 <span class="lang-ar-only">فهرس الشرائح (30)</span><span class="lang-en-only">Slide Index (30)</span></h2>
+        <button class="btn-quiet" id="btnCloseIndex">✕ <span class="lang-ar-only">إغلاق</span><span class="lang-en-only">Close</span></button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕ Close (Esc)</button>
+    <img src="" alt="Enlarged Visual" class="lightbox-img" id="lightboxImg">
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const total = slides.length;
+    let current = 0;
+
+    const badge = document.getElementById('slideBadge');
+    const btnNext = document.getElementById('btnNext');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnIndex = document.getElementById('btnIndex');
+    const btnCloseIndex = document.getElementById('btnCloseIndex');
+    const overviewModal = document.getElementById('overviewModal');
+    const overviewGrid = document.getElementById('overviewGrid');
+    const btnFull = document.getElementById('btnFull');
+    const btnPrint = document.getElementById('btnPrint');
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    const btnLangAr = document.getElementById('btnLangAr');
+    const btnLangEn = document.getElementById('btnLangEn');
+
+    function setLanguage(lang) {
+      if (lang === 'en') {
+        document.body.classList.add('is-lang-en');
+        btnLangEn.classList.add('active');
+        btnLangAr.classList.remove('active');
+      } else {
+        document.body.classList.remove('is-lang-en');
+        btnLangAr.classList.add('active');
+        btnLangEn.classList.remove('active');
+      }
+    }
+    btnLangAr.addEventListener('click', () => setLanguage('ar'));
+    btnLangEn.addEventListener('click', () => setLanguage('en'));
+
+    function goTo(idx) {
+      if (idx < 0 || idx >= total) return;
+      slides[current].classList.remove('active');
+      current = idx;
+      slides[current].classList.add('active');
+      badge.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      btnPrev.disabled = current === 0;
+      btnNext.disabled = current === total - 1;
+      btnPrev.style.opacity = current === 0 ? '0.4' : '1';
+      btnNext.style.opacity = current === total - 1 ? '0.4' : '1';
+      updateTabHighlight(slides[current].dataset.lesson);
+    }
+
+    function updateTabHighlight(lessonTag) {
+      document.querySelectorAll('.btn-tab').forEach(b => b.classList.remove('active'));
+      const tag = (!lessonTag || lessonTag === 'intro' || lessonTag === 'all') ? 'all' : lessonTag;
+      const match = Array.from(document.querySelectorAll('.btn-tab')).find(b => b.getAttribute('onclick').includes(`'${tag}'`));
+      if (match) match.classList.add('active');
+    }
+
+    window.jumpToLesson = function(tag) {
+      if (tag === 'all') { goTo(0); return; }
+      if (tag === 'qbank') { window.location.href = 'unit2_question_bank_interactive.html'; return; }
+      const idx = slides.findIndex(s => s.dataset.lesson === tag);
+      if (idx !== -1) goTo(idx);
+    };
+
+    btnNext.addEventListener('click', () => goTo(current + 1));
+    btnPrev.addEventListener('click', () => goTo(current - 1));
+
+    window.addEventListener('keydown', (e) => {
+      if (lightboxModal.classList.contains('open')) { if (e.key === 'Escape') closeLightbox(); return; }
+      if (overviewModal.classList.contains('open')) {
+        if (e.key === 'Escape' || e.key === 'o' || e.key === 'O') overviewModal.classList.remove('open');
+        return;
+      }
+      if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') { e.preventDefault(); goTo(current + 1); }
+      else if (e.key === 'ArrowRight' || e.key === 'Backspace' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+      else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+      else if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
+      else if (e.key === 'o' || e.key === 'O') { openIndex(); }
+      else if (e.key === 'l' || e.key === 'L') { setLanguage(document.body.classList.contains('is-lang-en') ? 'ar' : 'en'); }
+    });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else if (document.exitFullscreen) document.exitFullscreen();
+    }
+    btnFull.addEventListener('click', toggleFullscreen);
+    btnPrint.addEventListener('click', () => window.print());
+
+    function openIndex() {
+      overviewGrid.innerHTML = '';
+      slides.forEach((s, i) => {
+        const titleEl = s.querySelector('.slide-title');
+        const badgeEl = s.querySelector('.slide-badge');
+        const item = document.createElement('div');
+        item.className = `thumb-item ${i === current ? 'active-thumb' : ''}`;
+        item.innerHTML = `<div class="thumb-num">Slide ${String(i + 1).padStart(2, '0')} • ${badgeEl ? badgeEl.innerText.split('•')[0].trim() : ''}</div>
+          <div class="thumb-title">${titleEl ? titleEl.innerText.replace(/\n/g, ' ').substring(0, 44) : ''}</div>`;
+        item.addEventListener('click', () => { goTo(i); overviewModal.classList.remove('open'); });
+        overviewGrid.appendChild(item);
+      });
+      overviewModal.classList.add('open');
+    }
+    btnIndex.addEventListener('click', openIndex);
+    btnCloseIndex.addEventListener('click', () => overviewModal.classList.remove('open'));
+
+    window.toggleAnswer = function(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('visible');
+    };
+    window.openLightbox = function(src) { lightboxImg.src = src; lightboxModal.classList.add('open'); };
+    window.closeLightbox = function() { lightboxModal.classList.remove('open'); };
+
+    // Deep link: ...html#s7 opens slide 7
+    (function() {
+      const h = (location.hash || '').replace('#', '');
+      const i = h ? slides.findIndex(s => s.id === h) : -1;
+      goTo(i > -1 ? i : 0);
+    })();
+  </script>
+</body>
+</html>
